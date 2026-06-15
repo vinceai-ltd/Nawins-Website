@@ -37,7 +37,7 @@ const configs: Record<string, DestinationConfig> = {
   },
   georgia: {
     name: "Georgia", flag: "🇬🇪",
-    image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1565008576549-57569a49371d?w=1200&q=80",
     tagline: "Affordable Medical & Business Education",
     why: ["Very affordable tuition fees","WHO-recognised medical universities","English-medium programmes","Fast visa processing","Growing economy"],
     requirements: ["12th Standard (for MBBS)","Bachelor's for postgraduate","English proficiency letter or IELTS 5.5","Medical fitness certificate (MBBS)","Valid passport"],

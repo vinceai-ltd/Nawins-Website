@@ -29,7 +29,7 @@ const SECONDARY = [
   { name:"South Korea", flag:"🇰🇷", count:"20+",  href:"/study-in-south-korea", img:"https://images.unsplash.com/photo-1538669715315-155098f0fb1d?w=800&q=80", tag:"GKS Scholarship", popular:["Tech","Business","Culture"] },
   { name:"Finland",     flag:"🇫🇮", count:"14+",  href:"/study-in-finland",     img:"https://images.unsplash.com/photo-1538332576228-eb5b4c4de6f5?w=800&q=80", tag:"#1 Education",    popular:["Tech","Education","Science"] },
   { name:"Cyprus",      flag:"🇨🇾", count:"12+",  href:"/study-in-cyprus",      img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80", tag:"EU-recognised",   popular:["Business","Hospitality","Law"] },
-  { name:"Georgia",     flag:"🇬🇪", count:"10+",  href:"/study-in-georgia",     img:"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80", tag:"Affordable MBBS", popular:["Medicine","Business","Pharmacy"] },
+  { name:"Georgia",     flag:"🇬🇪", count:"10+",  href:"/study-in-georgia",     img:"https://images.unsplash.com/photo-1565008576549-57569a49371d?w=800&q=80", tag:"Affordable MBBS", popular:["Medicine","Business","Pharmacy"] },
   { name:"Malta",       flag:"🇲🇹", count:"8+",   href:"/study-in-malta",       img:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80", tag:"English island",  popular:["Business","Tourism","IT"] },
 ];
 
