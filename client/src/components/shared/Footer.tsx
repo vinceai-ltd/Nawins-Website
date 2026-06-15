@@ -29,9 +29,11 @@ Resources: [
   { id: "blogs", label: "Blogs", href: "/blogs" },
   { id: "gallery", label: "Gallery", href: "/gallery" },
   { id: "faq", label: "FAQ", href: "/faq" },
-  { id: "consultation", label: "Book Consultation", href: "/contact" },
+  { id: "consultation", label: "Book Consultation", href: "/book-consultation" },
   { id: "student-essentials", label: "Student Essentials", href: "/student-essentials" },
   { id: "refer-friend", label: "Refer a Friend", href: "/refer-a-friend" },
+  { id: "visa-guidance", label: "Visa Guidance", href: "/visa-guidance" },
+  { id: "scholarships", label: "Scholarships", href: "/scholarships" },
 ],
   Legal: [
     { id: "privacy", label: "Privacy Policy", href: "/privacy" },

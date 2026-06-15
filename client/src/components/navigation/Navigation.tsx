@@ -54,7 +54,7 @@ export default function Navigation() {
         {/* Enroll Now Button & Mobile Menu */}
         <div className="flex items-center gap-4">
           <Button
-            onClick={() => setLocation("/contact")}
+            onClick={() => setLocation("/free-assessment")}
             className="hidden sm:block rounded-full bg-gradient-to-r from-[#C59D50] to-[#B78D42] px-6 text-[#040F23] font-semibold hover:from-[#d4ac62] hover:to-[#c5a150] shadow-lg"
             aria-label="Enroll Now"
             >
@@ -100,7 +100,7 @@ export default function Navigation() {
             ))}
             <Button
               onClick={() => {
-                setLocation("/contact");
+                setLocation("/free-assessment");
                 setMobileOpen(false);
               }}
               className="mt-4 w-full rounded-full bg-gradient-to-r from-[#C59D50] to-[#B78D42] text-[#040F23] font-semibold"

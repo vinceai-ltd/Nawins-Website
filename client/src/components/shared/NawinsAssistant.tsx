@@ -1,351 +1,374 @@
 import { useState, useRef, useEffect } from "react";
-import { trpc } from "@/lib/trpc";
-import { toast } from "sonner";
-import { X, Phone, MessageCircle, Calendar, ChevronRight, Send, Bot, User } from "lucide-react";
+import { X, Send, MessageCircle, Phone, MessageSquare } from "lucide-react";
+import { useLocation } from "wouter";
 
-// ── Types ─────────────────────────────────────────────────────────────
-type Message = {
-  id: number;
-  from: "bot" | "user";
-  text: string;
-  options?: { label: string; action: string }[];
-};
+// ── Contact constants ─────────────────────────────────────────────
+const INDIA_PHONE   = "+91 99437 38177";
+const UK_PHONE      = "+44 77780 99414";
+const WA_INDIA      = "https://wa.me/919943738177?text=Hi%20Nawins%20Education!%20I%20want%20to%20know%20more%20about%20studying%20abroad.";
+const WA_UK         = "https://wa.me/447778099414?text=Hi%20Nawins%20Education!%20I%20want%20to%20know%20more%20about%20studying%20abroad.";
+const CALENDAR_LINK = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ25";
 
-// ── Quick-action flows ────────────────────────────────────────────────
-const FLOWS: Record<string, Message> = {
-  welcome: {
-    id: 0, from: "bot",
-    text: "Hi! 👋 Welcome to Nawins Education. How can I help you today?",
+// ── Conversation flows ────────────────────────────────────────────
+type Option = { label: string; next: string };
+type Flow   = { message: string; options?: Option[]; action?: string };
+
+const FLOWS: Record<string, Flow> = {
+  start: {
+    message: "Hi! 👋 I\'m the Nawins Education assistant. I help students find the right path to study abroad. What are you looking for today?",
     options: [
-      { label: "🎓 Looking to study abroad", action: "study_abroad" },
-      { label: "🇬🇧 Study in the UK",         action: "study_uk"     },
-      { label: "📅 Book a consultation",      action: "book"         },
-      { label: "📋 Check my eligibility",     action: "eligibility"  },
-      { label: "🏫 University partners",      action: "universities" },
+      { label: "🎓 Study in the UK",        next: "study_uk" },
+      { label: "🌍 Other destinations",      next: "destinations" },
+      { label: "📋 Visa guidance",           next: "visa" },
+      { label: "💰 Fees & scholarships",     next: "fees" },
+      { label: "📝 IELTS / English tests",   next: "ielts" },
+      { label: "📞 Talk to a counsellor",   next: "contact" },
     ],
   },
-  study_abroad: {
-    id: 1, from: "bot",
-    text: "Great! We help students study in 19 countries. Where are you interested in?",
-    options: [
-      { label: "🇬🇧 United Kingdom",  action: "study_uk"        },
-      { label: "🇨🇦 Canada",          action: "study_canada"    },
-      { label: "🇦🇺 Australia",       action: "study_australia" },
-      { label: "🇮🇪 Ireland",         action: "study_ireland"   },
-      { label: "🇩🇪 Germany",         action: "study_germany"   },
-      { label: "🌍 Other countries",  action: "other_countries" },
-    ],
-  },
+
   study_uk: {
-    id: 2, from: "bot",
-    text: "The UK is our primary market! 🇬🇧 We work with 10+ UK universities including Greenwich, Roehampton, Ulster, and the University of Law. What would you like to know?",
+    message: "Great choice! 🇬🇧 The UK is our primary destination. We work with 10+ UK universities including Greenwich, UEL, Roehampton, Ulster, and more. What would you like to know?",
     options: [
-      { label: "🎓 Universities we partner with", action: "universities" },
-      { label: "📋 Entry requirements",           action: "requirements"  },
-      { label: "💳 Education loans (HDFC)",       action: "loans"         },
-      { label: "📅 Book free consultation",       action: "book"          },
+      { label: "🏫 Which universities?",     next: "uk_unis" },
+      { label: "📋 Visa requirements",       next: "uk_visa" },
+      { label: "💷 Tuition fees & costs",    next: "uk_fees" },
+      { label: "📅 When to apply (intakes)", next: "uk_intakes" },
+      { label: "⬅️ Main menu",              next: "start" },
     ],
   },
-  study_canada: {
-    id: 3, from: "bot",
-    text: "Canada is a great choice! 🇨🇦 Known for post-study work permits (PGWP) and PR pathways. Our counselors can help with Canadian university applications.",
+
+  uk_unis: {
+    message: "Our active UK partners include:\n\n🏛️ University of Greenwich\n🏛️ University of East London (UEL)\n🏛️ University of Roehampton\n🏛️ Ulster University London\n🏛️ Univ. of West of Scotland\n🏛️ The University of Law\n🏛️ University of Chester\n🏛️ University of Portsmouth\n🏛️ Regent College London\n🏛️ QA Higher Education\n\nCourses available in Business, Engineering, IT, Law, Health, and more. Want to book a free consultation?",
     options: [
-      { label: "📅 Book consultation", action: "book"          },
-      { label: "💬 WhatsApp us now",   action: "whatsapp"      },
-      { label: "🔙 Back to countries", action: "study_abroad"  },
+      { label: "📅 Book free consultation",  next: "book" },
+      { label: "💷 See fees",                next: "uk_fees" },
+      { label: "⬅️ Back",                   next: "study_uk" },
     ],
   },
-  study_australia: {
-    id: 4, from: "bot",
-    text: "Australia offers world-class education with 2-4 year post-study work rights! 🇦🇺 Great for Nursing, Engineering, and Business.",
+
+  uk_visa: {
+    message: "🇬🇧 UK Student Visa (Tier 4) key requirements:\n\n✅ Unconditional offer letter from UK university\n✅ CAS (Confirmation of Acceptance for Studies)\n✅ IELTS 6.0+ or equivalent\n✅ Financial proof (1 year tuition + £1,334/month living costs)\n✅ Valid passport (6+ months validity)\n✅ TB test (from India - required)\n\nWe guide you through every step of the visa process!",
     options: [
-      { label: "📅 Book consultation", action: "book"         },
-      { label: "💬 WhatsApp us now",   action: "whatsapp"     },
-      { label: "🔙 Go back",           action: "study_abroad" },
+      { label: "📋 Full visa guidance page", next: "visa_page" },
+      { label: "📅 Book visa consultation",  next: "book" },
+      { label: "⬅️ Back",                   next: "study_uk" },
     ],
   },
-  study_ireland: {
-    id: 5, from: "bot",
-    text: "Ireland is a gateway to Europe! 🇮🇪 English-speaking, EU-recognised degrees, and a thriving tech industry. Great for Business and IT programmes.",
+
+  visa_page: {
+    message: "Our Visa Guidance page has a complete step-by-step UK visa checklist, document requirements, and timeline. Let me take you there!",
     options: [
-      { label: "📅 Book consultation", action: "book"         },
-      { label: "💬 WhatsApp us now",   action: "whatsapp"     },
-      { label: "🔙 Go back",           action: "study_abroad" },
+      { label: "📋 Open Visa Guidance page", next: "goto_visa" },
+      { label: "📅 Book consultation",        next: "book" },
+      { label: "⬅️ Main menu",              next: "start" },
+    ],
+    action: "goto_visa",
+  },
+
+  goto_visa: {
+    message: "Opening our Visa Guidance page for you... 🔗",
+    action: "navigate:/visa-guidance",
+    options: [{ label: "⬅️ Main menu", next: "start" }],
+  },
+
+  uk_fees: {
+    message: "💷 Typical UK university costs for international students:\n\n📚 Tuition fees: £10,000–£16,000/year\n🏠 Living costs: £12,000–£15,000/year\n✈️ One-way flight: ~₹55,000–₹80,000\n\nScholarships available! Many of our partner universities offer 10%–50% tuition discounts for eligible students.",
+    options: [
+      { label: "🎓 View scholarships",       next: "scholarships" },
+      { label: "📅 Book free consultation",  next: "book" },
+      { label: "⬅️ Back",                   next: "study_uk" },
     ],
   },
-  study_germany: {
-    id: 6, from: "bot",
-    text: "Germany offers low or no tuition fees at public universities! 🇩🇪 Top for Engineering, Design, and Business. Many English-taught programmes available.",
+
+  uk_intakes: {
+    message: "📅 UK universities have 3 main intakes:\n\n🍂 September (main) — Largest intake, most courses available\n❄️  January — Good availability at most partners\n🌸 May/June — Limited courses, selective universities\n\n⏰ Recommended: Apply 3–6 months before your target intake. We handle the full application process!",
     options: [
-      { label: "📅 Book consultation", action: "book"         },
-      { label: "💬 WhatsApp us now",   action: "whatsapp"     },
-      { label: "🔙 Go back",           action: "study_abroad" },
+      { label: "📅 Start my application",    next: "book" },
+      { label: "🏛️ See our universities",    next: "uk_unis" },
+      { label: "⬅️ Back",                   next: "study_uk" },
     ],
   },
-  other_countries: {
-    id: 7, from: "bot",
-    text: "We cover 19 destinations including UAE, USA, Spain, Italy, Japan, South Korea, Finland, Cyprus, Georgia, Switzerland, Malta, Netherlands, and New Zealand! 🌍",
+
+  destinations: {
+    message: "🌍 We help students study in 19 countries! Choose a region:",
     options: [
-      { label: "📅 Book consultation",    action: "book"        },
-      { label: "🗺️ View all destinations", action: "destinations" },
-      { label: "💬 WhatsApp us",          action: "whatsapp"    },
+      { label: "🇬🇧 United Kingdom",         next: "study_uk" },
+      { label: "🇨🇦 Canada",                 next: "dest_canada" },
+      { label: "🇦🇺 Australia",              next: "dest_australia" },
+      { label: "🇮🇪 Ireland / Europe",       next: "dest_europe" },
+      { label: "🇬🇪 Georgia / MBBS",         next: "dest_georgia" },
+      { label: "⬅️ Main menu",              next: "start" },
     ],
   },
-  universities: {
-    id: 8, from: "bot",
-    text: "We actively partner with these UK universities:\n\n🎓 University of Greenwich\n🎓 University of Roehampton\n🎓 University of East London\n🎓 Ulster University London\n🎓 Univ. of West of Scotland\n🎓 The University of Law\n🎓 University of Chester\n🎓 University of Portsmouth\n🎓 Regent College London",
+
+  dest_canada: {
+    message: "🇨🇦 Canada is a top destination for post-study work rights (up to 3 years PGWP). Key info:\n\n📚 Average fees: CAD 15,000–30,000/year\n🏠 Living: CAD 12,000–18,000/year\n📋 Visa: Student Permit required\n🎓 Top courses: Business, IT, Engineering, Healthcare\n\nWant to explore your options?",
     options: [
-      { label: "📅 Apply through Nawins", action: "book"     },
-      { label: "💬 Ask a question",       action: "contact_form" },
+      { label: "📅 Book free consultation",  next: "book" },
+      { label: "🌍 Other countries",         next: "destinations" },
+      { label: "⬅️ Main menu",              next: "start" },
     ],
   },
-  requirements: {
-    id: 9, from: "bot",
-    text: "General UK university requirements:\n\n✅ Bachelor's degree (for PG)\n✅ IELTS 6.0 – 6.5 typically\n✅ Academic transcripts\n✅ Statement of Purpose (SOP)\n✅ Financial proof\n\nOur counselors verify your specific eligibility!",
+
+  dest_australia: {
+    message: "🇦🇺 Australia offers 2–4 years post-study work visa. Key info:\n\n📚 Average fees: AUD 20,000–35,000/year\n🏠 Living: AUD 20,000–25,000/year\n📋 Visa: Student Visa (subclass 500)\n🎓 Top courses: Engineering, Nursing, Business, IT\n\nAustralia is opening Phase 2 expansion for Nawins students in 2027!",
     options: [
-      { label: "✅ Check my eligibility", action: "eligibility" },
-      { label: "📅 Book consultation",   action: "book"        },
+      { label: "📅 Book free consultation",  next: "book" },
+      { label: "🌍 Other countries",         next: "destinations" },
+      { label: "⬅️ Main menu",              next: "start" },
     ],
   },
-  loans: {
-    id: 10, from: "bot",
-    text: "We partner with HDFC Credila for education loans! 💳\n\nCovers tuition + living costs, competitive interest rates, moratorium during studies, and easy documentation through Nawins.",
+
+  dest_europe: {
+    message: "🌍 European options we cover:\n\n🇮🇪 Ireland — English-speaking, EU access, strong tech sector\n🇩🇪 Germany — Affordable/free public universities\n🇫🇷 France — Top-ranked business schools\n🇳🇱 Netherlands — English-taught programmes\n🇪🇸 Spain / 🇮🇹 Italy / 🇲🇹 Malta — Affordable fees\n\nAll enquiries are handled by our counsellors.",
     options: [
-      { label: "📅 Book consultation", action: "book"    },
-      { label: "💬 WhatsApp us",       action: "whatsapp" },
+      { label: "📅 Book free consultation",  next: "book" },
+      { label: "🌍 All destinations",        next: "destinations" },
+      { label: "⬅️ Main menu",              next: "start" },
     ],
   },
-  eligibility: {
-    id: 11, from: "bot",
-    text: "Let's check your eligibility! Our online checker takes just 2 minutes and shows matching universities instantly. 🎯",
+
+  dest_georgia: {
+    message: "🇬🇪 Georgia is very popular for MBBS! Key advantages:\n\n✅ NMC-approved medical universities\n✅ Affordable fees (₹18–25 lakhs total)\n✅ English-medium programmes\n✅ No donation / management quota\n✅ European lifestyle + safe environment\n\n10+ universities available through Nawins.",
     options: [
-      { label: "✅ Go to Eligibility Checker", action: "goto_eligibility" },
-      { label: "📋 Free Assessment Form",      action: "goto_assessment"  },
-      { label: "💬 Talk to a counselor",       action: "book"             },
+      { label: "📅 Book MBBS consultation",  next: "book" },
+      { label: "🌍 Other countries",         next: "destinations" },
+      { label: "⬅️ Main menu",              next: "start" },
     ],
   },
+
+  visa: {
+    message: "📋 We provide end-to-end visa support for all our destinations. Which country are you applying to?",
+    options: [
+      { label: "🇬🇧 UK Student Visa (Tier 4)", next: "uk_visa" },
+      { label: "🇨🇦 Canada Student Permit",    next: "dest_canada" },
+      { label: "🇦🇺 Australia Student Visa",   next: "dest_australia" },
+      { label: "📋 General visa guidance",      next: "visa_page" },
+      { label: "📅 Book visa consultation",     next: "book" },
+      { label: "⬅️ Main menu",               next: "start" },
+    ],
+  },
+
+  fees: {
+    message: "💰 Here\'s a rough cost overview by destination:\n\n🇬🇧 UK: £10k–16k/year tuition + £12k–15k living\n🇨🇦 Canada: CAD 15k–30k/year total\n🇦🇺 Australia: AUD 20k–35k/year total\n🇮🇪 Ireland: €10k–20k/year total\n🇩🇪 Germany: €0–3k/year (public universities!)\n🇬🇪 Georgia: ₹18–25 lakhs (full MBBS)\n\nScholarships can reduce costs by 10%–50%!",
+    options: [
+      { label: "🎓 View scholarships",        next: "scholarships" },
+      { label: "🆓 Free eligibility check",   next: "goto_eligibility" },
+      { label: "📅 Book consultation",        next: "book" },
+      { label: "⬅️ Main menu",              next: "start" },
+    ],
+  },
+
+  scholarships: {
+    message: "🎓 Scholarships available through Nawins partner universities:\n\n🏆 International Excellence Award — up to 50% tuition discount\n🌟 Merit Scholarship — up to £3,000/year\n🤝 Early Application Discount — up to 15%\n📋 Government scholarships (Chevening, Commonwealth)\n\nEligibility depends on your academic record, test scores, and chosen course.",
+    options: [
+      { label: "📋 See scholarships page",   next: "goto_scholarships" },
+      { label: "🆓 Check my eligibility",    next: "goto_eligibility" },
+      { label: "📅 Book consultation",       next: "book" },
+      { label: "⬅️ Main menu",             next: "start" },
+    ],
+  },
+
+  goto_scholarships: {
+    message: "Opening our Scholarships page... 🎓",
+    action: "navigate:/scholarships",
+    options: [{ label: "⬅️ Main menu", next: "start" }],
+  },
+
+  goto_eligibility: {
+    message: "Opening the Eligibility Checker... ✅",
+    action: "navigate:/eligibility-checker",
+    options: [{ label: "⬅️ Main menu", next: "start" }],
+  },
+
+  ielts: {
+    message: "📝 English language requirements by destination:\n\n🇬🇧 UK: IELTS 6.0–6.5 overall (5.5 min per band)\n🇨🇦 Canada: IELTS 6.0–6.5 or Duolingo 105+\n🇦🇺 Australia: IELTS 6.0–7.0 depending on course\n🇮🇪 Ireland: IELTS 6.0–6.5\n\nWe also assist with TOEFL and Duolingo English Test. Some universities accept lower scores — ask us!",
+    options: [
+      { label: "🎓 Check university requirements", next: "uk_unis" },
+      { label: "📅 Book IELTS consultation",       next: "book" },
+      { label: "🆓 Check my eligibility",          next: "goto_eligibility" },
+      { label: "⬅️ Main menu",                   next: "start" },
+    ],
+  },
+
   book: {
-    id: 12, from: "bot",
-    text: "Book your FREE consultation with our senior counselor! 📅\n\nChoose a slot that works for you via Google Calendar — available 6 days a week.",
+    message: "📅 Ready to book your free consultation? You can:\n\n• Call us directly (India or UK)\n• Send us a WhatsApp message\n• Book an appointment online\n\nOur counsellors are available Mon–Sat, 10am–6pm IST.",
+    action: "show_contact",
     options: [
-      { label: "📅 Open calendar booking",  action: "goto_calendar" },
-      { label: "💬 WhatsApp instead",       action: "whatsapp"      },
-      { label: "📞 Call us now",            action: "call"          },
+      { label: "🆓 Free online assessment",  next: "goto_assessment" },
+      { label: "⬅️ Main menu",             next: "start" },
     ],
   },
-  contact_form: {
-    id: 13, from: "bot",
-    text: "What would you like to know? Type your question below and our team will respond within a few hours. Or contact us directly:",
+
+  goto_assessment: {
+    message: "Opening your Free Assessment form... 📋",
+    action: "navigate:/free-assessment",
+    options: [{ label: "⬅️ Main menu", next: "start" }],
+  },
+
+  contact: {
+    message: "📞 Get in touch with our counsellors:\n\n🇮🇳 India: +91 99437 38177\n🇬🇧 UK: +44 77780 99414\n📧 info@nawinsedutech.com\n🌐 www.nawinsedutech.com\n\nAvailable Mon–Sat, 10am–6pm IST. We typically respond within 2 hours!",
+    action: "show_contact",
     options: [
-      { label: "💬 WhatsApp: +91 99437 38177", action: "whatsapp" },
-      { label: "📞 Call India: +91 99437 38177", action: "call"   },
-      { label: "🇬🇧 Call UK: +44 77780 99414",  action: "call_uk" },
+      { label: "🆓 Fill free assessment",   next: "goto_assessment" },
+      { label: "⬅️ Main menu",             next: "start" },
     ],
   },
-  destinations: { id: 14, from: "bot", text: "Redirecting to our destinations page...", options: [] },
-  whatsapp:     { id: 15, from: "bot", text: "Opening WhatsApp...", options: [] },
-  call:         { id: 16, from: "bot", text: "Calling +91 99437 38177...", options: [] },
-  call_uk:      { id: 17, from: "bot", text: "Calling +44 77780 99414...", options: [] },
 };
 
-// ── Side contact panel ────────────────────────────────────────────────
-function ContactPanel({ onClose }: { onClose: () => void }) {
-  return (
-    <div className="absolute bottom-16 right-0 w-72 rounded-2xl bg-[#1a1a2e] text-white shadow-2xl overflow-hidden z-50">
-      <div className="divide-y divide-white/10">
-        <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ25CqKjdcao9zckdQXO71Cbvd4PY8330aKP3Bi2mUHeeuPdrR35_CIXi2gEOH5t8nSdQm54IAEN"
-          target="_blank" rel="noopener noreferrer"
-          className="flex items-center gap-4 px-5 py-4 hover:bg-white/5 transition group">
-          <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
-            <Calendar className="w-4 h-4 text-white" />
-          </div>
-          <div>
-            <p className="font-semibold text-sm">Book an appointment</p>
-            <p className="text-xs text-white/60">We'll call you back</p>
-          </div>
-          <ChevronRight className="w-4 h-4 text-white/40 ml-auto group-hover:text-white transition" />
-        </a>
+type Message = { role: "bot" | "user"; text: string; options?: Option[] };
 
-        <a href="tel:+919943738177"
-          className="flex items-center gap-4 px-5 py-4 bg-blue-600 hover:bg-blue-700 transition group">
-          <div className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
-            <Phone className="w-4 h-4 text-white" />
-          </div>
-          <div>
-            <p className="font-semibold text-sm">Call India</p>
-            <p className="text-xs text-white/80">+91 99437 38177</p>
-          </div>
-        </a>
-
-        <a href="tel:+447778099414"
-          className="flex items-center gap-4 px-5 py-4 hover:bg-white/5 transition group">
-          <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
-            <Phone className="w-4 h-4 text-white" />
-          </div>
-          <div>
-            <p className="font-semibold text-sm">Call UK</p>
-            <p className="text-xs text-white/60">+44 77780 99414</p>
-          </div>
-          <ChevronRight className="w-4 h-4 text-white/40 ml-auto group-hover:text-white transition" />
-        </a>
-
-        <a href="https://wa.me/919943738177?text=Hi%20Nawins%20Education%2C%20I%20want%20to%20know%20about%20studying%20abroad."
-          target="_blank" rel="noopener noreferrer"
-          className="flex items-center gap-4 px-5 py-4 hover:bg-white/5 transition group">
-          <div className="w-9 h-9 rounded-full bg-[#25D366]/20 flex items-center justify-center flex-shrink-0">
-            <MessageCircle className="w-4 h-4 text-[#25D366]" />
-          </div>
-          <div>
-            <p className="font-semibold text-sm">Study overseas</p>
-            <p className="text-xs text-white/60">WhatsApp: +91 99437 38177</p>
-          </div>
-          <ChevronRight className="w-4 h-4 text-white/40 ml-auto group-hover:text-white transition" />
-        </a>
-
-        <a href="https://wa.me/447778099414"
-          target="_blank" rel="noopener noreferrer"
-          className="flex items-center gap-4 px-5 py-4 hover:bg-white/5 transition group">
-          <div className="w-9 h-9 rounded-full bg-[#25D366]/20 flex items-center justify-center flex-shrink-0">
-            <MessageCircle className="w-4 h-4 text-[#25D366]" />
-          </div>
-          <div>
-            <p className="font-semibold text-sm">UK Office</p>
-            <p className="text-xs text-white/60">WhatsApp: +44 77780 99414</p>
-          </div>
-          <ChevronRight className="w-4 h-4 text-white/40 ml-auto group-hover:text-white transition" />
-        </a>
-      </div>
-
-      <div className="px-5 py-3 border-t border-white/10">
-        <a href="/privacy" className="text-xs text-white/40 hover:text-white/70 transition">Privacy Policy</a>
-      </div>
-    </div>
-  );
-}
-
-// ── Main Chat Widget ──────────────────────────────────────────────────
 export default function NawinsAssistant() {
-  const [open, setOpen] = useState(false);
-  const [mode, setMode] = useState<"chat" | "contact">("chat");
-  const [messages, setMessages] = useState<Message[]>([FLOWS.welcome]);
-  const [inputText, setInputText] = useState("");
-  const [nextId, setNextId] = useState(100);
-  const bottomRef = useRef<HTMLDivElement>(null);
-  const createInquiry = trpc.inquiries.create.useMutation();
+  const [open, setOpen]           = useState(false);
+  const [showContact, setShowContact] = useState(false);
+  const [messages, setMessages]   = useState<Message[]>([]);
+  const [input, setInput]         = useState("");
+  const bottomRef                 = useRef<HTMLDivElement>(null);
+  const [, setLocation]           = useLocation();
+
+  // Start conversation when opened
+  useEffect(() => {
+    if (open && messages.length === 0) {
+      const flow = FLOWS["start"];
+      setMessages([{ role: "bot", text: flow.message, options: flow.options }]);
+    }
+  }, [open]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+  }, [messages, showContact]);
 
-  const addMsg = (msg: Message) => setMessages(p => [...p, { ...msg, id: nextId + 1 }]);
-  const bumpId = () => setNextId(p => p + 1);
+  const handleOption = (option: Option) => {
+    const flow = FLOWS[option.next];
+    if (!flow) return;
 
-  const handleOption = (action: string) => {
-    // Add user choice as a message
-    const label = Object.values(FLOWS).flatMap(f => f.options || []).find(o => o.action === action)?.label || action;
-    setMessages(p => [...p, { id: nextId, from: "user", text: label }]);
-    bumpId();
+    const newMessages: Message[] = [
+      ...messages,
+      { role: "user", text: option.label },
+    ];
 
-    // Handle special navigation actions
-    if (action === "goto_calendar") {
-      window.open("https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ25CqKjdcao9zckdQXO71Cbvd4PY8330aKP3Bi2mUHeeuPdrR35_CIXi2gEOH5t8nSdQm54IAEN", "_blank");
-      setTimeout(() => addMsg({ id: 0, from: "bot", text: "Great! I've opened the calendar in a new tab. Pick a slot and our counselor will join you. 📅", options: [{ label: "🔙 Back to main menu", action: "restart" }] }), 400);
+    // Handle special actions
+    if (flow.action?.startsWith("navigate:")) {
+      const path = flow.action.split(":")[1];
+      newMessages.push({ role: "bot", text: flow.message, options: flow.options });
+      setMessages(newMessages);
+      setTimeout(() => {
+        setOpen(false);
+        setLocation(path);
+      }, 800);
       return;
     }
-    if (action === "goto_eligibility") { window.location.href = "/eligibility-checker"; return; }
-    if (action === "goto_assessment")  { window.location.href = "/free-assessment"; return; }
-    if (action === "destinations")     { window.location.href = "/destinations"; return; }
-    if (action === "whatsapp") {
-      window.open("https://wa.me/919943738177?text=Hi%20Nawins%20Education%2C%20I%20want%20to%20know%20about%20studying%20abroad.", "_blank");
-      setTimeout(() => addMsg({ id: 0, from: "bot", text: "Opening WhatsApp... 💬 You can also type your question here.", options: [{ label: "🔙 Main menu", action: "restart" }] }), 400);
-      return;
+
+    if (flow.action === "show_contact") {
+      setShowContact(true);
     }
-    if (action === "call") { window.location.href = "tel:+919943738177"; return; }
-    if (action === "call_uk") { window.location.href = "tel:+447778099414"; return; }
-    if (action === "restart") { setMessages([FLOWS.welcome]); return; }
 
-    const next = FLOWS[action];
-    if (next) setTimeout(() => addMsg(next), 350);
+    newMessages.push({ role: "bot", text: flow.message, options: flow.options });
+    setMessages(newMessages);
   };
 
-  const handleSend = async () => {
-    if (!inputText.trim()) return;
-    const txt = inputText.trim();
-    setInputText("");
-    setMessages(p => [...p, { id: nextId, from: "user", text: txt }]);
-    bumpId();
+  const handleSend = () => {
+    if (!input.trim()) return;
+    const text = input.trim().toLowerCase();
+    setInput("");
 
-    // Auto-reply + submit to CRM
-    setTimeout(() => {
-      addMsg({
-        id: 0, from: "bot",
-        text: "Thanks for your message! Our team will get back to you within a few hours. 📨 Or connect instantly:",
-        options: [
-          { label: "💬 WhatsApp now", action: "whatsapp" },
-          { label: "📅 Book a call",  action: "book"     },
-        ],
-      });
-    }, 500);
+    const userMsg: Message = { role: "user", text: input.trim() };
+    let botFlow: Flow = FLOWS["start"];
 
-    // Submit to CRM
-    try {
-      await createInquiry.mutateAsync({
-        name: "Chat Widget User",
-        email: "chat@nawins.widget",
-        subject: "Chat Widget Message",
-        message: txt,
-        lead_source: "Virtual Assistant Chat",
-      });
-    } catch { /* silent */ }
+    // Smart keyword matching
+    if (text.includes("uk") || text.includes("england") || text.includes("london") || text.includes("britain"))
+      botFlow = FLOWS["study_uk"];
+    else if (text.includes("canada")) botFlow = FLOWS["dest_canada"];
+    else if (text.includes("australia")) botFlow = FLOWS["dest_australia"];
+    else if (text.includes("georgia") || text.includes("mbbs")) botFlow = FLOWS["dest_georgia"];
+    else if (text.includes("europe") || text.includes("ireland") || text.includes("germany")) botFlow = FLOWS["dest_europe"];
+    else if (text.includes("visa")) botFlow = FLOWS["visa"];
+    else if (text.includes("fee") || text.includes("cost") || text.includes("money") || text.includes("price")) botFlow = FLOWS["fees"];
+    else if (text.includes("scholar")) botFlow = FLOWS["scholarships"];
+    else if (text.includes("ielts") || text.includes("toefl") || text.includes("english")) botFlow = FLOWS["ielts"];
+    else if (text.includes("book") || text.includes("consult") || text.includes("appoint")) botFlow = FLOWS["book"];
+    else if (text.includes("contact") || text.includes("phone") || text.includes("call") || text.includes("whatsapp")) botFlow = FLOWS["contact"];
+    else if (text.includes("university") || text.includes("course")) botFlow = FLOWS["uk_unis"];
+    else if (text.includes("hi") || text.includes("hello") || text.includes("hey")) botFlow = FLOWS["start"];
+
+    setMessages(prev => [
+      ...prev,
+      userMsg,
+      { role: "bot", text: botFlow.message, options: botFlow.options }
+    ]);
+
+    if (botFlow.action === "show_contact") setShowContact(true);
   };
+
+  const formatText = (text: string) =>
+    text.replace(/\\n/g, "\n").split("\n").map((line, i) => (
+      <span key={i}>{line}{i < text.split("\n").length - 1 && <br />}</span>
+    ));
 
   return (
-    <div className="fixed bottom-6 right-6 z-[9999] flex flex-col items-end gap-3">
+    <>
+      {/* Floating buttons */}
+      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+        {/* Phone button */}
+        <a
+          href={`tel:${INDIA_PHONE}`}
+          className="w-12 h-12 rounded-full bg-white border border-gray-200 shadow-lg flex items-center justify-center hover:shadow-xl hover:border-[#C59D50]/50 transition-all"
+          title={`Call ${INDIA_PHONE}`}
+        >
+          <Phone className="w-5 h-5 text-[#040F23]" />
+        </a>
 
-      {/* ── Chat window ── */}
-      {open && mode === "chat" && (
-        <div className="w-[340px] rounded-2xl overflow-hidden shadow-2xl flex flex-col bg-white border border-gray-200" style={{ height: "520px" }}>
+        {/* Chat button */}
+        <button
+          onClick={() => setOpen(o => !o)}
+          className="w-14 h-14 rounded-full shadow-xl flex items-center justify-center transition-all hover:scale-105"
+          style={{ background: "linear-gradient(135deg, #C59D50 0%, #e6be7a 100%)" }}
+          aria-label="Open chat assistant"
+        >
+          {open
+            ? <X className="w-6 h-6 text-white" />
+            : <MessageCircle className="w-6 h-6 text-white" />}
+        </button>
+      </div>
+
+      {/* Chat panel */}
+      {open && (
+        <div className="fixed bottom-28 right-6 z-50 w-[340px] max-h-[80vh] flex flex-col rounded-2xl shadow-2xl overflow-hidden border border-gray-100"
+             style={{ background: "#fff" }}>
 
           {/* Header */}
-          <div className="bg-[#040F23] px-4 py-3 flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-[#C59D50]/20 flex items-center justify-center flex-shrink-0">
-              <Bot className="w-5 h-5 text-[#C59D50]" />
+          <div className="flex items-center gap-3 px-4 py-3" style={{ background: "linear-gradient(135deg, #040F23 0%, #06226b 100%)" }}>
+            <div className="w-9 h-9 rounded-full bg-[#C59D50]/20 flex items-center justify-center">
+              <MessageCircle className="w-5 h-5 text-[#C59D50]" />
             </div>
             <div className="flex-1">
-              <p className="text-white font-semibold text-sm">Nawins Virtual Assistant</p>
-              <span className="inline-flex items-center gap-1 text-[10px] text-green-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-green-400 inline-block" /> Online
-              </span>
+              <p className="text-sm font-semibold text-white">Nawins Assistant</p>
+              <p className="text-[10px] text-blue-200">Study abroad guidance · Online now</p>
             </div>
-            <button onClick={() => setOpen(false)} className="text-white/60 hover:text-white transition">
-              <X className="w-4 h-4" />
+            <button onClick={() => setOpen(false)} className="text-white/60 hover:text-white transition-colors">
+              <X className="w-5 h-5" />
             </button>
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#f7f9ff]">
+          <div className="flex-1 overflow-y-auto p-3 space-y-3" style={{ background: "#f7f9ff", maxHeight: "340px" }}>
             {messages.map((msg, i) => (
-              <div key={i} className={`flex gap-2 ${msg.from === "user" ? "justify-end" : "justify-start"}`}>
-                {msg.from === "bot" && (
-                  <div className="w-7 h-7 rounded-full bg-[#040F23] flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Bot className="w-3.5 h-3.5 text-[#C59D50]" />
-                  </div>
-                )}
-                <div className={`max-w-[80%] ${msg.from === "user" ? "" : ""}`}>
-                  <div className={`rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-line ${
-                    msg.from === "user"
-                      ? "bg-[#040F23] text-white rounded-br-sm"
-                      : "bg-white text-[#07173d] border border-blue-100 rounded-bl-sm shadow-sm"
-                  }`}>
-                    {msg.text}
-                  </div>
-                  {msg.options && msg.options.length > 0 && (
+              <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
+                <div className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm leading-relaxed ${
+                  msg.role === "user"
+                    ? "bg-[#040F23] text-white rounded-tr-sm"
+                    : "bg-white text-[#07173d] shadow-sm border border-gray-100 rounded-tl-sm"
+                }`}>
+                  {formatText(msg.text)}
+
+                  {/* Options */}
+                  {msg.role === "bot" && msg.options && i === messages.length - 1 && (
                     <div className="mt-2 space-y-1.5">
-                      {msg.options.map(opt => (
+                      {msg.options.map((opt, oi) => (
                         <button
-                          key={opt.action}
-                          onClick={() => handleOption(opt.action)}
-                          className="block w-full text-left rounded-xl border border-[#040F23]/15 bg-white px-3 py-2 text-xs font-semibold text-[#07173d] hover:bg-[#040F23] hover:text-white hover:border-[#040F23] transition-all"
+                          key={oi}
+                          onClick={() => handleOption(opt)}
+                          className="w-full text-left text-xs px-3 py-1.5 rounded-xl border border-[#C59D50]/30 bg-[#C59D50]/5 hover:bg-[#C59D50]/15 text-[#07173d] transition-colors font-medium"
                         >
                           {opt.label}
                         </button>
@@ -353,72 +376,57 @@ export default function NawinsAssistant() {
                     </div>
                   )}
                 </div>
-                {msg.from === "user" && (
-                  <div className="w-7 h-7 rounded-full bg-[#C59D50] flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <User className="w-3.5 h-3.5 text-white" />
-                  </div>
-                )}
               </div>
             ))}
+
+            {/* Contact panel */}
+            {showContact && (
+              <div className="bg-white border border-[#C59D50]/30 rounded-2xl p-3 space-y-2 shadow-sm">
+                <p className="text-xs font-semibold text-[#07173d] mb-2">📞 Contact our counsellors</p>
+                <a href={WA_INDIA} target="_blank" rel="noopener noreferrer"
+                   className="flex items-center gap-2 text-xs px-3 py-2 rounded-xl bg-green-50 border border-green-200 text-green-800 hover:bg-green-100 transition-colors font-medium">
+                  <MessageSquare className="w-4 h-4" />WhatsApp India · {INDIA_PHONE}
+                </a>
+                <a href={WA_UK} target="_blank" rel="noopener noreferrer"
+                   className="flex items-center gap-2 text-xs px-3 py-2 rounded-xl bg-green-50 border border-green-200 text-green-800 hover:bg-green-100 transition-colors font-medium">
+                  <MessageSquare className="w-4 h-4" />WhatsApp UK · {UK_PHONE}
+                </a>
+                <a href={`tel:${INDIA_PHONE}`}
+                   className="flex items-center gap-2 text-xs px-3 py-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 hover:bg-blue-100 transition-colors font-medium">
+                  <Phone className="w-4 h-4" />Call India · {INDIA_PHONE}
+                </a>
+                <a href={`tel:${UK_PHONE}`}
+                   className="flex items-center gap-2 text-xs px-3 py-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 hover:bg-blue-100 transition-colors font-medium">
+                  <Phone className="w-4 h-4" />Call UK · {UK_PHONE}
+                </a>
+                <a href={CALENDAR_LINK} target="_blank" rel="noopener noreferrer"
+                   className="flex items-center gap-2 text-xs px-3 py-2 rounded-xl bg-[#C59D50]/10 border border-[#C59D50]/30 text-[#040F23] hover:bg-[#C59D50]/20 transition-colors font-medium">
+                  📅 Book online appointment
+                </a>
+              </div>
+            )}
+
             <div ref={bottomRef} />
           </div>
 
           {/* Input */}
-          <div className="border-t border-gray-100 bg-white px-3 py-3 flex items-center gap-2">
+          <div className="flex items-center gap-2 px-3 py-2.5 border-t border-gray-100 bg-white">
             <input
-              value={inputText}
-              onChange={e => setInputText(e.target.value)}
-              onKeyDown={e => e.key === "Enter" && handleSend()}
+              className="flex-1 text-sm outline-none text-[#07173d] placeholder:text-gray-400"
               placeholder="Type your question..."
-              className="flex-1 rounded-full border border-blue-100 bg-[#f7f9ff] px-4 py-2 text-sm text-[#07173d] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#C59D50] transition"
+              value={input}
+              onChange={e => setInput(e.target.value)}
+              onKeyDown={e => e.key === "Enter" && handleSend()}
             />
             <button
               onClick={handleSend}
-              className="w-9 h-9 rounded-full bg-[#040F23] flex items-center justify-center hover:bg-[#06226b] transition flex-shrink-0"
+              className="w-8 h-8 rounded-full bg-[#C59D50] flex items-center justify-center hover:bg-[#B78D42] transition-colors flex-shrink-0"
             >
-              <Send className="w-4 h-4 text-[#C59D50]" />
+              <Send className="w-4 h-4 text-white" />
             </button>
           </div>
-
-          {/* Footer */}
-          <div className="bg-white border-t border-gray-100 px-4 py-2 flex items-center justify-between">
-            <span className="text-[10px] text-[#94a3b8]">Powered by Nawins Education</span>
-            <a href="/privacy" className="text-[10px] text-[#94a3b8] hover:text-[#294fca]">Privacy Policy</a>
-          </div>
         </div>
       )}
-
-      {/* ── Contact panel ── */}
-      {open && mode === "contact" && (
-        <div className="relative">
-          <ContactPanel onClose={() => setOpen(false)} />
-        </div>
-      )}
-
-      {/* ── FAB buttons ── */}
-      <div className="flex items-center gap-3">
-
-        {/* Contact / Call button */}
-        <button
-          onClick={() => { setOpen(p => !p); setMode("contact"); }}
-          title="Contact options"
-          className="w-14 h-14 rounded-full bg-[#1a1a2e] flex items-center justify-center shadow-xl hover:scale-105 transition-all"
-        >
-          <Phone className="w-6 h-6 text-white" />
-        </button>
-
-        {/* Chat button */}
-        <button
-          onClick={() => { setOpen(p => mode === "chat" ? !p : true); setMode("chat"); }}
-          title="Chat with Nawins Assistant"
-          className="w-14 h-14 rounded-full bg-gradient-to-br from-[#C59D50] to-[#B78D42] flex items-center justify-center shadow-xl hover:scale-105 transition-all relative"
-        >
-          <Bot className="w-7 h-7 text-white" />
-          {/* Pulse ring */}
-          <span className="absolute inset-0 rounded-full border-4 border-[#C59D50]/40 animate-ping" />
-        </button>
-      </div>
-
-    </div>
+    </>
   );
 }
