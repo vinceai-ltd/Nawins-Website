@@ -121,7 +121,7 @@ export default function About() {
                     <p className="text-blue-200 text-xs">UK Universities</p>
                   </div>
                   <div className="bg-white/10 rounded-xl p-3 text-center">
-                    <p className="text-[#C59D50] font-bold text-xl">95%</p>
+                    <p className="text-[#C59D50] font-bold text-xl">98%</p>
                     <p className="text-blue-200 text-xs">Visa Success</p>
                   </div>
                 </div>

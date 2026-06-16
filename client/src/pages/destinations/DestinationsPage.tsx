@@ -8,7 +8,7 @@ const PRIMARY = {
   name: "United Kingdom", flag: "🇬🇧", tag: "Primary Market",
   image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=1200&q=80",
   desc: "The most popular destination for Indian students. World-class universities, post-study work visa, and direct routes through our ConnectedHE partner network.",
-  stats: ["120+ partner universities","95% visa success rate","January & September intakes","Post-Study Work Visa available"],
+  stats: ["120+ partner universities","98% visa success rate","January & September intakes","Post-Study Work Visa available"],
   href: "/study-in-uk",
 };
 

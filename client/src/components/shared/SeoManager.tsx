@@ -298,7 +298,7 @@ streetAddress:
         name: "What is the success rate of Nawins Education?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Nawins Education has helped 1200+ students get admitted to leading universities with a 95% visa success rate.",
+          text: "Nawins Education has helped 1200+ students get admitted to leading universities with a 98% visa success rate.",
         },
       },
     ],

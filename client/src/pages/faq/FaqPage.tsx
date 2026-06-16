@@ -23,7 +23,7 @@ const faqCategories = [
       },
       {
         question: "How long has Nawins Education been operating?",
-        answer: "Nawins Edutech Private Limited was incorporated in September 2023 and has been actively helping students since. We have guided 200+ students to leading UK universities and maintained a 95% visa success rate through our dedicated counseling team."
+        answer: "Nawins Edutech Private Limited was incorporated in September 2023 and has been actively helping students since. We have guided 200+ students to leading UK universities and maintained a 98% visa success rate through our dedicated counseling team."
       }
     ]
   },
@@ -57,7 +57,7 @@ const faqCategories = [
       },
       {
         question: "What are the chances of visa rejection?",
-        answer: "With proper documentation and guidance, our visa success rate is 95%. Common reasons for rejection include insufficient funds, unclear study intentions, or incomplete documentation. We help you avoid these pitfalls."
+        answer: "With proper documentation and guidance, our visa success rate is 98%. Common reasons for rejection include insufficient funds, unclear study intentions, or incomplete documentation. We help you avoid these pitfalls."
       },
       {
         question: "Can I work while studying?",

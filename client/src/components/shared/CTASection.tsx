@@ -240,7 +240,7 @@ export default function CTASection({
 
             {/* Trust badges */}
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-blue-200/80">
-              {["Free consultation", "Expert guidance", "200+ students guided", "95% visa success rate"].map(t => (
+              {["Free consultation", "Expert guidance", "200+ students guided", "98% visa success rate"].map(t => (
                 <span key={t} className="flex items-center gap-1.5">
                   <CheckCircle className="w-4 h-4 text-[#C59D50]" /> {t}
                 </span>

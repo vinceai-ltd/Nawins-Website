@@ -116,7 +116,7 @@ export default function StudyInUK() {
                     <p className="text-blue-200">In Top 10 Global</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-4xl font-bold text-white">95%</p>
+                    <p className="text-4xl font-bold text-white">98%</p>
                     <p className="text-blue-200">Graduate Employment</p>
                   </div>
                   <div className="text-center">

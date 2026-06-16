@@ -108,7 +108,7 @@ export default function SuccessStories() {
     },
     {
       icon: Target,
-      number: "95%",
+      number: "98%", 
       label: "Visa Success Rate",
       description: "Outstanding visa approval statistics",
     },

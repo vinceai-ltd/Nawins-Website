@@ -64,7 +64,7 @@ const services = [
     icon: Globe,
     title: "UK Visa Guidance & CAS Processing",
     tagline: "Navigate the UK visa process with confidence — we handle the complexity.",
-    desc: "Our visa team has a 95% UK Student Visa success rate. We guide you through every step of the UKVI process — from CAS Shield registration to financial document preparation, biometric appointment booking, and interview coaching. We work with CAS Shield and ConnectedHE to ensure your CAS is issued correctly and on time.",
+    desc: "Our visa team has a 98% UK Student Visa success rate. We guide you through every step of the UKVI process — from CAS Shield registration to financial document preparation, biometric appointment booking, and interview coaching. We work with CAS Shield and ConnectedHE to ensure your CAS is issued correctly and on time.",
     details: [
       "UK Student Visa (Tier 4) application management",
       "CAS Shield portal registration and tracking",
@@ -216,7 +216,7 @@ export default function Services() {
             {[
               { val: "200+", label: "Students Guided" },
               { val: "10+", label: "UK University Partners" },
-              { val: "95%", label: "Visa Success Rate" },
+              { val: "98%", label: "Visa Success Rate" },
               { val: "2023", label: "Established" },
             ].map((s) => (
               <div key={s.label} className="rounded-2xl bg-[#f7f9ff] p-6 border border-blue-100/50">

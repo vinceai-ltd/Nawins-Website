@@ -72,7 +72,7 @@ export default function Home() {
                   <p className="text-sm text-white/80">Study Destinations</p>
                 </div>
                 <div className="bg-white/5 rounded-xl p-4 text-center border border-white/10">
-                  <p className="text-2xl font-bold text-white">95%</p>
+                  <p className="text-2xl font-bold text-white">98%</p>
                   <p className="text-sm text-white/80">Visa Success Rate</p>
                 </div>
               </div>
