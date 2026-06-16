@@ -18,9 +18,9 @@ export default function StudyInSpain() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const faqs = [
-    { question: "Do I need to speak Spanish to study in Spain?", answer: "For public universities, B2 Spanish is often required. However, many private universities and all top business schools (IE, IESE, ESADE) offer full English-taught programmes." }
-    { question: "How affordable is Spain for Indian students?", answer: "Very affordable — public universities charge €750–€4,000/year. Living costs of €9,000–€14,000 are lower than UK, Germany, or the Netherlands." }
-    { question: "What are Spain's top business schools?", answer: "IE Business School, IESE, and ESADE consistently rank among the world's top 20 MBA programmes. These are private and charge €50,000–€80,000 for full MBA but offer strong scholarships." }
+    { question: "Do I need to speak Spanish to study in Spain?", answer: "For public universities, B2 Spanish is often required. However, many private universities and all top business schools (IE, IESE, ESADE) offer full English-taught programmes." },
+    { question: "How affordable is Spain for Indian students?", answer: "Very affordable — public universities charge €750–€4,000/year. Living costs of €9,000–€14,000 are lower than UK, Germany, or the Netherlands." },
+    { question: "What are Spain's top business schools?", answer: "IE Business School, IESE, and ESADE consistently rank among the world's top 20 MBA programmes. These are private and charge €50,000–€80,000 for full MBA but offer strong scholarships." },
     { question: "Can I work in Spain after graduation?", answer: "Yes — the 2-year Post-Study residence authorization allows graduates to stay and seek employment or start a business in Spain." }
   ];
 

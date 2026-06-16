@@ -18,9 +18,9 @@ export default function StudyInUnitedStates() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const faqs = [
-    { question: "What is OPT and how does it work?", answer: "Optional Practical Training (OPT) allows F-1 visa holders to work in the USA for 12 months after graduation. STEM graduates can extend OPT by 24 months (total 3 years)." }
-    { question: "What IELTS or SAT score do I need?", answer: "Graduate programmes: IELTS 6.5–7.5 or TOEFL 90–110. Undergraduate: SAT/ACT + English proficiency test. Top universities (MIT, Harvard) require near-perfect scores." }
-    { question: "Are there scholarships available for Indian students?", answer: "Yes — many universities offer need-based aid and merit scholarships. Fulbright, Joint Japan World Bank, and university-specific fellowships are available." }
+    { question: "What is OPT and how does it work?", answer: "Optional Practical Training (OPT) allows F-1 visa holders to work in the USA for 12 months after graduation. STEM graduates can extend OPT by 24 months (total 3 years)." },
+    { question: "What IELTS or SAT score do I need?", answer: "Graduate programmes: IELTS 6.5–7.5 or TOEFL 90–110. Undergraduate: SAT/ACT + English proficiency test. Top universities (MIT, Harvard) require near-perfect scores." },
+    { question: "Are there scholarships available for Indian students?", answer: "Yes — many universities offer need-based aid and merit scholarships. Fulbright, Joint Japan World Bank, and university-specific fellowships are available." },
     { question: "What is the H-1B visa?", answer: "H-1B is a work visa for specialty occupations. Many Indian graduates in tech and engineering apply after completing OPT. The annual cap is 85,000 — competitive but very common for STEM graduates." }
   ];
 

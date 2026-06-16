@@ -18,9 +18,9 @@ export default function StudyInFrance() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const faqs = [
-    { question: "Do I need to speak French to study in France?", answer: "Not always. Many grandes écoles and private universities offer full English-taught programmes. Public universities mostly teach in French, so B2 French level is recommended." }
-    { question: "How affordable is studying in France vs UK?", answer: "Much more affordable. Public university fees are just €170–€450/year (vs £15,000+ in UK). Even private business schools (€10,000–€20,000) are cheaper than equivalent UK programmes." }
-    { question: "What is the Eiffel Excellence Scholarship?", answer: "A prestigious French government scholarship covering tuition, monthly stipend (€1,181), accommodation, flights, and health insurance. Highly competitive but worth applying." }
+    { question: "Do I need to speak French to study in France?", answer: "Not always. Many grandes écoles and private universities offer full English-taught programmes. Public universities mostly teach in French, so B2 French level is recommended." },
+    { question: "How affordable is studying in France vs UK?", answer: "Much more affordable. Public university fees are just €170–€450/year (vs £15,000+ in UK). Even private business schools (€10,000–€20,000) are cheaper than equivalent UK programmes." },
+    { question: "What is the Eiffel Excellence Scholarship?", answer: "A prestigious French government scholarship covering tuition, monthly stipend (€1,181), accommodation, flights, and health insurance. Highly competitive but worth applying." },
     { question: "Can I stay in France and work after graduation?", answer: "Yes — the APS (Autorisation Provisoire de Séjour) allows graduates to stay 2 years to seek or begin work in France." }
   ];
 

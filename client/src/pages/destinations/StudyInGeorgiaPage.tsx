@@ -18,9 +18,9 @@ export default function StudyInGeorgia() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const faqs = [
-    { question: "Is MBBS from Georgia valid in India?", answer: "Yes — graduates must clear the Foreign Medical Graduate Examination (FMGE/NEXT) conducted by NMC. Nawins provides guidance on preparation." }
-    { question: "Do Indian students need a visa for Georgia?", answer: "Indians can enter Georgia visa-free for tourism. For studies, a student residence permit is required which Nawins helps arrange through the university." }
-    { question: "What is the total cost of MBBS in Georgia?", answer: "Total cost including tuition, accommodation, food, and other expenses is approximately ₹18–25 lakhs for the full 6-year MBBS course." }
+    { question: "Is MBBS from Georgia valid in India?", answer: "Yes — graduates must clear the Foreign Medical Graduate Examination (FMGE/NEXT) conducted by NMC. Nawins provides guidance on preparation." },
+    { question: "Do Indian students need a visa for Georgia?", answer: "Indians can enter Georgia visa-free for tourism. For studies, a student residence permit is required which Nawins helps arrange through the university." },
+    { question: "What is the total cost of MBBS in Georgia?", answer: "Total cost including tuition, accommodation, food, and other expenses is approximately ₹18–25 lakhs for the full 6-year MBBS course." },
     { question: "Is Georgia safe for Indian students?", answer: "Yes — Georgia is a safe, stable European country. The Indian student community is well-established, especially in Tbilisi." }
   ];
 

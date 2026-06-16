@@ -18,9 +18,9 @@ export default function StudyInSouthKorea() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const faqs = [
-    { question: "Do I need to know Korean to study in South Korea?", answer: "Not for many programmes. Top universities (SNU, KAIST, Yonsei) offer hundreds of English-taught courses. Korean language skills help with daily life and job opportunities." }
-    { question: "What is the KGSP Scholarship?", answer: "The Korean Government Scholarship Program (KGSP) is a fully funded scholarship covering tuition, living allowance (₩900,000/month), airfare, and Korean language training. Very prestigious." }
-    { question: "Is South Korea affordable?", answer: "Very affordable! Tuition is ₹2.5–5 lakhs/year and living costs ₹5–10 lakhs/year — significantly cheaper than UK, Australia, or Canada." }
+    { question: "Do I need to know Korean to study in South Korea?", answer: "Not for many programmes. Top universities (SNU, KAIST, Yonsei) offer hundreds of English-taught courses. Korean language skills help with daily life and job opportunities." },
+    { question: "What is the KGSP Scholarship?", answer: "The Korean Government Scholarship Program (KGSP) is a fully funded scholarship covering tuition, living allowance (₩900,000/month), airfare, and Korean language training. Very prestigious." },
+    { question: "Is South Korea affordable?", answer: "Very affordable! Tuition is ₹2.5–5 lakhs/year and living costs ₹5–10 lakhs/year — significantly cheaper than UK, Australia, or Canada." },
     { question: "What industries can I work in after graduating in South Korea?", answer: "Technology (Samsung, LG, SK), automotive (Hyundai, Kia), finance, game design, and K-pop/media industries are the major employers." }
   ];
 

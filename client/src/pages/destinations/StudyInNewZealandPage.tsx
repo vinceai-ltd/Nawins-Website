@@ -18,9 +18,9 @@ export default function StudyInNewZealand() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const faqs = [
-    { question: "Is New Zealand safe for Indian students?", answer: "Yes — New Zealand consistently ranks among the world's safest countries. It has a strong Indian diaspora and is very welcoming to international students." }
-    { question: "What IELTS score do I need for New Zealand?", answer: "Most universities require IELTS 6.0–6.5 overall. Some may require higher scores for health sciences or law programmes." }
-    { question: "How long can I work after graduating in New Zealand?", answer: "Graduates can apply for a Post-Study Open Work Visa for up to 3 years depending on their qualification level and study location." }
+    { question: "Is New Zealand safe for Indian students?", answer: "Yes — New Zealand consistently ranks among the world's safest countries. It has a strong Indian diaspora and is very welcoming to international students." },
+    { question: "What IELTS score do I need for New Zealand?", answer: "Most universities require IELTS 6.0–6.5 overall. Some may require higher scores for health sciences or law programmes." },
+    { question: "How long can I work after graduating in New Zealand?", answer: "Graduates can apply for a Post-Study Open Work Visa for up to 3 years depending on their qualification level and study location." },
     { question: "Is New Zealand expensive to study in?", answer: "Tuition is NZD 22,000–40,000/year (slightly less than Australia). Living costs are NZD 15,000–20,000/year, making it more affordable in smaller cities." }
   ];
 

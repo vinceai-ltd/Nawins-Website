@@ -18,9 +18,9 @@ export default function StudyInFinland() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const faqs = [
-    { question: "Are Finnish degrees taught in English?", answer: "Yes — most master's programmes and many bachelor's programmes are taught in English. PhD programmes are almost entirely in English." }
-    { question: "Is Finland expensive to live in?", answer: "Finland is moderately priced compared to other Nordic countries. Living costs are €9,000–€14,000/year. Helsinki is more expensive; smaller cities are affordable." }
-    { question: "Do I need to learn Finnish?", answer: "For English-taught programmes, no. However, knowing basic Finnish helps with daily life and finding jobs after graduation." }
+    { question: "Are Finnish degrees taught in English?", answer: "Yes — most master's programmes and many bachelor's programmes are taught in English. PhD programmes are almost entirely in English." },
+    { question: "Is Finland expensive to live in?", answer: "Finland is moderately priced compared to other Nordic countries. Living costs are €9,000–€14,000/year. Helsinki is more expensive; smaller cities are affordable." },
+    { question: "Do I need to learn Finnish?", answer: "For English-taught programmes, no. However, knowing basic Finnish helps with daily life and finding jobs after graduation." },
     { question: "What are the job prospects in Finland?", answer: "Finland has a strong demand for engineers, IT professionals, and healthcare workers. International graduates can apply for a job-seeking residence permit after graduation." }
   ];
 

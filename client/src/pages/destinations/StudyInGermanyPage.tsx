@@ -18,9 +18,9 @@ export default function StudyInGermany() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const faqs = [
-    { question: "Do I need to know German to study in Germany?", answer: "Not always. Many universities offer English-taught programmes (especially at postgraduate level). However, learning basic German helps with daily life and job opportunities." }
-    { question: "Is it really free to study in Germany?", answer: "Yes! Most public universities do not charge tuition fees for international students — only a semester contribution (€150–€350). Private universities do charge fees." }
-    { question: "What is the IELTS/German language requirement?", answer: "For English-taught programmes: IELTS 6.0–7.0 or TOEFL 80+. For German-taught programmes: TestDaF Level 4 or DSH-2 is typically required." }
+    { question: "Do I need to know German to study in Germany?", answer: "Not always. Many universities offer English-taught programmes (especially at postgraduate level). However, learning basic German helps with daily life and job opportunities." },
+    { question: "Is it really free to study in Germany?", answer: "Yes! Most public universities do not charge tuition fees for international students — only a semester contribution (€150–€350). Private universities do charge fees." },
+    { question: "What is the IELTS/German language requirement?", answer: "For English-taught programmes: IELTS 6.0–7.0 or TOEFL 80+. For German-taught programmes: TestDaF Level 4 or DSH-2 is typically required." },
     { question: "Can I work in Germany after my degree?", answer: "Yes — graduates can apply for an 18-month job-seeker visa to find work in Germany. Once employed, you can apply for a residence permit." }
   ];
 

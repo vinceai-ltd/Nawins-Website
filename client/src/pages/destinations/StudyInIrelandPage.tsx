@@ -18,9 +18,9 @@ export default function StudyInIreland() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const faqs = [
-    { question: "Do I need IELTS to study in Ireland?", answer: "Most Irish universities require IELTS 6.0–6.5. Some accept TOEFL (79+) or PTE (57+). Students from English-medium schools may be exempt." }
-    { question: "Can I stay and work in Ireland after graduation?", answer: "Yes. The Third Level Graduate Programme allows 12 months (degree holders) or 24 months (master's/PhD) to remain and work or seek employment in Ireland." }
-    { question: "Is Ireland expensive compared to the UK?", answer: "Tuition is generally lower than the UK (€10k–€25k vs £15k–£40k). Living costs are similar to London in Dublin but more affordable in Cork, Galway, or Limerick." }
+    { question: "Do I need IELTS to study in Ireland?", answer: "Most Irish universities require IELTS 6.0–6.5. Some accept TOEFL (79+) or PTE (57+). Students from English-medium schools may be exempt." },
+    { question: "Can I stay and work in Ireland after graduation?", answer: "Yes. The Third Level Graduate Programme allows 12 months (degree holders) or 24 months (master's/PhD) to remain and work or seek employment in Ireland." },
+    { question: "Is Ireland expensive compared to the UK?", answer: "Tuition is generally lower than the UK (€10k–€25k vs £15k–£40k). Living costs are similar to London in Dublin but more affordable in Cork, Galway, or Limerick." },
     { question: "Are there good job opportunities for Indian graduates in Ireland?", answer: "Yes — especially in tech, pharma, finance, and business. Dublin has the highest concentration of tech companies in Europe." }
   ];
 

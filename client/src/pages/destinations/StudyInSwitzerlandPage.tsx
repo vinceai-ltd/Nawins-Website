@@ -18,9 +18,9 @@ export default function StudyInSwitzerland() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const faqs = [
-    { question: "Is Switzerland very expensive?", answer: "Yes — Switzerland has one of the highest costs of living in the world (CHF 20,000–30,000/year). However, public university tuition is very low (CHF 1,300–3,000/year) and part-time work helps offset costs." }
-    { question: "Is ETH Zurich worth it?", answer: "Absolutely — ETH Zurich ranks #7 globally and graduates earn among the highest salaries in Europe. Competition is intense but scholarship opportunities exist." }
-    { question: "What language do I need for Swiss universities?", answer: "ETH Zurich and EPFL offer many English-taught master's programmes. Undergraduate is primarily in German (ETH) or French (EPFL). Public universities teach in cantonal language." }
+    { question: "Is Switzerland very expensive?", answer: "Yes — Switzerland has one of the highest costs of living in the world (CHF 20,000–30,000/year). However, public university tuition is very low (CHF 1,300–3,000/year) and part-time work helps offset costs." },
+    { question: "Is ETH Zurich worth it?", answer: "Absolutely — ETH Zurich ranks #7 globally and graduates earn among the highest salaries in Europe. Competition is intense but scholarship opportunities exist." },
+    { question: "What language do I need for Swiss universities?", answer: "ETH Zurich and EPFL offer many English-taught master's programmes. Undergraduate is primarily in German (ETH) or French (EPFL). Public universities teach in cantonal language." },
     { question: "What is the Swiss Government Excellence Scholarship?", answer: "ESKAS scholarships are awarded to outstanding international students for research or postgraduate study in Switzerland. Covers tuition, living allowance, and health insurance." }
   ];
 

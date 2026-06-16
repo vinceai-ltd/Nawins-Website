@@ -18,9 +18,9 @@ export default function StudyInNetherlands() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const faqs = [
-    { question: "Do I need to speak Dutch to study in the Netherlands?", answer: "No — there are 2,100+ English-taught programmes. However, learning basic Dutch is helpful for daily life." }
-    { question: "What is the Holland Scholarship?", answer: "A €5,000 scholarship offered by Dutch universities to non-EU students for the first year. Many universities participate in the programme." }
-    { question: "How much are tuition fees in the Netherlands?", answer: "Non-EU students typically pay €8,000–€20,000 per year depending on the university and course. Public universities tend to be more affordable than private institutions." }
+    { question: "Do I need to speak Dutch to study in the Netherlands?", answer: "No — there are 2,100+ English-taught programmes. However, learning basic Dutch is helpful for daily life." },
+    { question: "What is the Holland Scholarship?", answer: "A €5,000 scholarship offered by Dutch universities to non-EU students for the first year. Many universities participate in the programme." },
+    { question: "How much are tuition fees in the Netherlands?", answer: "Non-EU students typically pay €8,000–€20,000 per year depending on the university and course. Public universities tend to be more affordable than private institutions." },
     { question: "Can I work in the Netherlands after graduation?", answer: "Yes — the Orientation Year (Zoekjaar) residence permit allows graduates 12 months to find work or start a business in the Netherlands." }
   ];
 

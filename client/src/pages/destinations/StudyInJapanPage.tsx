@@ -18,9 +18,9 @@ export default function StudyInJapan() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const faqs = [
-    { question: "Do I need to know Japanese to study in Japan?", answer: "Not always. Many graduate programmes (especially engineering and science) are taught in English. For undergraduate, Japanese N2 level is usually required." }
-    { question: "What is the MEXT Scholarship?", answer: "The Monbukagakusho (MEXT) scholarship is a prestigious Japanese government scholarship covering tuition, living allowance (¥145,000/month), and airfare. Highly competitive." }
-    { question: "Is Japan expensive?", answer: "Tokyo and Osaka are pricier; smaller university cities are more affordable. Total annual cost is ₹10–18 lakhs (fees + living), comparable to UK costs but with scholarship opportunities." }
+    { question: "Do I need to know Japanese to study in Japan?", answer: "Not always. Many graduate programmes (especially engineering and science) are taught in English. For undergraduate, Japanese N2 level is usually required." },
+    { question: "What is the MEXT Scholarship?", answer: "The Monbukagakusho (MEXT) scholarship is a prestigious Japanese government scholarship covering tuition, living allowance (¥145,000/month), and airfare. Highly competitive." },
+    { question: "Is Japan expensive?", answer: "Tokyo and Osaka are pricier; smaller university cities are more affordable. Total annual cost is ₹10–18 lakhs (fees + living), comparable to UK costs but with scholarship opportunities." },
     { question: "What industries can I work in after graduating in Japan?", answer: "Technology, automotive (Toyota, Honda, Sony, Panasonic), finance, and research. Japan actively recruits international STEM graduates." }
   ];
 

@@ -18,9 +18,9 @@ export default function StudyInMalta() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const faqs = [
-    { question: "Is Malta a good destination for Indian students?", answer: "Yes — small but welcoming, English-speaking, EU member. Especially good for business, iGaming, and hospitality courses. Growing Indian student community." }
-    { question: "How affordable is Malta compared to UK?", answer: "Much more affordable. Tuition is €8,000–€14,000 vs £15,000–£40,000 in UK. Living costs are also lower — Malta is one of the most affordable EU countries." }
-    { question: "Can I travel Europe from Malta?", answer: "Yes — Malta is in the Schengen Area. Students with a Malta residence permit can travel to 26 Schengen countries without a separate visa." }
+    { question: "Is Malta a good destination for Indian students?", answer: "Yes — small but welcoming, English-speaking, EU member. Especially good for business, iGaming, and hospitality courses. Growing Indian student community." },
+    { question: "How affordable is Malta compared to UK?", answer: "Much more affordable. Tuition is €8,000–€14,000 vs £15,000–£40,000 in UK. Living costs are also lower — Malta is one of the most affordable EU countries." },
+    { question: "Can I travel Europe from Malta?", answer: "Yes — Malta is in the Schengen Area. Students with a Malta residence permit can travel to 26 Schengen countries without a separate visa." },
     { question: "What are the job opportunities after studying in Malta?", answer: "iGaming, finance, tourism, and tech are the main sectors. EU graduates can work anywhere in the EU after graduation." }
   ];
 

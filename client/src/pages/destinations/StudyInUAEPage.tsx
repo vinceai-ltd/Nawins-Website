@@ -18,9 +18,9 @@ export default function StudyInUnitedArabEmirates() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const faqs = [
-    { question: "Is UAE a good place to study for Indian students?", answer: "Absolutely — Dubai has one of the largest Indian communities in the world (over 3 million). It's familiar, safe, and offers incredible career opportunities in finance, tech, and trade." }
-    { question: "Are degrees from UAE universities recognized in India?", answer: "Degrees from accredited UAE universities (especially branch campuses of UK/US universities) are internationally recognized including in India." }
-    { question: "What is the cost of living in Dubai?", answer: "Dubai is more expensive than India but affordable compared to UK or Australia. Total annual cost (tuition + living) is approximately ₹16–35 lakhs." }
+    { question: "Is UAE a good place to study for Indian students?", answer: "Absolutely — Dubai has one of the largest Indian communities in the world (over 3 million). It's familiar, safe, and offers incredible career opportunities in finance, tech, and trade." },
+    { question: "Are degrees from UAE universities recognized in India?", answer: "Degrees from accredited UAE universities (especially branch campuses of UK/US universities) are internationally recognized including in India." },
+    { question: "What is the cost of living in Dubai?", answer: "Dubai is more expensive than India but affordable compared to UK or Australia. Total annual cost (tuition + living) is approximately ₹16–35 lakhs." },
     { question: "Can I work in UAE after graduation?", answer: "Yes — you can transition to a UAE work visa through employer sponsorship. Many Indian graduates build successful careers in Dubai and Abu Dhabi." }
   ];
 

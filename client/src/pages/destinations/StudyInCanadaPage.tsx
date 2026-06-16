@@ -18,9 +18,9 @@ export default function StudyInCanada() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const faqs = [
-    { question: "What are the IELTS requirements for Canada?", answer: "Most Canadian universities require IELTS 6.0–6.5 overall. Some accept Duolingo (105+) or TOEFL (80+). The SDS stream requires IELTS 6.0 with no band below 6.0." }
-    { question: "Can I get PR after studying in Canada?", answer: "Yes! Canada offers the Post-Graduate Work Permit (PGWP) for up to 3 years. After working, you can apply for Express Entry or Provincial Nominee Program (PNP) for permanent residency." }
-    { question: "How long does a Canadian student visa take?", answer: "SDS (Student Direct Stream) applications are processed in 20 working days for eligible countries including India. Regular stream takes 8–12 weeks." }
+    { question: "What are the IELTS requirements for Canada?", answer: "Most Canadian universities require IELTS 6.0–6.5 overall. Some accept Duolingo (105+) or TOEFL (80+). The SDS stream requires IELTS 6.0 with no band below 6.0." },
+    { question: "Can I get PR after studying in Canada?", answer: "Yes! Canada offers the Post-Graduate Work Permit (PGWP) for up to 3 years. After working, you can apply for Express Entry or Provincial Nominee Program (PNP) for permanent residency." },
+    { question: "How long does a Canadian student visa take?", answer: "SDS (Student Direct Stream) applications are processed in 20 working days for eligible countries including India. Regular stream takes 8–12 weeks." },
     { question: "Can I work in Canada while studying?", answer: "Yes — international students can work 20 hours per week during term time and full-time during scheduled breaks and holidays." }
   ];
 

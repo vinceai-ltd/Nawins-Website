@@ -18,9 +18,9 @@ export default function StudyInCyprus() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const faqs = [
-    { question: "Are degrees from Cyprus recognized internationally?", answer: "Yes — degrees from accredited Cyprus universities are recognized across the EU and in many countries worldwide including India (through equivalence process)." }
-    { question: "Is MBBS in Cyprus recognized in India?", answer: "Cyprus MBBS degrees from NMC-approved universities are recognized. Always verify NMC approval before enrolling. Our counsellors will guide you through the verification." }
-    { question: "What is the cost of living in Cyprus?", answer: "Cyprus is very affordable compared to Western Europe. Living costs range from €8,000–€12,000 per year including accommodation, food, and transport." }
+    { question: "Are degrees from Cyprus recognized internationally?", answer: "Yes — degrees from accredited Cyprus universities are recognized across the EU and in many countries worldwide including India (through equivalence process)." },
+    { question: "Is MBBS in Cyprus recognized in India?", answer: "Cyprus MBBS degrees from NMC-approved universities are recognized. Always verify NMC approval before enrolling. Our counsellors will guide you through the verification." },
+    { question: "What is the cost of living in Cyprus?", answer: "Cyprus is very affordable compared to Western Europe. Living costs range from €8,000–€12,000 per year including accommodation, food, and transport." },
     { question: "Is English sufficient to study in Cyprus?", answer: "Yes — most private universities and many programmes at public universities are fully English-medium. No Greek language requirement for English-taught courses." }
   ];
 

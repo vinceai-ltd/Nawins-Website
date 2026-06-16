@@ -18,9 +18,9 @@ export default function StudyInItaly() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const faqs = [
-    { question: "Do I need to speak Italian to study in Italy?", answer: "Not for many programmes. Universities like Politecnico di Milano and Bocconi offer hundreds of English-taught master's programmes. For undergraduate, Italian is often required." }
-    { question: "How affordable is studying in Italy?", answer: "Very affordable! Public university tuition is €700–€5,000/year and DSU grants can reduce this to nearly zero for eligible students. Private universities like Bocconi are more expensive but still competitive." }
-    { question: "Is MBBS available in Italy?", answer: "Yes — Italian public medical schools (Medicine in English) accept international students via entrance exam (IMAT). Highly competitive but fees are very low." }
+    { question: "Do I need to speak Italian to study in Italy?", answer: "Not for many programmes. Universities like Politecnico di Milano and Bocconi offer hundreds of English-taught master's programmes. For undergraduate, Italian is often required." },
+    { question: "How affordable is studying in Italy?", answer: "Very affordable! Public university tuition is €700–€5,000/year and DSU grants can reduce this to nearly zero for eligible students. Private universities like Bocconi are more expensive but still competitive." },
+    { question: "Is MBBS available in Italy?", answer: "Yes — Italian public medical schools (Medicine in English) accept international students via entrance exam (IMAT). Highly competitive but fees are very low." },
     { question: "What are the top courses to study in Italy?", answer: "Architecture, Design, Fashion, Engineering (Politecnico), Business (Bocconi), Medicine, Fine Arts, and Food Science are Italy's strongest programmes globally." }
   ];
 

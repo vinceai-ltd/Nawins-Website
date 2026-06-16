@@ -18,9 +18,9 @@ export default function StudyInAustralia() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const faqs = [
-    { question: "What is the IELTS score needed for Australia?", answer: "Most Australian universities require IELTS 6.0–7.0 overall. Some institutions accept PTE Academic (50–65) or TOEFL iBT (60–79). Nursing and teaching courses typically require higher scores." }
-    { question: "How long can I work after studying in Australia?", answer: "The Temporary Graduate Visa (Subclass 485) allows 2 years post-study for bachelor's/master's graduates and 4 years for PhD graduates. Regional study can add 1–2 extra years." }
-    { question: "Is Australia expensive to live in?", answer: "Living costs range from AUD 20,000–27,000 per year. Sydney and Melbourne are pricier; regional cities like Adelaide, Canberra, and Brisbane are more affordable." }
+    { question: "What is the IELTS score needed for Australia?", answer: "Most Australian universities require IELTS 6.0–7.0 overall. Some institutions accept PTE Academic (50–65) or TOEFL iBT (60–79). Nursing and teaching courses typically require higher scores." },
+    { question: "How long can I work after studying in Australia?", answer: "The Temporary Graduate Visa (Subclass 485) allows 2 years post-study for bachelor's/master's graduates and 4 years for PhD graduates. Regional study can add 1–2 extra years." },
+    { question: "Is Australia expensive to live in?", answer: "Living costs range from AUD 20,000–27,000 per year. Sydney and Melbourne are pricier; regional cities like Adelaide, Canberra, and Brisbane are more affordable." },
     { question: "Can I bring my family to Australia while studying?", answer: "Yes, student visa holders can bring their spouse/partner and children as dependants on the same visa, subject to conditions." }
   ];
 
