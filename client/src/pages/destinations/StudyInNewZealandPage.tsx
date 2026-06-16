@@ -3,152 +3,373 @@ import Footer from "@/components/layout/Footer";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
-import { GraduationCap, MapPin, Users, Award, BookOpen, DollarSign, Calendar } from "lucide-react";
+import { GraduationCap, MapPin, Clock, DollarSign, CheckCircle, Briefcase, Globe } from "lucide-react";
+import CTASection from "@/components/CTASection";
+import { useState } from "react";
+
+const QUICK_LINKS = [
+  { label: "Scholarships", href: "/scholarships" },
+  { label: "Visa Guidance", href: "/visa-guidance" },
+  { label: "Student Essentials", href: "/student-essentials" },
+];
 
 export default function StudyInNewZealand() {
   const [, setLocation] = useLocation();
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
-  const benefits = [
-    "Safe and welcoming environment",
-    "World-class universities",
-    "English-speaking country",
-    "Stunning natural beauty",
-    "Post-study work opportunities",
-    "Easy visa process"
-  ];
-
-  const topUniversities = [
-    "University of Auckland",
-    "University of Otago",
-    "Victoria University of Wellington",
-    "University of Canterbury",
-    "Massey University"
-  ];
-
-  const popularCourses = [
-    "Engineering",
-    "Business",
-    "Agriculture",
-    "Healthcare",
-    "Environmental Science"
+  const faqs = [
+    { question: "Is New Zealand safe for Indian students?", answer: "Yes — New Zealand consistently ranks among the world's safest countries. It has a strong Indian diaspora and is very welcoming to international students." }
+    { question: "What IELTS score do I need for New Zealand?", answer: "Most universities require IELTS 6.0–6.5 overall. Some may require higher scores for health sciences or law programmes." }
+    { question: "How long can I work after graduating in New Zealand?", answer: "Graduates can apply for a Post-Study Open Work Visa for up to 3 years depending on their qualification level and study location." }
+    { question: "Is New Zealand expensive to study in?", answer: "Tuition is NZD 22,000–40,000/year (slightly less than Australia). Living costs are NZD 15,000–20,000/year, making it more affordable in smaller cities." }
   ];
 
   return (
     <div className="min-h-screen bg-[#f7f9ff]">
       <Navigation />
 
-      <section className="py-20 bg-gradient-to-r from-[#091f54] via-[#163886] to-[#1b47a8]">
+      {/* Hero */}
+      <section className="py-20 bg-gradient-to-r from-[#00247D] via-[#CF142B] to-[#00247D]">
         <div className="container">
-          <h1 className="text-5xl font-bold text-white mb-6">Study in New Zealand</h1>
-          <p className="text-xl text-blue-100 max-w-2xl">
-            Experience world-class education in one of the world's most beautiful and safest countries
-          </p>
-        </div>
-      </section>
-
-      <section className="py-16 bg-white">
-        <div className="container">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <Card className="p-6 text-center border border-blue-100/70">
-              <DollarSign className="w-10 h-10 text-[#17337d] mx-auto mb-3" />
-              <p className="text-2xl font-bold text-[#07173d]">NZD 25,000</p>
-              <p className="text-sm text-[#48608f]">Annual Fees</p>
-            </Card>
-            <Card className="p-6 text-center border border-blue-100/70">
-              <Calendar className="w-10 h-10 text-[#17337d] mx-auto mb-3" />
-              <p className="text-2xl font-bold text-[#07173d]">Feb/Jul</p>
-              <p className="text-sm text-[#48608f]">Intake Periods</p>
-            </Card>
-            <Card className="p-6 text-center border border-blue-100/70">
-              <MapPin className="w-10 h-10 text-[#17337d] mx-auto mb-3" />
-              <p className="text-2xl font-bold text-[#07173d]">8</p>
-              <p className="text-sm text-[#48608f]">Universities</p>
-            </Card>
-            <Card className="p-6 text-center border border-blue-100/70">
-              <Users className="w-10 h-10 text-[#17337d] mx-auto mb-3" />
-              <p className="text-2xl font-bold text-[#07173d]">95%</p>
-              <p className="text-sm text-[#48608f]">Success Rate</p>
-            </Card>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <span className="inline-block rounded-full bg-white/20 px-4 py-1.5 text-sm font-semibold text-white mb-4">
+                🇳🇿 Education at the Edge of the World
+              </span>
+              <h1 className="text-5xl font-bold text-white mb-6">Study in New Zealand</h1>
+              <p className="text-xl text-blue-100 mb-8">New Zealand offers a unique combination of world-class education, stunning natural beauty, and excellent post-study work rights — a hidden gem for international students.</p>
+              <div className="flex flex-wrap gap-4">
+                <Button
+                  onClick={() => setLocation("/free-assessment")}
+                  className="bg-white text-[#07173d] hover:bg-blue-50 rounded-full px-8 py-3 font-semibold"
+                >
+                  Free Assessment
+                </Button>
+                <Button
+                  onClick={() => setLocation("/book-consultation")}
+                  variant="outline"
+                  className="border-white text-white hover:bg-white/10 rounded-full px-8 py-3"
+                >
+                  Book Consultation
+                </Button>
+              </div>
+            </div>
+            <div className="hidden lg:block">
+              <Card className="bg-white/10 backdrop-blur-md border-white/20 p-8">
+                <div className="grid grid-cols-2 gap-6">
+                  <div className="text-center">
+                    <p className="text-4xl font-bold text-white">8</p>
+                    <p className="text-blue-200 text-sm mt-1">Universities</p>
+                  </div>
+                  <div className="text-center">
+                    <p className="text-4xl font-bold text-white">3 Years</p>
+                    <p className="text-blue-200 text-sm mt-1">Post-Study Work</p>
+                  </div>
+                  <div className="text-center">
+                    <p className="text-4xl font-bold text-white">Top 3%</p>
+                    <p className="text-blue-200 text-sm mt-1">Global Rankings</p>
+                  </div>
+                  <div className="text-center">
+                    <p className="text-4xl font-bold text-white">20hrs/wk</p>
+                    <p className="text-blue-200 text-sm mt-1">Work Rights</p>
+                  </div>
+                </div>
+              </Card>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="py-20 bg-[#f7f9ff]">
+      {/* Why */}
+      <section className="py-20 bg-white">
         <div className="container">
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-[#07173d] mb-4">Why Study in New Zealand?</h2>
+            <p className="text-xl text-[#48608f] max-w-2xl mx-auto">Discover what makes New Zealand a top destination for international students</p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {benefits.map((benefit, idx) => (
-              <Card key={idx} className="p-6 border border-blue-100/70 bg-white hover:shadow-lg transition-all">
-                <div className="flex items-start gap-3">
-                  <Award className="w-6 h-6 text-[#17337d] flex-shrink-0 mt-1" />
-                  <p className="text-[#48608f]">{benefit}</p>
-                </div>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 bg-white">
-        <div className="container">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#07173d] mb-4">Top New Zealand Universities</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {topUniversities.map((uni, idx) => (
-              <Card key={idx} className="p-6 border border-blue-100/70 bg-white hover:shadow-lg transition-all">
-                <GraduationCap className="w-8 h-8 text-[#17337d] mb-3" />
-                <h3 className="text-lg font-bold text-[#07173d] mb-2">{uni}</h3>
-                <p className="text-sm text-[#48608f] mb-4">Leading NZ institution</p>
-                <Button
-                  size="sm"
-                  className="w-full bg-gradient-to-r from-[#17337d] to-[#213a5b]"
-                  onClick={() => setLocation("/contact")}
-                >
-                  Learn More
-                </Button>
-              </Card>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
+              <div className="text-4xl mb-4">🌿</div>
+              <h3 className="text-xl font-bold text-[#07173d] mb-2">Stunning Environment</h3>
+              <p className="text-[#48608f]">Clean, safe, and breathtakingly beautiful — voted one of the best places to live</p>
+            </Card>
+            <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
+              <div className="text-4xl mb-4">🎓</div>
+              <h3 className="text-xl font-bold text-[#07173d] mb-2">Globally Recognised Degrees</h3>
+              <p className="text-[#48608f]">All 8 NZ universities rank in the world's top 3% globally</p>
+            </Card>
+            <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
+              <div className="text-4xl mb-4">💼</div>
+              <h3 className="text-xl font-bold text-[#07173d] mb-2">Excellent Work Rights</h3>
+              <p className="text-[#48608f]">Work 20 hours per week during studies, 3 years post-study</p>
+            </Card>
+            <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
+              <div className="text-4xl mb-4">🤝</div>
+              <h3 className="text-xl font-bold text-[#07173d] mb-2">Welcoming to Indians</h3>
+              <p className="text-[#48608f]">Warm, multicultural society with a growing Indian community</p>
+            </Card>
           </div>
         </div>
       </section>
 
+      {/* Top Universities */}
       <section className="py-20 bg-[#f7f9ff]">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#07173d] mb-4">Popular Courses</h2>
+            <h2 className="text-4xl font-bold text-[#07173d] mb-4">Top Universities in New Zealand</h2>
+            <p className="text-xl text-[#48608f]">QS World University Rankings</p>
           </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-2xl font-bold text-[#07173d]">#65</span>
+                <MapPin className="w-5 h-5 text-[#48608f]" />
+              </div>
+              <h3 className="text-lg font-bold text-[#07173d] mb-1">University of Auckland</h3>
+              <p className="text-sm text-[#48608f]">Auckland</p>
+            </Card>
+            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-2xl font-bold text-[#07173d]">#206</span>
+                <MapPin className="w-5 h-5 text-[#48608f]" />
+              </div>
+              <h3 className="text-lg font-bold text-[#07173d] mb-1">University of Otago</h3>
+              <p className="text-sm text-[#48608f]">Dunedin</p>
+            </Card>
+            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-2xl font-bold text-[#07173d]">#236</span>
+                <MapPin className="w-5 h-5 text-[#48608f]" />
+              </div>
+              <h3 className="text-lg font-bold text-[#07173d] mb-1">Victoria University of Wellington</h3>
+              <p className="text-sm text-[#48608f]">Wellington</p>
+            </Card>
+            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-2xl font-bold text-[#07173d]">#292</span>
+                <MapPin className="w-5 h-5 text-[#48608f]" />
+              </div>
+              <h3 className="text-lg font-bold text-[#07173d] mb-1">University of Canterbury</h3>
+              <p className="text-sm text-[#48608f]">Christchurch</p>
+            </Card>
+            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-2xl font-bold text-[#07173d]">#389</span>
+                <MapPin className="w-5 h-5 text-[#48608f]" />
+              </div>
+              <h3 className="text-lg font-bold text-[#07173d] mb-1">Massey University</h3>
+              <p className="text-sm text-[#48608f]">Palmerston North</p>
+            </Card>
+            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-2xl font-bold text-[#07173d]">#401</span>
+                <MapPin className="w-5 h-5 text-[#48608f]" />
+              </div>
+              <h3 className="text-lg font-bold text-[#07173d] mb-1">Lincoln University</h3>
+              <p className="text-sm text-[#48608f]">Lincoln, Canterbury</p>
+            </Card>
+          </div>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {popularCourses.map((course, idx) => (
-              <Card key={idx} className="p-4 text-center border border-blue-100/70 bg-white hover:shadow-lg transition-all">
-                <BookOpen className="w-6 h-6 text-[#17337d] mx-auto mb-2" />
-                <p className="text-sm font-semibold text-[#07173d]">{course}</p>
+      {/* Popular Courses */}
+      <section className="py-20 bg-white">
+        <div className="container">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-[#07173d] mb-4">Popular Courses</h2>
+            <p className="text-xl text-[#48608f]">High-demand programmes in New Zealand</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+              <div className="flex items-center gap-3">
+                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <span className="text-[#07173d] font-medium text-sm">Agriculture & Food Science</span>
+              </div>
+            </Card>
+            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+              <div className="flex items-center gap-3">
+                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <span className="text-[#07173d] font-medium text-sm">Environmental Management</span>
+              </div>
+            </Card>
+            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+              <div className="flex items-center gap-3">
+                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <span className="text-[#07173d] font-medium text-sm">Computer Science</span>
+              </div>
+            </Card>
+            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+              <div className="flex items-center gap-3">
+                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <span className="text-[#07173d] font-medium text-sm">Business Management</span>
+              </div>
+            </Card>
+            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+              <div className="flex items-center gap-3">
+                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <span className="text-[#07173d] font-medium text-sm">Engineering</span>
+              </div>
+            </Card>
+            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+              <div className="flex items-center gap-3">
+                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <span className="text-[#07173d] font-medium text-sm">Tourism & Hospitality</span>
+              </div>
+            </Card>
+            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+              <div className="flex items-center gap-3">
+                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <span className="text-[#07173d] font-medium text-sm">Health Sciences</span>
+              </div>
+            </Card>
+            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+              <div className="flex items-center gap-3">
+                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <span className="text-[#07173d] font-medium text-sm">Film & Creative Arts</span>
+              </div>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Costs & Visa */}
+      <section className="py-20 bg-[#f7f9ff]">
+        <div className="container">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <Card className="p-8 border-0 shadow-md">
+              <div className="flex items-center gap-4 mb-6">
+                <DollarSign className="w-12 h-12 text-[#17337d]" />
+                <h2 className="text-2xl font-bold text-[#07173d]">Costs & Funding</h2>
+              </div>
+              <ul className="space-y-4">
+                <li className="flex justify-between items-center border-b border-gray-100 pb-3">
+                  <span className="text-[#48608f]">Tuition Fees</span>
+                  <span className="font-semibold text-[#07173d] text-right max-w-[55%]">NZD 22,000 – 40,000/year</span>
+                </li>
+                <li className="flex justify-between items-center border-b border-gray-100 pb-3">
+                  <span className="text-[#48608f]">Living Costs</span>
+                  <span className="font-semibold text-[#07173d] text-right max-w-[55%]">NZD 15,000 – 20,000/year</span>
+                </li>
+                <li className="flex justify-between items-center">
+                  <span className="text-[#48608f]">Scholarships</span>
+                  <span className="font-semibold text-green-600 text-right max-w-[55%]">Yes — New Zealand Excellence Awards</span>
+                </li>
+              </ul>
+              <Button
+                onClick={() => setLocation("/scholarships")}
+                className="mt-6 bg-[#C59D50] hover:bg-[#B78D42] text-white rounded-full px-6 w-full"
+              >
+                View Scholarship Options
+              </Button>
+            </Card>
+
+            <Card className="p-8 border-0 shadow-md">
+              <div className="flex items-center gap-4 mb-6">
+                <MapPin className="w-12 h-12 text-[#17337d]" />
+                <h2 className="text-2xl font-bold text-[#07173d]">Visa Information</h2>
+              </div>
+              <ul className="space-y-4">
+                <li className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-[#07173d]">Student Visa</p>
+                    <p className="text-sm text-[#48608f]">Duration of course</p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-[#07173d]">Work Rights</p>
+                    <p className="text-sm text-[#48608f]">20 hours per week during term</p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-[#07173d]">Post-Study Open Work Visa</p>
+                    <p className="text-sm text-[#48608f]">Up to 3 years after graduation</p>
+                  </div>
+                </li>
+              </ul>
+              <Button
+                onClick={() => setLocation("/visa-guidance")}
+                variant="outline"
+                className="mt-6 border-[#C59D50]/50 text-[#07173d] hover:bg-[#C59D50]/10 rounded-full px-6 w-full"
+              >
+                Full Visa Guidance
+              </Button>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-20 bg-white">
+        <div className="container max-w-4xl">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-[#07173d] mb-4">Frequently Asked Questions</h2>
+            <p className="text-xl text-[#48608f]">Common questions about studying in New Zealand</p>
+          </div>
+          <div className="space-y-4">
+            {faqs.map((faq, idx) => (
+              <Card key={idx} className="border-0 shadow-md overflow-hidden">
+                <button
+                  onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                  className="w-full p-6 text-left flex items-center justify-between gap-4"
+                >
+                  <span className="font-semibold text-[#07173d]">{faq.question}</span>
+                  <span className={`transform transition-transform flex-shrink-0 ${openFaq === idx ? "rotate-180" : ""}`}>▼</span>
+                </button>
+                {openFaq === idx && (
+                  <div className="px-6 pb-6 border-t border-gray-100">
+                    <p className="text-[#48608f] leading-relaxed pt-4">{faq.answer}</p>
+                  </div>
+                )}
               </Card>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 bg-white">
-        <div className="container">
-          <Card className="p-12 text-center bg-gradient-to-r from-[#091f54] via-[#163886] to-[#1b47a8]">
-            <h2 className="text-4xl font-bold text-white mb-4">Ready to Study in New Zealand?</h2>
-            <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
-              Get expert guidance for admission to top New Zealand universities
+      {/* Quick Resources */}
+      <section className="py-14 bg-[#f7f9ff]">
+        <div className="container max-w-5xl">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {QUICK_LINKS.map((l) => (
+              <button
+                key={l.href}
+                onClick={() => setLocation(l.href)}
+                className="text-left rounded-2xl border border-blue-100 bg-white p-5 hover:border-[#C59D50]/50 hover:bg-[#C59D50]/5 transition"
+              >
+                <p className="text-sm font-semibold text-[#07173d]">{l.label}</p>
+                <p className="text-xs text-[#48608f] mt-1">Explore guidance & next steps</p>
+              </button>
+            ))}
+          </div>
+          <div className="mt-8 rounded-2xl border border-[#C59D50]/25 bg-white p-6">
+            <h3 className="text-xl font-bold text-[#07173d] mb-2">Ready to study in New Zealand?</h3>
+            <p className="text-sm text-[#48608f] leading-relaxed">
+              Our counsellors specialise in New Zealand admissions. Get a personalised plan covering university selection, visa preparation, and scholarship opportunities.
             </p>
-            <Button
-              size="lg"
-              className="bg-gradient-to-r from-[#C59D50] to-[#B78D42] text-[#040F23] font-semibold"
-              onClick={() => setLocation("/contact")}
-            >
-              Book Free Consultation
-            </Button>
-          </Card>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Button onClick={() => setLocation("/free-assessment")} className="bg-[#C59D50] hover:bg-[#B78D42] text-white rounded-full px-6">
+                Free Assessment
+              </Button>
+              <Button variant="outline" onClick={() => setLocation("/book-consultation")} className="border-[#C59D50]/50 text-[#07173d] hover:bg-[#C59D50]/10 rounded-full px-6">
+                Book Consultation
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-20 bg-[#f7f9ff]">
+        <div className="container">
+          <CTASection
+            title={`Start Your New Zealand Education Journey`}
+            subtitle="Get expert guidance on university selection, applications, and visa process"
+          />
         </div>
       </section>
 

@@ -3,152 +3,373 @@ import Footer from "@/components/layout/Footer";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
-import { GraduationCap, MapPin, Users, Award, BookOpen, DollarSign, Calendar } from "lucide-react";
+import { GraduationCap, MapPin, Clock, DollarSign, CheckCircle, Briefcase, Globe } from "lucide-react";
+import CTASection from "@/components/CTASection";
+import { useState } from "react";
+
+const QUICK_LINKS = [
+  { label: "Scholarships", href: "/scholarships" },
+  { label: "Visa Guidance", href: "/visa-guidance" },
+  { label: "Student Essentials", href: "/student-essentials" },
+];
 
 export default function StudyInNetherlands() {
   const [, setLocation] = useLocation();
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
-  const benefits = [
-    "English-taught programs widely available",
-    "Innovative education system",
-    "Gateway to EU opportunities",
-    "Safe and inclusive society",
-    "Excellent work-life balance",
-    "Cycling-friendly cities"
-  ];
-
-  const topUniversities = [
-    "University of Amsterdam",
-    "Delft University of Technology",
-    "Leiden University",
-    "Utrecht University",
-    "TU Eindhoven"
-  ];
-
-  const popularCourses = [
-    "Engineering",
-    "Business",
-    "Computer Science",
-    "Environmental Science",
-    "Arts & Culture"
+  const faqs = [
+    { question: "Do I need to speak Dutch to study in the Netherlands?", answer: "No — there are 2,100+ English-taught programmes. However, learning basic Dutch is helpful for daily life." }
+    { question: "What is the Holland Scholarship?", answer: "A €5,000 scholarship offered by Dutch universities to non-EU students for the first year. Many universities participate in the programme." }
+    { question: "How much are tuition fees in the Netherlands?", answer: "Non-EU students typically pay €8,000–€20,000 per year depending on the university and course. Public universities tend to be more affordable than private institutions." }
+    { question: "Can I work in the Netherlands after graduation?", answer: "Yes — the Orientation Year (Zoekjaar) residence permit allows graduates 12 months to find work or start a business in the Netherlands." }
   ];
 
   return (
     <div className="min-h-screen bg-[#f7f9ff]">
       <Navigation />
 
-      <section className="py-20 bg-gradient-to-r from-[#091f54] via-[#163886] to-[#1b47a8]">
+      {/* Hero */}
+      <section className="py-20 bg-gradient-to-r from-[#AE1C28] via-[#ffffff] to-[#21468B]">
         <div className="container">
-          <h1 className="text-5xl font-bold text-white mb-6">Study in Netherlands</h1>
-          <p className="text-xl text-blue-100 max-w-2xl">
-            Experience innovative education in the heart of Europe with world-class universities
-          </p>
-        </div>
-      </section>
-
-      <section className="py-16 bg-white">
-        <div className="container">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <Card className="p-6 text-center border border-blue-100/70">
-              <DollarSign className="w-10 h-10 text-[#17337d] mx-auto mb-3" />
-              <p className="text-2xl font-bold text-[#07173d]">€10,000</p>
-              <p className="text-sm text-[#48608f]">Annual Fees</p>
-            </Card>
-            <Card className="p-6 text-center border border-blue-100/70">
-              <Calendar className="w-10 h-10 text-[#17337d] mx-auto mb-3" />
-              <p className="text-2xl font-bold text-[#07173d]">Sep/Feb</p>
-              <p className="text-sm text-[#48608f]">Intake Periods</p>
-            </Card>
-            <Card className="p-6 text-center border border-blue-100/70">
-              <MapPin className="w-10 h-10 text-[#17337d] mx-auto mb-3" />
-              <p className="text-2xl font-bold text-[#07173d]">50+</p>
-              <p className="text-sm text-[#48608f]">Universities</p>
-            </Card>
-            <Card className="p-6 text-center border border-blue-100/70">
-              <Users className="w-10 h-10 text-[#17337d] mx-auto mb-3" />
-              <p className="text-2xl font-bold text-[#07173d]">95%</p>
-              <p className="text-sm text-[#48608f]">Success Rate</p>
-            </Card>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <span className="inline-block rounded-full bg-white/20 px-4 py-1.5 text-sm font-semibold text-white mb-4">
+                🇳🇱 Europe's Most International Study Hub
+              </span>
+              <h1 className="text-5xl font-bold text-white mb-6">Study in Netherlands</h1>
+              <p className="text-xl text-blue-100 mb-8">The Netherlands has the highest number of English-taught programmes in non-English speaking Europe. A progressive, innovative society with world-class universities.</p>
+              <div className="flex flex-wrap gap-4">
+                <Button
+                  onClick={() => setLocation("/free-assessment")}
+                  className="bg-white text-[#07173d] hover:bg-blue-50 rounded-full px-8 py-3 font-semibold"
+                >
+                  Free Assessment
+                </Button>
+                <Button
+                  onClick={() => setLocation("/book-consultation")}
+                  variant="outline"
+                  className="border-white text-white hover:bg-white/10 rounded-full px-8 py-3"
+                >
+                  Book Consultation
+                </Button>
+              </div>
+            </div>
+            <div className="hidden lg:block">
+              <Card className="bg-white/10 backdrop-blur-md border-white/20 p-8">
+                <div className="grid grid-cols-2 gap-6">
+                  <div className="text-center">
+                    <p className="text-4xl font-bold text-white">93</p>
+                    <p className="text-blue-200 text-sm mt-1">Universities</p>
+                  </div>
+                  <div className="text-center">
+                    <p className="text-4xl font-bold text-white">2,100+</p>
+                    <p className="text-blue-200 text-sm mt-1">English Programmes</p>
+                  </div>
+                  <div className="text-center">
+                    <p className="text-4xl font-bold text-white">1 Year</p>
+                    <p className="text-blue-200 text-sm mt-1">Orientation Visa</p>
+                  </div>
+                  <div className="text-center">
+                    <p className="text-4xl font-bold text-white">16hrs/wk</p>
+                    <p className="text-blue-200 text-sm mt-1">Work Rights</p>
+                  </div>
+                </div>
+              </Card>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="py-20 bg-[#f7f9ff]">
+      {/* Why */}
+      <section className="py-20 bg-white">
         <div className="container">
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-[#07173d] mb-4">Why Study in Netherlands?</h2>
+            <p className="text-xl text-[#48608f] max-w-2xl mx-auto">Discover what makes Netherlands a top destination for international students</p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {benefits.map((benefit, idx) => (
-              <Card key={idx} className="p-6 border border-blue-100/70 bg-white hover:shadow-lg transition-all">
-                <div className="flex items-start gap-3">
-                  <Award className="w-6 h-6 text-[#17337d] flex-shrink-0 mt-1" />
-                  <p className="text-[#48608f]">{benefit}</p>
-                </div>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 bg-white">
-        <div className="container">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#07173d] mb-4">Top Netherlands Universities</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {topUniversities.map((uni, idx) => (
-              <Card key={idx} className="p-6 border border-blue-100/70 bg-white hover:shadow-lg transition-all">
-                <GraduationCap className="w-8 h-8 text-[#17337d] mb-3" />
-                <h3 className="text-lg font-bold text-[#07173d] mb-2">{uni}</h3>
-                <p className="text-sm text-[#48608f] mb-4">Leading Dutch institution</p>
-                <Button
-                  size="sm"
-                  className="w-full bg-gradient-to-r from-[#17337d] to-[#213a5b]"
-                  onClick={() => setLocation("/contact")}
-                >
-                  Learn More
-                </Button>
-              </Card>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
+              <div className="text-4xl mb-4">🇬🇧</div>
+              <h3 className="text-xl font-bold text-[#07173d] mb-2">English-Taught Degrees</h3>
+              <p className="text-[#48608f]">2,100+ programmes in English — no Dutch required for most courses</p>
+            </Card>
+            <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
+              <div className="text-4xl mb-4">🚲</div>
+              <h3 className="text-xl font-bold text-[#07173d] mb-2">Great Quality of Life</h3>
+              <p className="text-[#48608f]">Safe, bike-friendly cities with excellent public transport and social infrastructure</p>
+            </Card>
+            <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
+              <div className="text-4xl mb-4">💻</div>
+              <h3 className="text-xl font-bold text-[#07173d] mb-2">Innovation Hub</h3>
+              <p className="text-[#48608f]">Home to ASML, Philips, Shell, ING — strong tech and business ecosystem</p>
+            </Card>
+            <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
+              <div className="text-4xl mb-4">🌍</div>
+              <h3 className="text-xl font-bold text-[#07173d] mb-2">International Environment</h3>
+              <p className="text-[#48608f]">One of the most diverse student populations in Europe</p>
+            </Card>
           </div>
         </div>
       </section>
 
+      {/* Top Universities */}
       <section className="py-20 bg-[#f7f9ff]">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#07173d] mb-4">Popular Courses</h2>
+            <h2 className="text-4xl font-bold text-[#07173d] mb-4">Top Universities in Netherlands</h2>
+            <p className="text-xl text-[#48608f]">QS World University Rankings</p>
           </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-2xl font-bold text-[#07173d]">#49</span>
+                <MapPin className="w-5 h-5 text-[#48608f]" />
+              </div>
+              <h3 className="text-lg font-bold text-[#07173d] mb-1">Delft University of Technology</h3>
+              <p className="text-sm text-[#48608f]">Delft</p>
+            </Card>
+            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-2xl font-bold text-[#07173d]">#53</span>
+                <MapPin className="w-5 h-5 text-[#48608f]" />
+              </div>
+              <h3 className="text-lg font-bold text-[#07173d] mb-1">University of Amsterdam</h3>
+              <p className="text-sm text-[#48608f]">Amsterdam</p>
+            </Card>
+            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-2xl font-bold text-[#07173d]">#123</span>
+                <MapPin className="w-5 h-5 text-[#48608f]" />
+              </div>
+              <h3 className="text-lg font-bold text-[#07173d] mb-1">Eindhoven Univ. of Technology</h3>
+              <p className="text-sm text-[#48608f]">Eindhoven</p>
+            </Card>
+            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-2xl font-bold text-[#07173d]">#104</span>
+                <MapPin className="w-5 h-5 text-[#48608f]" />
+              </div>
+              <h3 className="text-lg font-bold text-[#07173d] mb-1">Utrecht University</h3>
+              <p className="text-sm text-[#48608f]">Utrecht</p>
+            </Card>
+            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-2xl font-bold text-[#07173d]">#128</span>
+                <MapPin className="w-5 h-5 text-[#48608f]" />
+              </div>
+              <h3 className="text-lg font-bold text-[#07173d] mb-1">Leiden University</h3>
+              <p className="text-sm text-[#48608f]">Leiden</p>
+            </Card>
+            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-2xl font-bold text-[#07173d]">#206</span>
+                <MapPin className="w-5 h-5 text-[#48608f]" />
+              </div>
+              <h3 className="text-lg font-bold text-[#07173d] mb-1">Erasmus University Rotterdam</h3>
+              <p className="text-sm text-[#48608f]">Rotterdam</p>
+            </Card>
+          </div>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {popularCourses.map((course, idx) => (
-              <Card key={idx} className="p-4 text-center border border-blue-100/70 bg-white hover:shadow-lg transition-all">
-                <BookOpen className="w-6 h-6 text-[#17337d] mx-auto mb-2" />
-                <p className="text-sm font-semibold text-[#07173d]">{course}</p>
+      {/* Popular Courses */}
+      <section className="py-20 bg-white">
+        <div className="container">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-[#07173d] mb-4">Popular Courses</h2>
+            <p className="text-xl text-[#48608f]">High-demand programmes in Netherlands</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+              <div className="flex items-center gap-3">
+                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <span className="text-[#07173d] font-medium text-sm">Water Management & Civil Engineering</span>
+              </div>
+            </Card>
+            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+              <div className="flex items-center gap-3">
+                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <span className="text-[#07173d] font-medium text-sm">Computer Science & AI</span>
+              </div>
+            </Card>
+            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+              <div className="flex items-center gap-3">
+                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <span className="text-[#07173d] font-medium text-sm">International Business</span>
+              </div>
+            </Card>
+            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+              <div className="flex items-center gap-3">
+                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <span className="text-[#07173d] font-medium text-sm">Data Science</span>
+              </div>
+            </Card>
+            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+              <div className="flex items-center gap-3">
+                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <span className="text-[#07173d] font-medium text-sm">Architecture</span>
+              </div>
+            </Card>
+            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+              <div className="flex items-center gap-3">
+                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <span className="text-[#07173d] font-medium text-sm">Psychology</span>
+              </div>
+            </Card>
+            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+              <div className="flex items-center gap-3">
+                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <span className="text-[#07173d] font-medium text-sm">Law (LLM)</span>
+              </div>
+            </Card>
+            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+              <div className="flex items-center gap-3">
+                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <span className="text-[#07173d] font-medium text-sm">Sustainable Energy</span>
+              </div>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Costs & Visa */}
+      <section className="py-20 bg-[#f7f9ff]">
+        <div className="container">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <Card className="p-8 border-0 shadow-md">
+              <div className="flex items-center gap-4 mb-6">
+                <DollarSign className="w-12 h-12 text-[#17337d]" />
+                <h2 className="text-2xl font-bold text-[#07173d]">Costs & Funding</h2>
+              </div>
+              <ul className="space-y-4">
+                <li className="flex justify-between items-center border-b border-gray-100 pb-3">
+                  <span className="text-[#48608f]">Tuition Fees</span>
+                  <span className="font-semibold text-[#07173d] text-right max-w-[55%]">€8,000 – €20,000/year</span>
+                </li>
+                <li className="flex justify-between items-center border-b border-gray-100 pb-3">
+                  <span className="text-[#48608f]">Living Costs</span>
+                  <span className="font-semibold text-[#07173d] text-right max-w-[55%]">€11,000 – €16,000/year</span>
+                </li>
+                <li className="flex justify-between items-center">
+                  <span className="text-[#48608f]">Scholarships</span>
+                  <span className="font-semibold text-green-600 text-right max-w-[55%]">Yes — Holland Scholarship + Orange Tulip Scholarship</span>
+                </li>
+              </ul>
+              <Button
+                onClick={() => setLocation("/scholarships")}
+                className="mt-6 bg-[#C59D50] hover:bg-[#B78D42] text-white rounded-full px-6 w-full"
+              >
+                View Scholarship Options
+              </Button>
+            </Card>
+
+            <Card className="p-8 border-0 shadow-md">
+              <div className="flex items-center gap-4 mb-6">
+                <MapPin className="w-12 h-12 text-[#17337d]" />
+                <h2 className="text-2xl font-bold text-[#07173d]">Visa Information</h2>
+              </div>
+              <ul className="space-y-4">
+                <li className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-[#07173d]">MVV Entry Visa</p>
+                    <p className="text-sm text-[#48608f]">Applied via IND through university</p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-[#07173d]">Work Rights</p>
+                    <p className="text-sm text-[#48608f]">16 hours per week during term</p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-[#07173d]">Orientation Year Visa</p>
+                    <p className="text-sm text-[#48608f]">12 months post-graduation to find work</p>
+                  </div>
+                </li>
+              </ul>
+              <Button
+                onClick={() => setLocation("/visa-guidance")}
+                variant="outline"
+                className="mt-6 border-[#C59D50]/50 text-[#07173d] hover:bg-[#C59D50]/10 rounded-full px-6 w-full"
+              >
+                Full Visa Guidance
+              </Button>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-20 bg-white">
+        <div className="container max-w-4xl">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-[#07173d] mb-4">Frequently Asked Questions</h2>
+            <p className="text-xl text-[#48608f]">Common questions about studying in Netherlands</p>
+          </div>
+          <div className="space-y-4">
+            {faqs.map((faq, idx) => (
+              <Card key={idx} className="border-0 shadow-md overflow-hidden">
+                <button
+                  onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                  className="w-full p-6 text-left flex items-center justify-between gap-4"
+                >
+                  <span className="font-semibold text-[#07173d]">{faq.question}</span>
+                  <span className={`transform transition-transform flex-shrink-0 ${openFaq === idx ? "rotate-180" : ""}`}>▼</span>
+                </button>
+                {openFaq === idx && (
+                  <div className="px-6 pb-6 border-t border-gray-100">
+                    <p className="text-[#48608f] leading-relaxed pt-4">{faq.answer}</p>
+                  </div>
+                )}
               </Card>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 bg-white">
-        <div className="container">
-          <Card className="p-12 text-center bg-gradient-to-r from-[#091f54] via-[#163886] to-[#1b47a8]">
-            <h2 className="text-4xl font-bold text-white mb-4">Ready to Study in Netherlands?</h2>
-            <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
-              Get expert guidance for admission to top Dutch universities
+      {/* Quick Resources */}
+      <section className="py-14 bg-[#f7f9ff]">
+        <div className="container max-w-5xl">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {QUICK_LINKS.map((l) => (
+              <button
+                key={l.href}
+                onClick={() => setLocation(l.href)}
+                className="text-left rounded-2xl border border-blue-100 bg-white p-5 hover:border-[#C59D50]/50 hover:bg-[#C59D50]/5 transition"
+              >
+                <p className="text-sm font-semibold text-[#07173d]">{l.label}</p>
+                <p className="text-xs text-[#48608f] mt-1">Explore guidance & next steps</p>
+              </button>
+            ))}
+          </div>
+          <div className="mt-8 rounded-2xl border border-[#C59D50]/25 bg-white p-6">
+            <h3 className="text-xl font-bold text-[#07173d] mb-2">Ready to study in Netherlands?</h3>
+            <p className="text-sm text-[#48608f] leading-relaxed">
+              Our counsellors specialise in Netherlands admissions. Get a personalised plan covering university selection, visa preparation, and scholarship opportunities.
             </p>
-            <Button
-              size="lg"
-              className="bg-gradient-to-r from-[#C59D50] to-[#B78D42] text-[#040F23] font-semibold"
-              onClick={() => setLocation("/contact")}
-            >
-              Book Free Consultation
-            </Button>
-          </Card>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Button onClick={() => setLocation("/free-assessment")} className="bg-[#C59D50] hover:bg-[#B78D42] text-white rounded-full px-6">
+                Free Assessment
+              </Button>
+              <Button variant="outline" onClick={() => setLocation("/book-consultation")} className="border-[#C59D50]/50 text-[#07173d] hover:bg-[#C59D50]/10 rounded-full px-6">
+                Book Consultation
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-20 bg-[#f7f9ff]">
+        <div className="container">
+          <CTASection
+            title={`Start Your Netherlands Education Journey`}
+            subtitle="Get expert guidance on university selection, applications, and visa process"
+          />
         </div>
       </section>
 
