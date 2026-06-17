@@ -10,7 +10,6 @@ import PartnersWall from "@/components/premium/PartnersWall";
 import JourneyTimeline from "@/components/premium/JourneyTimeline";
 import TestimonialsPremium from "@/components/premium/TestimonialsPremium";
 import ContactFormPremium from "@/components/premium/ContactFormPremium";
-import Logo from "@/components/Logo";
 import CTASection from "@/components/CTASection";
 
 export default function Home() {
@@ -20,88 +19,103 @@ export default function Home() {
     <MotionWrapper className="min-h-screen bg-[#f7f9ff]">
       <Navigation />
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#030f2d] via-[#06226b] to-[#081b4e] pb-28 pt-24">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-12 right-10 h-72 w-72 rounded-full bg-blue-400/20 blur-3xl" />
-          <div className="absolute -bottom-16 left-8 h-80 w-80 rounded-full bg-amber-300/20 blur-3xl" />
-        </div>
+      {/* Hero Section — Boarding Pass signature: students are about to board a flight to a new life */}
+      <section className="relative overflow-hidden bg-[#040F23] pb-24 pt-20">
+        <div className="pointer-events-none absolute inset-0 opacity-[0.04]" style={{
+          backgroundImage: "repeating-linear-gradient(0deg, transparent, transparent 39px, #C59D50 39px, #C59D50 40px)"
+        }} />
 
         <div className="container relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-14 items-center">
             <div>
-              <span className="mb-4 inline-flex rounded-full border border-white/10 bg-[rgba(255,255,255,0.04)] px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/90">
-                Nawins Education — Global Education Consultants
-              </span>
-              <h1 className="mb-6 text-5xl font-extrabold leading-tight text-white lg:text-6xl">
-                Empowering Minds. Building Futures.
+              <div className="mb-6 flex items-center gap-3">
+                <span className="h-px w-8 bg-[#C59D50]" />
+                <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#C59D50]" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
+                  NAWINS EDUCATION · TIRUCHENGODE
+                </span>
+              </div>
+
+              <h1 className="mb-6 font-serif text-5xl font-medium leading-[1.05] text-white lg:text-6xl">
+                Your boarding pass<br />to a global education.
               </h1>
-              <p className="mb-8 text-lg text-white/90 lg:text-xl">
-                Connecting ambitious students with leading universities across the UK, Europe, Canada, Australia and beyond.
+              <p className="mb-9 max-w-lg text-lg leading-relaxed text-white/70">
+                We've guided 500+ students from Tiruchengode and beyond onto flights to the UK, Canada, Australia and 16 other countries — with a 95% visa success rate.
               </p>
 
-              {/* CTA Buttons */}
-              <div className="mb-8 flex flex-wrap gap-3">
+              <div className="mb-10 flex flex-wrap gap-3">
                 <Button
                   onClick={() => setLocation("/free-assessment")}
-                  className="rounded-full bg-gradient-to-r from-[#C59D50] to-[#C59D50] px-8 py-3 font-semibold text-[#040F23] shadow-lg hover:opacity-95 transition"
+                  className="rounded-sm bg-[#C59D50] px-7 py-3 font-semibold text-[#040F23] hover:bg-[#d4af63] transition-colors"
                 >
-                  Apply Now
+                  Start your application
                 </Button>
                 <Button
                   onClick={() => setLocation("/book-consultation")}
                   variant="outline"
-                  className="rounded-full border border-white/20 bg-transparent px-6 py-3 text-white hover:border-[#C59D50]/70 hover:text-[#C59D50] transition"
+                  className="rounded-sm border-white/25 bg-transparent px-7 py-3 text-white hover:border-[#C59D50] hover:text-[#C59D50] transition-colors"
                 >
-                  Book Consultation
+                  Book a consultation
                 </Button>
               </div>
 
-              {/* Approved metrics */}
-              <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-md">
-                <div className="bg-white/5 rounded-xl p-4 text-center border border-white/10">
-                  <p className="text-2xl font-bold text-white">500+</p>
-                  <p className="text-sm text-white/80">Students Guided</p>
-                </div>
-                <div className="bg-white/5 rounded-xl p-4 text-center border border-white/10">
-                  <p className="text-2xl font-bold text-white">100+</p>
-                  <p className="text-sm text-white/80">University Partners</p>
-                </div>
-                <div className="bg-white/5 rounded-xl p-4 text-center border border-white/10">
-                  <p className="text-2xl font-bold text-white">15+</p>
-                  <p className="text-sm text-white/80">Study Destinations</p>
-                </div>
-                <div className="bg-white/5 rounded-xl p-4 text-center border border-white/10">
-                  <p className="text-2xl font-bold text-white">98%</p>
-                  <p className="text-sm text-white/80">Visa Success Rate</p>
-                </div>
+              <div className="flex items-center gap-6 text-sm text-white/50" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
+                <span>EST. 2023</span>
+                <span className="h-1 w-1 rounded-full bg-white/30" />
+                <span>19 DESTINATIONS</span>
+                <span className="h-1 w-1 rounded-full bg-white/30" />
+                <span>10+ UK PARTNERS</span>
               </div>
             </div>
 
+            {/* The Boarding Pass card — signature element */}
             <div className="relative hidden lg:block">
-              <div className="relative mx-auto max-w-md rounded-[2rem] border border-white/20 bg-white/10 p-7 backdrop-blur-md">
-                <div className="mb-6 flex items-center justify-between">
-                  <p className="text-sm font-semibold uppercase tracking-[0.22em] text-blue-100">Nawins Education</p>
-                  <span className="rounded-full bg-amber-300/20 px-3 py-1 text-xs text-amber-100">Trusted</span>
+              <div className="relative mx-auto max-w-sm rotate-1 rounded-2xl bg-[#fbf8f1] p-0 shadow-2xl">
+                <div className="flex items-center justify-between border-b border-dashed border-[#040F23]/15 px-6 py-4">
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-[#040F23]/50" style={{ fontFamily: "'JetBrains Mono', monospace" }}>Boarding pass</p>
+                    <p className="font-serif text-lg font-semibold text-[#040F23]">Nawins Education</p>
+                  </div>
+                  <span className="rounded-full bg-[#C59D50]/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-[#a87f33]">Confirmed</span>
                 </div>
-                <div className="glass-surface rounded-3xl p-6">
-                  <div className="brand-logo mx-auto rounded-2xl p-3" style={{ maxWidth: 220 }}>
-                    <Logo className="mx-auto h-48 w-auto" width={192} height={192} />
+
+                <div className="grid grid-cols-2 gap-6 px-6 py-6">
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[0.15em] text-[#040F23]/40" style={{ fontFamily: "'JetBrains Mono', monospace" }}>From</p>
+                    <p className="font-serif text-2xl font-semibold text-[#040F23]">TRY</p>
+                    <p className="text-xs text-[#040F23]/50">Tiruchengode</p>
                   </div>
-                  <div className="mt-4 grid grid-cols-3 gap-3 text-center">
-                    <div className="rounded-xl bg-white/60 px-2 py-3">
-                      <p className="text-lg font-bold text-[#04133a]">98%</p>
-                      <p className="text-xs text-[#3a4d7a]">Visa Success</p>
-                    </div>
-                    <div className="rounded-xl bg-white/60 px-2 py-3">
-                      <p className="text-lg font-bold text-[#04133a]">3+</p>
-                      <p className="text-xs text-[#3a4d7a]">Years</p>
-                    </div>
-                    <div className="rounded-xl bg-white/60 px-2 py-3">
-                      <p className="text-lg font-bold text-[#04133a]">500+</p>
-                      <p className="text-xs text-[#3a4d7a]">Students</p>
-                    </div>
+                  <div className="text-right">
+                    <p className="text-[10px] uppercase tracking-[0.15em] text-[#040F23]/40" style={{ fontFamily: "'JetBrains Mono', monospace" }}>To</p>
+                    <p className="font-serif text-2xl font-semibold text-[#040F23]">Your future</p>
+                    <p className="text-xs text-[#040F23]/50">19 destinations</p>
                   </div>
+                </div>
+
+                <div className="relative flex items-center px-6">
+                  <span className="h-2 w-2 rounded-full bg-[#f7f9ff]" />
+                  <span className="mx-1 h-px flex-1 border-t border-dashed border-[#040F23]/20" />
+                  <span className="h-2 w-2 rounded-full bg-[#f7f9ff]" />
+                </div>
+
+                <div className="grid grid-cols-3 gap-3 px-6 py-6">
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[0.15em] text-[#040F23]/40" style={{ fontFamily: "'JetBrains Mono', monospace" }}>Success</p>
+                    <p className="font-serif text-xl font-semibold text-[#040F23]">95%</p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[0.15em] text-[#040F23]/40" style={{ fontFamily: "'JetBrains Mono', monospace" }}>Partners</p>
+                    <p className="font-serif text-xl font-semibold text-[#040F23]">100+</p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[0.15em] text-[#040F23]/40" style={{ fontFamily: "'JetBrains Mono', monospace" }}>Guided</p>
+                    <p className="font-serif text-xl font-semibold text-[#040F23]">500+</p>
+                  </div>
+                </div>
+
+                <div className="border-t border-dashed border-[#040F23]/15 px-6 py-3">
+                  <p className="text-[10px] tracking-[0.3em] text-[#040F23]/30" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
+                    ✈ NWNS-2026-EDU ✈ GATE: COUNSELLING ✈
+                  </p>
                 </div>
               </div>
             </div>
