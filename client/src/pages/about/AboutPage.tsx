@@ -41,7 +41,7 @@ export default function About() {
 
     return (
       <Card className="p-6 text-center border border-white/10 bg-white/5">
-        <Icon className="w-10 h-10 text-[#C59D50] mx-auto mb-3" />
+        <Icon className="w-10 h-10 text-accent mx-auto mb-3" />
         <p className="text-3xl font-bold text-white mb-1">
           {AnimatedValue}
           {props.suffix}
@@ -72,10 +72,10 @@ export default function About() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-r from-[#091f54] via-[#163886] to-[#1b47a8]">
+      <section className="py-20 bg-gradient-to-r from-brand-blue-dark via-brand-blue-dark to-brand-blue-dark">
         <div className="container">
           <h1 className="text-5xl font-bold text-white mb-6">About Nawins Education</h1>
-          <p className="text-xl text-purple-100 max-w-2xl">
+          <p className="text-xl text-blue-100 max-w-2xl">
             Your trusted partner in pursuing world-class education across the UK, Europe, and beyond
           </p>
         </div>
@@ -86,44 +86,53 @@ export default function About() {
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-4xl font-bold text-gray-900 mb-6">Our Story</h2>
+              <h2 className="text-4xl font-bold text-brand-ink mb-6">Our Story</h2>
               <p className="text-lg text-gray-700 mb-4">
                 Founded in 2023, Nawins Edutech Private Limited was built on a single, unwavering belief: that every deserving student should have access to world-class education — regardless of where they come from.
               </p>
               <p className="text-lg text-gray-700 mb-4">
-                Headquartered in Tiruchengode, Namakkal – 637211, Tamil Nadu, we have helped hundreds of students from across India secure admissions to leading universities in the United Kingdom — from the University of Greenwich and Roehampton to Ulster University London and The University of Law.
+                Headquartered in Tiruchengode, Namakkal – 637211, Tamil Nadu, we have helped hundreds of students from across India secure admissions to leading universities across the United Kingdom and beyond.
               </p>
               <p className="text-lg text-gray-700 mb-4">
-                Our team handles every step of your journey — from university shortlisting and SOP guidance to CAS processing and UK visa support. We work directly with ConnectedHE (UK) and a network of partner institutions to ensure your application gets the attention it deserves.
+                Our team handles every step of your journey — from university shortlisting and SOP guidance to CAS processing and UK visa support — working directly with our network of partner institutions to ensure your application gets the attention it deserves.
               </p>
               <p className="text-lg text-gray-700">
                 We don't just advise — we actively partner with you, chasing every deadline, every offer letter, and every visa stamp right alongside you.
               </p>
             </div>
-            <div className="rounded-2xl overflow-hidden bg-gradient-to-br from-[#040F23] to-[#06226b] h-96 flex flex-col items-center justify-center p-8 border border-white/10">
-              <div className="text-center">
-                <div className="w-20 h-20 rounded-full bg-[#C59D50]/20 flex items-center justify-center mx-auto mb-6 border-2 border-[#C59D50]/40">
-                  <GraduationCap className="w-10 h-10 text-[#C59D50]" />
+            {/* Photo collage — realistic marketing imagery */}
+            <div className="relative h-96 lg:h-auto">
+              {/* Main photo */}
+              <div className="relative rounded-3xl overflow-hidden h-80 shadow-xl">
+                <img
+                  src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?w=800&q=85"
+                  alt="Students in a university library discussing their studies"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4">
+                  <span className="inline-block rounded-full bg-accent/90 text-primary text-xs font-bold px-3 py-1 mb-2">
+                    Est. 2023 · Tiruchengode
+                  </span>
+                  <p className="text-white text-sm font-semibold">Helping students since Day 1</p>
                 </div>
-                <p className="text-white font-bold text-2xl mb-2">Nawins Education</p>
-                <p className="text-blue-200 text-sm mb-6">Empowering Minds. Building Futures.</p>
-                <div className="grid grid-cols-2 gap-4 w-full max-w-xs mx-auto">
-                  <div className="bg-white/10 rounded-xl p-3 text-center">
-                    <p className="text-[#C59D50] font-bold text-xl">UK</p>
-                    <p className="text-blue-200 text-xs">Primary Focus</p>
-                  </div>
-                  <div className="bg-white/10 rounded-xl p-3 text-center">
-                    <p className="text-[#C59D50] font-bold text-xl">2023</p>
-                    <p className="text-blue-200 text-xs">Established</p>
-                  </div>
-                  <div className="bg-white/10 rounded-xl p-3 text-center">
-                    <p className="text-[#C59D50] font-bold text-xl">10+</p>
-                    <p className="text-blue-200 text-xs">UK Universities</p>
-                  </div>
-                  <div className="bg-white/10 rounded-xl p-3 text-center">
-                    <p className="text-[#C59D50] font-bold text-xl">98%</p>
-                    <p className="text-blue-200 text-xs">Visa Success</p>
-                  </div>
+              </div>
+
+              {/* Two smaller accent photos */}
+              <div className="grid grid-cols-2 gap-3 mt-3">
+                <div className="rounded-2xl overflow-hidden h-28 shadow-md">
+                  <img
+                    src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=400&q=80"
+                    alt="Students collaborating in a modern university campus"
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="rounded-2xl overflow-hidden h-28 shadow-md">
+                  <img
+                    src="https://images.unsplash.com/photo-1606761568499-6d2451b23c66?w=400&q=80"
+                    alt="Student receiving university acceptance letter"
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  />
                 </div>
               </div>
             </div>
@@ -132,51 +141,63 @@ export default function About() {
       </section>
 
       {/* Mission, Vision & Values */}
-      <section className="py-20 bg-[#f7f9ff]">
+      <section className="py-20 bg-brand-subtle">
         <div className="container">
           <div className="text-center mb-14">
-            <span className="inline-block rounded-full bg-[#C59D50]/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#C59D50] mb-4">
+            <span className="inline-block rounded-full bg-accent/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
               Who We Are
             </span>
-            <h2 className="text-4xl font-bold text-[#07173d] mb-3">Our Purpose</h2>
+            <h2 className="text-4xl font-bold text-brand-ink mb-3">Our Purpose</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             {/* Vision */}
-            <div className="rounded-2xl bg-gradient-to-br from-[#040F23] to-[#06226b] p-8 text-white">
-              <div className="w-12 h-12 rounded-xl bg-[#C59D50]/20 flex items-center justify-center mb-5">
-                <Target className="w-6 h-6 text-[#C59D50]" />
+            <div className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-brand-blue-dark p-8 text-white shadow-md hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 border border-white/5 flex flex-col">
+              <div className="pointer-events-none absolute -bottom-10 -right-10 w-40 h-40 rounded-full bg-accent/10 blur-2xl" />
+              <div className="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center mb-5 group-hover:bg-accent/30 transition-colors">
+                <Target className="w-6 h-6 text-accent" />
               </div>
-              <h3 className="text-lg font-bold mb-3 text-[#C59D50]">Our Vision</h3>
-              <p className="text-blue-100/90 text-sm leading-relaxed">
+              <h3 className="text-lg font-bold mb-3 text-accent">Our Vision</h3>
+              <p className="text-blue-100/90 text-sm leading-relaxed flex-1">
                 To become the most trusted and respected global education consulting organization — empowering students with honest guidance, world-class opportunities, and seamless access to international education.
               </p>
+              <div className="mt-6 pt-5 border-t border-white/10">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-accent/80">Looking Ahead</p>
+              </div>
             </div>
 
             {/* Mission */}
-            <div className="rounded-2xl bg-white border border-blue-100/70 p-8">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center mb-5">
-                <Zap className="w-6 h-6 text-blue-600" />
+            <div className="group relative overflow-hidden rounded-2xl bg-white border border-blue-100/70 p-8 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+              <div className="w-12 h-12 rounded-xl bg-brand-blue/10 flex items-center justify-center mb-5 group-hover:bg-brand-blue/20 transition-colors">
+                <Zap className="w-6 h-6 text-brand-blue-dark" />
               </div>
-              <h3 className="text-lg font-bold mb-3 text-[#07173d]">Our Mission</h3>
-              <p className="text-[#48608f] text-sm leading-relaxed">
+              <h3 className="text-lg font-bold mb-3 text-brand-ink">Our Mission</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed flex-1">
                 To guide students through every stage of their international education journey with integrity, expertise, and personalised support — from first consultation to enrollment and beyond.
               </p>
+              <div className="mt-6 pt-5 border-t border-brand-hairline">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-brand-blue-dark/70">Day To Day</p>
+              </div>
             </div>
 
             {/* Values */}
-            <div className="rounded-2xl bg-white border border-blue-100/70 p-8">
-              <div className="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center mb-5">
-                <Heart className="w-6 h-6 text-amber-600" />
+            <div className="group relative overflow-hidden rounded-2xl bg-white border border-blue-100/70 p-8 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+              <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent/20 transition-colors">
+                <Heart className="w-6 h-6 text-accent" />
               </div>
-              <h3 className="text-lg font-bold mb-3 text-[#07173d]">Our Values</h3>
-              <div className="space-y-2">
+              <h3 className="text-lg font-bold mb-4 text-brand-ink">Our Values</h3>
+              <div className="grid grid-cols-2 gap-2 flex-1 content-start">
                 {["Integrity", "Transparency", "Student Success", "Excellence", "Innovation", "Accountability"].map(v => (
-                  <div key={v} className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#C59D50]" />
-                    <span className="text-sm text-[#48608f]">{v}</span>
-                  </div>
+                  <span
+                    key={v}
+                    className="rounded-full bg-brand-subtle border border-brand-hairline px-3 py-1.5 text-xs font-medium text-brand-ink text-center"
+                  >
+                    {v}
+                  </span>
                 ))}
+              </div>
+              <div className="mt-6 pt-5 border-t border-brand-hairline">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-accent/80">What Drives Us</p>
               </div>
             </div>
           </div>
@@ -184,7 +205,7 @@ export default function About() {
       </section>
 
       {/* Our Impact (Premium + Animated Counters) */}
-      <section className="py-20 bg-[#040F23]">
+      <section className="py-20 bg-primary">
         <div className="container">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Our Impact</h2>
@@ -206,81 +227,62 @@ export default function About() {
         </div>
       </section>
 
-      {/* Founder & Managing Director Section */}
-      <section className="py-20 bg-white">
+      {/* Leadership & Team Section */}
+      <section className="py-20 bg-gradient-to-b from-white to-brand-subtle">
         <div className="container">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Founder & Managing Director</h2>
+          <div className="text-center mb-14">
+            <span className="inline-block rounded-full bg-accent/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
+              The People Behind Nawins
+            </span>
+            <h2 className="text-4xl font-bold text-brand-ink mb-4">Leadership & Team</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Led by founders who built Nawins on a promise of honest guidance, and a team dedicated to seeing every student through to success
+            </p>
           </div>
+
+          {/* Founder spotlight */}
           <a
             href="https://www.linkedin.com/company/nawins-education/"
             target="_blank"
             rel="noopener noreferrer"
-            className="block"
+            className="block group"
           >
-            <Card className="p-8 border border-blue-100/70 bg-gradient-to-r from-blue-50 to-purple-50 max-w-3xl mx-auto hover:shadow-lg transition-shadow cursor-pointer">
-              <div className="flex flex-col md:flex-row items-center gap-6">
-                <div className="w-32 h-32 bg-gradient-to-r from-[#17337d] to-[#213a5b] rounded-full flex items-center justify-center flex-shrink-0">
-                  <User className="w-16 h-16 text-white" />
+            <Card className="relative overflow-hidden p-8 md:p-10 border-0 bg-gradient-to-r from-brand-blue-dark to-[#1c3354] max-w-3xl mx-auto shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 cursor-pointer">
+              <div className="absolute top-0 right-0 w-40 h-40 bg-accent/10 rounded-full -translate-y-1/2 translate-x-1/3" />
+              <div className="relative flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
+                <div className="w-28 h-28 bg-white/10 border-2 border-accent/40 rounded-full flex items-center justify-center flex-shrink-0">
+                  <User className="w-14 h-14 text-accent" />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold text-[#07173d] mb-2">Vijaya Kanagaraj</h3>
-                  <p className="text-[#17337d] font-semibold mb-3">Founder & Managing Director</p>
-                  <p className="text-gray-700">
+                  <span className="inline-block rounded-full bg-accent/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-accent mb-2">
+                    Founder
+                  </span>
+                  <h3 className="text-2xl font-bold text-white mb-1">Vijaya Kanagaraj</h3>
+                  <p className="text-blue-200 font-semibold mb-3">Founder & Managing Director</p>
+                  <p className="text-blue-100/90 text-sm leading-relaxed">
                     Vijaya Kanagaraj founded Nawins Education with the vision of making quality overseas education accessible to students from Tamil Nadu and across India. With a passion for student empowerment, she leads the company towards becoming a globally trusted education consultancy.
                   </p>
                 </div>
               </div>
             </Card>
           </a>
-        </div>
-      </section>
 
-      {/* Student Journey Section */}
-      <section className="py-20 bg-gray-50">
-        <div className="container">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Student Journey</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Our comprehensive 4-step process ensures you're supported from initial consultation to arrival
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {journeySteps.map((step, idx) => (
-              <Card key={idx} className="p-6 border-0 bg-white hover:shadow-lg transition-shadow">
-                <step.icon className="w-12 h-12 text-[#17337d] mb-4" />
-                <h3 className="text-xl font-bold text-gray-900 mb-2">{step.title}</h3>
-                <p className="text-gray-600">{step.desc}</p>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Team Section */}
-      <section className="py-20 bg-white">
-        <div className="container">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Our Team</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Meet our experienced counselors dedicated to your success
-            </p>
-          </div>
-          <div className="flex justify-center">
+          {/* Team — sits directly beneath the founder */}
+          <div className="mt-10 flex justify-center">
             {teamMembers.map((member, idx) => (
               <a
                 key={idx}
                 href={member.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block"
+                className="block group"
               >
-                <Card className="p-6 border border-blue-100/70 bg-white text-center hover:shadow-lg transition-shadow cursor-pointer">
-                  <div className="w-20 h-20 bg-gradient-to-r from-[#17337d] to-[#213a5b] rounded-full flex items-center justify-center mx-auto mb-4">
+                <Card className="p-6 border border-blue-100/70 bg-white text-center shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 cursor-pointer max-w-sm">
+                  <div className="w-20 h-20 bg-gradient-to-r from-brand-blue-dark to-[#213a5b] rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-105 transition-transform">
                     <User className="w-10 h-10 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-[#07173d] mb-1">{member.name}</h3>
-                  <p className="text-[#17337d] text-sm font-semibold mb-3">{member.role}</p>
+                  <h3 className="text-xl font-bold text-brand-ink mb-1">{member.name}</h3>
+                  <p className="text-brand-blue-dark text-sm font-semibold mb-3">{member.role}</p>
                   <p className="text-gray-600 text-sm">{member.description}</p>
                 </Card>
               </a>
@@ -289,34 +291,92 @@ export default function About() {
         </div>
       </section>
 
-      {/* Trust & Compliance Section */}
-      <section className="py-20 bg-gray-50">
+      {/* Student Journey — horizontal timeline */}
+      <section className="py-20 bg-white overflow-hidden">
         <div className="container">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Trust & Compliance</h2>
+          <div className="text-center mb-14">
+            <span className="inline-block rounded-full bg-accent/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
+              How It Works
+            </span>
+            <h2 className="text-4xl font-bold text-brand-ink mb-3">Your Journey With Nawins</h2>
+            <p className="text-muted-foreground max-w-xl mx-auto">
+              A clear, step-by-step pathway — from your first conversation with us to landing at your new university.
+            </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card className="p-6 border border-blue-100/70 bg-white">
-              <Shield className="w-12 h-12 text-[#17337d] mb-4" />
-              <h3 className="text-xl font-bold text-gray-900 mb-2">Legal Entity</h3>
-              <p className="text-gray-700">NAWINS EDUTECH PRIVATE LIMITED - Registered Indian company</p>
-            </Card>
-            <Card className="p-6 border border-blue-100/70 bg-white">
-              <Award className="w-12 h-12 text-[#17337d] mb-4" />
-              <h3 className="text-xl font-bold text-gray-900 mb-2">Ethical Practices</h3>
-              <p className="text-gray-700">Transparent guidance with no hidden fees or misleading claims</p>
-            </Card>
-            <Card className="p-6 border border-blue-100/70 bg-white">
-              <Target className="w-12 h-12 text-[#17337d] mb-4" />
-              <h3 className="text-xl font-bold text-gray-900 mb-2">Quality First</h3>
-              <p className="text-gray-700">Prioritizing student success over profits</p>
-            </Card>
+
+          <div className="relative">
+            {/* Connecting line */}
+            <div className="hidden md:block absolute top-9 left-[calc(12.5%+12px)] right-[calc(12.5%+12px)] h-0.5 bg-gradient-to-r from-accent/20 via-accent/60 to-accent/20" />
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              {journeySteps.map((step, idx) => (
+                <div key={idx} className="flex flex-col items-center text-center group">
+                  <div className="relative z-10 w-[72px] h-[72px] rounded-2xl bg-gradient-to-br from-brand-blue-dark to-[#1c3354] flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 group-hover:shadow-xl transition-all duration-300">
+                    <step.icon className="w-7 h-7 text-accent" />
+                    <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-accent text-primary text-xs font-bold flex items-center justify-center shadow">
+                      {idx + 1}
+                    </span>
+                  </div>
+                  <h3 className="text-sm font-bold text-brand-ink mb-1.5">{step.title}</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{step.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust & Compliance — premium horizontal band */}
+      <section className="py-16 bg-gradient-to-r from-brand-ink to-[#0d1e3e]">
+        <div className="container">
+          <div className="text-center mb-10">
+            <span className="inline-block rounded-full bg-accent/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-3">
+              Why Trust Nawins
+            </span>
+            <h2 className="text-3xl font-bold text-white mb-2">Registered, Transparent &amp; Student-First</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {[
+              {
+                icon: Shield,
+                title: "Registered Legal Entity",
+                body: "Nawins Edutech Private Limited is a duly registered Indian company — giving you a real, accountable partner for your overseas education journey.",
+                badge: "CIN Registered",
+              },
+              {
+                icon: Award,
+                title: "Zero Hidden Fees",
+                body: "We charge no hidden fees and maintain full transparency at every step. Our only incentive is getting you the right offer at the right university.",
+                badge: "Ethical Practices",
+              },
+              {
+                icon: Target,
+                title: "Student Success First",
+                body: "Every decision we make — from shortlisting to visa prep — is guided by what gives you the highest chance of success, not what's easiest for us.",
+                badge: "98% Visa Success",
+              },
+            ].map(({ icon: Icon, title, body, badge }) => (
+              <div key={title} className="rounded-2xl bg-white/5 border border-white/10 p-7 hover:bg-white/10 transition-colors">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-accent/15 flex items-center justify-center flex-shrink-0">
+                    <Icon className="w-6 h-6 text-accent" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 mb-2">
+                      <h3 className="text-sm font-bold text-white">{title}</h3>
+                    </div>
+                    <span className="inline-block rounded-full bg-accent/20 text-accent text-[10px] font-semibold px-2 py-0.5 mb-2">{badge}</span>
+                    <p className="text-blue-200/80 text-sm leading-relaxed">{body}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-[#091f54] to-[#163886]">
+      <section className="py-20 bg-gradient-to-r from-brand-blue-dark to-brand-blue-dark">
         <div className="container text-center">
           <h2 className="text-4xl font-bold text-white mb-6">Ready to Start Your Journey?</h2>
           <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
@@ -325,7 +385,7 @@ export default function About() {
           <div className="flex flex-wrap justify-center gap-4">
             <Button
               size="lg"
-              className="bg-gradient-to-r from-[#C59D50] to-[#B78D42] text-[#040F23] font-semibold"
+              className="bg-gradient-to-r from-accent to-accent text-primary font-semibold"
               onClick={() => setLocation("/contact")}
             >
               Book Free Consultation

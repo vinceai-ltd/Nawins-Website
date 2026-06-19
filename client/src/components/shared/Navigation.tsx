@@ -21,7 +21,7 @@ export default function Navigation() {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-white/10 bg-[#04133a]/80 backdrop-blur-xl">
+    <nav className="sticky top-0 z-50 border-b border-white/10 bg-brand-ink/80 backdrop-blur-xl">
       <div className="container flex items-center justify-between py-3">
         {/* Logo */}
         <div className="flex items-center gap-3 cursor-pointer" onClick={() => setLocation("/")}>
@@ -43,7 +43,7 @@ export default function Navigation() {
               aria-current={location === link.href ? "page" : undefined}
               className={`rounded-full px-3 py-2 text-sm font-medium transition-all ${
                 location === link.href
-                  ? "bg-white text-[#04133a]"
+                  ? "bg-white text-brand-ink"
                   : "text-blue-100 hover:bg-white/10 hover:text-white"
               }`}
             >
@@ -56,7 +56,7 @@ export default function Navigation() {
         <div className="flex items-center gap-4">
           <Button
             onClick={() => setLocation("/contact")}
-            className="hidden sm:block rounded-full bg-gradient-to-r from-[#C59D50] to-[#B78D42] px-6 text-[#040F23] font-semibold hover:from-[#d4ac62] hover:to-[#c5a150] shadow-lg"
+            className="hidden sm:block rounded-full bg-gradient-to-r from-accent to-accent px-6 text-primary font-semibold hover:from-accent hover:to-accent shadow-lg"
             aria-label="Enroll Now"
             >
               Enroll Now
@@ -104,7 +104,7 @@ export default function Navigation() {
                 setLocation("/contact");
                 setMobileOpen(false);
               }}
-              className="mt-4 w-full rounded-full bg-gradient-to-r from-[#C59D50] to-[#B78D42] text-[#040F23] font-semibold"
+              className="mt-4 w-full rounded-full bg-gradient-to-r from-accent to-accent text-primary font-semibold"
             >
               Enroll Now
             </Button>

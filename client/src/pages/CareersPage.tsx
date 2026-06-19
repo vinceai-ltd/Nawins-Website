@@ -110,11 +110,11 @@ export default function Careers() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f9ff]">
+    <div className="min-h-screen bg-brand-subtle">
       <Navigation />
 
       {/* Hero */}
-      <section className="py-20 bg-gradient-to-r from-[#091f54] via-[#163886] to-[#1b47a8]">
+      <section className="py-20 bg-gradient-to-r from-brand-blue-dark via-brand-blue-dark to-brand-blue-dark">
         <div className="container">
           <div className="flex items-center gap-4 mb-6">
             <Briefcase className="w-10 h-10 text-amber-300 flex-shrink-0" />
@@ -132,8 +132,8 @@ export default function Careers() {
       <section className="py-16 bg-white">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-[#07173d] mb-3">Why Join Nawins Education?</h2>
-            <p className="text-[#48608f] max-w-2xl mx-auto">
+            <h2 className="text-3xl font-bold text-brand-ink mb-3">Why Join Nawins Education?</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
               We hire people who combine empathy, precision, and ambition — so every student journey is handled with care and excellence.
             </p>
           </div>
@@ -144,9 +144,9 @@ export default function Careers() {
                 key={title}
                 className="p-8 text-center border border-blue-100/70 bg-white hover:shadow-lg transition-all"
               >
-                <Icon className="w-10 h-10 text-[#17337d] mx-auto mb-4" />
-                <h3 className="text-lg font-bold text-[#07173d] mb-2">{title}</h3>
-                <p className="text-sm text-[#48608f]">{description}</p>
+                <Icon className="w-10 h-10 text-brand-blue-dark mx-auto mb-4" />
+                <h3 className="text-lg font-bold text-brand-ink mb-2">{title}</h3>
+                <p className="text-sm text-muted-foreground">{description}</p>
               </Card>
             ))}
           </div>
@@ -154,11 +154,11 @@ export default function Careers() {
       </section>
 
       {/* Open Positions */}
-      <section className="py-16 bg-[#f7f9ff]">
+      <section className="py-16 bg-brand-subtle">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-[#07173d] mb-3">Open Positions</h2>
-            <p className="text-[#48608f] max-w-xl mx-auto">
+            <h2 className="text-3xl font-bold text-brand-ink mb-3">Open Positions</h2>
+            <p className="text-muted-foreground max-w-xl mx-auto">
               Click Apply Now on any role — we'll pre-fill the contact form with your chosen position.
             </p>
           </div>
@@ -169,26 +169,26 @@ export default function Careers() {
                 key={role.title}
                 className="p-7 border border-blue-100/70 bg-white hover:shadow-lg transition-all flex flex-col"
               >
-                <h3 className="text-xl font-bold text-[#07173d] mb-2">{role.title}</h3>
-                <p className="text-sm text-[#48608f] mb-5 flex-1">{role.description}</p>
+                <h3 className="text-xl font-bold text-brand-ink mb-2">{role.title}</h3>
+                <p className="text-sm text-muted-foreground mb-5 flex-1">{role.description}</p>
 
-                <div className="space-y-2 mb-6 text-sm text-[#48608f]">
+                <div className="space-y-2 mb-6 text-sm text-muted-foreground">
                   <div className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-[#294fca]" />
+                    <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-brand-blue" />
                     <span>{role.location}</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <Clock className="w-4 h-4 mt-0.5 flex-shrink-0 text-[#294fca]" />
+                    <Clock className="w-4 h-4 mt-0.5 flex-shrink-0 text-brand-blue" />
                     <span>{role.employmentType}</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <GraduationCap className="w-4 h-4 mt-0.5 flex-shrink-0 text-[#294fca]" />
+                    <GraduationCap className="w-4 h-4 mt-0.5 flex-shrink-0 text-brand-blue" />
                     <span>{role.experience}</span>
                   </div>
                 </div>
 
                 <Button
-                  className="w-full rounded-xl bg-gradient-to-r from-[#17337d] to-[#213a5b] hover:from-[#1c3c8c] hover:to-[#2a5acb] text-white"
+                  className="w-full rounded-xl bg-gradient-to-r from-brand-blue-dark to-[#213a5b] hover:from-[#1c3c8c] hover:to-[#2a5acb] text-white"
                   onClick={() => handleApply(role.title)}
                 >
                   Apply Now
@@ -200,7 +200,7 @@ export default function Careers() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-gradient-to-r from-[#091f54] to-[#163886]">
+      <section className="py-16 bg-gradient-to-r from-brand-blue-dark to-brand-blue-dark">
         <div className="container text-center">
           <h2 className="text-3xl font-bold text-white mb-3">Have Questions?</h2>
           <p className="text-blue-100 mb-8 max-w-md mx-auto">
@@ -208,7 +208,7 @@ export default function Careers() {
           </p>
           <Button
             size="lg"
-            className="bg-gradient-to-r from-[#C59D50] to-[#B78D42] text-[#040F23] font-semibold rounded-full px-8"
+            className="bg-gradient-to-r from-accent to-accent text-primary font-semibold rounded-full px-8"
             onClick={() => setLocation("/contact?subject=HR%20Enquiry&lead_source=careers")}
           >
             Contact HR

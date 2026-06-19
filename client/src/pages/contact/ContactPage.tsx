@@ -65,13 +65,13 @@ export default function Contact() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f9ff]">
+    <div className="min-h-screen bg-brand-subtle">
       <Navigation />
 
       {/* Hero */}
-      <section className="py-20 bg-gradient-to-br from-[#030f2d] via-[#06226b] to-[#081b4e]">
+      <section className="py-20 bg-gradient-to-br from-brand-ink via-brand-blue-dark to-brand-blue-dark">
         <div className="container text-center">
-          <span className="inline-block rounded-full bg-[#C59D50]/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#C59D50] mb-5">
+          <span className="inline-block rounded-full bg-accent/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-5">
             Get In Touch
           </span>
           <h1 className="text-5xl font-bold text-white mb-4">Contact Nawins Education</h1>
@@ -91,74 +91,112 @@ export default function Contact() {
       {/* Contact info cards */}
       <section className="py-14 bg-white">
         <div className="container">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div className="rounded-2xl border border-blue-100 bg-[#f7f9ff] p-6">
-              <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
-                <Mail className="w-5 h-5" />
+          <div className="text-center mb-10">
+            <span className="inline-block rounded-full bg-accent/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-3">
+              Reach Us Anywhere
+            </span>
+            <h2 className="text-3xl font-bold text-brand-ink">Three Offices, One Team</h2>
+            <p className="text-muted-foreground text-sm mt-2 max-w-lg mx-auto">
+              Email us anytime, or reach the office closest to you directly by phone or WhatsApp
+            </p>
+          </div>
+
+          {/* Email — full-width banner */}
+          <a
+            href="mailto:info@nawinsedutech.com"
+            className="group mb-6 flex flex-col sm:flex-row items-center justify-center gap-3 rounded-2xl border border-blue-100 bg-brand-subtle px-8 py-5 text-center hover:border-accent/50 hover:shadow-md transition-all duration-300"
+          >
+            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-blue-700 group-hover:bg-blue-200 transition-colors flex-shrink-0">
+              <Mail className="w-5 h-5" />
+            </span>
+            <span className="flex flex-col sm:flex-row sm:items-center sm:gap-3">
+              <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Email Us</span>
+              <span className="text-base font-semibold text-brand-blue group-hover:underline">info@nawinsedutech.com</span>
+            </span>
+          </a>
+
+          {/* Office cards — one consistent layout per country */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            {/* India */}
+            <div className="group rounded-2xl border border-blue-100 bg-white p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-accent/40 transition-all duration-300 flex flex-col">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-xl flex-shrink-0">🇮🇳</span>
+                <div>
+                  <p className="text-sm font-bold text-brand-ink">India Office</p>
+                  <p className="text-xs text-muted-foreground flex items-center gap-1"><Clock className="w-3 h-3" /> {indiaTime} local time</p>
+                </div>
               </div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#94a3b8] mb-1">Email</p>
-              <a href="mailto:info@nawinsedutech.com" className="text-sm font-semibold text-[#294fca] hover:underline break-all">
-                info@nawinsedutech.com
-              </a>
-            </div>
-            <div className="rounded-2xl border border-blue-100 bg-[#f7f9ff] p-6">
-              <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-orange-100">
-                <span className="text-lg">🇮🇳</span>
-              </div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#94a3b8] mb-1">India Office — {indiaTime}</p>
-              <a href="tel:+919943738177" className="text-sm font-semibold text-[#294fca] hover:underline block mb-1">
+              <a href="tel:+919943738177" className="text-base font-semibold text-brand-blue hover:underline block mb-3">
                 +91 99437 38177
               </a>
               <a href="https://wa.me/919943738177" target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs text-[#25D366] font-semibold hover:underline">
-                <MessageCircle className="w-3 h-3" /> WhatsApp
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366]/10 px-3 py-1.5 text-xs text-[#1ea952] font-semibold hover:bg-[#25D366]/20 transition-colors w-fit mb-4">
+                <MessageCircle className="w-3 h-3" /> Chat on WhatsApp
               </a>
-            </div>
-            <div className="rounded-2xl border border-blue-100 bg-[#f7f9ff] p-6">
-              <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100">
-                <span className="text-lg">🇬🇧</span>
+              <div className="mt-auto pt-4 border-t border-blue-50 flex items-start gap-2">
+                <MapPin className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="text-xs font-semibold text-brand-ink">Head Office</p>
+                  <p className="text-xs text-muted-foreground leading-snug">Marappa Gounder Plaza, West Car Street, Tiruchengode, Tamil Nadu – 637211</p>
+                </div>
               </div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#94a3b8] mb-1">UK Office — {ukTime}</p>
-              <a href="tel:+447778099414" className="text-sm font-semibold text-[#294fca] hover:underline block">
+            </div>
+
+            {/* UK */}
+            <div className="group rounded-2xl border border-blue-100 bg-white p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-accent/40 transition-all duration-300 flex flex-col">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-xl flex-shrink-0">🇬🇧</span>
+                <div>
+                  <p className="text-sm font-bold text-brand-ink">UK Office</p>
+                  <p className="text-xs text-muted-foreground flex items-center gap-1"><Clock className="w-3 h-3" /> {ukTime} local time</p>
+                </div>
+              </div>
+              <a href="tel:+447778099414" className="text-base font-semibold text-brand-blue hover:underline block mb-3">
                 +44 77780 99414
               </a>
+              <a href="https://wa.me/447778099414" target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366]/10 px-3 py-1.5 text-xs text-[#1ea952] font-semibold hover:bg-[#25D366]/20 transition-colors w-fit">
+                <MessageCircle className="w-3 h-3" /> Chat on WhatsApp
+              </a>
+              <div className="mt-auto pt-4" />
             </div>
-            <div className="rounded-2xl border border-blue-100 bg-[#f7f9ff] p-6">
-              <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-green-100">
-                <span className="text-lg">🇦🇪</span>
+
+            {/* UAE */}
+            <div className="group rounded-2xl border border-blue-100 bg-white p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-accent/40 transition-all duration-300 flex flex-col">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-green-50 text-xl flex-shrink-0">🇦🇪</span>
+                <div>
+                  <p className="text-sm font-bold text-brand-ink">UAE Office</p>
+                  <p className="text-xs text-muted-foreground">Dubai, United Arab Emirates</p>
+                </div>
               </div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#94a3b8] mb-1">UAE Office</p>
-              <p className="text-sm font-semibold text-[#07173d]">
+              <a href="tel:+971589922059" className="text-base font-semibold text-brand-blue hover:underline block mb-3">
                 +971 58 992 2059
-              </p>
-            </div>
-            <div className="rounded-2xl border border-blue-100 bg-[#f7f9ff] p-6">
-              <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
-                <MapPin className="w-5 h-5" />
-              </div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#94a3b8] mb-1">Office</p>
-              <p className="text-sm text-[#48608f] leading-snug">
-                Marappa Gounder Plaza,<br />West Car Street, Tiruchengode,<br />Tamil Nadu – 637211
-              </p>
+              </a>
+              <a href="https://wa.me/971589922059" target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366]/10 px-3 py-1.5 text-xs text-[#1ea952] font-semibold hover:bg-[#25D366]/20 transition-colors w-fit">
+                <MessageCircle className="w-3 h-3" /> Chat on WhatsApp
+              </a>
+              <div className="mt-auto pt-4" />
             </div>
           </div>
         </div>
       </section>
 
       {/* Form + Map */}
-      <section className="py-14 bg-[#f7f9ff]">
+      <section className="py-14 bg-brand-subtle">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 max-w-5xl mx-auto">
 
             {/* Form */}
             <div className="rounded-2xl bg-white border border-blue-100 p-8 shadow-sm">
-              <h2 className="text-2xl font-bold text-[#07173d] mb-2">Send Us a Message</h2>
-              <p className="text-sm text-[#48608f] mb-6">We respond within 24 business hours.</p>
+              <h2 className="text-2xl font-bold text-brand-ink mb-2">Send Us a Message</h2>
+              <p className="text-sm text-muted-foreground mb-6">We respond within 24 business hours.</p>
 
               <ul className="space-y-2 mb-7">
                 {["Free initial consultation","University shortlisting","Visa & documentation guidance","Scholarship identification"].map(i => (
                   <li key={i} className="flex items-center gap-2 text-sm text-[#355183]">
-                    <CheckCircle className="w-4 h-4 text-[#C59D50] flex-shrink-0" />{i}
+                    <CheckCircle className="w-4 h-4 text-accent flex-shrink-0" />{i}
                   </li>
                 ))}
               </ul>
@@ -166,41 +204,41 @@ export default function Contact() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-semibold text-[#07173d] mb-1 block">Full Name *</label>
-                    <Input name="name" value={formData.name} onChange={handleChange} placeholder="Your name" required className="rounded-xl bg-[#f7f9ff]" />
+                    <label className="text-xs font-semibold text-brand-ink mb-1 block">Full Name *</label>
+                    <Input name="name" value={formData.name} onChange={handleChange} placeholder="Your name" required className="rounded-xl bg-brand-subtle" />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-[#07173d] mb-1 block">Email *</label>
-                    <Input name="email" type="email" value={formData.email} onChange={handleChange} placeholder="you@email.com" required className="rounded-xl bg-[#f7f9ff]" />
+                    <label className="text-xs font-semibold text-brand-ink mb-1 block">Email *</label>
+                    <Input name="email" type="email" value={formData.email} onChange={handleChange} placeholder="you@email.com" required className="rounded-xl bg-brand-subtle" />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-[#07173d] mb-1 block">Phone</label>
-                    <Input name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="+91 or +44" className="rounded-xl bg-[#f7f9ff]" />
+                    <label className="text-xs font-semibold text-brand-ink mb-1 block">Phone</label>
+                    <Input name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="+91 or +44" className="rounded-xl bg-brand-subtle" />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-[#07173d] mb-1 block">Subject *</label>
-                    <Input name="subject" value={formData.subject} onChange={handleChange} placeholder="e.g. UK Masters Enquiry" required className="rounded-xl bg-[#f7f9ff]" />
+                    <label className="text-xs font-semibold text-brand-ink mb-1 block">Subject *</label>
+                    <Input name="subject" value={formData.subject} onChange={handleChange} placeholder="e.g. UK Masters Enquiry" required className="rounded-xl bg-brand-subtle" />
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-[#07173d] mb-1 block">Message *</label>
+                  <label className="text-xs font-semibold text-brand-ink mb-1 block">Message *</label>
                   <textarea
                     name="message" value={formData.message} onChange={handleChange} required rows={4}
                     placeholder="Tell us about your academic background and study goals..."
-                    className="w-full rounded-xl border border-[#dbe4f0] bg-[#f7f9ff] px-4 py-3 text-sm text-[#07173d] placeholder:text-[#94a3b8] focus:outline-none focus:ring-2 focus:ring-[#294fca]/30 focus:border-[#294fca] transition"
+                    className="w-full rounded-xl border border-brand-hairline bg-brand-subtle px-4 py-3 text-sm text-brand-ink placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue transition"
                   />
                 </div>
                 <Button
                   type="submit" disabled={createInquiry.isPending}
-                  className="w-full h-12 rounded-xl bg-gradient-to-r from-[#17337d] to-[#2854c8] text-white font-semibold hover:from-[#20449f] hover:to-[#3060d8] transition shadow-md"
+                  className="w-full h-12 rounded-xl bg-gradient-to-r from-brand-blue-dark to-brand-blue text-white font-semibold hover:from-brand-blue-dark hover:to-brand-blue transition shadow-md"
                 >
                   {createInquiry.isPending
                     ? <span className="flex items-center gap-2"><span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />Sending...</span>
                     : <span className="flex items-center gap-2">Send Message <ArrowRight className="w-4 h-4" /></span>
                   }
                 </Button>
-                <p className="text-xs text-center text-[#94a3b8]">
-                  By submitting you agree to our <a href="/privacy" className="underline hover:text-[#294fca]">Privacy Policy</a>.
+                <p className="text-xs text-center text-muted-foreground">
+                  By submitting you agree to our <a href="/privacy" className="underline hover:text-brand-blue">Privacy Policy</a>.
                 </p>
               </form>
             </div>
@@ -215,14 +253,14 @@ export default function Contact() {
                   src="https://www.google.com/maps?q=No%2059%2F3%20-%2013%2F4%2C%20HDFC%20Bank%20Upstairs%2C%20Marappa%20Gounder%20Plaza%2C%20West%20Car%20Street%2C%20Tiruchengode%20Namakkal%20637211&output=embed"
                 />
                 <div className="p-4">
-                  <p className="text-sm font-semibold text-[#07173d]">Head Office — Tiruchengode</p>
-                  <p className="text-xs text-[#48608f]">No 59/3 - 13/4, 3rd Floor, Marappa Gounder Plaza, West Car Street, Tiruchengode, Namakkal – 637211</p>
+                  <p className="text-sm font-semibold text-brand-ink">Head Office — Tiruchengode</p>
+                  <p className="text-xs text-muted-foreground">No 59/3 - 13/4, 3rd Floor, Marappa Gounder Plaza, West Car Street, Tiruchengode, Namakkal – 637211</p>
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-[#040F23] p-6 text-white">
+              <div className="rounded-2xl bg-primary p-6 text-white">
                 <div className="flex items-center gap-2 mb-4">
-                  <Clock className="w-4 h-4 text-[#C59D50]" />
+                  <Clock className="w-4 h-4 text-accent" />
                   <p className="text-sm font-semibold">Office Hours</p>
                 </div>
                 <div className="space-y-2 text-sm text-blue-100/80">
@@ -241,7 +279,7 @@ export default function Contact() {
                   </a>
                   <a href="mailto:info@nawinsedutech.com"
                      className="flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3 text-sm font-semibold hover:bg-white/20 transition">
-                    <Mail className="w-4 h-4 text-[#C59D50]" />info@nawinsedutech.com
+                    <Mail className="w-4 h-4 text-accent" />info@nawinsedutech.com
                   </a>
                 </div>
               </div>

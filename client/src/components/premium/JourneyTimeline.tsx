@@ -19,10 +19,10 @@ const steps = [
 
 export default function JourneyTimeline() {
   return (
-    <section className="py-20 bg-[#040F23]">
+    <section className="py-20 bg-primary">
       <div className="container">
         <div className="text-center mb-14">
-          <span className="inline-block rounded-full bg-[#C59D50]/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#C59D50] mb-4">
+          <span className="inline-block rounded-full bg-accent/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
             Your Roadmap
           </span>
           <h2 className="text-4xl font-bold text-white mb-3">Student Journey</h2>
@@ -33,7 +33,7 @@ export default function JourneyTimeline() {
 
         <div className="relative">
           {/* Connecting line for desktop */}
-          <div className="hidden lg:block absolute top-10 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-600/20 via-[#C59D50]/40 to-green-600/20 mx-8" />
+          <div className="hidden lg:block absolute top-10 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-600/20 via-accent/40 to-green-600/20 mx-8" />
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
             {steps.map((s) => {
@@ -56,7 +56,7 @@ export default function JourneyTimeline() {
         <div className="mt-14 text-center">
           <a
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#C59D50] to-[#B78D42] px-8 py-3 text-sm font-semibold text-[#040F23] hover:opacity-95 transition shadow-lg"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent to-accent px-8 py-3 text-sm font-semibold text-primary hover:opacity-95 transition shadow-lg"
           >
             Start Your Journey Today
           </a>

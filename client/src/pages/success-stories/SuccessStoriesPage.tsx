@@ -168,11 +168,11 @@ export default function SuccessStories() {
   const getInitials = (name: string) => name.split(" ").map(n => n[0]).join("");
 
   return (
-    <div className="min-h-screen bg-[#f7f9ff]">
+    <div className="min-h-screen bg-brand-subtle">
       <Navigation />
 
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-r from-[#091f54] via-[#163886] to-[#1b47a8]">
+      <section className="py-20 bg-gradient-to-r from-brand-blue-dark via-brand-blue-dark to-brand-blue-dark">
         <MotionWrapper initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
           <div className="container">
             <h1 className="text-5xl font-bold text-white mb-6">Success Stories</h1>
@@ -188,19 +188,19 @@ export default function SuccessStories() {
         <div className="container">
           <Reveal>
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-[#07173d] mb-4">By The Numbers</h2>
-              <p className="text-xl text-[#48608f]">Our proven track record of student success</p>
+              <h2 className="text-4xl font-bold text-brand-ink mb-4">By The Numbers</h2>
+              <p className="text-xl text-muted-foreground">Our proven track record of student success</p>
             </div>
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {statistics.map((stat, idx) => (
               <Reveal key={idx} delay={idx * 0.1}>
-                <Card className="p-8 border border-[#d0d8e8] text-center hover:shadow-lg transition-all">
-                  <stat.icon className="w-12 h-12 text-[#17337d] mx-auto mb-4" />
-                  <p className="text-4xl font-bold text-[#07173d] mb-2">{stat.number}</p>
+                <Card className="p-8 border border-brand-hairline text-center hover:shadow-lg transition-all">
+                  <stat.icon className="w-12 h-12 text-brand-blue-dark mx-auto mb-4" />
+                  <p className="text-4xl font-bold text-brand-ink mb-2">{stat.number}</p>
                   <p className="font-semibold text-[#355183] mb-2">{stat.label}</p>
-                  <p className="text-sm text-[#48608f]">{stat.description}</p>
+                  <p className="text-sm text-muted-foreground">{stat.description}</p>
                 </Card>
               </Reveal>
             ))}
@@ -209,19 +209,19 @@ export default function SuccessStories() {
       </section>
 
       {/* Success Stories Grid */}
-      <section className="py-20 bg-[#f7f9ff]">
+      <section className="py-20 bg-brand-subtle">
         <div className="container">
           <Reveal>
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-[#07173d] mb-4">Student Testimonials</h2>
-              <p className="text-xl text-[#48608f]">Inspiring journeys of our successful students</p>
+              <h2 className="text-4xl font-bold text-brand-ink mb-4">Student Testimonials</h2>
+              <p className="text-xl text-muted-foreground">Inspiring journeys of our successful students</p>
             </div>
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {successStories.map((story, idx) => (
               <Reveal key={story.id} delay={idx * 0.1}>
-                <Card className="overflow-hidden border border-[#d0d8e8] hover:shadow-xl transition-all">
+                <Card className="overflow-hidden border border-brand-hairline hover:shadow-xl transition-all">
                   <div className={`bg-gradient-to-r ${story.color} h-32 flex items-end justify-center pb-6`}>
                     <Avatar className="h-20 w-20 border-4 border-white">
                       <AvatarImage src={`https://api.dicebear.com/7.x/initials/svg?seed=${story.name}`} />
@@ -230,15 +230,15 @@ export default function SuccessStories() {
                   </div>
 
                   <div className="p-6">
-                    <h3 className="text-xl font-bold text-[#07173d] mb-1">{story.name}</h3>
+                    <h3 className="text-xl font-bold text-brand-ink mb-1">{story.name}</h3>
                     <div className="flex items-center gap-2 mb-3">
                       <span className="text-lg">{story.location}</span>
                       <span className="text-sm font-semibold text-[#355183]">{story.university}</span>
                     </div>
-                    <p className="text-sm text-[#48608f] mb-1">
+                    <p className="text-sm text-muted-foreground mb-1">
                       <span className="font-semibold">Program:</span> {story.program}
                     </p>
-                    <p className="text-sm text-[#48608f] mb-4">
+                    <p className="text-sm text-muted-foreground mb-4">
                       <span className="font-semibold">Background:</span> {story.background}
                     </p>
 
@@ -255,14 +255,14 @@ export default function SuccessStories() {
                     </div>
 
                     {/* Quote */}
-                    <p className="text-sm italic text-[#48608f] mb-3 border-l-4 border-[#17337d] pl-3">
+                    <p className="text-sm italic text-muted-foreground mb-3 border-l-4 border-brand-blue-dark pl-3">
                       "{story.quote}"
                     </p>
 
                     {/* Current Status */}
-                    <div className="bg-[#f7f9ff] p-3 rounded-lg">
+                    <div className="bg-brand-subtle p-3 rounded-lg">
                       <p className="text-xs font-semibold text-[#355183] mb-1">Current Status</p>
-                      <p className="text-sm text-[#07173d] font-semibold">{story.currentStatus}</p>
+                      <p className="text-sm text-brand-ink font-semibold">{story.currentStatus}</p>
                     </div>
                   </div>
                 </Card>
@@ -272,64 +272,67 @@ export default function SuccessStories() {
         </div>
       </section>
 
-      {/* The Nawins Journey */}
-      <section className="py-20 bg-white">
+      {/* The Nawins Journey — premium redesign */}
+      <section className="py-24 bg-gradient-to-b from-white to-brand-subtle overflow-hidden">
         <div className="container">
           <Reveal>
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-[#07173d] mb-4">The Nawins Education Journey</h2>
-              <p className="text-xl text-[#48608f]">How we guide students from dream to destination</p>
+            <div className="text-center mb-16">
+              <span className="inline-block rounded-full bg-accent/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
+                Our Process
+              </span>
+              <h2 className="text-4xl font-bold text-brand-ink mb-3">The Nawins Education Journey</h2>
+              <p className="text-muted-foreground max-w-xl mx-auto">
+                Six thoughtfully designed stages that take you from your first conversation with us all the way to landing at your dream university.
+              </p>
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {journeySteps.map((item, idx) => (
-              <Reveal key={item.step} delay={idx * 0.1}>
-                <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-all relative">
-                  <div className="absolute -top-6 -left-6 w-12 h-12 bg-gradient-to-r from-[#17337d] to-[#213a5b] rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold text-lg">{item.step}</span>
-                  </div>
-                  <item.icon className="w-10 h-10 text-[#17337d] mb-4" />
-                  <h3 className="text-lg font-bold text-[#07173d] mb-2">{item.title}</h3>
-                  <p className="text-[#48608f]">{item.desc}</p>
-                </Card>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+          <div className="relative max-w-4xl mx-auto">
+            {/* Vertical connector line */}
+            <div className="hidden md:block absolute left-1/2 top-8 bottom-8 w-0.5 bg-gradient-to-b from-transparent via-accent/30 to-transparent -translate-x-1/2" />
 
-      {/* Destination Breakdown */}
-      <section className="py-20 bg-[#f7f9ff]">
-        <div className="container">
-          <Reveal>
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-[#07173d] mb-4">Where Our Students Study</h2>
+            <div className="space-y-10">
+              {journeySteps.map((item, idx) => {
+                const isLeft = idx % 2 === 0;
+                return (
+                  <Reveal key={item.step} delay={idx * 0.08}>
+                    <div className={`flex flex-col md:flex-row items-center gap-6 ${isLeft ? "" : "md:flex-row-reverse"}`}>
+                      {/* Content card */}
+                      <div className="flex-1 max-w-sm w-full">
+                        <div className="group rounded-2xl bg-white border border-blue-100 p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                          <div className="flex items-start gap-4">
+                            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-blue-dark to-[#1c3354] flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform shadow-md">
+                              <item.icon className="w-5 h-5 text-accent" />
+                            </div>
+                            <div>
+                              <p className="text-[11px] font-semibold text-accent mb-0.5 uppercase tracking-widest">Step {item.step}</p>
+                              <h3 className="text-lg font-bold text-brand-ink mb-2">{item.title}</h3>
+                              <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Centre node */}
+                      <div className="flex-shrink-0 relative z-10">
+                        <div className="w-14 h-14 rounded-full bg-gradient-to-br from-accent to-amber-400 flex items-center justify-center shadow-lg shadow-accent/30">
+                          <span className="text-primary font-bold text-lg">{item.step}</span>
+                        </div>
+                      </div>
+
+                      {/* Spacer on the other side */}
+                      <div className="flex-1 max-w-sm w-full hidden md:block" />
+                    </div>
+                  </Reveal>
+                );
+              })}
             </div>
-          </Reveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-            {[
-              { flag: "🇬🇧", name: "UK", count: "450+ students", color: "from-blue-500 to-blue-600" },
-              { flag: "🇨🇦", name: "Canada", count: "320+ students", color: "from-red-500 to-red-600" },
-              { flag: "🇦🇺", name: "Australia", count: "280+ students", color: "from-yellow-500 to-yellow-600" },
-              { flag: "🇮🇪", name: "Ireland", count: "100+ students", color: "from-green-500 to-green-600" },
-              { flag: "🇪🇺", name: "Europe", count: "50+ students", color: "from-purple-500 to-purple-600" },
-            ].map((dest, idx) => (
-              <Reveal key={dest.name} delay={idx * 0.1}>
-                <Card className={`bg-gradient-to-br ${dest.color} p-8 text-white text-center hover:shadow-lg transition-all`}>
-                  <div className="text-5xl mb-3">{dest.flag}</div>
-                  <h3 className="text-2xl font-bold mb-1">{dest.name}</h3>
-                  <p className="text-sm font-semibold">{dest.count}</p>
-                </Card>
-              </Reveal>
-            ))}
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-[#f7f9ff]">
+      <section className="py-20 bg-brand-subtle">
         <div className="container">
           <CTASection
             title="Ready to Write Your Success Story?"

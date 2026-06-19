@@ -7,6 +7,7 @@ import {
   completeTaskById, createJobApplication, createNewsletterSubscription,
   createTask, getCourses, getJobApplications, getTasks,
   getTestimonials, getUniversities, getUniversityById, updateTaskStatus,
+  getBlogs, getBlogBySlug, getAllBlogsForAdmin, createBlog, updateBlog, deleteBlog, slugifyTitle,
 } from "../db";
 import { upsertContactAndCreateDeal, upsertContactOnly } from "../_core/hubspot";
  
@@ -75,6 +76,17 @@ async function pushLeadToHubSpot(data: {
   }
 }
  
+// ─── Blog admin password check ──────────────────────────────────────────
+// NOTE: this mirrors the client-side gate in BlogAdminPage.tsx. Set
+// BLOG_ADMIN_PASSWORD in the environment before client handover so the
+// password isn't shipped as a hardcoded string.
+const BLOG_ADMIN_PASSWORD = process.env.BLOG_ADMIN_PASSWORD || "Nawins@Admin2026";
+function assertBlogAdmin(password: string) {
+  if (password !== BLOG_ADMIN_PASSWORD) {
+    throw new Error("Invalid admin password");
+  }
+}
+
 export const appRouter = router({
   system: systemRouter,
  
@@ -160,6 +172,13 @@ export const appRouter = router({
   testimonials: router({
     list: publicProcedure.query(async () => await getTestimonials()),
   }),
+
+  blog: router({
+    list: publicProcedure.query(async () => await getBlogs()),
+    getBySlug: publicProcedure
+      .input(z.object({ slug: z.string() }))
+      .query(async ({ input }) => await getBlogBySlug(input.slug)),
+  }),
  
   tasks: router({
     list: publicProcedure.input(z.object({ status: z.enum(["pending", "in_progress", "completed"]).optional() }).optional()).query(async ({ input }) => await getTasks(input?.status)),
@@ -198,6 +217,78 @@ export const appRouter = router({
     jobApplications: publicProcedure
       .input(z.object({ position: z.string().optional(), status: z.enum(["New", "Reviewing", "Interview Scheduled", "Selected", "Rejected"]).optional() }).optional())
       .query(async ({ input }) => await getJobApplications(input)),
+
+    blogs: router({
+      list: publicProcedure
+        .input(z.object({ password: z.string() }))
+        .query(async ({ input }) => { assertBlogAdmin(input.password); return await getAllBlogsForAdmin(); }),
+
+      create: publicProcedure
+        .input(z.object({
+          password: z.string(),
+          title: z.string().min(1),
+          slug: z.string().optional(),
+          excerpt: z.string().optional(),
+          content: z.string().optional(),
+          category: z.string().optional(),
+          author: z.string().optional(),
+          readTime: z.string().optional(),
+          imageUrl: z.string().optional(),
+          featured: z.boolean().optional(),
+          published: z.boolean().optional(),
+        }))
+        .mutation(async ({ input }) => {
+          assertBlogAdmin(input.password);
+          const slug = slugifyTitle(input.slug?.trim() || input.title);
+          const created = await createBlog({
+            title: input.title,
+            slug,
+            excerpt: input.excerpt,
+            content: input.content,
+            category: input.category || "General",
+            author: input.author || "Nawins Education",
+            readTime: input.readTime || "5 min read",
+            imageUrl: input.imageUrl,
+            featured: input.featured ? 1 : 0,
+            published: input.published === false ? 0 : 1,
+          } as any);
+          return { success: true, data: created } as const;
+        }),
+
+      update: publicProcedure
+        .input(z.object({
+          password: z.string(),
+          id: z.number(),
+          title: z.string().min(1).optional(),
+          slug: z.string().optional(),
+          excerpt: z.string().optional(),
+          content: z.string().optional(),
+          category: z.string().optional(),
+          author: z.string().optional(),
+          readTime: z.string().optional(),
+          imageUrl: z.string().optional(),
+          featured: z.boolean().optional(),
+          published: z.boolean().optional(),
+        }))
+        .mutation(async ({ input }) => {
+          assertBlogAdmin(input.password);
+          const { password, id, featured, published, slug, ...rest } = input;
+          const data: Record<string, unknown> = { ...rest };
+          if (slug?.trim()) data.slug = slugifyTitle(slug);
+          if (featured !== undefined) data.featured = featured ? 1 : 0;
+          if (published !== undefined) data.published = published ? 1 : 0;
+          const updated = await updateBlog(id, data as any);
+          return { success: true, data: updated } as const;
+        }),
+
+      delete: publicProcedure
+        .input(z.object({ password: z.string(), id: z.number() }))
+        .mutation(async ({ input }) => {
+          assertBlogAdmin(input.password);
+          await deleteBlog(input.id);
+          return { success: true } as const;
+        }),
+    }),
   }),
 });
  

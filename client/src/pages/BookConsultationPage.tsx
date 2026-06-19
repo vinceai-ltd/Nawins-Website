@@ -55,13 +55,13 @@ export default function BookConsultation() {
   const countries = ["United Kingdom", "Canada", "Australia", "Ireland", "Germany", "France", "Netherlands", "New Zealand"];
 
   return (
-    <div className="min-h-screen bg-[#f7f9ff]">
+    <div className="min-h-screen bg-brand-subtle">
       <Navigation />
 
       {/* Google Calendar Booking — Primary CTA */}
-      <section className="py-16 bg-gradient-to-br from-[#030f2d] via-[#06226b] to-[#081b4e]">
+      <section className="py-16 bg-gradient-to-br from-brand-ink via-brand-blue-dark to-brand-blue-dark">
         <div className="container text-center">
-          <span className="inline-block rounded-full bg-[#C59D50]/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#C59D50] mb-5">
+          <span className="inline-block rounded-full bg-accent/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-5">
             Book a Session
           </span>
           <h1 className="text-4xl font-bold text-white mb-4">Book Your Free Consultation</h1>
@@ -72,7 +72,7 @@ export default function BookConsultation() {
             href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ25CqKjdcao9zckdQXO71Cbvd4PY8330aKP3Bi2mUHeeuPdrR35_CIXi2gEOH5t8nSdQm54IAEN"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#C59D50] to-[#B78D42] px-10 py-4 text-base font-bold text-[#040F23] shadow-xl hover:opacity-95 transition-all hover:scale-105"
+            className="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-accent to-accent px-10 py-4 text-base font-bold text-primary shadow-xl hover:opacity-95 transition-all hover:scale-105"
           >
             <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor">
               <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM5 7V6h14v1H5z"/>
@@ -84,7 +84,7 @@ export default function BookConsultation() {
       </section>
 
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-r from-[#091f54] via-[#163886] to-[#1b47a8]">
+      <section className="py-20 bg-gradient-to-r from-brand-blue-dark via-brand-blue-dark to-brand-blue-dark">
         <div className="container">
           <div className="flex items-center gap-4 mb-6">
             <BookOpen className="w-12 h-12 text-white" />
@@ -101,17 +101,17 @@ export default function BookConsultation() {
         <div className="container max-w-4xl">
           <Card className="p-8 md:p-12 border border-blue-100/70 bg-white shadow-xl">
             <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold text-[#07173d] mb-4">Schedule Your Session</h2>
-              <p className="text-[#48608f]">Choose your preferred date and time - all sessions are free</p>
+              <h2 className="text-3xl font-bold text-brand-ink mb-4">Schedule Your Session</h2>
+              <p className="text-muted-foreground">Choose your preferred date and time - all sessions are free</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Personal Details */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-semibold text-[#07173d] mb-2">Full Name *</label>
+                  <label htmlFor="name" className="block text-sm font-semibold text-brand-ink mb-2">Full Name *</label>
                   <div className="relative">
-                    <User className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-[#48608f]" />
+                    <User className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                     <Input
                       id="name"
                       name="name"
@@ -125,9 +125,9 @@ export default function BookConsultation() {
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-sm font-semibold text-[#07173d] mb-2">Email *</label>
+                  <label htmlFor="email" className="block text-sm font-semibold text-brand-ink mb-2">Email *</label>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-[#48608f]" />
+                    <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                     <Input
                       id="email"
                       name="email"
@@ -145,9 +145,9 @@ export default function BookConsultation() {
               {/* Phone and Country */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="phone" className="block text-sm font-semibold text-[#07173d] mb-2">Phone Number</label>
+                  <label htmlFor="phone" className="block text-sm font-semibold text-brand-ink mb-2">Phone Number</label>
                   <div className="relative">
-                    <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-[#48608f]" />
+                    <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                     <Input
                       id="phone"
                       name="phone"
@@ -161,7 +161,7 @@ export default function BookConsultation() {
                 </div>
 
                 <div>
-                  <label htmlFor="countryInterest" className="block text-sm font-semibold text-[#07173d] mb-2">Country of Interest *</label>
+                  <label htmlFor="countryInterest" className="block text-sm font-semibold text-brand-ink mb-2">Country of Interest *</label>
                   <select
                     id="countryInterest"
                     name="countryInterest"
@@ -180,9 +180,9 @@ export default function BookConsultation() {
 
               {/* Course Interest */}
               <div>
-                <label htmlFor="courseInterest" className="block text-sm font-semibold text-[#07173d] mb-2">Course of Interest</label>
+                <label htmlFor="courseInterest" className="block text-sm font-semibold text-brand-ink mb-2">Course of Interest</label>
                 <div className="relative">
-                  <GraduationCap className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-[#48608f]" />
+                  <GraduationCap className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                   <Input
                     id="courseInterest"
                     name="courseInterest"
@@ -197,9 +197,9 @@ export default function BookConsultation() {
               {/* Date and Time */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="preferredDate" className="block text-sm font-semibold text-[#07173d] mb-2">Preferred Date *</label>
+                  <label htmlFor="preferredDate" className="block text-sm font-semibold text-brand-ink mb-2">Preferred Date *</label>
                   <div className="relative">
-                    <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-[#48608f]" />
+                    <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                     <Input
                       id="preferredDate"
                       name="preferredDate"
@@ -213,9 +213,9 @@ export default function BookConsultation() {
                 </div>
 
                 <div>
-                  <label htmlFor="preferredTime" className="block text-sm font-semibold text-[#07173d] mb-2">Preferred Time *</label>
+                  <label htmlFor="preferredTime" className="block text-sm font-semibold text-brand-ink mb-2">Preferred Time *</label>
                   <div className="relative">
-                    <Clock className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-[#48608f]" />
+                    <Clock className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                     <select
                       id="preferredTime"
                       name="preferredTime"
@@ -235,7 +235,7 @@ export default function BookConsultation() {
 
               {/* Notes */}
               <div>
-                <label htmlFor="notes" className="block text-sm font-semibold text-[#07173d] mb-2">Additional Notes</label>
+                <label htmlFor="notes" className="block text-sm font-semibold text-brand-ink mb-2">Additional Notes</label>
                 <textarea
                   id="notes"
                   name="notes"
@@ -252,14 +252,14 @@ export default function BookConsultation() {
                 <Button
                   type="submit"
                   disabled={createInquiry.isPending}
-                  className="w-full md:w-auto px-12 py-6 text-lg font-semibold bg-gradient-to-r from-[#17337d] to-[#213a5b] hover:from-[#20449f] hover:to-[#2f61df]"
+                  className="w-full md:w-auto px-12 py-6 text-lg font-semibold bg-gradient-to-r from-brand-blue-dark to-[#213a5b] hover:from-brand-blue-dark hover:to-brand-blue"
                 >
                   {createInquiry.isPending ? "Booking..." : "Book Free Consultation"}
                 </Button>
               </div>
 
-              <p className="text-sm text-center text-[#48608f]">
-                By booking, you agree to our <button onClick={() => setLocation("/privacy")} className="text-[#17337d] hover:underline">Privacy Policy</button>
+              <p className="text-sm text-center text-muted-foreground">
+                By booking, you agree to our <button onClick={() => setLocation("/privacy")} className="text-brand-blue-dark hover:underline">Privacy Policy</button>
               </p>
             </form>
           </Card>
@@ -267,19 +267,19 @@ export default function BookConsultation() {
       </section>
 
       {/* Office Hours */}
-      <section className="py-20 bg-[#f7f9ff]">
+      <section className="py-20 bg-brand-subtle">
         <div className="container">
           <Card className="p-8 border border-blue-100/70 bg-white max-w-2xl mx-auto">
             <div className="flex items-start gap-4">
-              <Clock className="w-12 h-12 text-[#17337d] flex-shrink-0" />
+              <Clock className="w-12 h-12 text-brand-blue-dark flex-shrink-0" />
               <div>
-                <h3 className="text-xl font-bold text-[#07173d] mb-4">Office Hours</h3>
-                <div className="space-y-2 text-[#48608f]">
+                <h3 className="text-xl font-bold text-brand-ink mb-4">Office Hours</h3>
+                <div className="space-y-2 text-muted-foreground">
                   <p><strong>Monday - Friday:</strong> 9:00 AM - 6:00 PM (IST)</p>
                   <p><strong>Saturday:</strong> 10:00 AM - 4:00 PM (IST)</p>
                   <p><strong>Sunday:</strong> Closed</p>
                 </div>
-                <p className="mt-4 text-sm text-[#48608f]">
+                <p className="mt-4 text-sm text-muted-foreground">
                   All consultations are conducted in English. We offer both in-person and virtual sessions.
                 </p>
               </div>

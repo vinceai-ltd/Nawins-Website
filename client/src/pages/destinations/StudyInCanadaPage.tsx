@@ -25,7 +25,7 @@ export default function StudyInCanada() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f7f9ff]">
+    <div className="min-h-screen bg-brand-subtle">
       <Navigation />
 
       {/* Hero */}
@@ -41,7 +41,7 @@ export default function StudyInCanada() {
               <div className="flex flex-wrap gap-4">
                 <Button
                   onClick={() => setLocation("/free-assessment")}
-                  className="bg-white text-[#07173d] hover:bg-blue-50 rounded-full px-8 py-3 font-semibold"
+                  className="bg-white text-brand-ink hover:bg-blue-50 rounded-full px-8 py-3 font-semibold"
                 >
                   Free Assessment
                 </Button>
@@ -84,89 +84,89 @@ export default function StudyInCanada() {
       <section className="py-20 bg-white">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#07173d] mb-4">Why Study in Canada?</h2>
-            <p className="text-xl text-[#48608f] max-w-2xl mx-auto">Discover what makes Canada a top destination for international students</p>
+            <h2 className="text-4xl font-bold text-brand-ink mb-4">Why Study in Canada?</h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">Discover what makes Canada a top destination for international students</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
               <div className="text-4xl mb-4">🎓</div>
-              <h3 className="text-xl font-bold text-[#07173d] mb-2">QS-Ranked Universities</h3>
-              <p className="text-[#48608f]">Home to top universities including UofT, McGill, UBC ranked in world's top 50</p>
+              <h3 className="text-xl font-bold text-brand-ink mb-2">QS-Ranked Universities</h3>
+              <p className="text-muted-foreground">Home to top universities including UofT, McGill, UBC ranked in world's top 50</p>
             </Card>
             <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
               <div className="text-4xl mb-4">🏠</div>
-              <h3 className="text-xl font-bold text-[#07173d] mb-2">Safe & Welcoming</h3>
-              <p className="text-[#48608f]">One of the world's safest countries with welcoming immigration policies</p>
+              <h3 className="text-xl font-bold text-brand-ink mb-2">Safe & Welcoming</h3>
+              <p className="text-muted-foreground">One of the world's safest countries with welcoming immigration policies</p>
             </Card>
             <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
               <div className="text-4xl mb-4">💼</div>
-              <h3 className="text-xl font-bold text-[#07173d] mb-2">Post-Study Work (PGWP)</h3>
-              <p className="text-[#48608f]">Work for up to 3 years after graduation — clear PR pathway</p>
+              <h3 className="text-xl font-bold text-brand-ink mb-2">Post-Study Work (PGWP)</h3>
+              <p className="text-muted-foreground">Work for up to 3 years after graduation — clear PR pathway</p>
             </Card>
             <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
               <div className="text-4xl mb-4">🌍</div>
-              <h3 className="text-xl font-bold text-[#07173d] mb-2">Multicultural Society</h3>
-              <p className="text-[#48608f]">60+ languages spoken — Indian community very well established</p>
+              <h3 className="text-xl font-bold text-brand-ink mb-2">Multicultural Society</h3>
+              <p className="text-muted-foreground">60+ languages spoken — Indian community very well established</p>
             </Card>
           </div>
         </div>
       </section>
 
       {/* Top Universities */}
-      <section className="py-20 bg-[#f7f9ff]">
+      <section className="py-20 bg-brand-subtle">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#07173d] mb-4">Top Universities in Canada</h2>
-            <p className="text-xl text-[#48608f]">QS World University Rankings</p>
+            <h2 className="text-4xl font-bold text-brand-ink mb-4">Top Universities in Canada</h2>
+            <p className="text-xl text-muted-foreground">QS World University Rankings</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+            <Card className="p-6 border border-brand-hairline hover:shadow-lg transition-shadow">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-2xl font-bold text-[#07173d]">#21</span>
-                <MapPin className="w-5 h-5 text-[#48608f]" />
+                <span className="text-2xl font-bold text-brand-ink">#21</span>
+                <MapPin className="w-5 h-5 text-muted-foreground" />
               </div>
-              <h3 className="text-lg font-bold text-[#07173d] mb-1">University of Toronto</h3>
-              <p className="text-sm text-[#48608f]">Toronto, ON</p>
+              <h3 className="text-lg font-bold text-brand-ink mb-1">University of Toronto</h3>
+              <p className="text-sm text-muted-foreground">Toronto, ON</p>
             </Card>
-            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+            <Card className="p-6 border border-brand-hairline hover:shadow-lg transition-shadow">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-2xl font-bold text-[#07173d]">#31</span>
-                <MapPin className="w-5 h-5 text-[#48608f]" />
+                <span className="text-2xl font-bold text-brand-ink">#31</span>
+                <MapPin className="w-5 h-5 text-muted-foreground" />
               </div>
-              <h3 className="text-lg font-bold text-[#07173d] mb-1">McGill University</h3>
-              <p className="text-sm text-[#48608f]">Montreal, QC</p>
+              <h3 className="text-lg font-bold text-brand-ink mb-1">McGill University</h3>
+              <p className="text-sm text-muted-foreground">Montreal, QC</p>
             </Card>
-            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+            <Card className="p-6 border border-brand-hairline hover:shadow-lg transition-shadow">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-2xl font-bold text-[#07173d]">#34</span>
-                <MapPin className="w-5 h-5 text-[#48608f]" />
+                <span className="text-2xl font-bold text-brand-ink">#34</span>
+                <MapPin className="w-5 h-5 text-muted-foreground" />
               </div>
-              <h3 className="text-lg font-bold text-[#07173d] mb-1">University of British Columbia</h3>
-              <p className="text-sm text-[#48608f]">Vancouver, BC</p>
+              <h3 className="text-lg font-bold text-brand-ink mb-1">University of British Columbia</h3>
+              <p className="text-sm text-muted-foreground">Vancouver, BC</p>
             </Card>
-            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+            <Card className="p-6 border border-brand-hairline hover:shadow-lg transition-shadow">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-2xl font-bold text-[#07173d]">#111</span>
-                <MapPin className="w-5 h-5 text-[#48608f]" />
+                <span className="text-2xl font-bold text-brand-ink">#111</span>
+                <MapPin className="w-5 h-5 text-muted-foreground" />
               </div>
-              <h3 className="text-lg font-bold text-[#07173d] mb-1">University of Alberta</h3>
-              <p className="text-sm text-[#48608f]">Edmonton, AB</p>
+              <h3 className="text-lg font-bold text-brand-ink mb-1">University of Alberta</h3>
+              <p className="text-sm text-muted-foreground">Edmonton, AB</p>
             </Card>
-            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+            <Card className="p-6 border border-brand-hairline hover:shadow-lg transition-shadow">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-2xl font-bold text-[#07173d]">#140</span>
-                <MapPin className="w-5 h-5 text-[#48608f]" />
+                <span className="text-2xl font-bold text-brand-ink">#140</span>
+                <MapPin className="w-5 h-5 text-muted-foreground" />
               </div>
-              <h3 className="text-lg font-bold text-[#07173d] mb-1">McMaster University</h3>
-              <p className="text-sm text-[#48608f]">Hamilton, ON</p>
+              <h3 className="text-lg font-bold text-brand-ink mb-1">McMaster University</h3>
+              <p className="text-sm text-muted-foreground">Hamilton, ON</p>
             </Card>
-            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+            <Card className="p-6 border border-brand-hairline hover:shadow-lg transition-shadow">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-2xl font-bold text-[#07173d]">#149</span>
-                <MapPin className="w-5 h-5 text-[#48608f]" />
+                <span className="text-2xl font-bold text-brand-ink">#149</span>
+                <MapPin className="w-5 h-5 text-muted-foreground" />
               </div>
-              <h3 className="text-lg font-bold text-[#07173d] mb-1">University of Waterloo</h3>
-              <p className="text-sm text-[#48608f]">Waterloo, ON</p>
+              <h3 className="text-lg font-bold text-brand-ink mb-1">University of Waterloo</h3>
+              <p className="text-sm text-muted-foreground">Waterloo, ON</p>
             </Card>
           </div>
         </div>
@@ -176,56 +176,56 @@ export default function StudyInCanada() {
       <section className="py-20 bg-white">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#07173d] mb-4">Popular Courses</h2>
-            <p className="text-xl text-[#48608f]">High-demand programmes in Canada</p>
+            <h2 className="text-4xl font-bold text-brand-ink mb-4">Popular Courses</h2>
+            <p className="text-xl text-muted-foreground">High-demand programmes in Canada</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                <span className="text-[#07173d] font-medium text-sm">Computer Science & AI</span>
+                <span className="text-brand-ink font-medium text-sm">Computer Science & AI</span>
               </div>
             </Card>
-            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                <span className="text-[#07173d] font-medium text-sm">Business Administration (MBA)</span>
+                <span className="text-brand-ink font-medium text-sm">Business Administration (MBA)</span>
               </div>
             </Card>
-            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                <span className="text-[#07173d] font-medium text-sm">Engineering</span>
+                <span className="text-brand-ink font-medium text-sm">Engineering</span>
               </div>
             </Card>
-            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                <span className="text-[#07173d] font-medium text-sm">Data Science</span>
+                <span className="text-brand-ink font-medium text-sm">Data Science</span>
               </div>
             </Card>
-            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                <span className="text-[#07173d] font-medium text-sm">Nursing & Healthcare</span>
+                <span className="text-brand-ink font-medium text-sm">Nursing & Healthcare</span>
               </div>
             </Card>
-            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                <span className="text-[#07173d] font-medium text-sm">Finance & Banking</span>
+                <span className="text-brand-ink font-medium text-sm">Finance & Banking</span>
               </div>
             </Card>
-            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                <span className="text-[#07173d] font-medium text-sm">Hospitality Management</span>
+                <span className="text-brand-ink font-medium text-sm">Hospitality Management</span>
               </div>
             </Card>
-            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                <span className="text-[#07173d] font-medium text-sm">Supply Chain & Logistics</span>
+                <span className="text-brand-ink font-medium text-sm">Supply Chain & Logistics</span>
               </div>
             </Card>
           </div>
@@ -233,31 +233,31 @@ export default function StudyInCanada() {
       </section>
 
       {/* Costs & Visa */}
-      <section className="py-20 bg-[#f7f9ff]">
+      <section className="py-20 bg-brand-subtle">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <Card className="p-8 border-0 shadow-md">
               <div className="flex items-center gap-4 mb-6">
-                <DollarSign className="w-12 h-12 text-[#17337d]" />
-                <h2 className="text-2xl font-bold text-[#07173d]">Costs & Funding</h2>
+                <DollarSign className="w-12 h-12 text-brand-blue-dark" />
+                <h2 className="text-2xl font-bold text-brand-ink">Costs & Funding</h2>
               </div>
               <ul className="space-y-4">
                 <li className="flex justify-between items-center border-b border-gray-100 pb-3">
-                  <span className="text-[#48608f]">Tuition Fees</span>
-                  <span className="font-semibold text-[#07173d] text-right max-w-[55%]">CAD 15,000 – 35,000/year</span>
+                  <span className="text-muted-foreground">Tuition Fees</span>
+                  <span className="font-semibold text-brand-ink text-right max-w-[55%]">CAD 15,000 – 35,000/year</span>
                 </li>
                 <li className="flex justify-between items-center border-b border-gray-100 pb-3">
-                  <span className="text-[#48608f]">Living Costs</span>
-                  <span className="font-semibold text-[#07173d] text-right max-w-[55%]">CAD 12,000 – 18,000/year</span>
+                  <span className="text-muted-foreground">Living Costs</span>
+                  <span className="font-semibold text-brand-ink text-right max-w-[55%]">CAD 12,000 – 18,000/year</span>
                 </li>
                 <li className="flex justify-between items-center">
-                  <span className="text-[#48608f]">Scholarships</span>
+                  <span className="text-muted-foreground">Scholarships</span>
                   <span className="font-semibold text-green-600 text-right max-w-[55%]">Yes — Many universities offer merit awards</span>
                 </li>
               </ul>
               <Button
                 onClick={() => setLocation("/scholarships")}
-                className="mt-6 bg-[#C59D50] hover:bg-[#B78D42] text-white rounded-full px-6 w-full"
+                className="mt-6 bg-accent hover:bg-accent text-white rounded-full px-6 w-full"
               >
                 View Scholarship Options
               </Button>
@@ -265,36 +265,36 @@ export default function StudyInCanada() {
 
             <Card className="p-8 border-0 shadow-md">
               <div className="flex items-center gap-4 mb-6">
-                <MapPin className="w-12 h-12 text-[#17337d]" />
-                <h2 className="text-2xl font-bold text-[#07173d]">Visa Information</h2>
+                <MapPin className="w-12 h-12 text-brand-blue-dark" />
+                <h2 className="text-2xl font-bold text-brand-ink">Visa Information</h2>
               </div>
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
                   <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
                   <div>
-                    <p className="font-semibold text-[#07173d]">Student Permit (SDS/Regular)</p>
-                    <p className="text-sm text-[#48608f]">Duration of course + 90 days</p>
+                    <p className="font-semibold text-brand-ink">Student Permit (SDS/Regular)</p>
+                    <p className="text-sm text-muted-foreground">Duration of course + 90 days</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
                   <div>
-                    <p className="font-semibold text-[#07173d]">Work Rights</p>
-                    <p className="text-sm text-[#48608f]">20 hours/week during studies</p>
+                    <p className="font-semibold text-brand-ink">Work Rights</p>
+                    <p className="text-sm text-muted-foreground">20 hours/week during studies</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
                   <div>
-                    <p className="font-semibold text-[#07173d]">PGWP</p>
-                    <p className="text-sm text-[#48608f]">Up to 3 years post-study work</p>
+                    <p className="font-semibold text-brand-ink">PGWP</p>
+                    <p className="text-sm text-muted-foreground">Up to 3 years post-study work</p>
                   </div>
                 </li>
               </ul>
               <Button
                 onClick={() => setLocation("/visa-guidance")}
                 variant="outline"
-                className="mt-6 border-[#C59D50]/50 text-[#07173d] hover:bg-[#C59D50]/10 rounded-full px-6 w-full"
+                className="mt-6 border-accent/50 text-brand-ink hover:bg-accent/10 rounded-full px-6 w-full"
               >
                 Full Visa Guidance
               </Button>
@@ -307,8 +307,8 @@ export default function StudyInCanada() {
       <section className="py-20 bg-white">
         <div className="container max-w-4xl">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#07173d] mb-4">Frequently Asked Questions</h2>
-            <p className="text-xl text-[#48608f]">Common questions about studying in Canada</p>
+            <h2 className="text-4xl font-bold text-brand-ink mb-4">Frequently Asked Questions</h2>
+            <p className="text-xl text-muted-foreground">Common questions about studying in Canada</p>
           </div>
           <div className="space-y-4">
             {faqs.map((faq, idx) => (
@@ -317,12 +317,12 @@ export default function StudyInCanada() {
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
                   className="w-full p-6 text-left flex items-center justify-between gap-4"
                 >
-                  <span className="font-semibold text-[#07173d]">{faq.question}</span>
+                  <span className="font-semibold text-brand-ink">{faq.question}</span>
                   <span className={`transform transition-transform flex-shrink-0 ${openFaq === idx ? "rotate-180" : ""}`}>▼</span>
                 </button>
                 {openFaq === idx && (
                   <div className="px-6 pb-6 border-t border-gray-100">
-                    <p className="text-[#48608f] leading-relaxed pt-4">{faq.answer}</p>
+                    <p className="text-muted-foreground leading-relaxed pt-4">{faq.answer}</p>
                   </div>
                 )}
               </Card>
@@ -332,30 +332,30 @@ export default function StudyInCanada() {
       </section>
 
       {/* Quick Resources */}
-      <section className="py-14 bg-[#f7f9ff]">
+      <section className="py-14 bg-brand-subtle">
         <div className="container max-w-5xl">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {QUICK_LINKS.map((l) => (
               <button
                 key={l.href}
                 onClick={() => setLocation(l.href)}
-                className="text-left rounded-2xl border border-blue-100 bg-white p-5 hover:border-[#C59D50]/50 hover:bg-[#C59D50]/5 transition"
+                className="text-left rounded-2xl border border-blue-100 bg-white p-5 hover:border-accent/50 hover:bg-accent/5 transition"
               >
-                <p className="text-sm font-semibold text-[#07173d]">{l.label}</p>
-                <p className="text-xs text-[#48608f] mt-1">Explore guidance & next steps</p>
+                <p className="text-sm font-semibold text-brand-ink">{l.label}</p>
+                <p className="text-xs text-muted-foreground mt-1">Explore guidance & next steps</p>
               </button>
             ))}
           </div>
-          <div className="mt-8 rounded-2xl border border-[#C59D50]/25 bg-white p-6">
-            <h3 className="text-xl font-bold text-[#07173d] mb-2">Ready to study in Canada?</h3>
-            <p className="text-sm text-[#48608f] leading-relaxed">
+          <div className="mt-8 rounded-2xl border border-accent/25 bg-white p-6">
+            <h3 className="text-xl font-bold text-brand-ink mb-2">Ready to study in Canada?</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
               Our counsellors specialise in Canada admissions. Get a personalised plan covering university selection, visa preparation, and scholarship opportunities.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
-              <Button onClick={() => setLocation("/free-assessment")} className="bg-[#C59D50] hover:bg-[#B78D42] text-white rounded-full px-6">
+              <Button onClick={() => setLocation("/free-assessment")} className="bg-accent hover:bg-accent text-white rounded-full px-6">
                 Free Assessment
               </Button>
-              <Button variant="outline" onClick={() => setLocation("/book-consultation")} className="border-[#C59D50]/50 text-[#07173d] hover:bg-[#C59D50]/10 rounded-full px-6">
+              <Button variant="outline" onClick={() => setLocation("/book-consultation")} className="border-accent/50 text-brand-ink hover:bg-accent/10 rounded-full px-6">
                 Book Consultation
               </Button>
             </div>
@@ -364,7 +364,7 @@ export default function StudyInCanada() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-[#f7f9ff]">
+      <section className="py-20 bg-brand-subtle">
         <div className="container">
           <CTASection
             title={`Start Your Canada Education Journey`}

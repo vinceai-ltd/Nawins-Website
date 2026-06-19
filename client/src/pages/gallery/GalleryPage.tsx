@@ -118,11 +118,11 @@ export default function Gallery() {
   );
 
   return (
-    <div className="min-h-screen bg-[#f7f9ff]">
+    <div className="min-h-screen bg-brand-subtle">
       <Navigation />
 
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-r from-[#091f54] via-[#163886] to-[#1b47a8]">
+      <section className="py-20 bg-gradient-to-r from-brand-blue-dark via-brand-blue-dark to-brand-blue-dark">
         <MotionWrapper initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
           <div className="container">
             <h1 className="text-5xl font-bold text-white mb-6">Gallery</h1>
@@ -134,7 +134,7 @@ export default function Gallery() {
       </section>
 
       {/* Category Filter */}
-      <section className="py-8 bg-white border-b border-[#d0d8e8]">
+      <section className="py-8 bg-white border-b border-brand-hairline">
         <div className="container">
           <p className="text-[#355183] font-semibold mb-4">Filter by Category</p>
           <div className="flex flex-wrap gap-2">
@@ -144,8 +144,8 @@ export default function Gallery() {
                 onClick={() => setSelectedCategory(category)}
                 className={`px-4 py-2 rounded-full font-semibold transition-all capitalize ${
                   selectedCategory === category
-                    ? "bg-[#17337d] text-white"
-                    : "bg-[#f0f4ff] text-[#355183] hover:bg-[#e0e8ff]"
+                    ? "bg-brand-blue-dark text-white"
+                    : "bg-brand-subtle text-[#355183] hover:bg-brand-hairline"
                 }`}
               >
                 {category === "all" ? "All Moments" : category}
@@ -156,14 +156,14 @@ export default function Gallery() {
       </section>
 
       {/* Gallery Grid */}
-      <section className="py-20 bg-[#f7f9ff]">
+      <section className="py-20 bg-brand-subtle">
         <div className="container">
           {filteredItems.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredItems.map((item, idx) => (
                 <Reveal key={item.id} delay={idx * 0.1}>
-                  <Card className="overflow-hidden border border-[#d0d8e8] hover:shadow-xl transition-all cursor-pointer group">
-                    <div className="relative bg-gradient-to-br from-[#17337d] to-[#213a5b] h-48 flex items-center justify-center overflow-hidden">
+                  <Card className="overflow-hidden border border-brand-hairline hover:shadow-xl transition-all cursor-pointer group">
+                    <div className="relative bg-gradient-to-br from-brand-blue-dark to-[#213a5b] h-48 flex items-center justify-center overflow-hidden">
                       <span className="text-8xl group-hover:scale-110 transition-transform duration-300">
                         {item.image}
                       </span>
@@ -177,14 +177,14 @@ export default function Gallery() {
                           <Heart className="w-5 h-5" />
                         </button>
                       </div>
-                      <h3 className="text-lg font-bold text-[#07173d] mb-2">{item.title}</h3>
-                      <p className="text-[#48608f] text-sm mb-4">{item.desc}</p>
+                      <h3 className="text-lg font-bold text-brand-ink mb-2">{item.title}</h3>
+                      <p className="text-muted-foreground text-sm mb-4">{item.desc}</p>
                       <div className="flex items-center justify-between">
                         <span className="text-xs text-[#355183]">{item.date}</span>
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="text-[#17337d] hover:text-[#17337d]"
+                          className="text-brand-blue-dark hover:text-brand-blue-dark"
                           onClick={() => setLocation("/contact")}
                         >
                           View More →
@@ -197,7 +197,7 @@ export default function Gallery() {
             </div>
           ) : (
             <div className="text-center py-12">
-              <Images className="w-16 h-16 text-[#d0d8e8] mx-auto mb-4" />
+              <Images className="w-16 h-16 text-brand-hairline mx-auto mb-4" />
               <p className="text-xl text-[#355183]">No Nawins Education community moments found in this category.</p>
             </div>
           )}
@@ -209,7 +209,7 @@ export default function Gallery() {
         <div className="container">
           <Reveal>
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-[#07173d] mb-4">Our Community in Numbers</h2>
+              <h2 className="text-4xl font-bold text-brand-ink mb-4">Our Community in Numbers</h2>
             </div>
           </Reveal>
 
@@ -221,8 +221,8 @@ export default function Gallery() {
               { number: "15+", label: "Years Experience" },
             ].map((stat, idx) => (
               <Reveal key={idx} delay={idx * 0.1}>
-                <Card className="p-8 border border-[#d0d8e8] text-center hover:shadow-lg transition-all">
-                  <p className="text-4xl font-bold text-[#17337d] mb-2">{stat.number}</p>
+                <Card className="p-8 border border-brand-hairline text-center hover:shadow-lg transition-all">
+                  <p className="text-4xl font-bold text-brand-blue-dark mb-2">{stat.number}</p>
                   <p className="text-[#355183] font-semibold">{stat.label}</p>
                 </Card>
               </Reveal>
@@ -232,7 +232,7 @@ export default function Gallery() {
       </section>
 
       {/* Share Your Story Section */}
-      <section className="py-20 bg-gradient-to-r from-[#091f54] to-[#163886]">
+      <section className="py-20 bg-gradient-to-r from-brand-blue-dark to-brand-blue-dark">
         <MotionWrapper initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6 }}>
           <div className="container text-center">
             <h2 className="text-4xl font-bold text-white mb-4">Share Your Moment</h2>
@@ -242,7 +242,7 @@ export default function Gallery() {
             <div className="flex flex-wrap justify-center gap-4">
               <Button
                 onClick={() => setLocation("/contact")}
-                className="bg-gradient-to-r from-amber-400 to-amber-500 text-[#07173d] hover:from-amber-300 hover:to-amber-400 px-8 py-3"
+                className="bg-gradient-to-r from-amber-400 to-amber-500 text-brand-ink hover:from-amber-300 hover:to-amber-400 px-8 py-3"
               >
                 Submit Your Story
               </Button>

@@ -2,10 +2,11 @@ import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/layout/Footer";
 import CTASection from "@/components/shared/CTASection";
 import { useLocation } from "wouter";
-import { ExternalLink, ChevronRight } from "lucide-react";
+import { ExternalLink, CheckCircle2 } from "lucide-react";
 
 const ESSENTIALS = [
   {
+    id: "before-you-fly",
     category: "Before You Fly",
     color: "bg-blue-50 border-blue-200",
     iconBg: "bg-blue-600",
@@ -18,6 +19,7 @@ const ESSENTIALS = [
     ],
   },
   {
+    id: "on-arrival",
     category: "On Arrival in the UK",
     color: "bg-purple-50 border-purple-200",
     iconBg: "bg-purple-600",
@@ -30,6 +32,7 @@ const ESSENTIALS = [
     ],
   },
   {
+    id: "during-studies",
     category: "During Your Studies",
     color: "bg-green-50 border-green-200",
     iconBg: "bg-green-600",
@@ -42,6 +45,7 @@ const ESSENTIALS = [
     ],
   },
   {
+    id: "financial-support",
     category: "Financial Support",
     color: "bg-amber-50 border-amber-200",
     iconBg: "bg-amber-600",
@@ -52,6 +56,7 @@ const ESSENTIALS = [
     ],
   },
   {
+    id: "useful-links",
     category: "Useful Links & Resources",
     color: "bg-rose-50 border-rose-200",
     iconBg: "bg-rose-600",
@@ -79,27 +84,55 @@ const CHECKLIST = [
 export default function StudentEssentials() {
   const [, setLocation] = useLocation();
   return (
-    <div className="min-h-screen bg-[#f7f9ff]">
+    <div className="min-h-screen bg-brand-subtle">
       <Navigation />
 
       {/* Hero */}
-      <section className="py-20 bg-gradient-to-br from-[#030f2d] via-[#06226b] to-[#081b4e]">
-        <div className="container max-w-3xl">
-          <span className="inline-block rounded-full bg-[#C59D50]/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#C59D50] mb-5">For Students</span>
-          <h1 className="text-5xl font-bold text-white mb-4">Student Essentials</h1>
-          <p className="text-blue-100/85 text-lg">Everything you need to know — before you fly, on arrival, and throughout your studies in the UK and abroad.</p>
+      <section className="relative overflow-hidden py-20 bg-gradient-to-br from-brand-ink via-brand-blue-dark to-brand-blue-dark">
+        <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-accent/10 blur-3xl" />
+        <div className="container relative grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-10 items-center">
+          <div className="max-w-2xl">
+            <span className="inline-block rounded-full bg-accent/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-5">For Students</span>
+            <h1 className="text-4xl sm:text-5xl font-bold text-white mb-4">Student Essentials</h1>
+            <p className="text-blue-100/85 text-lg">Everything you need to know — before you fly, on arrival, and throughout your studies in the UK and abroad.</p>
+          </div>
+          <div className="hidden lg:block relative rounded-3xl overflow-hidden h-56 shadow-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=700&q=80"
+              alt="Students preparing for their study abroad journey"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/60 to-transparent" />
+          </div>
+        </div>
+      </section>
+
+      {/* Quick-jump category nav */}
+      <section className="bg-white border-b border-blue-100 py-4 sticky top-[72px] z-30 shadow-sm">
+        <div className="container">
+          <div className="flex gap-2 overflow-x-auto scrollbar-hide">
+            {ESSENTIALS.map(section => (
+              <a
+                key={section.id}
+                href={`#${section.id}`}
+                className="flex-shrink-0 rounded-full border border-blue-100 px-4 py-1.5 text-xs font-semibold text-brand-ink hover:bg-brand-subtle hover:border-accent/40 transition-colors whitespace-nowrap"
+              >
+                {section.category}
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Pre-departure checklist */}
       <section className="py-12 bg-white border-b border-blue-100">
         <div className="container max-w-4xl">
-          <h2 className="text-2xl font-bold text-[#07173d] mb-6">✅ Pre-Departure Checklist</h2>
+          <h2 className="text-2xl font-bold text-brand-ink mb-6">✅ Pre-Departure Checklist</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {CHECKLIST.map((item, i) => (
-              <div key={i} className="flex items-start gap-3 rounded-xl bg-[#f7f9ff] border border-blue-100 p-3">
-                <div className="w-5 h-5 rounded border-2 border-[#C59D50] flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-[#07173d]">{item}</span>
+              <div key={i} className="flex items-start gap-3 rounded-xl bg-brand-subtle border border-blue-100 p-3">
+                <div className="w-5 h-5 rounded border-2 border-accent flex-shrink-0 mt-0.5" />
+                <span className="text-sm text-brand-ink">{item}</span>
               </div>
             ))}
           </div>
@@ -110,8 +143,8 @@ export default function StudentEssentials() {
       <section className="py-12">
         <div className="container max-w-4xl space-y-10">
           {ESSENTIALS.map(section => (
-            <div key={section.category}>
-              <h2 className="text-xl font-bold text-[#07173d] mb-5 flex items-center gap-2">
+            <div key={section.category} id={section.id} className="scroll-mt-32">
+              <h2 className="text-xl font-bold text-brand-ink mb-5 flex items-center gap-2">
                 <div className={`w-3 h-3 rounded-full ${section.iconBg}`} />
                 {section.category}
               </h2>
@@ -121,11 +154,11 @@ export default function StudentEssentials() {
                     <div className="flex items-start gap-3">
                       <span className="text-2xl flex-shrink-0">{item.icon}</span>
                       <div>
-                        <p className="font-bold text-[#07173d] text-sm mb-1">{item.title}</p>
-                        <p className="text-xs text-[#48608f] leading-relaxed">{item.desc}</p>
+                        <p className="font-bold text-brand-ink text-sm mb-1">{item.title}</p>
+                        <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
                         {"link" in item && item.link && (
                           <a href={item.link} target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 mt-2 text-xs text-[#294fca] font-semibold hover:underline">
+                            className="inline-flex items-center gap-1 mt-2 text-xs text-brand-blue font-semibold hover:underline">
                             Visit website <ExternalLink className="w-3 h-3" />
                           </a>
                         )}

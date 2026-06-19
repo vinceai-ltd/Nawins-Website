@@ -53,14 +53,14 @@ export default function ServicesGrid() {
   const [, setLocation] = useLocation();
 
   return (
-    <section className="py-20 bg-[#f7f9ff]">
+    <section className="py-20 bg-brand-subtle">
       <div className="container">
         <div className="text-center mb-14">
-          <span className="inline-block rounded-full bg-[#C59D50]/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#C59D50] mb-4">
+          <span className="inline-block rounded-full bg-accent/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
             What We Offer
           </span>
-          <h2 className="text-4xl font-bold text-[#07173d] mb-3">Our Services</h2>
-          <p className="text-lg text-[#48608f] max-w-2xl mx-auto">
+          <h2 className="text-4xl font-bold text-brand-ink mb-3">Our Services</h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             End-to-end support — from your first consultation to the moment you land at your university.
           </p>
         </div>
@@ -77,10 +77,10 @@ export default function ServicesGrid() {
                 <div className={`mb-5 inline-flex h-13 w-13 items-center justify-center rounded-xl border p-3 ${s.color}`}>
                   <Icon className="w-6 h-6" />
                 </div>
-                <h3 className="text-lg font-bold text-[#07173d] mb-2 group-hover:text-[#1a3a8c] transition-colors">
+                <h3 className="text-lg font-bold text-brand-ink mb-2 group-hover:text-[#1a3a8c] transition-colors">
                   {s.title}
                 </h3>
-                <p className="text-sm text-[#48608f] leading-relaxed">{s.desc}</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
               </div>
             );
           })}
@@ -89,7 +89,7 @@ export default function ServicesGrid() {
         <div className="mt-12 text-center">
           <button
             onClick={() => setLocation('/services')}
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#17337d] to-[#2854c8] px-8 py-3 text-sm font-semibold text-white hover:from-[#20449f] hover:to-[#3060d8] transition-all shadow-md"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-blue-dark to-brand-blue px-8 py-3 text-sm font-semibold text-white hover:from-brand-blue-dark hover:to-brand-blue transition-all shadow-md"
           >
             View All Services
           </button>

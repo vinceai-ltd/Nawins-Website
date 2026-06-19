@@ -16,11 +16,11 @@ export default function Home() {
   const [, setLocation] = useLocation();
 
   return (
-    <MotionWrapper className="min-h-screen bg-[#f7f9ff]">
+    <MotionWrapper className="min-h-screen bg-brand-subtle">
       <Navigation />
 
-      {/* Hero Section — Boarding Pass signature: students are about to board a flight to a new life */}
-      <section className="relative overflow-hidden bg-[#040F23] pb-24 pt-20">
+      {/* Hero Section — students about to board a flight to a new life */}
+      <section className="relative overflow-hidden bg-primary pb-24 pt-20">
         <div className="pointer-events-none absolute inset-0 opacity-[0.04]" style={{
           backgroundImage: "repeating-linear-gradient(0deg, transparent, transparent 39px, #C59D50 39px, #C59D50 40px)"
         }} />
@@ -29,9 +29,9 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-14 items-center">
             <div>
               <div className="mb-6 flex items-center gap-3">
-                <span className="h-px w-8 bg-[#C59D50]" />
-                <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#C59D50]" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
-                  NAWINS EDUCATION · TIRUCHENGODE
+                <span className="h-px w-8 bg-accent" />
+                <span className="text-xs font-semibold uppercase tracking-[0.25em] text-accent" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
+                  NAWINS EDUCATION · GLOBAL EDUCATION CONSULTANTS
                 </span>
               </div>
 
@@ -39,20 +39,20 @@ export default function Home() {
                 Your boarding pass<br />to a global education.
               </h1>
               <p className="mb-9 max-w-lg text-lg leading-relaxed text-white/70">
-                We've guided 500+ students from Tiruchengode and beyond onto flights to the UK, Canada, Australia and 16 other countries — with a 95% visa success rate.
+                We've guided 500+ students from Tiruchengode and beyond onto flights to the UK, Canada, Australia and 16 other countries — with a 98% visa success rate.
               </p>
 
               <div className="mb-10 flex flex-wrap gap-3">
                 <Button
                   onClick={() => setLocation("/free-assessment")}
-                  className="rounded-sm bg-[#C59D50] px-7 py-3 font-semibold text-[#040F23] hover:bg-[#d4af63] transition-colors"
+                  className="rounded-sm bg-accent px-7 py-3 font-semibold text-primary hover:bg-accent transition-colors"
                 >
                   Start your application
                 </Button>
                 <Button
                   onClick={() => setLocation("/book-consultation")}
                   variant="outline"
-                  className="rounded-sm border-white/25 bg-transparent px-7 py-3 text-white hover:border-[#C59D50] hover:text-[#C59D50] transition-colors"
+                  className="rounded-sm border-white/25 bg-transparent px-7 py-3 text-white hover:border-accent hover:text-accent transition-colors"
                 >
                   Book a consultation
                 </Button>
@@ -67,55 +67,41 @@ export default function Home() {
               </div>
             </div>
 
-            {/* The Boarding Pass card — signature element */}
+            {/* Hero visual — single clean photo, no overlapping clutter */}
             <div className="relative hidden lg:block">
-              <div className="relative mx-auto max-w-sm rotate-1 rounded-2xl bg-[#fbf8f1] p-0 shadow-2xl">
-                <div className="flex items-center justify-between border-b border-dashed border-[#040F23]/15 px-6 py-4">
-                  <div>
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-[#040F23]/50" style={{ fontFamily: "'JetBrains Mono', monospace" }}>Boarding pass</p>
-                    <p className="font-serif text-lg font-semibold text-[#040F23]">Nawins Education</p>
-                  </div>
-                  <span className="rounded-full bg-[#C59D50]/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-[#a87f33]">Confirmed</span>
-                </div>
+              <div className="relative mx-auto max-w-[420px]">
+                <div className="relative overflow-hidden rounded-3xl shadow-2xl h-[380px]">
+                  <img
+                    src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=900&q=85"
+                    alt="International students on university campus"
+                    className="h-full w-full object-cover"
+                    onError={(e) => {
+                      e.currentTarget.src = "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=900&q=80";
+                    }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-primary/5 to-transparent" />
 
-                <div className="grid grid-cols-2 gap-6 px-6 py-6">
-                  <div>
-                    <p className="text-[10px] uppercase tracking-[0.15em] text-[#040F23]/40" style={{ fontFamily: "'JetBrains Mono', monospace" }}>From</p>
-                    <p className="font-serif text-2xl font-semibold text-[#040F23]">TRY</p>
-                    <p className="text-xs text-[#040F23]/50">Tiruchengode</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-[10px] uppercase tracking-[0.15em] text-[#040F23]/40" style={{ fontFamily: "'JetBrains Mono', monospace" }}>To</p>
-                    <p className="font-serif text-2xl font-semibold text-[#040F23]">Your future</p>
-                    <p className="text-xs text-[#040F23]/50">19 destinations</p>
+                  {/* Bottom caption — clear of any overlapping elements */}
+                  <div className="absolute bottom-0 left-0 right-0 p-6">
+                    <p className="font-serif text-xl font-semibold text-white mb-1">Your global future starts here</p>
+                    <p className="text-sm text-white/70">19 destinations · 500+ students placed</p>
                   </div>
                 </div>
 
-                <div className="relative flex items-center px-6">
-                  <span className="h-2 w-2 rounded-full bg-[#f7f9ff]" />
-                  <span className="mx-1 h-px flex-1 border-t border-dashed border-[#040F23]/20" />
-                  <span className="h-2 w-2 rounded-full bg-[#f7f9ff]" />
-                </div>
-
-                <div className="grid grid-cols-3 gap-3 px-6 py-6">
-                  <div>
-                    <p className="text-[10px] uppercase tracking-[0.15em] text-[#040F23]/40" style={{ fontFamily: "'JetBrains Mono', monospace" }}>Success</p>
-                    <p className="font-serif text-xl font-semibold text-[#040F23]">95%</p>
+                {/* Stats bar — sits cleanly below the photo, no overlap */}
+                <div className="mt-4 rounded-2xl bg-[#fbf8f1] shadow-lg px-6 py-4 border border-accent/15">
+                  <div className="grid grid-cols-3 gap-4 text-center">
+                    {[
+                      { label: "Success", value: "98%" },
+                      { label: "Partners", value: "100+" },
+                      { label: "Guided", value: "500+" },
+                    ].map(s => (
+                      <div key={s.label}>
+                        <p className="text-[10px] uppercase tracking-[0.15em] text-primary/40" style={{ fontFamily: "'JetBrains Mono', monospace" }}>{s.label}</p>
+                        <p className="font-serif text-xl font-semibold text-primary">{s.value}</p>
+                      </div>
+                    ))}
                   </div>
-                  <div>
-                    <p className="text-[10px] uppercase tracking-[0.15em] text-[#040F23]/40" style={{ fontFamily: "'JetBrains Mono', monospace" }}>Partners</p>
-                    <p className="font-serif text-xl font-semibold text-[#040F23]">100+</p>
-                  </div>
-                  <div>
-                    <p className="text-[10px] uppercase tracking-[0.15em] text-[#040F23]/40" style={{ fontFamily: "'JetBrains Mono', monospace" }}>Guided</p>
-                    <p className="font-serif text-xl font-semibold text-[#040F23]">500+</p>
-                  </div>
-                </div>
-
-                <div className="border-t border-dashed border-[#040F23]/15 px-6 py-3">
-                  <p className="text-[10px] tracking-[0.3em] text-[#040F23]/30" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
-                    ✈ NWNS-2026-EDU ✈ GATE: COUNSELLING ✈
-                  </p>
                 </div>
               </div>
             </div>
@@ -131,7 +117,7 @@ export default function Home() {
       <Reveal delay={0.36}><ContactFormPremium /></Reveal>
 
       {/* CTA Section */}
-      <section className="py-20 bg-[#f7f9ff]">
+      <section className="py-20 bg-brand-subtle">
         <div className="container">
           <CTASection
             title="Ready to Start Your Study Abroad Journey?"

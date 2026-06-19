@@ -55,7 +55,7 @@ function EnquiryModal({ onClose }: { onClose: () => void }) {
       {/* Modal */}
       <div className="relative z-10 w-full max-w-lg bg-white rounded-2xl overflow-hidden shadow-2xl">
         {/* Header */}
-        <div className="bg-gradient-to-r from-[#040F23] to-[#06226b] px-6 py-5 flex items-start justify-between">
+        <div className="bg-gradient-to-r from-primary to-brand-blue-dark px-6 py-5 flex items-start justify-between">
           <div>
             <h3 className="text-xl font-bold text-white">Get Expert Guidance</h3>
             <p className="text-blue-200 text-sm mt-1">Fill in your details — our counselor will contact you within 24 hours</p>
@@ -71,8 +71,8 @@ function EnquiryModal({ onClose }: { onClose: () => void }) {
               <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
                 <CheckCircle className="w-8 h-8 text-green-600" />
               </div>
-              <h4 className="text-xl font-bold text-[#07173d] mb-2">Enquiry Submitted!</h4>
-              <p className="text-[#48608f] text-sm mb-5">Our senior counselor will call you within 24 hours.</p>
+              <h4 className="text-xl font-bold text-brand-ink mb-2">Enquiry Submitted!</h4>
+              <p className="text-muted-foreground text-sm mb-5">Our senior counselor will call you within 24 hours.</p>
               <a href="https://wa.me/919943738177" target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#20c25c] transition">
                 <MessageCircle className="w-4 h-4" /> Chat on WhatsApp Now
@@ -82,39 +82,39 @@ function EnquiryModal({ onClose }: { onClose: () => void }) {
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-[#07173d] mb-1.5 block">First Name *</label>
+                  <label className="text-xs font-semibold text-brand-ink mb-1.5 block">First Name *</label>
                   <Input value={form.firstName} onChange={e => set("firstName", e.target.value)} placeholder="First name" className="rounded-xl h-10 text-sm" />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-[#07173d] mb-1.5 block">Last Name *</label>
+                  <label className="text-xs font-semibold text-brand-ink mb-1.5 block">Last Name *</label>
                   <Input value={form.lastName} onChange={e => set("lastName", e.target.value)} placeholder="Last name" className="rounded-xl h-10 text-sm" />
                 </div>
               </div>
               <div>
-                <label className="text-xs font-semibold text-[#07173d] mb-1.5 block">Email Address *</label>
+                <label className="text-xs font-semibold text-brand-ink mb-1.5 block">Email Address *</label>
                 <Input type="email" value={form.email} onChange={e => set("email", e.target.value)} placeholder="you@email.com" className="rounded-xl h-10 text-sm" />
               </div>
               <div>
-                <label className="text-xs font-semibold text-[#07173d] mb-1.5 block">Mobile Number *</label>
+                <label className="text-xs font-semibold text-brand-ink mb-1.5 block">Mobile Number *</label>
                 <div className="flex gap-2">
-                  <div className="flex items-center rounded-xl border border-input bg-[#f7f9ff] px-3 text-sm text-[#48608f] h-10 shrink-0">+91</div>
+                  <div className="flex items-center rounded-xl border border-input bg-brand-subtle px-3 text-sm text-muted-foreground h-10 shrink-0">+91</div>
                   <Input type="tel" value={form.phone} onChange={e => set("phone", e.target.value)} placeholder="99999 99999" className="rounded-xl h-10 text-sm flex-1" />
                 </div>
               </div>
               <Button
                 onClick={() => { if (form.firstName && form.email && form.phone) setStep(2); else toast.error("Please fill all required fields"); }}
-                className="w-full h-11 rounded-xl bg-gradient-to-r from-[#17337d] to-[#2854c8] text-white font-semibold">
+                className="w-full h-11 rounded-xl bg-gradient-to-r from-brand-blue-dark to-brand-blue text-white font-semibold">
                 Continue <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </div>
           ) : (
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-semibold text-[#07173d] mb-2 block">Preferred Study Destination *</label>
+                <label className="text-xs font-semibold text-brand-ink mb-2 block">Preferred Study Destination *</label>
                 <div className="grid grid-cols-2 gap-2">
                   {DESTINATIONS.map(d => (
                     <button key={d} onClick={() => set("destination", d)}
-                      className={`text-xs rounded-lg border p-2 text-left transition-all ${form.destination === d ? "border-[#294fca] bg-blue-50 text-[#294fca] font-semibold" : "border-blue-100 text-[#48608f] hover:border-[#294fca]"}`}>
+                      className={`text-xs rounded-lg border p-2 text-left transition-all ${form.destination === d ? "border-brand-blue bg-blue-50 text-brand-blue font-semibold" : "border-blue-100 text-muted-foreground hover:border-brand-blue"}`}>
                       {d}
                     </button>
                   ))}
@@ -122,22 +122,22 @@ function EnquiryModal({ onClose }: { onClose: () => void }) {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-[#07173d] mb-2 block">Study Level</label>
+                  <label className="text-xs font-semibold text-brand-ink mb-2 block">Study Level</label>
                   <div className="space-y-1.5">
                     {LEVELS.map(l => (
                       <button key={l} onClick={() => set("studyLevel", l)}
-                        className={`w-full text-xs rounded-lg border p-2 text-left transition-all ${form.studyLevel === l ? "border-[#294fca] bg-blue-50 text-[#294fca] font-semibold" : "border-blue-100 text-[#48608f] hover:border-[#294fca]"}`}>
+                        className={`w-full text-xs rounded-lg border p-2 text-left transition-all ${form.studyLevel === l ? "border-brand-blue bg-blue-50 text-brand-blue font-semibold" : "border-blue-100 text-muted-foreground hover:border-brand-blue"}`}>
                         {l}
                       </button>
                     ))}
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-[#07173d] mb-2 block">Intake</label>
+                  <label className="text-xs font-semibold text-brand-ink mb-2 block">Intake</label>
                   <div className="space-y-1.5">
                     {INTAKES.map(i => (
                       <button key={i} onClick={() => set("intake", i)}
-                        className={`w-full text-xs rounded-lg border p-2 text-left transition-all ${form.intake === i ? "border-[#294fca] bg-blue-50 text-[#294fca] font-semibold" : "border-blue-100 text-[#48608f] hover:border-[#294fca]"}`}>
+                        className={`w-full text-xs rounded-lg border p-2 text-left transition-all ${form.intake === i ? "border-brand-blue bg-blue-50 text-brand-blue font-semibold" : "border-blue-100 text-muted-foreground hover:border-brand-blue"}`}>
                         {i}
                       </button>
                     ))}
@@ -147,11 +147,11 @@ function EnquiryModal({ onClose }: { onClose: () => void }) {
               <div className="flex gap-2">
                 <Button variant="outline" onClick={() => setStep(1)} className="flex-1 rounded-xl h-10 text-sm">Back</Button>
                 <Button onClick={submit} disabled={createInquiry.isPending}
-                  className="flex-[2] h-10 rounded-xl bg-gradient-to-r from-[#C59D50] to-[#B78D42] text-[#040F23] font-bold text-sm">
+                  className="flex-[2] h-10 rounded-xl bg-gradient-to-r from-accent to-accent text-primary font-bold text-sm">
                   {createInquiry.isPending ? "Submitting..." : "Submit Enquiry"}
                 </Button>
               </div>
-              <p className="text-[10px] text-center text-[#94a3b8]">
+              <p className="text-[10px] text-center text-muted-foreground">
                 By submitting you agree to our <a href="/privacy" className="underline">Privacy Policy</a>. We'll contact you within 24 hours.
               </p>
             </div>
@@ -176,13 +176,13 @@ export default function CTASection({
 
   if (variant === "inline") {
     return (
-      <div className={`flex flex-wrap items-center justify-between gap-4 p-4 bg-gradient-to-r from-[#091f54]/10 to-[#163886]/10 rounded-xl border border-[#091f54]/20 ${className}`}>
+      <div className={`flex flex-wrap items-center justify-between gap-4 p-4 bg-gradient-to-r from-brand-blue-dark/10 to-brand-blue-dark/10 rounded-xl border border-brand-blue-dark/20 ${className}`}>
         <div>
-          <p className="font-semibold text-[#07173d]">{title}</p>
-          <p className="text-sm text-[#48608f]">{subtitle}</p>
+          <p className="font-semibold text-brand-ink">{title}</p>
+          <p className="text-sm text-muted-foreground">{subtitle}</p>
         </div>
         <Button onClick={() => setShowModal(true)}
-          className="bg-gradient-to-r from-[#C59D50] to-[#B78D42] text-[#040F23] font-semibold rounded-full">
+          className="bg-gradient-to-r from-accent to-accent text-primary font-semibold rounded-full">
           Free Enquiry <ArrowRight className="w-4 h-4 ml-2" />
         </Button>
         {showModal && <EnquiryModal onClose={() => setShowModal(false)} />}
@@ -194,13 +194,13 @@ export default function CTASection({
     <>
       {/* Curved section */}
       <div className={`relative overflow-hidden ${className}`}>
-        <div className="bg-gradient-to-br from-[#040F23] via-[#06226b] to-[#0a1f5c] py-20 px-4">
+        <div className="bg-gradient-to-br from-primary via-brand-blue-dark to-[#0a1f5c] py-20 px-4">
           {/* Decorative circles */}
           <div className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-blue-500/10" />
-          <div className="pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-[#C59D50]/10" />
+          <div className="pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-accent/10" />
 
           <div className="container relative text-center max-w-3xl mx-auto">
-            <span className="inline-block rounded-full bg-[#C59D50]/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#C59D50] mb-5">
+            <span className="inline-block rounded-full bg-accent/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-5">
               Start Today — It's Free
             </span>
             <h2 className="text-4xl font-extrabold text-white mb-4 leading-tight">
@@ -214,7 +214,7 @@ export default function CTASection({
             <div className="flex flex-wrap justify-center gap-4 mb-8">
               <button
                 onClick={() => setShowModal(true)}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#C59D50] to-[#B78D42] px-8 py-4 text-base font-bold text-[#040F23] shadow-lg hover:opacity-95 transition hover:scale-105"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent to-accent px-8 py-4 text-base font-bold text-primary shadow-lg hover:opacity-95 transition hover:scale-105"
               >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -242,7 +242,7 @@ export default function CTASection({
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-blue-200/80">
               {["Free consultation", "Expert guidance", "200+ students guided", "98% visa success rate"].map(t => (
                 <span key={t} className="flex items-center gap-1.5">
-                  <CheckCircle className="w-4 h-4 text-[#C59D50]" /> {t}
+                  <CheckCircle className="w-4 h-4 text-accent" /> {t}
                 </span>
               ))}
             </div>

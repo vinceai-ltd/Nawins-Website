@@ -194,7 +194,7 @@ export default function Tasks() {
     <div className="min-h-screen bg-white">
       <Navigation />
 
-      <section className="py-20 bg-gradient-to-r from-[#091f54] via-[#163886] to-[#1b47a8]">
+      <section className="py-20 bg-gradient-to-r from-brand-blue-dark via-brand-blue-dark to-brand-blue-dark">
         <div className="container">
           <h1 className="text-5xl font-bold text-white mb-6">Tasks</h1>
           <p className="text-xl text-blue-100 max-w-3xl">
@@ -209,7 +209,7 @@ export default function Tasks() {
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-xl font-bold text-gray-900">Notifications</h2>
               {notificationsEnabled ? (
-                <Bell className="w-5 h-5 text-[#17337d]" />
+                <Bell className="w-5 h-5 text-brand-blue-dark" />
               ) : (
                 <BellOff className="w-5 h-5 text-gray-500" />
               )}
@@ -221,7 +221,7 @@ export default function Tasks() {
               type="button"
               onClick={handleNotificationToggle}
               variant={notificationsEnabled ? "outline" : "default"}
-              className={notificationsEnabled ? "w-full" : "w-full bg-[#17337d] hover:bg-[#091f54]"}
+              className={notificationsEnabled ? "w-full" : "w-full bg-brand-blue-dark hover:bg-brand-blue-dark"}
             >
               {notificationsEnabled ? "Disable Notifications" : "Enable Notifications"}
             </Button>
@@ -252,7 +252,7 @@ export default function Tasks() {
               <Button
                 type="submit"
                 disabled={createTask.isPending}
-                className="bg-[#17337d] hover:bg-[#091f54]"
+                className="bg-brand-blue-dark hover:bg-brand-blue-dark"
               >
                 <PlusCircle className="w-4 h-4 mr-2" />
                 {createTask.isPending ? "Creating..." : "Add Task"}
@@ -266,7 +266,7 @@ export default function Tasks() {
         <div className="container grid grid-cols-1 lg:grid-cols-3 gap-8">
           <Card className="p-6 border-0 bg-gray-50">
             <div className="flex items-center gap-2 mb-4">
-              <ClipboardList className="w-5 h-5 text-[#17337d]" />
+              <ClipboardList className="w-5 h-5 text-brand-blue-dark" />
               <h3 className="text-xl font-bold text-gray-900">Pending</h3>
             </div>
             {isLoading ? (
@@ -293,7 +293,7 @@ export default function Tasks() {
                       <Button
                         type="button"
                         size="sm"
-                        className="bg-[#17337d] hover:bg-[#091f54]"
+                        className="bg-brand-blue-dark hover:bg-brand-blue-dark"
                         disabled={completeTask.isPending}
                         onClick={() => handleCompleteTask(task.id, task.title)}
                         aria-label={`Mark ${task.title} as complete`}
@@ -337,7 +337,7 @@ export default function Tasks() {
                       <Button
                         type="button"
                         size="sm"
-                        className="bg-[#17337d] hover:bg-[#091f54]"
+                        className="bg-brand-blue-dark hover:bg-brand-blue-dark"
                         disabled={completeTask.isPending}
                         onClick={() => handleCompleteTask(task.id, task.title)}
                         aria-label={`Mark ${task.title} as complete`}

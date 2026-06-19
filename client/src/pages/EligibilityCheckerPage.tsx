@@ -110,12 +110,12 @@ export default function EligibilityChecker() {
   const reset = () => { setStep(0); setAnswers({}); setResults(null); };
 
   return (
-    <div className="min-h-screen bg-[#f7f9ff]">
+    <div className="min-h-screen bg-brand-subtle">
       <Navigation />
 
-      <section className="py-16 bg-gradient-to-br from-[#030f2d] via-[#06226b] to-[#081b4e]">
+      <section className="py-16 bg-gradient-to-br from-brand-ink via-brand-blue-dark to-brand-blue-dark">
         <div className="container text-center max-w-2xl mx-auto">
-          <span className="inline-block rounded-full bg-[#C59D50]/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#C59D50] mb-5">
+          <span className="inline-block rounded-full bg-accent/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-5">
             Free Tool
           </span>
           <h1 className="text-4xl font-bold text-white mb-3">Eligibility Checker</h1>
@@ -123,7 +123,7 @@ export default function EligibilityChecker() {
           {!results && (
             <div className="flex justify-center gap-2 mt-6">
               {steps.map((_, i) => (
-                <div key={i} className={`h-2 rounded-full transition-all ${i <= step ? "w-10 bg-[#C59D50]" : "w-5 bg-white/20"}`} />
+                <div key={i} className={`h-2 rounded-full transition-all ${i <= step ? "w-10 bg-accent" : "w-5 bg-white/20"}`} />
               ))}
             </div>
           )}
@@ -134,21 +134,21 @@ export default function EligibilityChecker() {
         <div className="container max-w-xl mx-auto">
           {!results ? (
             <div className="bg-white rounded-2xl border border-blue-100 p-8 shadow-sm">
-              <p className="text-xs font-semibold text-[#C59D50] uppercase tracking-widest mb-3">
+              <p className="text-xs font-semibold text-accent uppercase tracking-widest mb-3">
                 Question {step + 1} of {steps.length}
               </p>
-              <h2 className="text-xl font-bold text-[#07173d] mb-6">{current.q}</h2>
+              <h2 className="text-xl font-bold text-brand-ink mb-6">{current.q}</h2>
               <div className="space-y-3">
                 {current.opts.map(opt => (
                   <button key={opt} onClick={() => select(opt)}
-                    className="w-full text-sm rounded-xl border border-blue-100 p-3.5 text-left text-[#07173d] font-medium hover:border-[#C59D50] hover:bg-amber-50 hover:text-[#C59D50] transition-all flex items-center justify-between group">
+                    className="w-full text-sm rounded-xl border border-blue-100 p-3.5 text-left text-brand-ink font-medium hover:border-accent hover:bg-amber-50 hover:text-accent transition-all flex items-center justify-between group">
                     {opt}
                     <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </button>
                 ))}
               </div>
               {step > 0 && (
-                <button onClick={() => setStep(step - 1)} className="mt-4 text-xs text-[#94a3b8] hover:text-[#48608f]">
+                <button onClick={() => setStep(step - 1)} className="mt-4 text-xs text-muted-foreground hover:text-muted-foreground">
                   ← Back
                 </button>
               )}
@@ -157,25 +157,25 @@ export default function EligibilityChecker() {
             <div>
               <div className={`rounded-2xl p-7 mb-6 text-center ${results.eligible ? "bg-green-50 border border-green-100" : "bg-amber-50 border border-amber-100"}`}>
                 <CheckCircle className="w-10 h-10 text-green-600 mx-auto mb-3" />
-                <h2 className="text-xl font-bold text-[#07173d] mb-2">{results.message}</h2>
-                <p className="text-sm text-[#48608f]">{results.next}</p>
+                <h2 className="text-xl font-bold text-brand-ink mb-2">{results.message}</h2>
+                <p className="text-sm text-muted-foreground">{results.next}</p>
               </div>
 
               {results.universities.length > 0 && (
                 <div className="mb-6">
-                  <p className="text-xs font-semibold text-[#94a3b8] uppercase tracking-widest mb-3">Matching Universities</p>
+                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-3">Matching Universities</p>
                   <div className="space-y-3">
                     {results.universities.map(u => (
                       <a key={u.name} href={u.url} target="_blank" rel="noopener noreferrer"
-                        className="flex items-center justify-between rounded-xl border border-blue-100 bg-white p-4 hover:border-[#294fca] hover:shadow-md transition-all group">
+                        className="flex items-center justify-between rounded-xl border border-blue-100 bg-white p-4 hover:border-brand-blue hover:shadow-md transition-all group">
                         <div>
                           <div className="flex items-center gap-2 mb-1">
-                            <GraduationCap className="w-4 h-4 text-[#294fca]" />
-                            <p className="text-sm font-bold text-[#07173d] group-hover:text-[#294fca] transition-colors">{u.name}</p>
+                            <GraduationCap className="w-4 h-4 text-brand-blue" />
+                            <p className="text-sm font-bold text-brand-ink group-hover:text-brand-blue transition-colors">{u.name}</p>
                           </div>
-                          <p className="text-xs text-[#94a3b8]">Intake: {u.intake} · Min: {u.min_ielts}</p>
+                          <p className="text-xs text-muted-foreground">Intake: {u.intake} · Min: {u.min_ielts}</p>
                         </div>
-                        <ExternalLink className="w-4 h-4 text-[#94a3b8] group-hover:text-[#294fca] flex-shrink-0 transition-colors" />
+                        <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-brand-blue flex-shrink-0 transition-colors" />
                       </a>
                     ))}
                   </div>
@@ -184,15 +184,15 @@ export default function EligibilityChecker() {
 
               <div className="flex flex-col sm:flex-row gap-3">
                 <Button onClick={() => setLocation("/book-consultation")}
-                  className="flex-1 h-12 rounded-xl bg-gradient-to-r from-[#17337d] to-[#2854c8] text-white font-semibold">
+                  className="flex-1 h-12 rounded-xl bg-gradient-to-r from-brand-blue-dark to-brand-blue text-white font-semibold">
                   Book Free Consultation
                 </Button>
                 <Button onClick={() => setLocation("/free-assessment")} variant="outline"
-                  className="flex-1 h-12 rounded-xl border-[#C59D50] text-[#C59D50] hover:bg-amber-50 font-semibold">
+                  className="flex-1 h-12 rounded-xl border-accent text-accent hover:bg-amber-50 font-semibold">
                   Get Full Assessment
                 </Button>
               </div>
-              <button onClick={reset} className="w-full mt-3 text-xs text-[#94a3b8] hover:text-[#48608f]">
+              <button onClick={reset} className="w-full mt-3 text-xs text-muted-foreground hover:text-muted-foreground">
                 Start over
               </button>
             </div>

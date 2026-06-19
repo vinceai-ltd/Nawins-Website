@@ -39,14 +39,14 @@ export default function FreeAssessment() {
   };
 
   if (submitted) return (
-    <div className="min-h-screen bg-[#f7f9ff]">
+    <div className="min-h-screen bg-brand-subtle">
       <Navigation />
       <div className="container py-32 text-center max-w-lg mx-auto">
         <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
           <CheckCircle className="w-10 h-10 text-green-600" />
         </div>
-        <h1 className="text-3xl font-bold text-[#07173d] mb-3">Assessment Submitted!</h1>
-        <p className="text-[#48608f] mb-6">Our senior counselor will review your profile and contact you within 24 hours with your personalised university shortlist.</p>
+        <h1 className="text-3xl font-bold text-brand-ink mb-3">Assessment Submitted!</h1>
+        <p className="text-muted-foreground mb-6">Our senior counselor will review your profile and contact you within 24 hours with your personalised university shortlist.</p>
         <a href="https://wa.me/919943738177" target="_blank" rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-8 py-3 text-sm font-semibold text-white hover:bg-[#20c25c] transition">
           Chat on WhatsApp
@@ -57,19 +57,19 @@ export default function FreeAssessment() {
   );
 
   return (
-    <div className="min-h-screen bg-[#f7f9ff]">
+    <div className="min-h-screen bg-brand-subtle">
       <Navigation />
 
-      <section className="py-16 bg-gradient-to-br from-[#030f2d] via-[#06226b] to-[#081b4e]">
+      <section className="py-16 bg-gradient-to-br from-brand-ink via-brand-blue-dark to-brand-blue-dark">
         <div className="container text-center max-w-2xl mx-auto">
-          <span className="inline-block rounded-full bg-[#C59D50]/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#C59D50] mb-5">
+          <span className="inline-block rounded-full bg-accent/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-5">
             Free Service
           </span>
           <h1 className="text-4xl font-bold text-white mb-3">Get Your Free Profile Assessment</h1>
           <p className="text-blue-100/85">Fill in your details and we'll shortlist the best universities for your profile — completely free.</p>
           <div className="flex justify-center gap-2 mt-6">
             {[1,2,3].map(n => (
-              <div key={n} className={`h-2 rounded-full transition-all ${n <= step ? "w-12 bg-[#C59D50]" : "w-6 bg-white/20"}`} />
+              <div key={n} className={`h-2 rounded-full transition-all ${n <= step ? "w-12 bg-accent" : "w-6 bg-white/20"}`} />
             ))}
           </div>
         </div>
@@ -81,21 +81,21 @@ export default function FreeAssessment() {
 
             {step === 1 && (
               <div className="space-y-5">
-                <h2 className="text-xl font-bold text-[#07173d]">Your Contact Details</h2>
+                <h2 className="text-xl font-bold text-brand-ink">Your Contact Details</h2>
                 <div>
-                  <label className="text-xs font-semibold text-[#07173d] mb-1.5 block">Full Name *</label>
+                  <label className="text-xs font-semibold text-brand-ink mb-1.5 block">Full Name *</label>
                   <Input value={form.name} onChange={e => set("name", e.target.value)} placeholder="Your full name" className="rounded-xl h-11" />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-[#07173d] mb-1.5 block">Email *</label>
+                  <label className="text-xs font-semibold text-brand-ink mb-1.5 block">Email *</label>
                   <Input type="email" value={form.email} onChange={e => set("email", e.target.value)} placeholder="you@email.com" className="rounded-xl h-11" />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-[#07173d] mb-1.5 block">Phone / WhatsApp *</label>
+                  <label className="text-xs font-semibold text-brand-ink mb-1.5 block">Phone / WhatsApp *</label>
                   <Input type="tel" value={form.phone} onChange={e => set("phone", e.target.value)} placeholder="+91 XXXXXXXXXX" className="rounded-xl h-11" />
                 </div>
                 <Button onClick={() => { if (form.name && form.email && form.phone) setStep(2); else toast.error("Please fill all fields"); }}
-                  className="w-full h-12 rounded-xl bg-gradient-to-r from-[#17337d] to-[#2854c8] text-white font-semibold">
+                  className="w-full h-12 rounded-xl bg-gradient-to-r from-brand-blue-dark to-brand-blue text-white font-semibold">
                   Continue <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </div>
@@ -103,24 +103,24 @@ export default function FreeAssessment() {
 
             {step === 2 && (
               <div className="space-y-5">
-                <h2 className="text-xl font-bold text-[#07173d]">Your Academic Profile</h2>
+                <h2 className="text-xl font-bold text-brand-ink">Your Academic Profile</h2>
                 <div>
-                  <label className="text-xs font-semibold text-[#07173d] mb-2 block">Target Country *</label>
+                  <label className="text-xs font-semibold text-brand-ink mb-2 block">Target Country *</label>
                   <div className="grid grid-cols-2 gap-2">
                     {COUNTRIES.map(c => (
                       <button key={c} onClick={() => set("country", c)}
-                        className={`text-sm rounded-xl border p-2.5 text-left transition-all ${form.country === c ? "border-[#294fca] bg-blue-50 text-[#294fca] font-semibold" : "border-blue-100 text-[#48608f] hover:border-[#294fca]"}`}>
+                        className={`text-sm rounded-xl border p-2.5 text-left transition-all ${form.country === c ? "border-brand-blue bg-blue-50 text-brand-blue font-semibold" : "border-blue-100 text-muted-foreground hover:border-brand-blue"}`}>
                         {c}
                       </button>
                     ))}
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-[#07173d] mb-2 block">Highest Qualification *</label>
+                  <label className="text-xs font-semibold text-brand-ink mb-2 block">Highest Qualification *</label>
                   <div className="space-y-2">
                     {QUALIFICATIONS.map(q => (
                       <button key={q} onClick={() => set("qualification", q)}
-                        className={`w-full text-sm rounded-xl border p-2.5 text-left transition-all ${form.qualification === q ? "border-[#294fca] bg-blue-50 text-[#294fca] font-semibold" : "border-blue-100 text-[#48608f] hover:border-[#294fca]"}`}>
+                        className={`w-full text-sm rounded-xl border p-2.5 text-left transition-all ${form.qualification === q ? "border-brand-blue bg-blue-50 text-brand-blue font-semibold" : "border-blue-100 text-muted-foreground hover:border-brand-blue"}`}>
                         {q}
                       </button>
                     ))}
@@ -129,7 +129,7 @@ export default function FreeAssessment() {
                 <div className="flex gap-2">
                   <Button variant="outline" onClick={() => setStep(1)} className="flex-1 rounded-xl h-11">Back</Button>
                   <Button onClick={() => { if (form.country && form.qualification) setStep(3); else toast.error("Please select country and qualification"); }}
-                    className="flex-1 h-11 rounded-xl bg-gradient-to-r from-[#17337d] to-[#2854c8] text-white font-semibold">
+                    className="flex-1 h-11 rounded-xl bg-gradient-to-r from-brand-blue-dark to-brand-blue text-white font-semibold">
                     Continue <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </div>
@@ -138,35 +138,35 @@ export default function FreeAssessment() {
 
             {step === 3 && (
               <div className="space-y-5">
-                <h2 className="text-xl font-bold text-[#07173d]">Almost done!</h2>
+                <h2 className="text-xl font-bold text-brand-ink">Almost done!</h2>
                 <div>
-                  <label className="text-xs font-semibold text-[#07173d] mb-2 block">IELTS / English Test Score</label>
+                  <label className="text-xs font-semibold text-brand-ink mb-2 block">IELTS / English Test Score</label>
                   <div className="grid grid-cols-2 gap-2">
                     {IELTS_OPTIONS.map(o => (
                       <button key={o} onClick={() => set("ielts", o)}
-                        className={`text-sm rounded-xl border p-2.5 text-left transition-all ${form.ielts === o ? "border-[#294fca] bg-blue-50 text-[#294fca] font-semibold" : "border-blue-100 text-[#48608f] hover:border-[#294fca]"}`}>
+                        className={`text-sm rounded-xl border p-2.5 text-left transition-all ${form.ielts === o ? "border-brand-blue bg-blue-50 text-brand-blue font-semibold" : "border-blue-100 text-muted-foreground hover:border-brand-blue"}`}>
                         {o}
                       </button>
                     ))}
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-[#07173d] mb-2 block">Budget Range (Total including tuition + living)</label>
+                  <label className="text-xs font-semibold text-brand-ink mb-2 block">Budget Range (Total including tuition + living)</label>
                   <div className="space-y-2">
                     {BUDGETS.map(b => (
                       <button key={b} onClick={() => set("budget", b)}
-                        className={`w-full text-sm rounded-xl border p-2.5 text-left transition-all ${form.budget === b ? "border-[#294fca] bg-blue-50 text-[#294fca] font-semibold" : "border-blue-100 text-[#48608f] hover:border-[#294fca]"}`}>
+                        className={`w-full text-sm rounded-xl border p-2.5 text-left transition-all ${form.budget === b ? "border-brand-blue bg-blue-50 text-brand-blue font-semibold" : "border-blue-100 text-muted-foreground hover:border-brand-blue"}`}>
                         {b}
                       </button>
                     ))}
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-[#07173d] mb-2 block">Preferred Intake</label>
+                  <label className="text-xs font-semibold text-brand-ink mb-2 block">Preferred Intake</label>
                   <div className="grid grid-cols-2 gap-2">
                     {INTAKES.map(i => (
                       <button key={i} onClick={() => set("intake", i)}
-                        className={`text-sm rounded-xl border p-2.5 text-left transition-all ${form.intake === i ? "border-[#294fca] bg-blue-50 text-[#294fca] font-semibold" : "border-blue-100 text-[#48608f] hover:border-[#294fca]"}`}>
+                        className={`text-sm rounded-xl border p-2.5 text-left transition-all ${form.intake === i ? "border-brand-blue bg-blue-50 text-brand-blue font-semibold" : "border-blue-100 text-muted-foreground hover:border-brand-blue"}`}>
                         {i}
                       </button>
                     ))}
@@ -175,12 +175,12 @@ export default function FreeAssessment() {
                 <div className="flex gap-2">
                   <Button variant="outline" onClick={() => setStep(2)} className="flex-1 rounded-xl h-11">Back</Button>
                   <Button onClick={handleSubmit} disabled={createInquiry.isPending}
-                    className="flex-1 h-12 rounded-xl bg-gradient-to-r from-[#C59D50] to-[#B78D42] text-[#040F23] font-bold">
+                    className="flex-1 h-12 rounded-xl bg-gradient-to-r from-accent to-accent text-primary font-bold">
                     {createInquiry.isPending ? "Submitting..." : "Get My Free Assessment"}
                   </Button>
                 </div>
-                <div className="flex items-center gap-2 text-xs text-[#94a3b8]">
-                  <Star className="w-3.5 h-3.5 text-[#C59D50]" />
+                <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <Star className="w-3.5 h-3.5 text-accent" />
                   Free service · No commitment · Response within 24 hours
                 </div>
               </div>

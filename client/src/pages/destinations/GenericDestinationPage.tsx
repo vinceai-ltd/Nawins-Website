@@ -124,12 +124,12 @@ export default function GenericDestinationPage({ country }: { country: string })
 
   if (!cfg) {
     return (
-      <div className="min-h-screen bg-[#f7f9ff]">
+      <div className="min-h-screen bg-brand-subtle">
         <Navigation />
         <div className="container py-32 text-center">
-          <h1 className="text-3xl font-bold text-[#07173d] mb-4">Coming Soon</h1>
-          <p className="text-[#48608f] mb-6">We're adding detailed information for this destination. Contact us to learn more.</p>
-          <Button onClick={() => setLocation("/contact")} className="rounded-full bg-gradient-to-r from-[#17337d] to-[#2854c8] text-white font-semibold px-8">
+          <h1 className="text-3xl font-bold text-brand-ink mb-4">Coming Soon</h1>
+          <p className="text-muted-foreground mb-6">We're adding detailed information for this destination. Contact us to learn more.</p>
+          <Button onClick={() => setLocation("/contact")} className="rounded-full bg-gradient-to-r from-brand-blue-dark to-brand-blue text-white font-semibold px-8">
             Contact Us
           </Button>
         </div>
@@ -139,17 +139,17 @@ export default function GenericDestinationPage({ country }: { country: string })
   }
 
   return (
-    <div className="min-h-screen bg-[#f7f9ff]">
+    <div className="min-h-screen bg-brand-subtle">
       <Navigation />
 
       {/* Hero */}
       <section className="relative h-80 overflow-hidden">
         <img src={cfg.image} alt={cfg.name} className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#040F23]/90 via-[#040F23]/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/60 to-transparent" />
         <div className="relative container h-full flex flex-col justify-end pb-10">
           <div className="flex items-center gap-3 mb-2">
             <span className="text-5xl">{cfg.flag}</span>
-            <span className="inline-block rounded-full bg-[#C59D50]/20 px-3 py-1 text-xs font-semibold text-[#C59D50]">Study Destination</span>
+            <span className="inline-block rounded-full bg-accent/20 px-3 py-1 text-xs font-semibold text-accent">Study Destination</span>
           </div>
           <h1 className="text-4xl font-extrabold text-white mb-1">Study in {cfg.name}</h1>
           <p className="text-blue-100/90 text-lg">{cfg.tagline}</p>
@@ -165,12 +165,12 @@ export default function GenericDestinationPage({ country }: { country: string })
             <div className="lg:col-span-2 space-y-8">
               {/* Why study here */}
               <div className="bg-white rounded-2xl border border-blue-100/70 p-7">
-                <h2 className="text-xl font-bold text-[#07173d] mb-5">Why Study in {cfg.name}?</h2>
+                <h2 className="text-xl font-bold text-brand-ink mb-5">Why Study in {cfg.name}?</h2>
                 <div className="space-y-3">
                   {cfg.why.map(w => (
                     <div key={w} className="flex items-start gap-3">
-                      <CheckCircle className="w-5 h-5 text-[#C59D50] flex-shrink-0 mt-0.5" />
-                      <p className="text-[#48608f] text-sm">{w}</p>
+                      <CheckCircle className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
+                      <p className="text-muted-foreground text-sm">{w}</p>
                     </div>
                   ))}
                 </div>
@@ -178,12 +178,12 @@ export default function GenericDestinationPage({ country }: { country: string })
 
               {/* Entry requirements */}
               <div className="bg-white rounded-2xl border border-blue-100/70 p-7">
-                <h2 className="text-xl font-bold text-[#07173d] mb-5">Entry Requirements</h2>
+                <h2 className="text-xl font-bold text-brand-ink mb-5">Entry Requirements</h2>
                 <div className="space-y-3">
                   {cfg.requirements.map(r => (
                     <div key={r} className="flex items-start gap-3">
-                      <ArrowRight className="w-4 h-4 text-[#294fca] flex-shrink-0 mt-0.5" />
-                      <p className="text-[#48608f] text-sm">{r}</p>
+                      <ArrowRight className="w-4 h-4 text-brand-blue flex-shrink-0 mt-0.5" />
+                      <p className="text-muted-foreground text-sm">{r}</p>
                     </div>
                   ))}
                 </div>
@@ -191,10 +191,10 @@ export default function GenericDestinationPage({ country }: { country: string })
 
               {/* Popular courses */}
               <div className="bg-white rounded-2xl border border-blue-100/70 p-7">
-                <h2 className="text-xl font-bold text-[#07173d] mb-5">Popular Courses</h2>
+                <h2 className="text-xl font-bold text-brand-ink mb-5">Popular Courses</h2>
                 <div className="flex flex-wrap gap-2">
                   {cfg.popular.map(p => (
-                    <span key={p} className="rounded-full bg-blue-50 border border-blue-100 px-4 py-1.5 text-sm text-[#294fca] font-medium">
+                    <span key={p} className="rounded-full bg-blue-50 border border-blue-100 px-4 py-1.5 text-sm text-brand-blue font-medium">
                       {p}
                     </span>
                   ))}
@@ -204,9 +204,9 @@ export default function GenericDestinationPage({ country }: { country: string })
 
             {/* Sidebar */}
             <div className="space-y-5">
-              <div className="bg-gradient-to-br from-[#040F23] to-[#06226b] rounded-2xl p-6 text-white">
+              <div className="bg-gradient-to-br from-primary to-brand-blue-dark rounded-2xl p-6 text-white">
                 <div className="flex items-center gap-2 mb-4">
-                  <GraduationCap className="w-5 h-5 text-[#C59D50]" />
+                  <GraduationCap className="w-5 h-5 text-accent" />
                   <span className="font-semibold">Quick Facts</span>
                 </div>
                 <div className="space-y-3 text-sm">
@@ -226,10 +226,10 @@ export default function GenericDestinationPage({ country }: { country: string })
               </div>
 
               <div className="bg-white rounded-2xl border border-blue-100 p-6">
-                <h3 className="font-bold text-[#07173d] mb-3">Get Expert Guidance</h3>
-                <p className="text-sm text-[#48608f] mb-4">Our counselors specialise in {cfg.name} admissions. Book a free session today.</p>
+                <h3 className="font-bold text-brand-ink mb-3">Get Expert Guidance</h3>
+                <p className="text-sm text-muted-foreground mb-4">Our counselors specialise in {cfg.name} admissions. Book a free session today.</p>
                 <Button onClick={() => setLocation("/contact")}
-                  className="w-full rounded-xl bg-gradient-to-r from-[#17337d] to-[#2854c8] text-white font-semibold mb-2">
+                  className="w-full rounded-xl bg-gradient-to-r from-brand-blue-dark to-brand-blue text-white font-semibold mb-2">
                   Book Free Consultation
                 </Button>
                 <a href="https://wa.me/919943738177" target="_blank" rel="noopener noreferrer"

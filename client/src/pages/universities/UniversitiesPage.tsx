@@ -108,13 +108,13 @@ export default function Universities() {
   });
 
   return (
-    <div className="min-h-screen bg-[#f7f9ff]">
+    <div className="min-h-screen bg-brand-subtle">
       <Navigation />
 
       {/* Hero */}
-      <section className="py-20 bg-gradient-to-br from-[#030f2d] via-[#06226b] to-[#081b4e]">
+      <section className="py-20 bg-gradient-to-br from-brand-ink via-brand-blue-dark to-brand-blue-dark">
         <div className="container">
-          <span className="inline-block rounded-full bg-[#C59D50]/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#C59D50] mb-5">QS World Rankings 2025</span>
+          <span className="inline-block rounded-full bg-accent/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-5">QS World Rankings 2025</span>
           <h1 className="text-5xl font-bold text-white mb-4">Top 50 Universities</h1>
           <p className="text-blue-100/85 text-lg max-w-2xl mb-8">Click any university to visit their official website. Apply through Nawins Education for expert support.</p>
           <div className="max-w-lg">
@@ -136,13 +136,13 @@ export default function Universities() {
               <button key={cat.id} onClick={() => setActiveField(cat.id)}
                 className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition-all ${
                   activeField === cat.id
-                    ? "bg-[#040F23] text-white"
-                    : "bg-[#f7f9ff] text-[#48608f] border border-blue-100 hover:border-[#C59D50] hover:text-[#C59D50]"
+                    ? "bg-primary text-white"
+                    : "bg-brand-subtle text-muted-foreground border border-blue-100 hover:border-accent hover:text-accent"
                 }`}>
                 <span>{cat.icon}</span>{cat.label}
               </button>
             ))}
-            <span className="ml-auto text-xs text-[#94a3b8] self-center shrink-0 pl-4">{filtered.length} results</span>
+            <span className="ml-auto text-xs text-muted-foreground self-center shrink-0 pl-4">{filtered.length} results</span>
           </div>
         </div>
       </section>
@@ -157,8 +157,8 @@ export default function Universities() {
                 <div className="relative h-28 overflow-hidden bg-[#0B1E4D]">
                   <img src={uni.img} alt={uni.name} loading="lazy"
                     className="h-full w-full object-cover opacity-75 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#040F23]/70 to-transparent" />
-                  <span className="absolute top-2 left-2 rounded-full bg-[#C59D50] px-2 py-0.5 text-[10px] font-bold text-[#040F23]">#{uni.rank}</span>
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/70 to-transparent" />
+                  <span className="absolute top-2 left-2 rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-primary">#{uni.rank}</span>
                   <span className="absolute top-2 right-2 text-base">{uni.flag}</span>
                   <ExternalLink className="absolute bottom-2 right-2 w-3.5 h-3.5 text-white/60 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
@@ -166,19 +166,19 @@ export default function Universities() {
                   <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full mb-1.5 inline-block ${FIELD_COLORS[uni.field] || "bg-gray-100 text-gray-700"}`}>
                     {uni.category}
                   </span>
-                  <p className="text-xs font-bold text-[#07173d] leading-tight group-hover:text-[#1a3a8c] transition-colors">{uni.name}</p>
-                  <p className="text-[10px] text-[#94a3b8] mt-0.5">{uni.country}</p>
+                  <p className="text-xs font-bold text-brand-ink leading-tight group-hover:text-[#1a3a8c] transition-colors">{uni.name}</p>
+                  <p className="text-[10px] text-muted-foreground mt-0.5">{uni.country}</p>
                 </div>
               </a>
             ))}
           </div>
           {filtered.length === 0 && (
-            <div className="py-16 text-center text-[#48608f]">
-              <Search className="w-10 h-10 mx-auto mb-3 text-[#94a3b8]" />
+            <div className="py-16 text-center text-muted-foreground">
+              <Search className="w-10 h-10 mx-auto mb-3 text-muted-foreground" />
               <p>No universities match your search. Try different keywords.</p>
             </div>
           )}
-          <p className="text-center text-xs text-[#94a3b8] mt-8">Source: QS World University Rankings 2025 · Click any card to visit the university website directly</p>
+          <p className="text-center text-xs text-muted-foreground mt-8">Source: QS World University Rankings 2025 · Click any card to visit the university website directly</p>
         </div>
       </section>
 
@@ -186,14 +186,14 @@ export default function Universities() {
       <section className="py-12 bg-white border-t border-blue-100/50">
         <div className="container">
           <div className="text-center mb-8">
-            <span className="inline-block rounded-full bg-[#C59D50]/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#C59D50] mb-3">Active Partners</span>
-            <h2 className="text-2xl font-bold text-[#07173d]">Our UK University Partners</h2>
-            <p className="text-sm text-[#48608f]">Universities we actively work with — apply through Nawins Education for expert support</p>
+            <span className="inline-block rounded-full bg-accent/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-3">Active Partners</span>
+            <h2 className="text-2xl font-bold text-brand-ink">Our UK University Partners</h2>
+            <p className="text-sm text-muted-foreground">Universities we actively work with — apply through Nawins Education for expert support</p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
             {NAWINS_PARTNERS.map(p => (
               <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer"
-                className="rounded-xl border border-blue-100 bg-[#f7f9ff] p-3 text-center text-xs font-semibold text-[#07173d] hover:border-[#C59D50] hover:text-[#C59D50] transition-all flex items-center justify-center gap-1 group">
+                className="rounded-xl border border-blue-100 bg-brand-subtle p-3 text-center text-xs font-semibold text-brand-ink hover:border-accent hover:text-accent transition-all flex items-center justify-center gap-1 group">
                 {p.name} <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
               </a>
             ))}

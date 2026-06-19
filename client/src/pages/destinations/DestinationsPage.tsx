@@ -5,9 +5,9 @@ import { useLocation } from "wouter";
 import { ArrowRight, Star } from "lucide-react";
 
 const PRIMARY = {
-  name: "United Kingdom", flag: "🇬🇧", tag: "Primary Market",
+  name: "United Kingdom", flag: "🇬🇧", tag: "Primary Study Destination",
   image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=1200&q=80",
-  desc: "The most popular destination for Indian students. World-class universities, post-study work visa, and direct routes through our ConnectedHE partner network.",
+  desc: "The most popular destination for Indian students. World-class universities, post-study work visa, and comprehensive support through our partner network.",
   stats: ["120+ partner universities","98% visa success rate","January & September intakes","Post-Study Work Visa available"],
   href: "/study-in-uk",
 };
@@ -37,14 +37,14 @@ export default function DestinationsPage() {
   const [, setLocation] = useLocation();
 
   return (
-    <div className="min-h-screen bg-[#f7f9ff]">
+    <div className="min-h-screen bg-brand-subtle">
       <Navigation />
 
       {/* Hero */}
-      <section className="py-20 bg-gradient-to-br from-[#030f2d] via-[#06226b] to-[#081b4e]">
+      <section className="py-20 bg-gradient-to-br from-brand-ink via-brand-blue-dark to-brand-blue-dark">
         <div className="container text-center max-w-3xl mx-auto">
-          <span className="inline-block rounded-full bg-[#C59D50]/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#C59D50] mb-5">
-            1 Primary · 18 Secondary Markets
+          <span className="inline-block rounded-full bg-accent/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-5">
+            1 Primary · 18 Secondary Study Destinations
           </span>
           <h1 className="text-5xl font-extrabold text-white mb-4">Study Destinations</h1>
           <p className="text-blue-100/85 text-lg">
@@ -56,19 +56,19 @@ export default function DestinationsPage() {
       {/* UK Primary Hero Card */}
       <section className="py-12 bg-white">
         <div className="container">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C59D50] mb-4">
-            <Star className="w-3.5 h-3.5 inline mr-1" /> Primary Market
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
+            <Star className="w-3.5 h-3.5 inline mr-1" /> Primary Study Destination
           </p>
           <div
             className="relative rounded-3xl overflow-hidden cursor-pointer group h-72 md:h-80"
             onClick={() => setLocation(PRIMARY.href)}
           >
             <img src={PRIMARY.image} alt="UK" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#040F23]/92 via-[#040F23]/60 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/92 via-primary/60 to-transparent" />
             <div className="absolute inset-0 flex flex-col justify-end p-8 md:p-10">
               <div className="flex items-center gap-3 mb-3">
                 <span className="text-5xl">{PRIMARY.flag}</span>
-                <span className="rounded-full bg-[#C59D50] px-3 py-1 text-xs font-bold text-[#040F23]">{PRIMARY.tag}</span>
+                <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold text-primary">{PRIMARY.tag}</span>
               </div>
               <h2 className="text-4xl font-extrabold text-white mb-2">{PRIMARY.name}</h2>
               <p className="text-blue-200/90 text-sm max-w-lg mb-4">{PRIMARY.desc}</p>
@@ -77,7 +77,7 @@ export default function DestinationsPage() {
                   <span key={s} className="rounded-full bg-white/10 border border-white/20 px-3 py-1 text-xs text-blue-100">{s}</span>
                 ))}
               </div>
-              <span className="inline-flex items-center gap-2 text-[#C59D50] font-semibold text-sm">
+              <span className="inline-flex items-center gap-2 text-accent font-semibold text-sm">
                 Explore UK universities <ArrowRight className="w-4 h-4" />
               </span>
             </div>
@@ -86,12 +86,12 @@ export default function DestinationsPage() {
       </section>
 
       {/* Secondary Grid */}
-      <section className="py-12 bg-[#f7f9ff]">
+      <section className="py-12 bg-brand-subtle">
         <div className="container">
-          <h2 className="text-2xl font-bold text-[#07173d] mb-2">Secondary Markets</h2>
-          <p className="text-[#48608f] text-sm mb-8">18 additional destinations — click any to explore universities, requirements and scholarships</p>
+          <h2 className="text-2xl font-bold text-brand-ink mb-2">Secondary Study Destinations</h2>
+          <p className="text-muted-foreground text-sm mb-8">18 additional destinations — click any to explore universities, requirements and scholarships</p>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
             {SECONDARY.map(dest => (
               <div
                 key={dest.name}
@@ -100,9 +100,9 @@ export default function DestinationsPage() {
               >
                 <img src={dest.img} alt={dest.name} loading="lazy"
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#040F23]/90 via-[#040F23]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent" />
                 {/* Tag */}
-                <span className="absolute top-2 left-2 rounded-full bg-[#C59D50] px-2 py-0.5 text-[9px] font-bold text-[#040F23]">
+                <span className="absolute top-2 left-2 rounded-full bg-accent px-2 py-0.5 text-[9px] font-bold text-primary">
                   {dest.tag}
                 </span>
                 {/* Content */}
@@ -120,7 +120,7 @@ export default function DestinationsPage() {
                 </div>
                 {/* Arrow on hover */}
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  <div className="rounded-full bg-[#C59D50] p-2">
+                  <div className="rounded-full bg-accent p-2">
                     <ArrowRight className="w-4 h-4 text-white" />
                   </div>
                 </div>

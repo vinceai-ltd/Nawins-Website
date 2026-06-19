@@ -25,7 +25,7 @@ export default function StudyInJapan() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f7f9ff]">
+    <div className="min-h-screen bg-brand-subtle">
       <Navigation />
 
       {/* Hero */}
@@ -41,7 +41,7 @@ export default function StudyInJapan() {
               <div className="flex flex-wrap gap-4">
                 <Button
                   onClick={() => setLocation("/free-assessment")}
-                  className="bg-white text-[#07173d] hover:bg-blue-50 rounded-full px-8 py-3 font-semibold"
+                  className="bg-white text-brand-ink hover:bg-blue-50 rounded-full px-8 py-3 font-semibold"
                 >
                   Free Assessment
                 </Button>
@@ -84,89 +84,89 @@ export default function StudyInJapan() {
       <section className="py-20 bg-white">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#07173d] mb-4">Why Study in Japan?</h2>
-            <p className="text-xl text-[#48608f] max-w-2xl mx-auto">Discover what makes Japan a top destination for international students</p>
+            <h2 className="text-4xl font-bold text-brand-ink mb-4">Why Study in Japan?</h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">Discover what makes Japan a top destination for international students</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
               <div className="text-4xl mb-4">🤖</div>
-              <h3 className="text-xl font-bold text-[#07173d] mb-2">Technology & Innovation Leader</h3>
-              <p className="text-[#48608f]">World-leader in robotics, AI, automotive, electronics, and gaming</p>
+              <h3 className="text-xl font-bold text-brand-ink mb-2">Technology & Innovation Leader</h3>
+              <p className="text-muted-foreground">World-leader in robotics, AI, automotive, electronics, and gaming</p>
             </Card>
             <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
               <div className="text-4xl mb-4">🎓</div>
-              <h3 className="text-xl font-bold text-[#07173d] mb-2">Research Excellence</h3>
-              <p className="text-[#48608f]">2 Nobel laureates per year on average — one of the world's top research destinations</p>
+              <h3 className="text-xl font-bold text-brand-ink mb-2">Research Excellence</h3>
+              <p className="text-muted-foreground">2 Nobel laureates per year on average — one of the world's top research destinations</p>
             </Card>
             <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
               <div className="text-4xl mb-4">💴</div>
-              <h3 className="text-xl font-bold text-[#07173d] mb-2">JASSO Scholarships</h3>
-              <p className="text-[#48608f]">Japan Student Services Organization offers scholarships of ¥48,000–¥145,000/month</p>
+              <h3 className="text-xl font-bold text-brand-ink mb-2">JASSO Scholarships</h3>
+              <p className="text-muted-foreground">Japan Student Services Organization offers scholarships of ¥48,000–¥145,000/month</p>
             </Card>
             <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
               <div className="text-4xl mb-4">🌸</div>
-              <h3 className="text-xl font-bold text-[#07173d] mb-2">Unique Cultural Experience</h3>
-              <p className="text-[#48608f]">Rich history, pop culture, anime, and one of the world's safest countries</p>
+              <h3 className="text-xl font-bold text-brand-ink mb-2">Unique Cultural Experience</h3>
+              <p className="text-muted-foreground">Rich history, pop culture, anime, and one of the world's safest countries</p>
             </Card>
           </div>
         </div>
       </section>
 
       {/* Top Universities */}
-      <section className="py-20 bg-[#f7f9ff]">
+      <section className="py-20 bg-brand-subtle">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#07173d] mb-4">Top Universities in Japan</h2>
-            <p className="text-xl text-[#48608f]">QS World University Rankings</p>
+            <h2 className="text-4xl font-bold text-brand-ink mb-4">Top Universities in Japan</h2>
+            <p className="text-xl text-muted-foreground">QS World University Rankings</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+            <Card className="p-6 border border-brand-hairline hover:shadow-lg transition-shadow">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-2xl font-bold text-[#07173d]">#28</span>
-                <MapPin className="w-5 h-5 text-[#48608f]" />
+                <span className="text-2xl font-bold text-brand-ink">#28</span>
+                <MapPin className="w-5 h-5 text-muted-foreground" />
               </div>
-              <h3 className="text-lg font-bold text-[#07173d] mb-1">University of Tokyo</h3>
-              <p className="text-sm text-[#48608f]">Tokyo</p>
+              <h3 className="text-lg font-bold text-brand-ink mb-1">University of Tokyo</h3>
+              <p className="text-sm text-muted-foreground">Tokyo</p>
             </Card>
-            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+            <Card className="p-6 border border-brand-hairline hover:shadow-lg transition-shadow">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-2xl font-bold text-[#07173d]">#46</span>
-                <MapPin className="w-5 h-5 text-[#48608f]" />
+                <span className="text-2xl font-bold text-brand-ink">#46</span>
+                <MapPin className="w-5 h-5 text-muted-foreground" />
               </div>
-              <h3 className="text-lg font-bold text-[#07173d] mb-1">Kyoto University</h3>
-              <p className="text-sm text-[#48608f]">Kyoto</p>
+              <h3 className="text-lg font-bold text-brand-ink mb-1">Kyoto University</h3>
+              <p className="text-sm text-muted-foreground">Kyoto</p>
             </Card>
-            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+            <Card className="p-6 border border-brand-hairline hover:shadow-lg transition-shadow">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-2xl font-bold text-[#07173d]">#80</span>
-                <MapPin className="w-5 h-5 text-[#48608f]" />
+                <span className="text-2xl font-bold text-brand-ink">#80</span>
+                <MapPin className="w-5 h-5 text-muted-foreground" />
               </div>
-              <h3 className="text-lg font-bold text-[#07173d] mb-1">Osaka University</h3>
-              <p className="text-sm text-[#48608f]">Osaka</p>
+              <h3 className="text-lg font-bold text-brand-ink mb-1">Osaka University</h3>
+              <p className="text-sm text-muted-foreground">Osaka</p>
             </Card>
-            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+            <Card className="p-6 border border-brand-hairline hover:shadow-lg transition-shadow">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-2xl font-bold text-[#07173d]">#90</span>
-                <MapPin className="w-5 h-5 text-[#48608f]" />
+                <span className="text-2xl font-bold text-brand-ink">#90</span>
+                <MapPin className="w-5 h-5 text-muted-foreground" />
               </div>
-              <h3 className="text-lg font-bold text-[#07173d] mb-1">Tohoku University</h3>
-              <p className="text-sm text-[#48608f]">Sendai</p>
+              <h3 className="text-lg font-bold text-brand-ink mb-1">Tohoku University</h3>
+              <p className="text-sm text-muted-foreground">Sendai</p>
             </Card>
-            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+            <Card className="p-6 border border-brand-hairline hover:shadow-lg transition-shadow">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-2xl font-bold text-[#07173d]">#118</span>
-                <MapPin className="w-5 h-5 text-[#48608f]" />
+                <span className="text-2xl font-bold text-brand-ink">#118</span>
+                <MapPin className="w-5 h-5 text-muted-foreground" />
               </div>
-              <h3 className="text-lg font-bold text-[#07173d] mb-1">Nagoya University</h3>
-              <p className="text-sm text-[#48608f]">Nagoya</p>
+              <h3 className="text-lg font-bold text-brand-ink mb-1">Nagoya University</h3>
+              <p className="text-sm text-muted-foreground">Nagoya</p>
             </Card>
-            <Card className="p-6 border border-[#d0d8e8] hover:shadow-lg transition-shadow">
+            <Card className="p-6 border border-brand-hairline hover:shadow-lg transition-shadow">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-2xl font-bold text-[#07173d]">#134</span>
-                <MapPin className="w-5 h-5 text-[#48608f]" />
+                <span className="text-2xl font-bold text-brand-ink">#134</span>
+                <MapPin className="w-5 h-5 text-muted-foreground" />
               </div>
-              <h3 className="text-lg font-bold text-[#07173d] mb-1">Kyushu University</h3>
-              <p className="text-sm text-[#48608f]">Fukuoka</p>
+              <h3 className="text-lg font-bold text-brand-ink mb-1">Kyushu University</h3>
+              <p className="text-sm text-muted-foreground">Fukuoka</p>
             </Card>
           </div>
         </div>
@@ -176,56 +176,56 @@ export default function StudyInJapan() {
       <section className="py-20 bg-white">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#07173d] mb-4">Popular Courses</h2>
-            <p className="text-xl text-[#48608f]">High-demand programmes in Japan</p>
+            <h2 className="text-4xl font-bold text-brand-ink mb-4">Popular Courses</h2>
+            <p className="text-xl text-muted-foreground">High-demand programmes in Japan</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                <span className="text-[#07173d] font-medium text-sm">Robotics & Mechanical Engineering</span>
+                <span className="text-brand-ink font-medium text-sm">Robotics & Mechanical Engineering</span>
               </div>
             </Card>
-            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                <span className="text-[#07173d] font-medium text-sm">Computer Science & AI</span>
+                <span className="text-brand-ink font-medium text-sm">Computer Science & AI</span>
               </div>
             </Card>
-            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                <span className="text-[#07173d] font-medium text-sm">Electronics Engineering</span>
+                <span className="text-brand-ink font-medium text-sm">Electronics Engineering</span>
               </div>
             </Card>
-            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                <span className="text-[#07173d] font-medium text-sm">Business & International Studies</span>
+                <span className="text-brand-ink font-medium text-sm">Business & International Studies</span>
               </div>
             </Card>
-            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                <span className="text-[#07173d] font-medium text-sm">Japanese Language & Culture</span>
+                <span className="text-brand-ink font-medium text-sm">Japanese Language & Culture</span>
               </div>
             </Card>
-            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                <span className="text-[#07173d] font-medium text-sm">Architecture</span>
+                <span className="text-brand-ink font-medium text-sm">Architecture</span>
               </div>
             </Card>
-            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                <span className="text-[#07173d] font-medium text-sm">Automotive Engineering</span>
+                <span className="text-brand-ink font-medium text-sm">Automotive Engineering</span>
               </div>
             </Card>
-            <Card className="p-4 border border-[#d0d8e8] hover:border-[#17337d] transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                <span className="text-[#07173d] font-medium text-sm">Biotechnology</span>
+                <span className="text-brand-ink font-medium text-sm">Biotechnology</span>
               </div>
             </Card>
           </div>
@@ -233,31 +233,31 @@ export default function StudyInJapan() {
       </section>
 
       {/* Costs & Visa */}
-      <section className="py-20 bg-[#f7f9ff]">
+      <section className="py-20 bg-brand-subtle">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <Card className="p-8 border-0 shadow-md">
               <div className="flex items-center gap-4 mb-6">
-                <DollarSign className="w-12 h-12 text-[#17337d]" />
-                <h2 className="text-2xl font-bold text-[#07173d]">Costs & Funding</h2>
+                <DollarSign className="w-12 h-12 text-brand-blue-dark" />
+                <h2 className="text-2xl font-bold text-brand-ink">Costs & Funding</h2>
               </div>
               <ul className="space-y-4">
                 <li className="flex justify-between items-center border-b border-gray-100 pb-3">
-                  <span className="text-[#48608f]">Tuition Fees</span>
-                  <span className="font-semibold text-[#07173d] text-right max-w-[55%]">¥535,800 – ¥2,500,000/year (~₹3–16 Lakhs)</span>
+                  <span className="text-muted-foreground">Tuition Fees</span>
+                  <span className="font-semibold text-brand-ink text-right max-w-[55%]">¥535,800 – ¥2,500,000/year (~₹3–16 Lakhs)</span>
                 </li>
                 <li className="flex justify-between items-center border-b border-gray-100 pb-3">
-                  <span className="text-[#48608f]">Living Costs</span>
-                  <span className="font-semibold text-[#07173d] text-right max-w-[55%]">¥1,200,000 – ¥2,000,000/year (~₹7–13 Lakhs)</span>
+                  <span className="text-muted-foreground">Living Costs</span>
+                  <span className="font-semibold text-brand-ink text-right max-w-[55%]">¥1,200,000 – ¥2,000,000/year (~₹7–13 Lakhs)</span>
                 </li>
                 <li className="flex justify-between items-center">
-                  <span className="text-[#48608f]">Scholarships</span>
+                  <span className="text-muted-foreground">Scholarships</span>
                   <span className="font-semibold text-green-600 text-right max-w-[55%]">Yes — JASSO, MEXT (Monbukagakusho) Government Scholarships</span>
                 </li>
               </ul>
               <Button
                 onClick={() => setLocation("/scholarships")}
-                className="mt-6 bg-[#C59D50] hover:bg-[#B78D42] text-white rounded-full px-6 w-full"
+                className="mt-6 bg-accent hover:bg-accent text-white rounded-full px-6 w-full"
               >
                 View Scholarship Options
               </Button>
@@ -265,36 +265,36 @@ export default function StudyInJapan() {
 
             <Card className="p-8 border-0 shadow-md">
               <div className="flex items-center gap-4 mb-6">
-                <MapPin className="w-12 h-12 text-[#17337d]" />
-                <h2 className="text-2xl font-bold text-[#07173d]">Visa Information</h2>
+                <MapPin className="w-12 h-12 text-brand-blue-dark" />
+                <h2 className="text-2xl font-bold text-brand-ink">Visa Information</h2>
               </div>
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
                   <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
                   <div>
-                    <p className="font-semibold text-[#07173d]">College Student Visa</p>
-                    <p className="text-sm text-[#48608f]">Duration of study, renewable</p>
+                    <p className="font-semibold text-brand-ink">College Student Visa</p>
+                    <p className="text-sm text-muted-foreground">Duration of study, renewable</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
                   <div>
-                    <p className="font-semibold text-[#07173d]">Work Rights</p>
-                    <p className="text-sm text-[#48608f]">28 hours per week with permission</p>
+                    <p className="font-semibold text-brand-ink">Work Rights</p>
+                    <p className="text-sm text-muted-foreground">28 hours per week with permission</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
                   <div>
-                    <p className="font-semibold text-[#07173d]">Post-Study</p>
-                    <p className="text-sm text-[#48608f]">Designated Activities Visa for job searching</p>
+                    <p className="font-semibold text-brand-ink">Post-Study</p>
+                    <p className="text-sm text-muted-foreground">Designated Activities Visa for job searching</p>
                   </div>
                 </li>
               </ul>
               <Button
                 onClick={() => setLocation("/visa-guidance")}
                 variant="outline"
-                className="mt-6 border-[#C59D50]/50 text-[#07173d] hover:bg-[#C59D50]/10 rounded-full px-6 w-full"
+                className="mt-6 border-accent/50 text-brand-ink hover:bg-accent/10 rounded-full px-6 w-full"
               >
                 Full Visa Guidance
               </Button>
@@ -307,8 +307,8 @@ export default function StudyInJapan() {
       <section className="py-20 bg-white">
         <div className="container max-w-4xl">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#07173d] mb-4">Frequently Asked Questions</h2>
-            <p className="text-xl text-[#48608f]">Common questions about studying in Japan</p>
+            <h2 className="text-4xl font-bold text-brand-ink mb-4">Frequently Asked Questions</h2>
+            <p className="text-xl text-muted-foreground">Common questions about studying in Japan</p>
           </div>
           <div className="space-y-4">
             {faqs.map((faq, idx) => (
@@ -317,12 +317,12 @@ export default function StudyInJapan() {
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
                   className="w-full p-6 text-left flex items-center justify-between gap-4"
                 >
-                  <span className="font-semibold text-[#07173d]">{faq.question}</span>
+                  <span className="font-semibold text-brand-ink">{faq.question}</span>
                   <span className={`transform transition-transform flex-shrink-0 ${openFaq === idx ? "rotate-180" : ""}`}>▼</span>
                 </button>
                 {openFaq === idx && (
                   <div className="px-6 pb-6 border-t border-gray-100">
-                    <p className="text-[#48608f] leading-relaxed pt-4">{faq.answer}</p>
+                    <p className="text-muted-foreground leading-relaxed pt-4">{faq.answer}</p>
                   </div>
                 )}
               </Card>
@@ -332,30 +332,30 @@ export default function StudyInJapan() {
       </section>
 
       {/* Quick Resources */}
-      <section className="py-14 bg-[#f7f9ff]">
+      <section className="py-14 bg-brand-subtle">
         <div className="container max-w-5xl">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {QUICK_LINKS.map((l) => (
               <button
                 key={l.href}
                 onClick={() => setLocation(l.href)}
-                className="text-left rounded-2xl border border-blue-100 bg-white p-5 hover:border-[#C59D50]/50 hover:bg-[#C59D50]/5 transition"
+                className="text-left rounded-2xl border border-blue-100 bg-white p-5 hover:border-accent/50 hover:bg-accent/5 transition"
               >
-                <p className="text-sm font-semibold text-[#07173d]">{l.label}</p>
-                <p className="text-xs text-[#48608f] mt-1">Explore guidance & next steps</p>
+                <p className="text-sm font-semibold text-brand-ink">{l.label}</p>
+                <p className="text-xs text-muted-foreground mt-1">Explore guidance & next steps</p>
               </button>
             ))}
           </div>
-          <div className="mt-8 rounded-2xl border border-[#C59D50]/25 bg-white p-6">
-            <h3 className="text-xl font-bold text-[#07173d] mb-2">Ready to study in Japan?</h3>
-            <p className="text-sm text-[#48608f] leading-relaxed">
+          <div className="mt-8 rounded-2xl border border-accent/25 bg-white p-6">
+            <h3 className="text-xl font-bold text-brand-ink mb-2">Ready to study in Japan?</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
               Our counsellors specialise in Japan admissions. Get a personalised plan covering university selection, visa preparation, and scholarship opportunities.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
-              <Button onClick={() => setLocation("/free-assessment")} className="bg-[#C59D50] hover:bg-[#B78D42] text-white rounded-full px-6">
+              <Button onClick={() => setLocation("/free-assessment")} className="bg-accent hover:bg-accent text-white rounded-full px-6">
                 Free Assessment
               </Button>
-              <Button variant="outline" onClick={() => setLocation("/book-consultation")} className="border-[#C59D50]/50 text-[#07173d] hover:bg-[#C59D50]/10 rounded-full px-6">
+              <Button variant="outline" onClick={() => setLocation("/book-consultation")} className="border-accent/50 text-brand-ink hover:bg-accent/10 rounded-full px-6">
                 Book Consultation
               </Button>
             </div>
@@ -364,7 +364,7 @@ export default function StudyInJapan() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-[#f7f9ff]">
+      <section className="py-20 bg-brand-subtle">
         <div className="container">
           <CTASection
             title={`Start Your Japan Education Journey`}

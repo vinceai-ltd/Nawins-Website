@@ -4,6 +4,8 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import React, { Suspense } from "react";
 import NawinsAssistant from "@/components/shared/NawinsAssistant";
+import CookieConsent from "@/components/shared/CookieConsent";
+import PageLoader from "@/components/shared/PageLoader";
 import ErrorBoundary from "./components/layout/ErrorBoundary";
 import SeoManager from "./components/layout/SeoManager";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -33,6 +35,7 @@ const StudyInNewZealand = React.lazy(() => import("./pages/destinations/StudyInN
 const Careers = React.lazy(() => import("./pages/CareersPage"));
 const BookConsultation = React.lazy(() => import("./pages/BookConsultationPage"));
 const BlogAdmin = React.lazy(() => import("./pages/admin/BlogAdminPage"));
+const BlogDetail = React.lazy(() => import("./pages/blogs/BlogDetailPage"));
 const FreeAssessment = React.lazy(() => import("./pages/FreeAssessmentPage"));
 const EligibilityChecker = React.lazy(() => import("./pages/EligibilityCheckerPage"));
 const StudentEssentials = React.lazy(() => import("./pages/StudentEssentialsPage"));
@@ -54,20 +57,14 @@ const StudyInUAE = React.lazy(() => import("./pages/destinations/StudyInUAEPage"
 function Router() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-[#040F23] flex flex-col items-center justify-center">
-        <div className="relative w-72 h-1 bg-white/10 rounded-full mb-8 overflow-hidden">
-          <div className="absolute top-0 left-0 h-full bg-gradient-to-r from-[#C59D50] to-[#B78D42] rounded-full" style={{width:"100%",animation:"loading-bar 1.8s ease-in-out infinite"}} />
+      <div className="min-h-screen bg-primary flex flex-col items-center justify-center">
+        <div className="relative w-14 h-14 mb-6">
+          <div className="absolute inset-0 rounded-full border-2 border-accent/15" />
+          <div className="absolute inset-0 rounded-full border-2 border-accent border-t-transparent animate-spin" />
         </div>
-        <div style={{animation:"plane-fly 1.8s ease-in-out infinite",transformOrigin:"center"}}>
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#C59D50"/>
-          </svg>
-        </div>
-        <p className="text-white/60 text-sm mt-6 tracking-widest uppercase">Nawins Education</p>
-        <style>{`
-          @keyframes loading-bar { 0%{transform:translateX(-100%)} 50%{transform:translateX(0)} 100%{transform:translateX(100%)} }
-          @keyframes plane-fly { 0%{transform:translateX(-40px) rotate(-5deg)} 50%{transform:translateX(0) rotate(0deg)} 100%{transform:translateX(40px) rotate(5deg)} }
-        `}</style>
+        <p className="text-accent text-[11px] font-semibold uppercase tracking-[0.25em]" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
+          Nawins Education
+        </p>
       </div>
     }>
       <Switch>
@@ -78,6 +75,7 @@ function Router() {
         <Route path="/success-stories" component={SuccessStories} />
         <Route path="/universities" component={Universities} />
         <Route path="/blogs" component={Blogs} />
+        <Route path="/blogs/:slug" component={BlogDetail} />
         <Route path="/gallery" component={Gallery} />
         <Route path="/contact" component={Contact} />
         <Route path="/tasks" component={Tasks} />
@@ -129,7 +127,7 @@ function App() {
           <SeoManager />
           <a
             href="#main-content"
-            className="skip-link sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:text-[#04133a] focus:px-3 focus:py-2"
+            className="skip-link sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:text-brand-ink focus:px-3 focus:py-2"
           >
             Skip to content
           </a>
@@ -137,6 +135,8 @@ function App() {
             <Router />
           </main>
           <NawinsAssistant />
+          <CookieConsent />
+          <PageLoader />
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>

@@ -50,7 +50,7 @@ export default function TestimonialsPremium() {
             href="https://docs.google.com/forms/d/e/1FAIpQLScJ30ZR12bCsU05PnTbyB6nZc0KW3W5EpY6oUzTcsMXpkEeDw/viewform?usp=dialog"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-[#C59D50] px-6 py-2.5 text-sm font-semibold text-[#C59D50] hover:bg-[#C59D50] hover:text-white transition-all"
+            className="inline-flex items-center gap-2 rounded-full border border-accent px-6 py-2.5 text-sm font-semibold text-accent hover:bg-accent hover:text-white transition-all"
           >
             <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor">
               <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zm-5 8h8v-2H8v2zm0-4h8v-2H8v2zm0-4h5V7H8v2z"/>

@@ -19,7 +19,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           <SeoManager />
           <a
             href="#main-content"
-            className="skip-link sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:text-[#04133a] focus:px-3 focus:py-2"
+            className="skip-link sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:text-brand-ink focus:px-3 focus:py-2"
           >
             Skip to content
           </a>

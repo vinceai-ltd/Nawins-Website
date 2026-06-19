@@ -1,30 +1,48 @@
-import React from "react";
+import React, { useState } from "react";
 
-const PARTNERS = [
-  { name: "University of Greenwich",     abbr: "UoG",  color: "#003B71" },
-  { name: "University of East London",   abbr: "UEL",  color: "#CF0E25" },
-  { name: "University of Roehampton",    abbr: "RHN",  color: "#00467F" },
-  { name: "Ulster University London",    abbr: "UUL",  color: "#003865" },
-  { name: "Univ. of West of Scotland",   abbr: "UWS",  color: "#005EB8" },
-  { name: "The University of Law",       abbr: "ULaw", color: "#8B0000" },
-  { name: "University of Chester",       abbr: "UoC",  color: "#003057" },
-  { name: "University of Wolverhampton", abbr: "UoW",  color: "#5B2C8D" },
-  { name: "University of Portsmouth",    abbr: "UoP",  color: "#003A70" },
-  { name: "Regent College London",       abbr: "RCL",  color: "#1B3A6B" },
-  { name: "QA Higher Education",         abbr: "QA",   color: "#E6007E" },
-  { name: "University of Hertfordshire", abbr: "UoH",  color: "#009A44" },
+// `domain` is the university's real website domain. We resolve the actual
+// logo/favicon for that domain through Google's favicon service, which
+// fetches it live — unlike a hand-guessed CDN path, this can't silently
+// point at a non-existent file. If a domain is missing or its icon ever
+// fails to load, the card falls back to plain text with the institution's
+// name only — never a coloured or "empty" box.
+const PARTNERS: readonly { name: string; domain?: string }[] = [
+  { name: "University of Greenwich",     domain: "gre.ac.uk" },
+  { name: "University of East London",   domain: "uel.ac.uk" },
+  { name: "University of Roehampton",    domain: "roehampton.ac.uk" },
+  { name: "Ulster University",           domain: "ulster.ac.uk" },
+  { name: "Univ. of West of Scotland",   domain: "uws.ac.uk" },
+  { name: "The University of Law",       domain: "law.ac.uk" },
+  { name: "University of Chester",       domain: "chester.ac.uk" },
+  { name: "University of Wolverhampton", domain: "wlv.ac.uk" },
+  { name: "University of Portsmouth",    domain: "port.ac.uk" },
+  { name: "Regent College London",       domain: "rcl.ac.uk" },
+  { name: "QA Higher Education",         domain: "qa.com" },
+  { name: "University of Hertfordshire", domain: "herts.ac.uk" },
 ] as const;
 
-function PartnerCard({ name, abbr, color }: typeof PARTNERS[0]) {
+function faviconUrl(domain: string) {
+  return `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
+}
+
+function PartnerCard({ name, domain }: (typeof PARTNERS)[number]) {
+  const [failed, setFailed] = useState(false);
+  const showRealLogo = Boolean(domain) && !failed;
+
   return (
-    <div className="flex shrink-0 flex-col items-center justify-center gap-2.5 h-[100px] w-[190px] rounded-xl bg-white border border-gray-100 shadow-sm px-4 hover:shadow-lg hover:border-[#C59D50]/50 transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
-      <div
-        className="h-10 w-[140px] rounded-lg flex items-center justify-center px-3"
-        style={{ backgroundColor: color }}
-      >
-        <span className="text-white font-bold text-sm tracking-wide">{abbr}</span>
-      </div>
-      <p className="text-[10px] font-semibold text-center text-[#040F23] leading-tight group-hover:text-[#C59D50] transition-colors">{name}</p>
+    <div className="flex shrink-0 flex-col items-center justify-center gap-2.5 h-[100px] w-[190px] rounded-xl bg-white border border-gray-100 shadow-sm px-4 hover:shadow-lg hover:border-accent/50 transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
+      {showRealLogo ? (
+        <div className="h-11 w-11 rounded-xl bg-brand-subtle border border-brand-hairline flex items-center justify-center flex-shrink-0 overflow-hidden">
+          <img
+            src={faviconUrl(domain as string)}
+            alt={`${name} logo`}
+            loading="lazy"
+            className="w-8 h-8 object-contain"
+            onError={() => setFailed(true)}
+          />
+        </div>
+      ) : null}
+      <p className="text-[11px] font-semibold text-center text-primary leading-tight group-hover:text-accent transition-colors">{name}</p>
     </div>
   );
 }
@@ -34,7 +52,7 @@ const R2 = [...PARTNERS, ...PARTNERS, ...PARTNERS].slice().reverse();
 
 export default function PartnersWall() {
   return (
-    <section className="py-16 bg-[#f7f9ff] overflow-hidden">
+    <section className="py-16 bg-brand-subtle overflow-hidden">
       <style>{`
         @keyframes scroll-left  { 0%{transform:translateX(0)} 100%{transform:translateX(-33.333%)} }
         @keyframes scroll-right { 0%{transform:translateX(-33.333%)} 100%{transform:translateX(0)} }
@@ -44,14 +62,14 @@ export default function PartnersWall() {
       `}</style>
 
       <div className="container text-center mb-10">
-        <span className="inline-block rounded-full bg-[#C59D50]/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#C59D50] mb-3">Our Partners</span>
-        <h2 className="text-3xl font-bold text-[#07173d]">Our University Partners</h2>
-        <p className="text-sm text-[#48608f] mt-2">Trusted by leading institutions worldwide</p>
+        <span className="inline-block rounded-full bg-accent/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-3">Our Partners</span>
+        <h2 className="text-3xl font-bold text-brand-ink">Our University Partners</h2>
+        <p className="text-sm text-muted-foreground mt-2">Trusted by leading institutions worldwide</p>
       </div>
 
       <div className="relative">
-        <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-24 bg-gradient-to-r from-[#f7f9ff] to-transparent" />
-        <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-24 bg-gradient-to-l from-[#f7f9ff] to-transparent" />
+        <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-24 bg-gradient-to-r from-brand-subtle to-transparent" />
+        <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-24 bg-gradient-to-l from-brand-subtle to-transparent" />
 
         <div className="flex gap-4 mb-4 w-max scroll-left">
           {R1.map((p, i) => <PartnerCard key={`l-${i}`} {...p} />)}

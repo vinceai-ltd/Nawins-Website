@@ -100,10 +100,10 @@ export default function Faq() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f9ff]">
+    <div className="min-h-screen bg-brand-subtle">
       <Navigation />
 
-      <section className="py-20 bg-gradient-to-r from-[#091f54] via-[#163886] to-[#1b47a8]">
+      <section className="py-20 bg-gradient-to-r from-brand-blue-dark via-brand-blue-dark to-brand-blue-dark">
         <div className="container">
           <div className="flex items-center gap-4 mb-6">
             <HelpCircle className="w-12 h-12 text-white" />
@@ -115,11 +115,11 @@ export default function Faq() {
         </div>
       </section>
 
-      <section className="py-20 bg-[#f7f9ff]">
+      <section className="py-20 bg-brand-subtle">
         <div className="container max-w-4xl">
           {faqCategories.map((category, catIdx) => (
             <div key={catIdx} className="mb-12">
-              <h2 className="text-3xl font-bold text-[#07173d] mb-8">{category.category}</h2>
+              <h2 className="text-3xl font-bold text-brand-ink mb-8">{category.category}</h2>
               <div className="space-y-4">
                 {category.items.map((item, itemIdx) => {
                   const key = `${catIdx}-${itemIdx}`;
@@ -131,10 +131,10 @@ export default function Faq() {
                         className="w-full p-6 text-left flex items-start justify-between gap-4"
                         aria-expanded={isOpen}
                       >
-                        <h3 className="text-lg font-semibold text-[#07173d] flex-1">
+                        <h3 className="text-lg font-semibold text-brand-ink flex-1">
                           {item.question}
                         </h3>
-                        <span className="text-[#17337d] flex-shrink-0 mt-1">
+                        <span className="text-brand-blue-dark flex-shrink-0 mt-1">
                           {isOpen ? (
                             <ChevronUp className="w-5 h-5" />
                           ) : (
@@ -144,7 +144,7 @@ export default function Faq() {
                       </button>
                       {isOpen && (
                         <div className="px-6 pb-6">
-                          <p className="text-[#48608f]">{item.answer}</p>
+                          <p className="text-muted-foreground">{item.answer}</p>
                         </div>
                       )}
                     </Card>
@@ -154,7 +154,7 @@ export default function Faq() {
             </div>
           ))}
 
-          <Card className="p-8 mt-12 border-0 shadow-md bg-gradient-to-r from-[#091f54] to-[#163886]">
+          <Card className="p-8 mt-12 border-0 shadow-md bg-gradient-to-r from-brand-blue-dark to-brand-blue-dark">
             <div className="text-center">
               <h2 className="text-2xl font-bold text-white mb-4">
                 Still have questions?
@@ -164,7 +164,7 @@ export default function Faq() {
               </p>
               <Button
                 onClick={() => window.location.href = '/contact'}
-                className="bg-white text-[#091f54] hover:bg-blue-50 rounded-full px-8"
+                className="bg-white text-brand-blue-dark hover:bg-blue-50 rounded-full px-8"
               >
                 Contact Us
               </Button>

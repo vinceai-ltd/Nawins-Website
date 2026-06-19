@@ -4,7 +4,9 @@ import {
   InsertInquiry,
   InsertTask,
   InsertUser,
+  InsertBlog,
   Task,
+  blogs,
   courses,
   inquiries,
   jobApplications,
@@ -324,5 +326,103 @@ export async function getJobApplications(filters?: { position?: string; status?:
   } catch (error) {
     console.error("[Database] Failed to get job applications:", error);
     return [];
+  }
+}
+
+// ─── Blog CMS ────────────────────────────────────────────────────────────
+export function slugifyTitle(title: string) {
+  return title
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .slice(0, 200);
+}
+
+// Public listing — published posts only, newest first.
+export async function getBlogs() {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    return await db.select().from(blogs)
+      .where(eq(blogs.published, 1))
+      .orderBy(desc(blogs.createdAt));
+  } catch (error) {
+    console.error("[Database] Failed to get blogs:", error);
+    return [];
+  }
+}
+
+export async function getBlogBySlug(slug: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  try {
+    const result = await db.select().from(blogs).where(eq(blogs.slug, slug)).limit(1);
+    return result.length > 0 ? result[0] : undefined;
+  } catch (error) {
+    console.error("[Database] Failed to get blog by slug:", error);
+    return undefined;
+  }
+}
+
+// Admin listing — includes drafts/unpublished posts.
+export async function getAllBlogsForAdmin() {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    return await db.select().from(blogs).orderBy(desc(blogs.createdAt));
+  } catch (error) {
+    console.error("[Database] Failed to get admin blogs:", error);
+    return [];
+  }
+}
+
+export async function createBlog(data: InsertBlog) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot create blog: database not available");
+    return null;
+  }
+  try {
+    const inserted = await db.insert(blogs).values(data).$returningId();
+    const id = inserted[0]?.id;
+    if (!id) return null;
+    const rows = await db.select().from(blogs).where(eq(blogs.id, id)).limit(1);
+    return rows.length > 0 ? rows[0] : null;
+  } catch (error) {
+    console.error("[Database] Failed to create blog:", error);
+    throw error;
+  }
+}
+
+export async function updateBlog(id: number, data: Partial<InsertBlog>) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot update blog: database not available");
+    return null;
+  }
+  try {
+    await db.update(blogs).set(data).where(eq(blogs.id, id));
+    const rows = await db.select().from(blogs).where(eq(blogs.id, id)).limit(1);
+    return rows.length > 0 ? rows[0] : null;
+  } catch (error) {
+    console.error("[Database] Failed to update blog:", error);
+    throw error;
+  }
+}
+
+export async function deleteBlog(id: number) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot delete blog: database not available");
+    return false;
+  }
+  try {
+    await db.delete(blogs).where(eq(blogs.id, id));
+    return true;
+  } catch (error) {
+    console.error("[Database] Failed to delete blog:", error);
+    throw error;
   }
 }

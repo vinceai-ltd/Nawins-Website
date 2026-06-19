@@ -312,10 +312,10 @@ export default function NawinsAssistant() {
         {/* Phone button */}
         <a
           href={`tel:${INDIA_PHONE}`}
-          className="w-12 h-12 rounded-full bg-white border border-gray-200 shadow-lg flex items-center justify-center hover:shadow-xl hover:border-[#C59D50]/50 transition-all"
+          className="w-12 h-12 rounded-full bg-white border border-gray-200 shadow-lg flex items-center justify-center hover:shadow-xl hover:border-accent/50 transition-all"
           title={`Call ${INDIA_PHONE}`}
         >
-          <Phone className="w-5 h-5 text-[#040F23]" />
+          <Phone className="w-5 h-5 text-primary" />
         </a>
 
         {/* Chat button */}
@@ -338,8 +338,8 @@ export default function NawinsAssistant() {
 
           {/* Header */}
           <div className="flex items-center gap-3 px-4 py-3" style={{ background: "linear-gradient(135deg, #040F23 0%, #06226b 100%)" }}>
-            <div className="w-9 h-9 rounded-full bg-[#C59D50]/20 flex items-center justify-center">
-              <MessageCircle className="w-5 h-5 text-[#C59D50]" />
+            <div className="w-9 h-9 rounded-full bg-accent/20 flex items-center justify-center">
+              <MessageCircle className="w-5 h-5 text-accent" />
             </div>
             <div className="flex-1">
               <p className="text-sm font-semibold text-white">Nawins Assistant</p>
@@ -356,8 +356,8 @@ export default function NawinsAssistant() {
               <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
                 <div className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm leading-relaxed ${
                   msg.role === "user"
-                    ? "bg-[#040F23] text-white rounded-tr-sm"
-                    : "bg-white text-[#07173d] shadow-sm border border-gray-100 rounded-tl-sm"
+                    ? "bg-primary text-white rounded-tr-sm"
+                    : "bg-white text-brand-ink shadow-sm border border-gray-100 rounded-tl-sm"
                 }`}>
                   {formatText(msg.text)}
 
@@ -368,7 +368,7 @@ export default function NawinsAssistant() {
                         <button
                           key={oi}
                           onClick={() => handleOption(opt)}
-                          className="w-full text-left text-xs px-3 py-1.5 rounded-xl border border-[#C59D50]/30 bg-[#C59D50]/5 hover:bg-[#C59D50]/15 text-[#07173d] transition-colors font-medium"
+                          className="w-full text-left text-xs px-3 py-1.5 rounded-xl border border-accent/30 bg-accent/5 hover:bg-accent/15 text-brand-ink transition-colors font-medium"
                         >
                           {opt.label}
                         </button>
@@ -381,8 +381,8 @@ export default function NawinsAssistant() {
 
             {/* Contact panel */}
             {showContact && (
-              <div className="bg-white border border-[#C59D50]/30 rounded-2xl p-3 space-y-2 shadow-sm">
-                <p className="text-xs font-semibold text-[#07173d] mb-2">📞 Contact our counsellors</p>
+              <div className="bg-white border border-accent/30 rounded-2xl p-3 space-y-2 shadow-sm">
+                <p className="text-xs font-semibold text-brand-ink mb-2">📞 Contact our counsellors</p>
                 <a href={WA_INDIA} target="_blank" rel="noopener noreferrer"
                    className="flex items-center gap-2 text-xs px-3 py-2 rounded-xl bg-green-50 border border-green-200 text-green-800 hover:bg-green-100 transition-colors font-medium">
                   <MessageSquare className="w-4 h-4" />WhatsApp India · {INDIA_PHONE}
@@ -400,7 +400,7 @@ export default function NawinsAssistant() {
                   <Phone className="w-4 h-4" />Call UK · {UK_PHONE}
                 </a>
                 <a href={CALENDAR_LINK} target="_blank" rel="noopener noreferrer"
-                   className="flex items-center gap-2 text-xs px-3 py-2 rounded-xl bg-[#C59D50]/10 border border-[#C59D50]/30 text-[#040F23] hover:bg-[#C59D50]/20 transition-colors font-medium">
+                   className="flex items-center gap-2 text-xs px-3 py-2 rounded-xl bg-accent/10 border border-accent/30 text-primary hover:bg-accent/20 transition-colors font-medium">
                   📅 Book online appointment
                 </a>
               </div>
@@ -412,7 +412,7 @@ export default function NawinsAssistant() {
           {/* Input */}
           <div className="flex items-center gap-2 px-3 py-2.5 border-t border-gray-100 bg-white">
             <input
-              className="flex-1 text-sm outline-none text-[#07173d] placeholder:text-gray-400"
+              className="flex-1 text-sm outline-none text-brand-ink placeholder:text-gray-400"
               placeholder="Type your question..."
               value={input}
               onChange={e => setInput(e.target.value)}
@@ -420,7 +420,7 @@ export default function NawinsAssistant() {
             />
             <button
               onClick={handleSend}
-              className="w-8 h-8 rounded-full bg-[#C59D50] flex items-center justify-center hover:bg-[#B78D42] transition-colors flex-shrink-0"
+              className="w-8 h-8 rounded-full bg-accent flex items-center justify-center hover:bg-accent transition-colors flex-shrink-0"
             >
               <Send className="w-4 h-4 text-white" />
             </button>
