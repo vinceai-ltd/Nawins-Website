@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ChevronDown, ChevronUp, HelpCircle } from "lucide-react";
 import { useState } from "react";
+import { trpc } from "@/lib/trpc";
 
 const faqCategories = [
   {
@@ -90,6 +91,22 @@ const faqCategories = [
 
 export default function Faq() {
   const [openItems, setOpenItems] = useState<Record<string, boolean>>({});
+  const adminFaqsQuery = trpc.faqs.list.useQuery();
+
+  // Merge any admin-added FAQs into the built-in categories — matching by
+  // category name where possible, otherwise added as a new category.
+  const mergedCategories = (() => {
+    const base = faqCategories.map(c => ({ category: c.category, items: [...c.items] }));
+    for (const f of adminFaqsQuery.data ?? []) {
+      const match = base.find(c => c.category.toLowerCase() === (f.category || "General").toLowerCase());
+      if (match) {
+        match.items.push({ question: f.question, answer: f.answer });
+      } else {
+        base.push({ category: f.category || "General", items: [{ question: f.question, answer: f.answer }] });
+      }
+    }
+    return base;
+  })();
 
   const toggleItem = (categoryIndex: number, itemIndex: number) => {
     const key = `${categoryIndex}-${itemIndex}`;
@@ -117,7 +134,7 @@ export default function Faq() {
 
       <section className="py-20 bg-brand-subtle">
         <div className="container max-w-4xl">
-          {faqCategories.map((category, catIdx) => (
+          {mergedCategories.map((category, catIdx) => (
             <div key={catIdx} className="mb-12">
               <h2 className="text-3xl font-bold text-brand-ink mb-8">{category.category}</h2>
               <div className="space-y-4">

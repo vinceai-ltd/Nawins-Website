@@ -11,6 +11,11 @@ import { trackEvent } from "@/lib/analytics";
 
 export default function Contact() {
   const createInquiry = trpc.inquiries.create.useMutation();
+  const settingsQuery = trpc.siteSettings.list.useQuery();
+  const setting = (key: string, fallback: string) =>
+    settingsQuery.data?.find(s => s.settingKey === key)?.settingValue || fallback;
+  const contactEmail = setting("contact_email", "info@nawinsedutech.com");
+  const headOfficeAddress = setting("contact_address", "Marappa Gounder Plaza, West Car Street, Tiruchengode, Tamil Nadu – 637211");
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
   const [indiaTime, setIndiaTime] = useState("");
   const [ukTime, setUkTime] = useState("");
@@ -103,7 +108,7 @@ export default function Contact() {
 
           {/* Email — full-width banner */}
           <a
-            href="mailto:info@nawinsedutech.com"
+            href={`mailto:${contactEmail}`}
             className="group mb-6 flex flex-col sm:flex-row items-center justify-center gap-3 rounded-2xl border border-blue-100 bg-brand-subtle px-8 py-5 text-center hover:border-accent/50 hover:shadow-md transition-all duration-300"
           >
             <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-blue-700 group-hover:bg-blue-200 transition-colors flex-shrink-0">
@@ -111,7 +116,7 @@ export default function Contact() {
             </span>
             <span className="flex flex-col sm:flex-row sm:items-center sm:gap-3">
               <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Email Us</span>
-              <span className="text-base font-semibold text-brand-blue group-hover:underline">info@nawinsedutech.com</span>
+              <span className="text-base font-semibold text-brand-blue group-hover:underline">{contactEmail}</span>
             </span>
           </a>
 
@@ -137,7 +142,7 @@ export default function Contact() {
                 <MapPin className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-xs font-semibold text-brand-ink">Head Office</p>
-                  <p className="text-xs text-muted-foreground leading-snug">Marappa Gounder Plaza, West Car Street, Tiruchengode, Tamil Nadu – 637211</p>
+                  <p className="text-xs text-muted-foreground leading-snug">{headOfficeAddress}</p>
                 </div>
               </div>
             </div>

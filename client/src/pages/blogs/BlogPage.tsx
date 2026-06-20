@@ -2,7 +2,7 @@ import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/layout/Footer";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Search, Clock, ChevronRight, Tag } from "lucide-react";
+import { Search, Clock, ChevronRight, Tag, ExternalLink, Newspaper } from "lucide-react";
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
@@ -319,8 +319,57 @@ export default function Blogs() {
         </div>
       </section>
 
+      {/* Industry News — auto-updated, headline + excerpt + link out only */}
+      <IndustryNewsSection />
+
       <CTASection />
       <Footer />
     </div>
+  );
+}
+
+function IndustryNewsSection() {
+  const newsQuery = trpc.news.list.useQuery({ limit: 9 });
+  const articles = newsQuery.data ?? [];
+
+  if (!newsQuery.isLoading && articles.length === 0) return null;
+
+  return (
+    <section className="py-20 bg-brand-subtle">
+      <div className="container">
+        <div className="text-center mb-12">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
+            <Newspaper className="w-3.5 h-3.5" /> Industry News
+          </span>
+          <h2 className="text-3xl font-bold text-brand-ink mb-2">Latest from The PIE News</h2>
+          <p className="text-muted-foreground max-w-xl mx-auto text-sm">
+            A curated, auto-updating roundup of global international-education news — refreshed daily, with full credit and links to the original articles.
+          </p>
+        </div>
+
+        {newsQuery.isLoading ? (
+          <p className="text-center text-muted-foreground text-sm">Loading latest industry news…</p>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {articles.map((a: any) => (
+              <a
+                key={a.id}
+                href={a.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group rounded-2xl bg-white border border-blue-100 p-5 hover:shadow-lg hover:border-accent/40 transition-all flex flex-col"
+              >
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-accent mb-2">{a.sourceName || "The PIE News"}</span>
+                <h3 className="text-sm font-bold text-brand-ink leading-snug mb-2 group-hover:text-brand-blue transition-colors line-clamp-3">{a.title}</h3>
+                {a.excerpt && <p className="text-xs text-muted-foreground line-clamp-3 flex-1">{a.excerpt}</p>}
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand-blue mt-3">
+                  Read on The PIE News <ExternalLink className="w-3 h-3" />
+                </span>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
   );
 }

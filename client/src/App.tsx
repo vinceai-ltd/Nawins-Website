@@ -35,6 +35,7 @@ const StudyInNewZealand = React.lazy(() => import("./pages/destinations/StudyInN
 const Careers = React.lazy(() => import("./pages/CareersPage"));
 const BookConsultation = React.lazy(() => import("./pages/BookConsultationPage"));
 const BlogAdmin = React.lazy(() => import("./pages/admin/BlogAdminPage"));
+const AdminDashboard = React.lazy(() => import("./pages/admin/AdminDashboardPage"));
 const BlogDetail = React.lazy(() => import("./pages/blogs/BlogDetailPage"));
 const FreeAssessment = React.lazy(() => import("./pages/FreeAssessmentPage"));
 const EligibilityChecker = React.lazy(() => import("./pages/EligibilityCheckerPage"));
@@ -96,6 +97,7 @@ function Router() {
         <Route path="/careers" component={Careers} />
         <Route path="/book-consultation" component={BookConsultation} />
         <Route path="/admin/blog" component={BlogAdmin} />
+        <Route path="/admin" component={AdminDashboard} />
         <Route path="/free-assessment" component={FreeAssessment} />
         <Route path="/eligibility-checker" component={EligibilityChecker} />
         <Route path="/student-essentials" component={StudentEssentials} />

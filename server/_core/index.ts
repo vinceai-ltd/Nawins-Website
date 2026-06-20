@@ -4,6 +4,7 @@ import { createServer } from "http";
 import net from "net";
 import { serveStatic, setupVite } from "./vite.js";
 import { createApp } from "./createApp.js";
+import { startNewsFetcherSchedule } from "./newsFetcher.js";
 
 function isPortAvailable(port: number): Promise<boolean> {
 
@@ -46,6 +47,8 @@ async function startServer() {
   server.listen(port, () => {
     console.log(`Server running on http://localhost:${port}/`);
   });
+
+  startNewsFetcherSchedule();
 }
 
 startServer().catch(console.error);

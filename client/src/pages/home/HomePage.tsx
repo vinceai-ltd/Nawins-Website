@@ -11,9 +11,13 @@ import JourneyTimeline from "@/components/premium/JourneyTimeline";
 import TestimonialsPremium from "@/components/premium/TestimonialsPremium";
 import ContactFormPremium from "@/components/premium/ContactFormPremium";
 import CTASection from "@/components/CTASection";
+import { trpc } from "@/lib/trpc";
 
 export default function Home() {
   const [, setLocation] = useLocation();
+  const settingsQuery = trpc.siteSettings.list.useQuery();
+  const setting = (key: string, fallback: string) =>
+    settingsQuery.data?.find(s => s.settingKey === key)?.settingValue || fallback;
 
   return (
     <MotionWrapper className="min-h-screen bg-brand-subtle">
@@ -39,7 +43,7 @@ export default function Home() {
                 Your boarding pass<br />to a global education.
               </h1>
               <p className="mb-9 max-w-lg text-lg leading-relaxed text-white/70">
-                We've guided 500+ students from Tamil Nadu and beyond onto flights to the UK, Canada, Australia and 18 other countries — with a 98% visa success rate.
+                We've guided {setting("stat_students_guided", "500+")} students from Tamil Nadu and beyond onto flights to the UK, Canada, Australia and 18 other countries — with a {setting("stat_visa_success", "98%")} visa success rate.
               </p>
 
               <div className="mb-10 flex flex-wrap gap-3">
@@ -92,9 +96,9 @@ export default function Home() {
                 <div className="mt-4 rounded-2xl bg-[#fbf8f1] shadow-lg px-6 py-4 border border-accent/15">
                   <div className="grid grid-cols-3 gap-4 text-center">
                     {[
-                      { label: "Success", value: "98%" },
-                      { label: "Partners", value: "100+" },
-                      { label: "Guided", value: "500+" },
+                      { label: "Success", value: setting("stat_visa_success", "98%") },
+                      { label: "Partners", value: setting("stat_university_partners", "100+") },
+                      { label: "Guided", value: setting("stat_students_guided", "500+") },
                     ].map(s => (
                       <div key={s.label}>
                         <p className="text-[10px] uppercase tracking-[0.15em] text-primary/40" style={{ fontFamily: "'JetBrains Mono', monospace" }}>{s.label}</p>

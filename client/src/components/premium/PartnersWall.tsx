@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { trpc } from "@/lib/trpc";
 
 // `domain` is the university's real website domain. We resolve the actual
 // logo/favicon for that domain through Google's favicon service, which
@@ -47,10 +48,13 @@ function PartnerCard({ name, domain }: (typeof PARTNERS)[number]) {
   );
 }
 
-const R1 = [...PARTNERS, ...PARTNERS, ...PARTNERS];
-const R2 = [...PARTNERS, ...PARTNERS, ...PARTNERS].slice().reverse();
-
 export default function PartnersWall() {
+  const adminPartnersQuery = trpc.partnerUniversities.list.useQuery();
+  const adminPartners = (adminPartnersQuery.data ?? []).map(p => ({ name: p.name, domain: p.domain || undefined }));
+  const combined = adminPartners.length > 0 ? [...PARTNERS, ...adminPartners] : PARTNERS;
+  const R1 = [...combined, ...combined, ...combined];
+  const R2 = [...combined, ...combined, ...combined].slice().reverse();
+
   return (
     <section className="py-16 bg-brand-subtle overflow-hidden">
       <style>{`

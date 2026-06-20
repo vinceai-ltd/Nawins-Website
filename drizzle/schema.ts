@@ -173,3 +173,85 @@ export const consultations = mysqlTable("consultations", {
 
 export type Consultation = typeof consultations.$inferSelect;
 export type InsertConsultation = typeof consultations.$inferInsert;
+
+// ─── Admin-editable site content ──────────────────────────────────────────
+
+// Generic key/value store for small, frequently-changed numbers and text:
+// visa success %, students guided, partner count, contact phone/email/address.
+export const siteSettings = mysqlTable("site_settings", {
+  id: int("id").autoincrement().primaryKey(),
+  settingKey: varchar("settingKey", { length: 100 }).notNull().unique(),
+  settingValue: text("settingValue"),
+  label: varchar("label", { length: 255 }),
+  category: varchar("category", { length: 100 }).default("general"),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type SiteSetting = typeof siteSettings.$inferSelect;
+export type InsertSiteSetting = typeof siteSettings.$inferInsert;
+
+export const faqs = mysqlTable("faqs", {
+  id: int("id").autoincrement().primaryKey(),
+  question: varchar("question", { length: 500 }).notNull(),
+  answer: text("answer").notNull(),
+  category: varchar("category", { length: 100 }).default("General"),
+  sortOrder: int("sortOrder").default(0),
+  published: int("published").default(1),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Faq = typeof faqs.$inferSelect;
+export type InsertFaq = typeof faqs.$inferInsert;
+
+// Partner universities shown in the PartnersWall logo strip — distinct from
+// the global `universities` rankings table used on the Universities page.
+export const partnerUniversities = mysqlTable("partner_universities", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 255 }).notNull(),
+  domain: varchar("domain", { length: 255 }),
+  sortOrder: int("sortOrder").default(0),
+  published: int("published").default(1),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type PartnerUniversity = typeof partnerUniversities.$inferSelect;
+export type InsertPartnerUniversity = typeof partnerUniversities.$inferInsert;
+
+// Secondary study destinations shown on the homepage and Destinations page.
+export const destinations = mysqlTable("destinations", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 100 }).notNull(),
+  flag: varchar("flag", { length: 10 }),
+  tag: varchar("tag", { length: 100 }),
+  universityCount: varchar("universityCount", { length: 20 }),
+  programs: text("programs"), // comma-separated
+  imageUrl: varchar("imageUrl", { length: 500 }),
+  href: varchar("href", { length: 255 }),
+  isPrimary: int("isPrimary").default(0),
+  sortOrder: int("sortOrder").default(0),
+  published: int("published").default(1),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Destination = typeof destinations.$inferSelect;
+export type InsertDestination = typeof destinations.$inferInsert;
+
+// Auto-fetched industry news (e.g. The PIE News RSS) — headline + short
+// excerpt + outbound link only, never full article text, to respect the
+// source's copyright. Refreshed on a schedule by the server.
+export const newsArticles = mysqlTable("news_articles", {
+  id: int("id").autoincrement().primaryKey(),
+  title: varchar("title", { length: 500 }).notNull(),
+  excerpt: text("excerpt"),
+  sourceUrl: varchar("sourceUrl", { length: 1000 }).notNull(),
+  sourceName: varchar("sourceName", { length: 100 }).default("The PIE News"),
+  imageUrl: varchar("imageUrl", { length: 500 }),
+  publishedAt: timestamp("publishedAt"),
+  fetchedAt: timestamp("fetchedAt").defaultNow().notNull(),
+});
+
+export type NewsArticle = typeof newsArticles.$inferSelect;
+export type InsertNewsArticle = typeof newsArticles.$inferInsert;

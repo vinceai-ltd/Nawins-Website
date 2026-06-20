@@ -1,12 +1,22 @@
-import { desc, eq } from "drizzle-orm";
+import { desc, eq, asc } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import {
   InsertInquiry,
   InsertTask,
   InsertUser,
   InsertBlog,
+  InsertSiteSetting,
+  InsertFaq,
+  InsertPartnerUniversity,
+  InsertDestination,
+  InsertNewsArticle,
   Task,
   blogs,
+  siteSettings,
+  faqs,
+  partnerUniversities,
+  destinations,
+  newsArticles,
   courses,
   inquiries,
   jobApplications,
@@ -424,5 +434,310 @@ export async function deleteBlog(id: number) {
   } catch (error) {
     console.error("[Database] Failed to delete blog:", error);
     throw error;
+  }
+}
+
+// ─── Testimonials (admin CRUD) ──────────────────────────────────────────
+export async function createTestimonial(data: any) {
+  const db = await getDb();
+  if (!db) return null;
+  try {
+    const inserted = await db.insert(testimonials).values(data).$returningId();
+    const id = inserted[0]?.id;
+    if (!id) return null;
+    const rows = await db.select().from(testimonials).where(eq(testimonials.id, id)).limit(1);
+    return rows.length > 0 ? rows[0] : null;
+  } catch (error) {
+    console.error("[Database] Failed to create testimonial:", error);
+    throw error;
+  }
+}
+
+export async function updateTestimonial(id: number, data: any) {
+  const db = await getDb();
+  if (!db) return null;
+  try {
+    await db.update(testimonials).set(data).where(eq(testimonials.id, id));
+    const rows = await db.select().from(testimonials).where(eq(testimonials.id, id)).limit(1);
+    return rows.length > 0 ? rows[0] : null;
+  } catch (error) {
+    console.error("[Database] Failed to update testimonial:", error);
+    throw error;
+  }
+}
+
+export async function deleteTestimonial(id: number) {
+  const db = await getDb();
+  if (!db) return false;
+  try {
+    await db.delete(testimonials).where(eq(testimonials.id, id));
+    return true;
+  } catch (error) {
+    console.error("[Database] Failed to delete testimonial:", error);
+    throw error;
+  }
+}
+
+// ─── Site Settings (stats, contact info) ────────────────────────────────
+export async function getSiteSettings() {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    return await db.select().from(siteSettings);
+  } catch (error) {
+    console.error("[Database] Failed to get site settings:", error);
+    return [];
+  }
+}
+
+export async function upsertSiteSetting(data: InsertSiteSetting) {
+  const db = await getDb();
+  if (!db) return null;
+  try {
+    const existing = await db.select().from(siteSettings).where(eq(siteSettings.settingKey, data.settingKey!)).limit(1);
+    if (existing.length > 0) {
+      await db.update(siteSettings).set(data).where(eq(siteSettings.settingKey, data.settingKey!));
+    } else {
+      await db.insert(siteSettings).values(data);
+    }
+    const rows = await db.select().from(siteSettings).where(eq(siteSettings.settingKey, data.settingKey!)).limit(1);
+    return rows.length > 0 ? rows[0] : null;
+  } catch (error) {
+    console.error("[Database] Failed to upsert site setting:", error);
+    throw error;
+  }
+}
+
+// ─── FAQs ────────────────────────────────────────────────────────────────
+export async function getFaqs() {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    return await db.select().from(faqs).where(eq(faqs.published, 1)).orderBy(asc(faqs.sortOrder));
+  } catch (error) {
+    console.error("[Database] Failed to get faqs:", error);
+    return [];
+  }
+}
+
+export async function getAllFaqsForAdmin() {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    return await db.select().from(faqs).orderBy(asc(faqs.sortOrder));
+  } catch (error) {
+    console.error("[Database] Failed to get admin faqs:", error);
+    return [];
+  }
+}
+
+export async function createFaq(data: InsertFaq) {
+  const db = await getDb();
+  if (!db) return null;
+  try {
+    const inserted = await db.insert(faqs).values(data).$returningId();
+    const id = inserted[0]?.id;
+    if (!id) return null;
+    const rows = await db.select().from(faqs).where(eq(faqs.id, id)).limit(1);
+    return rows.length > 0 ? rows[0] : null;
+  } catch (error) {
+    console.error("[Database] Failed to create faq:", error);
+    throw error;
+  }
+}
+
+export async function updateFaq(id: number, data: Partial<InsertFaq>) {
+  const db = await getDb();
+  if (!db) return null;
+  try {
+    await db.update(faqs).set(data).where(eq(faqs.id, id));
+    const rows = await db.select().from(faqs).where(eq(faqs.id, id)).limit(1);
+    return rows.length > 0 ? rows[0] : null;
+  } catch (error) {
+    console.error("[Database] Failed to update faq:", error);
+    throw error;
+  }
+}
+
+export async function deleteFaq(id: number) {
+  const db = await getDb();
+  if (!db) return false;
+  try {
+    await db.delete(faqs).where(eq(faqs.id, id));
+    return true;
+  } catch (error) {
+    console.error("[Database] Failed to delete faq:", error);
+    throw error;
+  }
+}
+
+// ─── Partner Universities ───────────────────────────────────────────────
+export async function getPartnerUniversities() {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    return await db.select().from(partnerUniversities).where(eq(partnerUniversities.published, 1)).orderBy(asc(partnerUniversities.sortOrder));
+  } catch (error) {
+    console.error("[Database] Failed to get partner universities:", error);
+    return [];
+  }
+}
+
+export async function getAllPartnerUniversitiesForAdmin() {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    return await db.select().from(partnerUniversities).orderBy(asc(partnerUniversities.sortOrder));
+  } catch (error) {
+    console.error("[Database] Failed to get admin partner universities:", error);
+    return [];
+  }
+}
+
+export async function createPartnerUniversity(data: InsertPartnerUniversity) {
+  const db = await getDb();
+  if (!db) return null;
+  try {
+    const inserted = await db.insert(partnerUniversities).values(data).$returningId();
+    const id = inserted[0]?.id;
+    if (!id) return null;
+    const rows = await db.select().from(partnerUniversities).where(eq(partnerUniversities.id, id)).limit(1);
+    return rows.length > 0 ? rows[0] : null;
+  } catch (error) {
+    console.error("[Database] Failed to create partner university:", error);
+    throw error;
+  }
+}
+
+export async function updatePartnerUniversity(id: number, data: Partial<InsertPartnerUniversity>) {
+  const db = await getDb();
+  if (!db) return null;
+  try {
+    await db.update(partnerUniversities).set(data).where(eq(partnerUniversities.id, id));
+    const rows = await db.select().from(partnerUniversities).where(eq(partnerUniversities.id, id)).limit(1);
+    return rows.length > 0 ? rows[0] : null;
+  } catch (error) {
+    console.error("[Database] Failed to update partner university:", error);
+    throw error;
+  }
+}
+
+export async function deletePartnerUniversity(id: number) {
+  const db = await getDb();
+  if (!db) return false;
+  try {
+    await db.delete(partnerUniversities).where(eq(partnerUniversities.id, id));
+    return true;
+  } catch (error) {
+    console.error("[Database] Failed to delete partner university:", error);
+    throw error;
+  }
+}
+
+// ─── Destinations ────────────────────────────────────────────────────────
+export async function getDestinations() {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    return await db.select().from(destinations).where(eq(destinations.published, 1)).orderBy(asc(destinations.sortOrder));
+  } catch (error) {
+    console.error("[Database] Failed to get destinations:", error);
+    return [];
+  }
+}
+
+export async function getAllDestinationsForAdmin() {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    return await db.select().from(destinations).orderBy(asc(destinations.sortOrder));
+  } catch (error) {
+    console.error("[Database] Failed to get admin destinations:", error);
+    return [];
+  }
+}
+
+export async function createDestination(data: InsertDestination) {
+  const db = await getDb();
+  if (!db) return null;
+  try {
+    const inserted = await db.insert(destinations).values(data).$returningId();
+    const id = inserted[0]?.id;
+    if (!id) return null;
+    const rows = await db.select().from(destinations).where(eq(destinations.id, id)).limit(1);
+    return rows.length > 0 ? rows[0] : null;
+  } catch (error) {
+    console.error("[Database] Failed to create destination:", error);
+    throw error;
+  }
+}
+
+export async function updateDestination(id: number, data: Partial<InsertDestination>) {
+  const db = await getDb();
+  if (!db) return null;
+  try {
+    await db.update(destinations).set(data).where(eq(destinations.id, id));
+    const rows = await db.select().from(destinations).where(eq(destinations.id, id)).limit(1);
+    return rows.length > 0 ? rows[0] : null;
+  } catch (error) {
+    console.error("[Database] Failed to update destination:", error);
+    throw error;
+  }
+}
+
+export async function deleteDestination(id: number) {
+  const db = await getDb();
+  if (!db) return false;
+  try {
+    await db.delete(destinations).where(eq(destinations.id, id));
+    return true;
+  } catch (error) {
+    console.error("[Database] Failed to delete destination:", error);
+    throw error;
+  }
+}
+
+// ─── Industry News (auto-fetched, e.g. The PIE News) ────────────────────
+export async function getNewsArticles(limit = 20) {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    return await db.select().from(newsArticles).orderBy(desc(newsArticles.publishedAt)).limit(limit);
+  } catch (error) {
+    console.error("[Database] Failed to get news articles:", error);
+    return [];
+  }
+}
+
+export async function upsertNewsArticle(data: InsertNewsArticle) {
+  const db = await getDb();
+  if (!db) return null;
+  try {
+    const existing = await db.select().from(newsArticles).where(eq(newsArticles.sourceUrl, data.sourceUrl!)).limit(1);
+    if (existing.length > 0) {
+      return existing[0];
+    }
+    const inserted = await db.insert(newsArticles).values(data).$returningId();
+    const id = inserted[0]?.id;
+    if (!id) return null;
+    const rows = await db.select().from(newsArticles).where(eq(newsArticles.id, id)).limit(1);
+    return rows.length > 0 ? rows[0] : null;
+  } catch (error) {
+    console.error("[Database] Failed to upsert news article:", error);
+    return null;
+  }
+}
+
+export async function pruneOldNewsArticles(keep = 40) {
+  const db = await getDb();
+  if (!db) return;
+  try {
+    const all = await db.select().from(newsArticles).orderBy(desc(newsArticles.publishedAt));
+    const toDelete = all.slice(keep);
+    for (const row of toDelete) {
+      await db.delete(newsArticles).where(eq(newsArticles.id, row.id));
+    }
+  } catch (error) {
+    console.error("[Database] Failed to prune old news articles:", error);
   }
 }

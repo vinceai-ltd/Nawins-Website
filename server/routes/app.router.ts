@@ -8,7 +8,14 @@ import {
   createTask, getCourses, getJobApplications, getTasks,
   getTestimonials, getUniversities, getUniversityById, updateTaskStatus,
   getBlogs, getBlogBySlug, getAllBlogsForAdmin, createBlog, updateBlog, deleteBlog, slugifyTitle,
+  createTestimonial, updateTestimonial, deleteTestimonial,
+  getSiteSettings, upsertSiteSetting,
+  getFaqs, getAllFaqsForAdmin, createFaq, updateFaq, deleteFaq,
+  getPartnerUniversities, getAllPartnerUniversitiesForAdmin, createPartnerUniversity, updatePartnerUniversity, deletePartnerUniversity,
+  getDestinations, getAllDestinationsForAdmin, createDestination, updateDestination, deleteDestination,
+  getNewsArticles,
 } from "../db";
+import { fetchIndustryNews } from "../_core/newsFetcher";
 import { upsertContactAndCreateDeal, upsertContactOnly } from "../_core/hubspot";
  
 // ─── Safe HubSpot helper: inline fetch, never throws ────────────────────────
@@ -86,6 +93,10 @@ function assertBlogAdmin(password: string) {
     throw new Error("Invalid admin password");
   }
 }
+// The general admin dashboard (settings, FAQs, partners, destinations,
+// testimonials) shares the same password as the blog admin, so site owners
+// only need to remember one login.
+const assertAdmin = assertBlogAdmin;
 
 export const appRouter = router({
   system: systemRouter,
@@ -178,6 +189,28 @@ export const appRouter = router({
     getBySlug: publicProcedure
       .input(z.object({ slug: z.string() }))
       .query(async ({ input }) => await getBlogBySlug(input.slug)),
+  }),
+
+  news: router({
+    list: publicProcedure
+      .input(z.object({ limit: z.number().optional() }).optional())
+      .query(async ({ input }) => await getNewsArticles(input?.limit ?? 20)),
+  }),
+
+  siteSettings: router({
+    list: publicProcedure.query(async () => await getSiteSettings()),
+  }),
+
+  faqs: router({
+    list: publicProcedure.query(async () => await getFaqs()),
+  }),
+
+  partnerUniversities: router({
+    list: publicProcedure.query(async () => await getPartnerUniversities()),
+  }),
+
+  destinations: router({
+    list: publicProcedure.query(async () => await getDestinations()),
   }),
  
   tasks: router({
@@ -287,6 +320,187 @@ export const appRouter = router({
           assertBlogAdmin(input.password);
           await deleteBlog(input.id);
           return { success: true } as const;
+        }),
+    }),
+
+    // Stats/numbers + contact info — stored as flexible key/value pairs.
+    settings: router({
+      list: publicProcedure
+        .input(z.object({ password: z.string() }))
+        .query(async ({ input }) => { assertAdmin(input.password); return await getSiteSettings(); }),
+
+      upsert: publicProcedure
+        .input(z.object({
+          password: z.string(),
+          settingKey: z.string().min(1),
+          settingValue: z.string().optional(),
+          label: z.string().optional(),
+          category: z.string().optional(),
+        }))
+        .mutation(async ({ input }) => {
+          assertAdmin(input.password);
+          const { password, ...rest } = input;
+          const updated = await upsertSiteSetting(rest as any);
+          return { success: true, data: updated } as const;
+        }),
+    }),
+
+    faqs: router({
+      list: publicProcedure
+        .input(z.object({ password: z.string() }))
+        .query(async ({ input }) => { assertAdmin(input.password); return await getAllFaqsForAdmin(); }),
+
+      create: publicProcedure
+        .input(z.object({
+          password: z.string(), question: z.string().min(1), answer: z.string().min(1),
+          category: z.string().optional(), sortOrder: z.number().optional(), published: z.boolean().optional(),
+        }))
+        .mutation(async ({ input }) => {
+          assertAdmin(input.password);
+          const { password, published, ...rest } = input;
+          const created = await createFaq({ ...rest, published: published === false ? 0 : 1 } as any);
+          return { success: true, data: created } as const;
+        }),
+
+      update: publicProcedure
+        .input(z.object({
+          password: z.string(), id: z.number(), question: z.string().optional(), answer: z.string().optional(),
+          category: z.string().optional(), sortOrder: z.number().optional(), published: z.boolean().optional(),
+        }))
+        .mutation(async ({ input }) => {
+          assertAdmin(input.password);
+          const { password, id, published, ...rest } = input;
+          const data: Record<string, unknown> = { ...rest };
+          if (published !== undefined) data.published = published ? 1 : 0;
+          const updated = await updateFaq(id, data as any);
+          return { success: true, data: updated } as const;
+        }),
+
+      delete: publicProcedure
+        .input(z.object({ password: z.string(), id: z.number() }))
+        .mutation(async ({ input }) => { assertAdmin(input.password); await deleteFaq(input.id); return { success: true } as const; }),
+    }),
+
+    partnerUniversities: router({
+      list: publicProcedure
+        .input(z.object({ password: z.string() }))
+        .query(async ({ input }) => { assertAdmin(input.password); return await getAllPartnerUniversitiesForAdmin(); }),
+
+      create: publicProcedure
+        .input(z.object({
+          password: z.string(), name: z.string().min(1), domain: z.string().optional(),
+          sortOrder: z.number().optional(), published: z.boolean().optional(),
+        }))
+        .mutation(async ({ input }) => {
+          assertAdmin(input.password);
+          const { password, published, ...rest } = input;
+          const created = await createPartnerUniversity({ ...rest, published: published === false ? 0 : 1 } as any);
+          return { success: true, data: created } as const;
+        }),
+
+      update: publicProcedure
+        .input(z.object({
+          password: z.string(), id: z.number(), name: z.string().optional(), domain: z.string().optional(),
+          sortOrder: z.number().optional(), published: z.boolean().optional(),
+        }))
+        .mutation(async ({ input }) => {
+          assertAdmin(input.password);
+          const { password, id, published, ...rest } = input;
+          const data: Record<string, unknown> = { ...rest };
+          if (published !== undefined) data.published = published ? 1 : 0;
+          const updated = await updatePartnerUniversity(id, data as any);
+          return { success: true, data: updated } as const;
+        }),
+
+      delete: publicProcedure
+        .input(z.object({ password: z.string(), id: z.number() }))
+        .mutation(async ({ input }) => { assertAdmin(input.password); await deletePartnerUniversity(input.id); return { success: true } as const; }),
+    }),
+
+    destinations: router({
+      list: publicProcedure
+        .input(z.object({ password: z.string() }))
+        .query(async ({ input }) => { assertAdmin(input.password); return await getAllDestinationsForAdmin(); }),
+
+      create: publicProcedure
+        .input(z.object({
+          password: z.string(), name: z.string().min(1), flag: z.string().optional(), tag: z.string().optional(),
+          universityCount: z.string().optional(), programs: z.string().optional(), imageUrl: z.string().optional(),
+          href: z.string().optional(), isPrimary: z.boolean().optional(), sortOrder: z.number().optional(), published: z.boolean().optional(),
+        }))
+        .mutation(async ({ input }) => {
+          assertAdmin(input.password);
+          const { password, isPrimary, published, ...rest } = input;
+          const created = await createDestination({
+            ...rest,
+            isPrimary: isPrimary ? 1 : 0,
+            published: published === false ? 0 : 1,
+          } as any);
+          return { success: true, data: created } as const;
+        }),
+
+      update: publicProcedure
+        .input(z.object({
+          password: z.string(), id: z.number(), name: z.string().optional(), flag: z.string().optional(), tag: z.string().optional(),
+          universityCount: z.string().optional(), programs: z.string().optional(), imageUrl: z.string().optional(),
+          href: z.string().optional(), isPrimary: z.boolean().optional(), sortOrder: z.number().optional(), published: z.boolean().optional(),
+        }))
+        .mutation(async ({ input }) => {
+          assertAdmin(input.password);
+          const { password, id, isPrimary, published, ...rest } = input;
+          const data: Record<string, unknown> = { ...rest };
+          if (isPrimary !== undefined) data.isPrimary = isPrimary ? 1 : 0;
+          if (published !== undefined) data.published = published ? 1 : 0;
+          const updated = await updateDestination(id, data as any);
+          return { success: true, data: updated } as const;
+        }),
+
+      delete: publicProcedure
+        .input(z.object({ password: z.string(), id: z.number() }))
+        .mutation(async ({ input }) => { assertAdmin(input.password); await deleteDestination(input.id); return { success: true } as const; }),
+    }),
+
+    testimonials: router({
+      list: publicProcedure
+        .input(z.object({ password: z.string() }))
+        .query(async ({ input }) => { assertAdmin(input.password); return await getTestimonials(); }),
+
+      create: publicProcedure
+        .input(z.object({
+          password: z.string(), studentName: z.string().min(1), testimonialText: z.string().min(1),
+          rating: z.number().optional(), imageUrl: z.string().optional(), universityName: z.string().optional(),
+        }))
+        .mutation(async ({ input }) => {
+          assertAdmin(input.password);
+          const { password, ...rest } = input;
+          const created = await createTestimonial(rest);
+          return { success: true, data: created } as const;
+        }),
+
+      update: publicProcedure
+        .input(z.object({
+          password: z.string(), id: z.number(), studentName: z.string().optional(), testimonialText: z.string().optional(),
+          rating: z.number().optional(), imageUrl: z.string().optional(), universityName: z.string().optional(),
+        }))
+        .mutation(async ({ input }) => {
+          assertAdmin(input.password);
+          const { password, id, ...rest } = input;
+          const updated = await updateTestimonial(id, rest);
+          return { success: true, data: updated } as const;
+        }),
+
+      delete: publicProcedure
+        .input(z.object({ password: z.string(), id: z.number() }))
+        .mutation(async ({ input }) => { assertAdmin(input.password); await deleteTestimonial(input.id); return { success: true } as const; }),
+    }),
+
+    news: router({
+      refreshNow: publicProcedure
+        .input(z.object({ password: z.string() }))
+        .mutation(async ({ input }) => {
+          assertAdmin(input.password);
+          const result = await fetchIndustryNews();
+          return { success: true, ...result } as const;
         }),
     }),
   }),
