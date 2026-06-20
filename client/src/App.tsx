@@ -48,6 +48,8 @@ const StudyInGeorgia = React.lazy(() => import("./pages/destinations/StudyInGeor
 const StudyInItaly = React.lazy(() => import("./pages/destinations/StudyInItalyPage"));
 const StudyInJapan = React.lazy(() => import("./pages/destinations/StudyInJapanPage"));
 const StudyInMalta = React.lazy(() => import("./pages/destinations/StudyInMaltaPage"));
+const StudyInSweden = React.lazy(() => import("./pages/destinations/StudyInSwedenPage"));
+const StudyInSingapore = React.lazy(() => import("./pages/destinations/StudyInSingaporePage"));
 const StudyInSpain = React.lazy(() => import("./pages/destinations/StudyInSpainPage"));
 const StudyInSouthKorea = React.lazy(() => import("./pages/destinations/StudyInSouthKoreaPage"));
 const StudyInSwitzerland = React.lazy(() => import("./pages/destinations/StudyInSwitzerlandPage"));
@@ -106,6 +108,8 @@ function Router() {
         <Route path="/study-in-italy" component={StudyInItaly} />
         <Route path="/study-in-japan" component={StudyInJapan} />
         <Route path="/study-in-malta" component={StudyInMalta} />
+        <Route path="/study-in-sweden" component={StudyInSweden} />
+        <Route path="/study-in-singapore" component={StudyInSingapore} />
         <Route path="/study-in-spain" component={StudyInSpain} />
         <Route path="/study-in-south-korea" component={StudyInSouthKorea} />
         <Route path="/study-in-switzerland" component={StudyInSwitzerland} />

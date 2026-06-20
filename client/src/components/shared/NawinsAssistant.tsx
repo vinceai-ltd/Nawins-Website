@@ -90,7 +90,7 @@ const FLOWS: Record<string, Flow> = {
   },
 
   destinations: {
-    message: "🌍 We help students study in 19 countries! Choose a region:",
+    message: "🌍 We help students study in 21 countries! Choose a region:",
     options: [
       { label: "🇬🇧 United Kingdom",         next: "study_uk" },
       { label: "🇨🇦 Canada",                 next: "dest_canada" },
@@ -120,7 +120,7 @@ const FLOWS: Record<string, Flow> = {
   },
 
   dest_europe: {
-    message: "🌍 European options we cover:\n\n🇮🇪 Ireland — English-speaking, EU access, strong tech sector\n🇩🇪 Germany — Affordable/free public universities\n🇫🇷 France — Top-ranked business schools\n🇳🇱 Netherlands — English-taught programmes\n🇪🇸 Spain / 🇮🇹 Italy / 🇲🇹 Malta — Affordable fees\n\nAll enquiries are handled by our counsellors.",
+    message: "🌍 European options we cover:\n\n🇮🇪 Ireland — English-speaking, EU access, strong tech sector\n🇩🇪 Germany — Affordable/free public universities\n🇫🇷 France — Top-ranked business schools\n🇳🇱 Netherlands — English-taught programmes\n🇸🇪 Sweden — Innovation hub with strong tech & sustainability programmes\n🇪🇸 Spain / 🇮🇹 Italy / 🇲🇹 Malta — Affordable fees\n\nAll enquiries are handled by our counsellors.",
     options: [
       { label: "📅 Book free consultation",  next: "book" },
       { label: "🌍 All destinations",        next: "destinations" },

@@ -31,6 +31,8 @@ const SECONDARY = [
   { name:"Cyprus",      flag:"🇨🇾", count:"12+",  href:"/study-in-cyprus",      img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80", tag:"EU-recognised",   popular:["Business","Hospitality","Law"] },
   { name:"Georgia",     flag:"🇬🇪", count:"10+",  href:"/study-in-georgia",     img:"https://images.unsplash.com/photo-1565008576549-57569a49371d?w=800&q=80", tag:"Affordable MBBS", popular:["Medicine","Business","Pharmacy"] },
   { name:"Malta",       flag:"🇲🇹", count:"8+",   href:"/study-in-malta",       img:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80", tag:"English island",  popular:["Business","Tourism","IT"] },
+  { name:"Sweden",      flag:"🇸🇪", count:"14+",  href:"/study-in-sweden",      img:"https://images.unsplash.com/photo-1509356843151-3e7d96241e11?w=800&q=80", tag:"Innovation hub",  popular:["Engineering","Design","Sustainability"] },
+  { name:"Singapore",   flag:"🇸🇬", count:"6+",   href:"/study-in-singapore",   img:"https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=800&q=80", tag:"Asia gateway",    popular:["Business","CS","Finance"] },
 ];
 
 export default function DestinationsPage() {
@@ -44,11 +46,11 @@ export default function DestinationsPage() {
       <section className="py-20 bg-gradient-to-br from-brand-ink via-brand-blue-dark to-brand-blue-dark">
         <div className="container text-center max-w-3xl mx-auto">
           <span className="inline-block rounded-full bg-accent/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-5">
-            1 Primary · 18 Secondary Study Destinations
+            1 Primary · 20 Secondary Study Destinations
           </span>
           <h1 className="text-5xl font-extrabold text-white mb-4">Study Destinations</h1>
           <p className="text-blue-100/85 text-lg">
-            From the UK to Japan, we guide students to 19 countries across the globe. Click any destination to explore universities, requirements, and scholarships.
+            From the UK to Japan, we guide students to 21 countries across the globe. Click any destination to explore universities, requirements, and scholarships.
           </p>
         </div>
       </section>
@@ -89,7 +91,7 @@ export default function DestinationsPage() {
       <section className="py-12 bg-brand-subtle">
         <div className="container">
           <h2 className="text-2xl font-bold text-brand-ink mb-2">Secondary Study Destinations</h2>
-          <p className="text-muted-foreground text-sm mb-8">18 additional destinations — click any to explore universities, requirements and scholarships</p>
+          <p className="text-muted-foreground text-sm mb-8">20 additional destinations — click any to explore universities, requirements and scholarships</p>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
             {SECONDARY.map(dest => (

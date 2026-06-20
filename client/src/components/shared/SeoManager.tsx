@@ -101,6 +101,16 @@ const META_BY_PATH: Record<string, { title: string; description: string }> = {
     description:
       "Study in one of the world's most beautiful and safest countries with quality education and PR pathways.",
   },
+  "/study-in-sweden": {
+    title: "Study in Sweden | Nawins Education",
+    description:
+      "Study at globally ranked Swedish universities known for innovation, sustainability, and English-taught programs.",
+  },
+  "/study-in-singapore": {
+    title: "Study in Singapore | Nawins Education",
+    description:
+      "Study at NUS and NTU — two of the world's top 15 universities — and gain a gateway to careers across Asia.",
+  },
   "/careers": {
     title: "Careers at Nawins Education",
     description:
@@ -238,6 +248,8 @@ streetAddress:
         "/study-in-france": "Study in France",
         "/study-in-netherlands": "Study in Netherlands",
         "/study-in-new-zealand": "Study in New Zealand",
+        "/study-in-sweden": "Study in Sweden",
+        "/study-in-singapore": "Study in Singapore",
       };
 
       const pathParents: Record<string, string> = {
@@ -249,6 +261,8 @@ streetAddress:
         "/study-in-france": "/destinations",
         "/study-in-netherlands": "/destinations",
         "/study-in-new-zealand": "/destinations",
+        "/study-in-sweden": "/destinations",
+        "/study-in-singapore": "/destinations",
       };
 
       if (pathParents[path] && pathMap[pathParents[path] as keyof typeof pathMap]) {

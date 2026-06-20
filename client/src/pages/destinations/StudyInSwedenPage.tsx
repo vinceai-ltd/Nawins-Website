@@ -1,0 +1,339 @@
+import Navigation from "@/components/navigation/Navigation";
+import Footer from "@/components/layout/Footer";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { useLocation } from "wouter";
+import { GraduationCap, MapPin, Clock, DollarSign, CheckCircle, Briefcase, Globe } from "lucide-react";
+import CTASection from "@/components/CTASection";
+import { useState } from "react";
+
+const QUICK_LINKS = [
+  { label: "Scholarships", href: "/scholarships" },
+  { label: "Visa Guidance", href: "/visa-guidance" },
+  { label: "Student Essentials", href: "/student-essentials" },
+];
+
+export default function StudyInSweden() {
+  const [, setLocation] = useLocation();
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+
+  const faqs = [
+    { question: "Is tuition really free in Sweden?", answer: "Free tuition only applies to EU/EEA/Swiss citizens. International students from India and other non-EU countries pay tuition fees, though they remain lower than many UK or US programmes for the quality on offer." },
+    { question: "Do I need to speak Swedish to study in Sweden?", answer: "No — most master's programmes and many bachelor's programmes are taught entirely in English. Swedish universities are known for excellent English proficiency among staff and students." },
+    { question: "Can I work in Sweden after graduating?", answer: "Yes — graduates can apply for a residence permit extension of up to 12 months specifically to look for work or start a business after completing their studies." },
+    { question: "How much can I work while studying?", answer: "There's no legal cap on part-time work hours for international students in Sweden, though you should balance this against your study commitments and visa conditions." },
+  ];
+
+  return (
+    <div className="min-h-screen bg-brand-subtle">
+      <Navigation />
+
+      {/* Hero */}
+      <section className="py-20 bg-gradient-to-r from-[#006AA7] via-[#006AA7] to-[#FECC02]">
+        <div className="container">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <span className="inline-block rounded-full bg-white/20 px-4 py-1.5 text-sm font-semibold text-white mb-4">
+                🇸🇪 Innovation, Sustainability & World-Class Research
+              </span>
+              <h1 className="text-5xl font-bold text-white mb-6">Study in Sweden</h1>
+              <p className="text-xl text-blue-100 mb-8">Sweden combines globally ranked universities with a strong culture of innovation, sustainability, and work-life balance — home to Spotify, Klarna, and one of Europe's biggest startup ecosystems.</p>
+              <div className="flex flex-wrap gap-4">
+                <Button
+                  onClick={() => setLocation("/free-assessment")}
+                  className="bg-white text-brand-ink hover:bg-blue-50 rounded-full px-8 py-3 font-semibold"
+                >
+                  Free Assessment
+                </Button>
+                <Button
+                  onClick={() => setLocation("/book-consultation")}
+                  variant="outline"
+                  className="border-white text-white hover:bg-white/10 rounded-full px-8 py-3"
+                >
+                  Book Consultation
+                </Button>
+              </div>
+            </div>
+            <div className="hidden lg:block">
+              <Card className="bg-white/10 backdrop-blur-md border-white/20 p-8">
+                <div className="grid grid-cols-2 gap-6">
+                  <div className="text-center">
+                    <p className="text-4xl font-bold text-white">14+</p>
+                    <p className="text-blue-200 text-sm mt-1">Universities</p>
+                  </div>
+                  <div className="text-center">
+                    <p className="text-4xl font-bold text-white">SEK 80k–140k</p>
+                    <p className="text-blue-200 text-sm mt-1">Annual Tuition</p>
+                  </div>
+                  <div className="text-center">
+                    <p className="text-4xl font-bold text-white">12 Months</p>
+                    <p className="text-blue-200 text-sm mt-1">Post-Study Work</p>
+                  </div>
+                  <div className="text-center">
+                    <p className="text-4xl font-bold text-white">No Cap</p>
+                    <p className="text-blue-200 text-sm mt-1">Work Hours While Studying</p>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why */}
+      <section className="py-20 bg-white">
+        <div className="container">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-brand-ink mb-4">Why Study in Sweden?</h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">Discover what makes Sweden a top destination for international students</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
+              <div className="text-4xl mb-4">💡</div>
+              <h3 className="text-xl font-bold text-brand-ink mb-2">Innovation Hub</h3>
+              <p className="text-muted-foreground">Home to Spotify, Klarna, and one of the highest unicorn-per-capita rates in the world</p>
+            </Card>
+            <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
+              <div className="text-4xl mb-4">🌱</div>
+              <h3 className="text-xl font-bold text-brand-ink mb-2">Sustainability Leader</h3>
+              <p className="text-muted-foreground">World-renowned programmes in environmental science, clean tech, and sustainable engineering</p>
+            </Card>
+            <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
+              <div className="text-4xl mb-4">🗣️</div>
+              <h3 className="text-xl font-bold text-brand-ink mb-2">English-Taught Programmes</h3>
+              <p className="text-muted-foreground">Hundreds of master's programmes taught fully in English, no Swedish required</p>
+            </Card>
+            <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
+              <div className="text-4xl mb-4">⚖️</div>
+              <h3 className="text-xl font-bold text-brand-ink mb-2">Work-Life Balance</h3>
+              <p className="text-muted-foreground">Consistently ranked among the world's happiest and safest countries to live and study</p>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Top Universities */}
+      <section className="py-20 bg-brand-subtle">
+        <div className="container">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-brand-ink mb-4">Top Universities in Sweden</h2>
+            <p className="text-xl text-muted-foreground">QS World University Rankings</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <Card className="p-6 border border-brand-hairline hover:shadow-lg transition-shadow">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-2xl font-bold text-brand-ink">#80</span>
+                <MapPin className="w-5 h-5 text-muted-foreground" />
+              </div>
+              <h3 className="text-lg font-bold text-brand-ink mb-1">KTH Royal Institute of Technology</h3>
+              <p className="text-sm text-muted-foreground">Stockholm</p>
+            </Card>
+            <Card className="p-6 border border-brand-hairline hover:shadow-lg transition-shadow">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-2xl font-bold text-brand-ink">#85</span>
+                <MapPin className="w-5 h-5 text-muted-foreground" />
+              </div>
+              <h3 className="text-lg font-bold text-brand-ink mb-1">Lund University</h3>
+              <p className="text-sm text-muted-foreground">Lund</p>
+            </Card>
+            <Card className="p-6 border border-brand-hairline hover:shadow-lg transition-shadow">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-2xl font-bold text-brand-ink">#106</span>
+                <MapPin className="w-5 h-5 text-muted-foreground" />
+              </div>
+              <h3 className="text-lg font-bold text-brand-ink mb-1">Uppsala University</h3>
+              <p className="text-sm text-muted-foreground">Uppsala</p>
+            </Card>
+            <Card className="p-6 border border-brand-hairline hover:shadow-lg transition-shadow">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-2xl font-bold text-brand-ink">#118</span>
+                <MapPin className="w-5 h-5 text-muted-foreground" />
+              </div>
+              <h3 className="text-lg font-bold text-brand-ink mb-1">Stockholm University</h3>
+              <p className="text-sm text-muted-foreground">Stockholm</p>
+            </Card>
+            <Card className="p-6 border border-brand-hairline hover:shadow-lg transition-shadow">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-2xl font-bold text-brand-ink">#132</span>
+                <MapPin className="w-5 h-5 text-muted-foreground" />
+              </div>
+              <h3 className="text-lg font-bold text-brand-ink mb-1">Chalmers University of Technology</h3>
+              <p className="text-sm text-muted-foreground">Gothenburg</p>
+            </Card>
+            <Card className="p-6 border border-brand-hairline hover:shadow-lg transition-shadow">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-2xl font-bold text-brand-ink">#231</span>
+                <MapPin className="w-5 h-5 text-muted-foreground" />
+              </div>
+              <h3 className="text-lg font-bold text-brand-ink mb-1">Gothenburg University</h3>
+              <p className="text-sm text-muted-foreground">Gothenburg</p>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Popular Courses */}
+      <section className="py-20 bg-white">
+        <div className="container">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-brand-ink mb-4">Popular Courses</h2>
+            <p className="text-xl text-muted-foreground">High-demand programmes in Sweden</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {["Sustainable Engineering", "Computer Science & AI", "Industrial Design", "Business & Innovation Management", "Environmental Science", "Data Science", "Robotics & Mechatronics", "Architecture & Urban Planning"].map(course => (
+              <Card key={course} className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
+                <div className="flex items-center gap-3">
+                  <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                  <span className="text-brand-ink font-medium text-sm">{course}</span>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Costs & Visa */}
+      <section className="py-20 bg-brand-subtle">
+        <div className="container">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <Card className="p-8 border-0 shadow-md">
+              <div className="flex items-center gap-4 mb-6">
+                <DollarSign className="w-12 h-12 text-brand-blue-dark" />
+                <h2 className="text-2xl font-bold text-brand-ink">Costs & Funding</h2>
+              </div>
+              <ul className="space-y-4">
+                <li className="flex justify-between items-center border-b border-gray-100 pb-3">
+                  <span className="text-muted-foreground">Tuition Fees</span>
+                  <span className="font-semibold text-brand-ink text-right max-w-[55%]">SEK 80,000 – 140,000/year (≈ €7,000–13,000)</span>
+                </li>
+                <li className="flex justify-between items-center border-b border-gray-100 pb-3">
+                  <span className="text-muted-foreground">Living Costs</span>
+                  <span className="font-semibold text-brand-ink text-right max-w-[55%]">SEK 8,000 – 11,000/month</span>
+                </li>
+                <li className="flex justify-between items-center">
+                  <span className="text-muted-foreground">Scholarships</span>
+                  <span className="font-semibold text-green-600 text-right max-w-[55%]">Yes — Swedish Institute Scholarships + university-specific tuition waivers</span>
+                </li>
+              </ul>
+              <Button
+                onClick={() => setLocation("/scholarships")}
+                className="mt-6 bg-accent hover:bg-accent text-white rounded-full px-6 w-full"
+              >
+                View Scholarship Options
+              </Button>
+            </Card>
+
+            <Card className="p-8 border-0 shadow-md">
+              <div className="flex items-center gap-4 mb-6">
+                <MapPin className="w-12 h-12 text-brand-blue-dark" />
+                <h2 className="text-2xl font-bold text-brand-ink">Visa Information</h2>
+              </div>
+              <ul className="space-y-4">
+                <li className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-brand-ink">Residence Permit for Studies</p>
+                    <p className="text-sm text-muted-foreground">Issued for the duration of your programme, renewable annually</p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-brand-ink">Work Rights</p>
+                    <p className="text-sm text-muted-foreground">No legal limit on part-time work hours during studies</p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-brand-ink">Post-Study</p>
+                    <p className="text-sm text-muted-foreground">Up to 12-month extension to seek work or start a business after graduation</p>
+                  </div>
+                </li>
+              </ul>
+              <Button
+                onClick={() => setLocation("/visa-guidance")}
+                variant="outline"
+                className="mt-6 border-accent/50 text-brand-ink hover:bg-accent/10 rounded-full px-6 w-full"
+              >
+                Full Visa Guidance
+              </Button>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-20 bg-white">
+        <div className="container max-w-4xl">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-brand-ink mb-4">Frequently Asked Questions</h2>
+            <p className="text-xl text-muted-foreground">Common questions about studying in Sweden</p>
+          </div>
+          <div className="space-y-4">
+            {faqs.map((faq, idx) => (
+              <Card key={idx} className="border-0 shadow-md overflow-hidden">
+                <button
+                  onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                  className="w-full p-6 text-left flex items-center justify-between gap-4"
+                >
+                  <span className="font-semibold text-brand-ink">{faq.question}</span>
+                  <span className={`transform transition-transform flex-shrink-0 ${openFaq === idx ? "rotate-180" : ""}`}>▼</span>
+                </button>
+                {openFaq === idx && (
+                  <div className="px-6 pb-6 border-t border-gray-100">
+                    <p className="text-muted-foreground leading-relaxed pt-4">{faq.answer}</p>
+                  </div>
+                )}
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Quick Resources */}
+      <section className="py-14 bg-brand-subtle">
+        <div className="container max-w-5xl">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {QUICK_LINKS.map((l) => (
+              <button
+                key={l.href}
+                onClick={() => setLocation(l.href)}
+                className="text-left rounded-2xl border border-blue-100 bg-white p-5 hover:border-accent/50 hover:bg-accent/5 transition"
+              >
+                <p className="text-sm font-semibold text-brand-ink">{l.label}</p>
+                <p className="text-xs text-muted-foreground mt-1">Explore guidance & next steps</p>
+              </button>
+            ))}
+          </div>
+          <div className="mt-8 rounded-2xl border border-accent/25 bg-white p-6">
+            <h3 className="text-xl font-bold text-brand-ink mb-2">Ready to study in Sweden?</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Our counsellors specialise in Sweden admissions. Get a personalised plan covering university selection, visa preparation, and scholarship opportunities.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Button onClick={() => setLocation("/free-assessment")} className="bg-accent hover:bg-accent text-white rounded-full px-6">
+                Free Assessment
+              </Button>
+              <Button variant="outline" onClick={() => setLocation("/book-consultation")} className="border-accent/50 text-brand-ink hover:bg-accent/10 rounded-full px-6">
+                Book Consultation
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-20 bg-brand-subtle">
+        <div className="container">
+          <CTASection
+            title={`Start Your Sweden Education Journey`}
+            subtitle="Get expert guidance on university selection, applications, and visa process"
+          />
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+}

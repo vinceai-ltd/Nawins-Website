@@ -39,7 +39,7 @@ export default function Home() {
                 Your boarding pass<br />to a global education.
               </h1>
               <p className="mb-9 max-w-lg text-lg leading-relaxed text-white/70">
-                We've guided 500+ students from Tamil Nadu and beyond onto flights to the UK, Canada, Australia and 16 other countries — with a 98% visa success rate.
+                We've guided 500+ students from Tamil Nadu and beyond onto flights to the UK, Canada, Australia and 18 other countries — with a 98% visa success rate.
               </p>
 
               <div className="mb-10 flex flex-wrap gap-3">
@@ -61,7 +61,7 @@ export default function Home() {
               <div className="flex items-center gap-6 text-sm text-white/50" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
                 <span>EST. 2023</span>
                 <span className="h-1 w-1 rounded-full bg-white/30" />
-                <span>19 DESTINATIONS</span>
+                <span>21 DESTINATIONS</span>
                 <span className="h-1 w-1 rounded-full bg-white/30" />
                 <span>10+ UK PARTNERS</span>
               </div>
@@ -84,7 +84,7 @@ export default function Home() {
                   {/* Bottom caption — clear of any overlapping elements */}
                   <div className="absolute bottom-0 left-0 right-0 p-6">
                     <p className="font-serif text-xl font-semibold text-white mb-1">Your global future starts here</p>
-                    <p className="text-sm text-white/70">19 destinations · 500+ students placed</p>
+                    <p className="text-sm text-white/70">21 destinations · 500+ students placed</p>
                   </div>
                 </div>
 
