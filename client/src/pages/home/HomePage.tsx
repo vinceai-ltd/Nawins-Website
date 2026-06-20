@@ -39,7 +39,7 @@ export default function Home() {
                 Your boarding pass<br />to a global education.
               </h1>
               <p className="mb-9 max-w-lg text-lg leading-relaxed text-white/70">
-                We've guided 500+ students from Tamil and beyond onto flights to the UK, Canada, Australia and 16 other countries — with a 98% visa success rate.
+                We've guided 500+ students from Tamil Nadu and beyond onto flights to the UK, Canada, Australia and 16 other countries — with a 98% visa success rate.
               </p>
 
               <div className="mb-10 flex flex-wrap gap-3">
