@@ -112,7 +112,7 @@ export default function About() {
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4">
                   <span className="inline-block rounded-full bg-accent/90 text-primary text-xs font-bold px-3 py-1 mb-2">
-                    Est. 2023 · Tiruchengode
+                    Est. 2023 · Tamil Nadu
                   </span>
                   <p className="text-white text-sm font-semibold">Helping students since Day 1</p>
                 </div>
@@ -219,7 +219,7 @@ export default function About() {
               { target: 200, icon: Users, label: "Students Guided", suffix: "+" },
               { target: 50, icon: GraduationCap, label: "University Partners", suffix: "+" },
               { target: 10, icon: Globe, label: "Study Destinations", suffix: "+" },
-              { target: 95, icon: Shield, label: "Visa Success Rate", suffix: "%" },
+              { target: 98, icon: Shield, label: "Visa Success Rate", suffix: "%" },
             ].map((m) => (
               <ImpactCard key={m.label} {...m} />
             ))}
