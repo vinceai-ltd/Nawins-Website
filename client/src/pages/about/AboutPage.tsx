@@ -219,7 +219,7 @@ export default function About() {
               { target: 200, icon: Users, label: "Students Guided", suffix: "+" },
               { target: 50, icon: GraduationCap, label: "University Partners", suffix: "+" },
               { target: 10, icon: Globe, label: "Study Destinations", suffix: "+" },
-              { target: 95, icon: Shield, label: "Visa Success Rate", suffix: "%" },
+              { target: 98, icon: Shield, label: "Visa Success Rate", suffix: "%" },
             ].map((m) => (
               <ImpactCard key={m.label} {...m} />
             ))}
