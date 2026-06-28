@@ -2,9 +2,11 @@ import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/layout/Footer";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Award, Users, Globe, Zap, Target, BookOpen, Shield, MapPin, User, Calendar, GraduationCap, Heart } from "lucide-react";
+import { Award, Users, Globe, Zap, Target, BookOpen, Shield, MapPin, User, Calendar, GraduationCap, Heart, Linkedin } from "lucide-react";
 import { useLocation } from "wouter";
 import { useEffect, useState } from "react";
+import vijayaImg from "@/Vijaya";
+import chandrakumarImg from "@/Dr.K.Chandrakumar.jpg";
 
 export default function About() {
   const [, setLocation] = useLocation();
@@ -53,18 +55,30 @@ export default function About() {
 
   const teamMembers = [
     {
+      name: "Vijaya Kanagaraj",
+      role: "Founder & Managing Director",
+      badge: "Founder",
+      photo: vijayaImg,
+      description:
+        "Vijaya Kanagaraj is a visionary leader, accomplished educator, and global education strategist with a profound background in higher education and international student recruitment. As the Managing Director of Nawins Education, she holds an M.Ed., an M.Phil, and an M.Sc. in Computer Science, having graduated consistently with First Class and Distinction honors. Alongside her strong pedagogical and technical background in programming and database management, she brings rich experience in recruiting for overseas universities, expertly guiding students through international academic pathways. Adept at motivating diverse student populations and building strong global institutional relationships, she delivers a robust combination of technical proficiency, academic mentorship, and international enrollment expertise.",
+      linkedin: "https://www.linkedin.com/in/vijayakanagaraj/",
+    },
+    {
       name: "Dr. Chandrakumar",
       role: "Chief Educational Advisor",
-      description: "Experienced international education professional guiding students to leading global universities. Dr. Chandrakumar leads student counseling, university partnerships, and visa support across the UK and Europe.",
-      linkedin: "https://www.linkedin.com/in/drkchandrakumar/"
-    }
+      badge: "Advisor",
+      photo: chandrakumarImg,
+      description:
+        "Experienced international education professional guiding students to leading global universities. Dr. Chandrakumar leads student counseling, university partnerships, and visa support across the UK and Europe.",
+      linkedin: "https://www.linkedin.com/in/drkchandrakumar/",
+    },
   ];
 
   const journeySteps = [
     { icon: BookOpen, title: "Initial Consultation", desc: "Understanding your academic goals and preferences" },
     { icon: Globe, title: "Country Selection", desc: "Choosing the right destination for your studies" },
     { icon: GraduationCap, title: "University Application", desc: "Guiding through the complete application process" },
-    { icon: Shield, title: "Visa Support", desc: "Comprehensive visa documentation and interview prep" }
+    { icon: Shield, title: "Visa Support", desc: "Comprehensive visa documentation and interview prep" },
   ];
 
   return (
@@ -100,9 +114,8 @@ export default function About() {
                 We don't just advise — we actively partner with you, chasing every deadline, every offer letter, and every visa stamp right alongside you.
               </p>
             </div>
-            {/* Photo collage — realistic marketing imagery */}
+            {/* Photo collage */}
             <div className="relative h-96 lg:h-auto">
-              {/* Main photo */}
               <div className="relative rounded-3xl overflow-hidden h-80 shadow-xl">
                 <img
                   src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?w=800&q=85"
@@ -117,8 +130,6 @@ export default function About() {
                   <p className="text-white text-sm font-semibold">Helping students since Day 1</p>
                 </div>
               </div>
-
-              {/* Two smaller accent photos */}
               <div className="grid grid-cols-2 gap-3 mt-3">
                 <div className="rounded-2xl overflow-hidden h-28 shadow-md">
                   <img
@@ -187,7 +198,7 @@ export default function About() {
               </div>
               <h3 className="text-lg font-bold mb-4 text-brand-ink">Our Values</h3>
               <div className="grid grid-cols-2 gap-2 flex-1 content-start">
-                {["Integrity", "Transparency", "Student Success", "Excellence", "Innovation", "Accountability"].map(v => (
+                {["Integrity", "Transparency", "Student Success", "Excellence", "Innovation", "Accountability"].map((v) => (
                   <span
                     key={v}
                     className="rounded-full bg-brand-subtle border border-brand-hairline px-3 py-1.5 text-xs font-medium text-brand-ink text-center"
@@ -204,7 +215,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* Our Impact (Premium + Animated Counters) */}
+      {/* Our Impact */}
       <section className="py-20 bg-primary">
         <div className="container">
           <div className="text-center mb-12">
@@ -240,35 +251,8 @@ export default function About() {
             </p>
           </div>
 
-          {/* Founder spotlight */}
-          <a
-            href="https://www.linkedin.com/in/vijayakanagaraj/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block group"
-          >
-            <Card className="relative overflow-hidden p-8 md:p-10 border-0 bg-gradient-to-r from-brand-blue-dark to-[#1c3354] max-w-3xl mx-auto shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 cursor-pointer">
-              <div className="absolute top-0 right-0 w-40 h-40 bg-accent/10 rounded-full -translate-y-1/2 translate-x-1/3" />
-              <div className="relative flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
-                <div className="w-28 h-28 bg-white/10 border-2 border-accent/40 rounded-full flex items-center justify-center flex-shrink-0">
-                  <User className="w-14 h-14 text-accent" />
-                </div>
-                <div>
-                  <span className="inline-block rounded-full bg-accent/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-accent mb-2">
-                    Founder
-                  </span>
-                  <h3 className="text-2xl font-bold text-white mb-1">Vijaya Kanagaraj</h3>
-                  <p className="text-blue-200 font-semibold mb-3">Founder & Managing Director</p>
-                  <p className="text-blue-100/90 text-sm leading-relaxed">
-                    Vijaya Kanagaraj is a visionary leader, accomplished educator, and global education strategist with a profound background in higher education and international student recruitment. As the Managing Director of Nawins Education, she holds an M.Ed., an M.Phil , and an M.Sc. in Computer Science, having graduated consistently with First Class and Distinction honors. Alongside her strong pedagogical and technical background in programming and database management, she brings rich experience in recruiting for overseas universities, expertly guiding students through international academic pathways. Adept at motivating diverse student populations and building strong global institutional relationships, she delivers a robust combination of technical proficiency, academic mentorship, and international enrollment expertise. 
-                  </p>
-                </div>
-              </div>
-            </Card>
-          </a>
-
-          {/* Team — sits directly beneath the founder */}
-          <div className="mt-10 flex justify-center">
+          {/* Team super cards — equal layout for all */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {teamMembers.map((member, idx) => (
               <a
                 key={idx}
@@ -277,13 +261,48 @@ export default function About() {
                 rel="noopener noreferrer"
                 className="block group"
               >
-                <Card className="p-6 border border-blue-100/70 bg-white text-center shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 cursor-pointer max-w-sm">
-                  <div className="w-20 h-20 bg-gradient-to-r from-brand-blue-dark to-[#213a5b] rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-105 transition-transform">
-                    <User className="w-10 h-10 text-white" />
+                <Card className="relative overflow-hidden border-0 bg-gradient-to-br from-brand-blue-dark to-[#1c3354] shadow-xl hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 cursor-pointer h-full">
+                  {/* Decorative elements */}
+                  <div className="absolute top-0 right-0 w-44 h-44 bg-accent/10 rounded-full -translate-y-1/2 translate-x-1/3" />
+                  <div className="absolute bottom-0 left-0 w-32 h-32 bg-accent/5 rounded-full translate-y-1/2 -translate-x-1/3" />
+
+                  <div className="relative p-8 flex flex-col items-center text-center">
+                    {/* Photo */}
+                    <div className="relative mb-5">
+                      <div className="w-32 h-32 rounded-full overflow-hidden border-[3px] border-accent/50 shadow-lg group-hover:border-accent group-hover:scale-105 transition-all duration-300">
+                        <img
+                          src={member.photo}
+                          alt={member.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      {/* LinkedIn badge */}
+                      <div className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#0A66C2] flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                        <Linkedin className="w-4 h-4 text-white" />
+                      </div>
+                    </div>
+
+                    {/* Badge */}
+                    <span className="inline-block rounded-full bg-accent/20 px-4 py-1 text-[11px] font-semibold uppercase tracking-wider text-accent mb-3">
+                      {member.badge}
+                    </span>
+
+                    {/* Name & Role */}
+                    <h3 className="text-2xl font-bold text-white mb-1">{member.name}</h3>
+                    <p className="text-blue-200 font-semibold text-sm mb-4">{member.role}</p>
+
+                    {/* Divider */}
+                    <div className="w-12 h-0.5 bg-accent/40 rounded-full mb-4" />
+
+                    {/* Description */}
+                    <p className="text-blue-100/85 text-sm leading-relaxed">{member.description}</p>
+
+                    {/* Hover CTA */}
+                    <div className="mt-5 flex items-center gap-2 text-accent text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <Linkedin className="w-3.5 h-3.5" />
+                      View LinkedIn Profile
+                    </div>
                   </div>
-                  <h3 className="text-xl font-bold text-brand-ink mb-1">{member.name}</h3>
-                  <p className="text-brand-blue-dark text-sm font-semibold mb-3">{member.role}</p>
-                  <p className="text-gray-600 text-sm">{member.description}</p>
                 </Card>
               </a>
             ))}
@@ -291,7 +310,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* Student Journey — horizontal timeline */}
+      {/* Student Journey */}
       <section className="py-20 bg-white overflow-hidden">
         <div className="container">
           <div className="text-center mb-14">
@@ -305,9 +324,7 @@ export default function About() {
           </div>
 
           <div className="relative">
-            {/* Connecting line */}
             <div className="hidden md:block absolute top-9 left-[calc(12.5%+12px)] right-[calc(12.5%+12px)] h-0.5 bg-gradient-to-r from-accent/20 via-accent/60 to-accent/20" />
-
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {journeySteps.map((step, idx) => (
                 <div key={idx} className="flex flex-col items-center text-center group">
@@ -326,7 +343,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* Trust & Compliance — premium horizontal band */}
+      {/* Trust & Compliance */}
       <section className="py-16 bg-gradient-to-r from-brand-ink to-[#0d1e3e]">
         <div className="container">
           <div className="text-center mb-10">
