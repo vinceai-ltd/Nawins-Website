@@ -242,7 +242,7 @@ export default function About() {
 
           {/* Founder spotlight */}
           <a
-            href="https://www.linkedin.com/company/nawins-education/"
+            href="https://www.linkedin.com/in/vijayakanagaraj/"
             target="_blank"
             rel="noopener noreferrer"
             className="block group"
@@ -260,7 +260,7 @@ export default function About() {
                   <h3 className="text-2xl font-bold text-white mb-1">Vijaya Kanagaraj</h3>
                   <p className="text-blue-200 font-semibold mb-3">Founder & Managing Director</p>
                   <p className="text-blue-100/90 text-sm leading-relaxed">
-                    Vijaya Kanagaraj founded Nawins Education with the vision of making quality overseas education accessible to students from Tamil Nadu and across India. With a passion for student empowerment, she leads the company towards becoming a globally trusted education consultancy.
+                    Vijaya Kanagaraj is a visionary leader, accomplished educator, and global education strategist with a profound background in higher education and international student recruitment. As the Managing Director of Nawins Education, she holds an M.Ed., an M.Phil , and an M.Sc. in Computer Science, having graduated consistently with First Class and Distinction honors. Alongside her strong pedagogical and technical background in programming and database management, she brings rich experience in recruiting for overseas universities, expertly guiding students through international academic pathways. Adept at motivating diverse student populations and building strong global institutional relationships, she delivers a robust combination of technical proficiency, academic mentorship, and international enrollment expertise. 
                   </p>
                 </div>
               </div>
