@@ -54,7 +54,7 @@ export default function About() {
   const teamMembers = [
     {
       name: "Dr. Chandrakumar",
-      role: "Co-Director & Chief Executive Advisor",
+      role: "Chief Educational Advisor",
       description: "Experienced international education professional guiding students to leading global universities. Dr. Chandrakumar leads student counseling, university partnerships, and visa support across the UK and Europe.",
       linkedin: "https://www.linkedin.com/in/drkchandrakumar/"
     }
