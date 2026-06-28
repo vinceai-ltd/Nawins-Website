@@ -19,6 +19,7 @@ export default function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
   const [indiaTime, setIndiaTime] = useState("");
   const [ukTime, setUkTime] = useState("");
+  const [uaeTime, setUaeTime] = useState("");
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -36,6 +37,7 @@ export default function Contact() {
       const now = new Date();
       setIndiaTime(now.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: true }));
       setUkTime(now.toLocaleTimeString("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hour12: true }));
+      setUaeTime(now.toLocaleTimeString("en-AE", { timeZone: "Asia/Dubai", hour: "2-digit", minute: "2-digit", hour12: true }));
     };
     tick();
     const id = setInterval(tick, 60000);
@@ -120,7 +122,7 @@ export default function Contact() {
             </span>
           </a>
 
-          {/* Office cards — one consistent layout per country */}
+          {/* Office cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {/* India */}
             <div className="group rounded-2xl border border-blue-100 bg-white p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-accent/40 transition-all duration-300 flex flex-col">
@@ -160,10 +162,16 @@ export default function Contact() {
                 +44 77780 99414
               </a>
               <a href="https://wa.me/447778099414" target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366]/10 px-3 py-1.5 text-xs text-[#1ea952] font-semibold hover:bg-[#25D366]/20 transition-colors w-fit">
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366]/10 px-3 py-1.5 text-xs text-[#1ea952] font-semibold hover:bg-[#25D366]/20 transition-colors w-fit mb-4">
                 <MessageCircle className="w-3 h-3" /> Chat on WhatsApp
               </a>
-              <div className="mt-auto pt-4" />
+              <div className="mt-auto pt-4 border-t border-blue-50 flex items-start gap-2">
+                <MapPin className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="text-xs font-semibold text-brand-ink">UK Office</p>
+                  <p className="text-xs text-muted-foreground leading-snug">London, United Kingdom</p>
+                </div>
+              </div>
             </div>
 
             {/* UAE */}
@@ -172,17 +180,23 @@ export default function Contact() {
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-green-50 text-xl flex-shrink-0">🇦🇪</span>
                 <div>
                   <p className="text-sm font-bold text-brand-ink">UAE Office</p>
-                  <p className="text-xs text-muted-foreground">Dubai, United Arab Emirates</p>
+                  <p className="text-xs text-muted-foreground flex items-center gap-1"><Clock className="w-3 h-3" /> {uaeTime} local time</p>
                 </div>
               </div>
               <a href="tel:+971589922059" className="text-base font-semibold text-brand-blue hover:underline block mb-3">
                 +971 58 992 2059
               </a>
               <a href="https://wa.me/971589922059" target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366]/10 px-3 py-1.5 text-xs text-[#1ea952] font-semibold hover:bg-[#25D366]/20 transition-colors w-fit">
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366]/10 px-3 py-1.5 text-xs text-[#1ea952] font-semibold hover:bg-[#25D366]/20 transition-colors w-fit mb-4">
                 <MessageCircle className="w-3 h-3" /> Chat on WhatsApp
               </a>
-              <div className="mt-auto pt-4" />
+              <div className="mt-auto pt-4 border-t border-blue-50 flex items-start gap-2">
+                <MapPin className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="text-xs font-semibold text-brand-ink">UAE Office</p>
+                  <p className="text-xs text-muted-foreground leading-snug">Dubai, United Arab Emirates</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
