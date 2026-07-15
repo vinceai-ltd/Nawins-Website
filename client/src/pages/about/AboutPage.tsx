@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Award, Users, Globe, Zap, Target, BookOpen, Shield, MapPin, User, Calendar, GraduationCap, Heart, Linkedin } from "lucide-react";
 import { useLocation } from "wouter";
 import { useEffect, useState } from "react";
-import vijayaImg from "@/Vijaya";
+import vijayaImg from "@/Vijaya.png";
 import chandrakumarImg from "@/Dr.K.Chandrakumar.jpg";
 
 export default function About() {
