@@ -24,6 +24,24 @@ const STAGES = [
   "enrolled",
 ] as const;
 
+function getAutomationWebhookUrl(): string | undefined {
+  return process.env.MAKE_WEBHOOK_URL || process.env.WEBHOOK_URL || process.env.N8N_WEBHOOK_URL;
+}
+
+async function sendAutomationWebhook(payload: Record<string, unknown>) {
+  const url = getAutomationWebhookUrl();
+  if (!url) return;
+  try {
+    await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  } catch (err) {
+    console.warn("[Make.com/Automation Webhook Error]:", err);
+  }
+}
+
 export const clientManagerRouter = router({
   // ─── 1. INSTANT B2C STUDENT ONBOARDING ──────────────────────────────────
   createStudent: publicProcedure
@@ -75,26 +93,19 @@ export const clientManagerRouter = router({
 
       const trackingUrl = `/track?id=${studentCode}`;
 
-      // 4. Trigger Instant WhatsApp alert via n8n (fire-and-forget)
-      const n8nUrl = process.env.N8N_WEBHOOK_URL;
-      if (n8nUrl) {
-        fetch(n8nUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            eventType: "STUDENT_ID_GENERATED",
-            studentCode,
-            fullName: input.fullName,
-            phone: input.phone,
-            email: input.email,
-            destination: input.destinationCountry || "UK",
-            intake: input.targetIntake || "Sep 2026",
-            agencyCode: verifiedAgencyCode || "Direct B2C",
-            trackingUrl: `https://nawinsedutech.com${trackingUrl}`,
-            message: `Hello ${input.fullName}! Welcome to Nawins Education. Your unique Student ID is *${studentCode}*.\n\nYou can track your application status anytime at: https://nawinsedutech.com${trackingUrl}\n\nOur expert UK counsellors are currently reviewing your profile.`,
-          }),
-        }).catch((err) => console.warn("[n8n Student Alert Error]:", err));
-      }
+      // 4. Trigger Instant WhatsApp / CRM alert via Make.com or n8n
+      sendAutomationWebhook({
+        eventType: "STUDENT_ID_GENERATED",
+        studentCode,
+        fullName: input.fullName,
+        phone: input.phone,
+        email: input.email,
+        destination: input.destinationCountry || "UK",
+        intake: input.targetIntake || "Sep 2026",
+        agencyCode: verifiedAgencyCode || "Direct B2C",
+        trackingUrl: `https://nawinsedutech.com${trackingUrl}`,
+        message: `Hello ${input.fullName}! Welcome to Nawins Education. Your unique Student ID is *${studentCode}*.\n\nYou can track your application status anytime at: https://nawinsedutech.com${trackingUrl}\n\nOur expert UK counsellors are currently reviewing your profile.`,
+      });
 
       return {
         success: true,
@@ -134,25 +145,18 @@ export const clientManagerRouter = router({
 
       const partnerSubmitUrl = `/partner/submit?agentId=${agencyCode}`;
 
-      // 3. Send WhatsApp onboarding kit via n8n
-      const n8nUrl = process.env.N8N_WEBHOOK_URL;
-      if (n8nUrl) {
-        fetch(n8nUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            eventType: "PARTNER_AGENCY_REGISTERED",
-            agencyCode,
-            agencyName: input.agencyName,
-            contactPerson: input.contactPerson,
-            phone: input.phone,
-            email: input.email,
-            commissionRate: `${input.commissionRate}%`,
-            partnerSubmitUrl: `https://nawinsedutech.com${partnerSubmitUrl}`,
-            message: `Welcome to the Nawins Education Partner Network, ${input.contactPerson} (${input.agencyName})!\n\nYour Partner ID is *${agencyCode}*.\n\nUse your dedicated student submission link to submit leads and earn commission:\nhttps://nawinsedutech.com${partnerSubmitUrl}`,
-          }),
-        }).catch((err) => console.warn("[n8n Partner Alert Error]:", err));
-      }
+      // 3. Send onboarding kit via Make.com or n8n
+      sendAutomationWebhook({
+        eventType: "PARTNER_AGENCY_REGISTERED",
+        agencyCode,
+        agencyName: input.agencyName,
+        contactPerson: input.contactPerson,
+        phone: input.phone,
+        email: input.email,
+        commissionRate: `${input.commissionRate}%`,
+        partnerSubmitUrl: `https://nawinsedutech.com${partnerSubmitUrl}`,
+        message: `Welcome to the Nawins Education Partner Network, ${input.contactPerson} (${input.agencyName})!\n\nYour Partner ID is *${agencyCode}*.\n\nUse your dedicated student submission link to submit leads and earn commission:\nhttps://nawinsedutech.com${partnerSubmitUrl}`,
+      });
 
       return {
         success: true,
@@ -237,25 +241,18 @@ export const clientManagerRouter = router({
           : `Submitted by Partner [${agency.agencyName} - ${agency.agencyCode}]`,
       });
 
-      // Notify both agency and admin via n8n
-      const n8nUrl = process.env.N8N_WEBHOOK_URL;
-      if (n8nUrl) {
-        fetch(n8nUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            eventType: "PARTNER_LEAD_SUBMITTED",
-            studentCode,
-            agencyCode: agency.agencyCode,
-            agencyName: agency.agencyName,
-            studentName: input.fullName,
-            studentPhone: input.phone,
-            studentEmail: input.email,
-            program: input.targetProgram || "General",
-            message: `New student lead from Partner *${agency.agencyName}* (${agency.agencyCode})!\nStudent: ${input.fullName} (${studentCode})\nPhone: ${input.phone}\nDestination: ${input.destinationCountry || "UK"}`,
-          }),
-        }).catch((err) => console.warn("[n8n Partner Lead Error]:", err));
-      }
+      // Notify both agency and admin via Make.com or n8n
+      sendAutomationWebhook({
+        eventType: "PARTNER_LEAD_SUBMITTED",
+        studentCode,
+        agencyCode: agency.agencyCode,
+        agencyName: agency.agencyName,
+        studentName: input.fullName,
+        studentPhone: input.phone,
+        studentEmail: input.email,
+        program: input.targetProgram || "General",
+        message: `New student lead from Partner *${agency.agencyName}* (${agency.agencyCode})!\nStudent: ${input.fullName} (${studentCode})\nPhone: ${input.phone}\nDestination: ${input.destinationCountry || "UK"}`,
+      });
 
       return {
         success: true,
@@ -288,9 +285,8 @@ export const clientManagerRouter = router({
         throw new Error("Student record not found");
       }
 
-      // Notify student via WhatsApp of stage progress
-      const n8nUrl = process.env.N8N_WEBHOOK_URL;
-      if (n8nUrl && updated.phone) {
+      // Notify student via WhatsApp / Make.com / n8n of stage progress
+      if (updated.phone) {
         const stageLabels: Record<string, string> = {
           lead: "Lead Created",
           counselling: "Profile & Counselling Underway",
@@ -303,18 +299,14 @@ export const clientManagerRouter = router({
           enrolled: "Enrolled & Ready to Fly! 🌟",
         };
 
-        fetch(n8nUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            eventType: "STUDENT_STAGE_UPDATED",
-            studentCode: updated.studentCode,
-            fullName: updated.fullName,
-            phone: updated.phone,
-            newStage: stageLabels[input.stage] || input.stage,
-            message: `Hello ${updated.fullName}! Great news: Your Nawins application (*${updated.studentCode}*) status is now: *${stageLabels[input.stage] || input.stage}*.\n\nTrack progress: https://nawinsedutech.com/track?id=${updated.studentCode}`,
-          }),
-        }).catch((err) => console.warn("[n8n Stage Update Error]:", err));
+        sendAutomationWebhook({
+          eventType: "STUDENT_STAGE_UPDATED",
+          studentCode: updated.studentCode,
+          fullName: updated.fullName,
+          phone: updated.phone,
+          newStage: stageLabels[input.stage] || input.stage,
+          message: `Hello ${updated.fullName}! Great news: Your Nawins application (*${updated.studentCode}*) status is now: *${stageLabels[input.stage] || input.stage}*.\n\nTrack progress: https://nawinsedutech.com/track?id=${updated.studentCode}`,
+        });
       }
 
       return { success: true, student: updated };

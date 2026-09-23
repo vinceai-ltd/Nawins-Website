@@ -148,13 +148,14 @@ export const appRouter = router({
           pipeline: process.env.HUBSPOT_DEAL_PIPELINE_ID,
         }).catch(e => console.error("[HubSpot] async error:", e));
  
-        // WhatsApp via n8n — fire and forget
-        const n8nUrl = process.env.N8N_WEBHOOK_URL;
-        if (n8nUrl) {
-          fetch(n8nUrl, {
+        // WhatsApp via Make.com or n8n — fire and forget
+        const webhookUrl = process.env.MAKE_WEBHOOK_URL || process.env.WEBHOOK_URL || process.env.N8N_WEBHOOK_URL;
+        if (webhookUrl) {
+          fetch(webhookUrl, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
+              eventType: "INQUIRY_CREATED",
               name: input.name, email: input.email,
               phone: input.phone || "Not provided",
               subject: input.subject || "General Inquiry",
@@ -162,7 +163,7 @@ export const appRouter = router({
               source: input.lead_source || "Website",
               time: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
             }),
-          }).catch(e => console.warn("[n8n]:", e));
+          }).catch(e => console.warn("[Webhook Alert]:", e));
         }
  
         return { success: true } as const;
