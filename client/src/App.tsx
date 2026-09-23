@@ -56,6 +56,8 @@ const StudyInSouthKorea = React.lazy(() => import("./pages/destinations/StudyInS
 const StudyInSwitzerland = React.lazy(() => import("./pages/destinations/StudyInSwitzerlandPage"));
 const StudyInUSA = React.lazy(() => import("./pages/destinations/StudyInUSAPage"));
 const StudyInUAE = React.lazy(() => import("./pages/destinations/StudyInUAEPage"));
+const TrackStatusPage = React.lazy(() => import("./pages/TrackStatusPage"));
+const PartnerLeadPage = React.lazy(() => import("./pages/PartnerLeadPage"));
 
 function Router() {
   return (
@@ -98,6 +100,8 @@ function Router() {
         <Route path="/book-consultation" component={BookConsultation} />
         <Route path="/admin/blog" component={BlogAdmin} />
         <Route path="/admin" component={AdminDashboard} />
+        <Route path="/track" component={TrackStatusPage} />
+        <Route path="/partner/submit" component={PartnerLeadPage} />
         <Route path="/free-assessment" component={FreeAssessment} />
         <Route path="/eligibility-checker" component={EligibilityChecker} />
         <Route path="/student-essentials" component={StudentEssentials} />

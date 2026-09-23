@@ -17,6 +17,7 @@ import {
 } from "../db";
 import { fetchIndustryNews } from "../_core/newsFetcher";
 import { upsertContactAndCreateDeal, upsertContactOnly } from "../_core/hubspot";
+import { clientManagerRouter } from "./clientManager.router";
  
 // ─── Safe HubSpot helper: inline fetch, never throws ────────────────────────
 async function pushLeadToHubSpot(data: {
@@ -504,6 +505,9 @@ export const appRouter = router({
         }),
     }),
   }),
+
+  // Instant B2C Student & B2B Partner Hub
+  clientManager: clientManagerRouter,
 });
  
 export type AppRouter = typeof appRouter;

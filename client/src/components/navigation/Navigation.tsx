@@ -14,6 +14,7 @@ export default function Navigation() {
     { label: "Services", href: "/services" },
     { label: "Destinations", href: "/destinations" },
     { label: "Universities", href: "/universities" },
+    { label: "Track Application", href: "/track" },
     { label: "Success Stories", href: "/success-stories" },
     { label: "Blogs", href: "/blogs" },
     { label: "Contact", href: "/contact" },

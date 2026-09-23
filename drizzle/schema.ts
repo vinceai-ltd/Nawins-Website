@@ -255,3 +255,69 @@ export const newsArticles = mysqlTable("news_articles", {
 
 export type NewsArticle = typeof newsArticles.$inferSelect;
 export type InsertNewsArticle = typeof newsArticles.$inferInsert;
+
+// ─── B2B Partner Agencies ──────────────────────────────────────────────────
+export const agencies = mysqlTable("agencies", {
+  id: int("id").autoincrement().primaryKey(),
+  agencyCode: varchar("agencyCode", { length: 30 }).notNull().unique(), // e.g. NAW-AGN-001
+  agencyName: varchar("agencyName", { length: 255 }).notNull(),
+  contactPerson: varchar("contactPerson", { length: 255 }).notNull(),
+  email: varchar("email", { length: 255 }).notNull(),
+  phone: varchar("phone", { length: 30 }).notNull(),
+  city: varchar("city", { length: 100 }),
+  commissionRate: varchar("commissionRate", { length: 20 }).default("15.00"), // e.g. "15%"
+  status: mysqlEnum("status", ["active", "pending", "suspended"]).default("active").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Agency = typeof agencies.$inferSelect;
+export type InsertAgency = typeof agencies.$inferInsert;
+
+// ─── B2C Students ──────────────────────────────────────────────────────────
+export const students = mysqlTable("students", {
+  id: int("id").autoincrement().primaryKey(),
+  studentCode: varchar("studentCode", { length: 30 }).notNull().unique(), // e.g. NAW-STU-2026-0001
+  fullName: varchar("fullName", { length: 255 }).notNull(),
+  email: varchar("email", { length: 255 }).notNull(),
+  phone: varchar("phone", { length: 30 }).notNull(),
+  passportNumber: varchar("passportNumber", { length: 50 }),
+  destinationCountry: varchar("destinationCountry", { length: 100 }).default("UK"),
+  targetUniversity: varchar("targetUniversity", { length: 255 }),
+  targetProgram: varchar("targetProgram", { length: 255 }),
+  targetIntake: varchar("targetIntake", { length: 50 }).default("Sep 2026"),
+  agencyId: int("agencyId"), // Foreign key ID if referred by partner
+  agencyCode: varchar("agencyCode", { length: 30 }), // e.g. NAW-AGN-001
+  currentStage: mysqlEnum("currentStage", [
+    "lead",
+    "counselling",
+    "documents_pending",
+    "applied",
+    "conditional_offer",
+    "unconditional_offer",
+    "cas_issued",
+    "visa_approved",
+    "enrolled",
+  ]).default("lead").notNull(),
+  counsellorNotes: text("counsellorNotes"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Student = typeof students.$inferSelect;
+export type InsertStudent = typeof students.$inferInsert;
+
+// ─── Student Document Vault ────────────────────────────────────────────────
+export const studentDocuments = mysqlTable("student_documents", {
+  id: int("id").autoincrement().primaryKey(),
+  studentId: int("studentId").notNull(),
+  studentCode: varchar("studentCode", { length: 30 }).notNull(),
+  documentType: varchar("documentType", { length: 100 }).notNull(), // e.g. passport, transcript, ielts, offer_letter
+  fileName: varchar("fileName", { length: 255 }).notNull(),
+  fileUrl: varchar("fileUrl", { length: 500 }).notNull(),
+  status: mysqlEnum("status", ["pending_review", "verified", "rejected"]).default("pending_review").notNull(),
+  uploadedAt: timestamp("uploadedAt").defaultNow().notNull(),
+});
+
+export type StudentDocument = typeof studentDocuments.$inferSelect;
+export type InsertStudentDocument = typeof studentDocuments.$inferInsert;

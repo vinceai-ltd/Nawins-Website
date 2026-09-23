@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import {
   LayoutDashboard, LogOut, Eye, Settings2, MessageSquareQuote, HelpCircle,
   Building2, Globe2, Newspaper, PlusCircle, Trash2, Save, RefreshCw,
+  UserCheck, UserPlus, Users, Copy, CheckCircle2, Send, ExternalLink, GraduationCap, Clock, Check,
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 
@@ -15,6 +16,7 @@ import { trpc } from "@/lib/trpc";
 const ADMIN_PASSWORD = "Nawins@Admin2026";
 
 const TABS = [
+  { id: "clients", label: "⚡ Client ID Hub", icon: UserCheck },
   { id: "settings", label: "Stats & Contact", icon: Settings2 },
   { id: "testimonials", label: "Testimonials", icon: MessageSquareQuote },
   { id: "faqs", label: "FAQs", icon: HelpCircle },
@@ -29,7 +31,7 @@ export default function AdminDashboard() {
   const [, setLocation] = useLocation();
   const [authed, setAuthed] = useState(false);
   const [pw, setPw] = useState("");
-  const [activeTab, setActiveTab] = useState<TabId>("settings");
+  const [activeTab, setActiveTab] = useState<TabId>("clients");
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -101,6 +103,7 @@ export default function AdminDashboard() {
           ))}
         </div>
 
+        {activeTab === "clients" && <ClientHubTab />}
         {activeTab === "settings" && <SettingsTab password={pw} />}
         {activeTab === "testimonials" && <TestimonialsTab password={pw} />}
         {activeTab === "faqs" && <FaqsTab password={pw} />}
@@ -466,3 +469,510 @@ function NewsTab({ password }: { password: string }) {
     </div>
   );
 }
+
+// ────────────────────────────────────────────────────────────────────────
+// ⚡ INSTANT CLIENT ID HUB (B2C & B2B)
+// ────────────────────────────────────────────────────────────────────────
+
+const CLIENT_STAGES = [
+  { value: "lead", label: "1. Lead Created" },
+  { value: "counselling", label: "2. Profile & Counselling" },
+  { value: "documents_pending", label: "3. Document Verification" },
+  { value: "applied", label: "4. University Application" },
+  { value: "conditional_offer", label: "5. Conditional Offer 🎉" },
+  { value: "unconditional_offer", label: "6. Unconditional Offer 🎓" },
+  { value: "cas_issued", label: "7. CAS Letter Issued 🇬🇧" },
+  { value: "visa_approved", label: "8. Visa Approved ✈️" },
+  { value: "enrolled", label: "9. Enrolled / Flown 🌟" },
+] as const;
+
+function ClientHubTab() {
+  const [creatorType, setCreatorType] = useState<"student" | "partner">("student");
+  const [subTab, setSubTab] = useState<"students" | "agencies">("students");
+
+  // Form State
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [destination, setDestination] = useState("UK");
+  const [targetProgram, setTargetProgram] = useState("");
+  const [targetIntake, setTargetIntake] = useState("Sep 2026");
+  const [agencyCode, setAgencyCode] = useState("");
+  const [notes, setNotes] = useState("");
+  const [commissionRate, setCommissionRate] = useState("15.00");
+  const [city, setCity] = useState("");
+
+  // Result display
+  const [generatedResult, setGeneratedResult] = useState<{
+    type: "student" | "partner";
+    code: string;
+    name: string;
+    phone: string;
+    url: string;
+  } | null>(null);
+
+  const studentsQuery = trpc.clientManager.listStudents.useQuery();
+  const agenciesQuery = trpc.clientManager.listAgencies.useQuery();
+
+  const createStudentMutation = trpc.clientManager.createStudent.useMutation({
+    onSuccess: (data) => {
+      setGeneratedResult({
+        type: "student",
+        code: data.studentCode,
+        name: fullName,
+        phone,
+        url: `https://nawinsedutech.com${data.trackingUrl}`,
+      });
+      toast.success(`Student ID Created: ${data.studentCode}`);
+      studentsQuery.refetch();
+    },
+    onError: (e) => toast.error(e.message || "Failed to create student"),
+  });
+
+  const createPartnerMutation = trpc.clientManager.createPartnerAgency.useMutation({
+    onSuccess: (data) => {
+      setGeneratedResult({
+        type: "partner",
+        code: data.agencyCode,
+        name: fullName,
+        phone,
+        url: `https://nawinsedutech.com${data.partnerSubmitUrl}`,
+      });
+      toast.success(`Partner Agency Registered: ${data.agencyCode}`);
+      agenciesQuery.refetch();
+    },
+    onError: (e) => toast.error(e.message || "Failed to register partner"),
+  });
+
+  const updateStageMutation = trpc.clientManager.updateStudentStage.useMutation({
+    onSuccess: () => {
+      toast.success("Application stage updated & WhatsApp sent to student!");
+      studentsQuery.refetch();
+    },
+    onError: (e) => toast.error(e.message || "Failed to update stage"),
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (creatorType === "student") {
+      createStudentMutation.mutate({
+        fullName,
+        email,
+        phone,
+        destinationCountry: destination,
+        targetProgram: targetProgram || undefined,
+        targetIntake,
+        agencyCode: agencyCode || undefined,
+        counsellorNotes: notes || undefined,
+      });
+    } else {
+      createPartnerMutation.mutate({
+        agencyName: fullName,
+        contactPerson: fullName,
+        email,
+        phone,
+        city: city || undefined,
+        commissionRate,
+      });
+    }
+  };
+
+  const isPending = createStudentMutation.isPending || createPartnerMutation.isPending;
+
+  return (
+    <div className="space-y-8">
+      {/* Top Generator Card */}
+      <Card className="p-6 sm:p-8 border border-blue-200/80 shadow-sm bg-gradient-to-br from-white to-blue-50/40 rounded-2xl">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-blue-100 pb-5 mb-6">
+          <div>
+            <h2 className="text-xl font-bold text-brand-ink flex items-center gap-2">
+              <UserCheck className="w-5 h-5 text-brand-blue" />
+              Instant Client ID Generator
+            </h2>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              Issue individual IDs on the spot for walk-ins, phone calls, or WhatsApp enquiries.
+            </p>
+          </div>
+
+          {/* Toggle Type */}
+          <div className="flex gap-1.5 p-1 bg-blue-100/60 rounded-xl">
+            <button
+              onClick={() => { setCreatorType("student"); setGeneratedResult(null); }}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                creatorType === "student" ? "bg-white text-brand-blue shadow-sm" : "text-slate-600 hover:text-brand-blue"
+              }`}
+            >
+              🎓 B2C Student
+            </button>
+            <button
+              onClick={() => { setCreatorType("partner"); setGeneratedResult(null); }}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                creatorType === "partner" ? "bg-white text-brand-blue shadow-sm" : "text-slate-600 hover:text-brand-blue"
+              }`}
+            >
+              🏢 B2B Partner Agent
+            </button>
+          </div>
+        </div>
+
+        {generatedResult ? (
+          <div className="p-6 bg-white border border-emerald-200 rounded-2xl text-center space-y-4 shadow-sm animate-in zoom-in-95">
+            <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto" />
+            <div>
+              <h3 className="text-lg font-bold text-slate-900">
+                {generatedResult.type === "student" ? "Student ID Created Successfully!" : "Partner Agency Registered!"}
+              </h3>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Client: <span className="font-semibold text-slate-800">{generatedResult.name}</span> ({generatedResult.phone})
+              </p>
+            </div>
+
+            <div className="p-4 bg-blue-50 border border-blue-200 rounded-xl max-w-md mx-auto">
+              <span className="text-[11px] font-bold text-brand-blue uppercase tracking-wider block">
+                {generatedResult.type === "student" ? "Generated Student Code" : "Generated Agency Code"}
+              </span>
+              <div className="text-3xl font-mono font-extrabold text-brand-blue mt-1">
+                {generatedResult.code}
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto pt-2">
+              <Button
+                variant="outline"
+                className="flex-1 rounded-xl h-10 border-slate-300"
+                onClick={() => {
+                  navigator.clipboard.writeText(generatedResult.code);
+                  toast.success("Code copied!");
+                }}
+              >
+                <Copy className="w-4 h-4 mr-2" /> Copy ID
+              </Button>
+              <Button
+                variant="outline"
+                className="flex-1 rounded-xl h-10 border-slate-300"
+                onClick={() => {
+                  navigator.clipboard.writeText(
+                    generatedResult.type === "student"
+                      ? `Hello ${generatedResult.name}! Your Nawins Student ID is *${generatedResult.code}*. You can track your UK university application here: ${generatedResult.url}`
+                      : `Welcome to Nawins Partner Network, ${generatedResult.name}! Your Agency ID is *${generatedResult.code}*. Submit student leads using: ${generatedResult.url}`
+                  );
+                  toast.success("WhatsApp text copied!");
+                }}
+              >
+                <Send className="w-4 h-4 mr-2 text-emerald-600" /> Copy WhatsApp Msg
+              </Button>
+              <a href={generatedResult.url} target="_blank" rel="noreferrer" className="flex-1">
+                <Button className="w-full rounded-xl h-10 bg-brand-blue text-white">
+                  <ExternalLink className="w-4 h-4 mr-2" /> Open Link
+                </Button>
+              </a>
+            </div>
+
+            <Button
+              variant="ghost"
+              className="text-xs text-slate-500 mt-2"
+              onClick={() => {
+                setFullName("");
+                setEmail("");
+                setPhone("");
+                setTargetProgram("");
+                setNotes("");
+                setAgencyCode("");
+                setCity("");
+                setGeneratedResult(null);
+              }}
+            >
+              + Onboard Another Client
+            </Button>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label className="text-xs font-semibold text-slate-700 block mb-1">
+                  {creatorType === "student" ? "Student Full Name *" : "Agency / Company Name *"}
+                </label>
+                <Input
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder={creatorType === "student" ? "e.g. Ramesh Kumar" : "e.g. Apex Global Academy"}
+                  className="rounded-xl h-10"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-semibold text-slate-700 block mb-1">
+                  Phone / WhatsApp *
+                </label>
+                <Input
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+91 99437 XXXXX"
+                  className="rounded-xl h-10"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-semibold text-slate-700 block mb-1">
+                  Email Address *
+                </label>
+                <Input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="client@gmail.com"
+                  className="rounded-xl h-10"
+                  required
+                />
+              </div>
+            </div>
+
+            {creatorType === "student" ? (
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                <div>
+                  <label className="text-xs font-semibold text-slate-700 block mb-1">Destination</label>
+                  <select
+                    value={destination}
+                    onChange={(e) => setDestination(e.target.value)}
+                    className="w-full h-10 rounded-xl border border-slate-300 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue"
+                  >
+                    <option value="UK">United Kingdom (UK)</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Australia">Australia</option>
+                    <option value="Ireland">Ireland</option>
+                    <option value="Germany">Germany</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="text-xs font-semibold text-slate-700 block mb-1">Intake</label>
+                  <select
+                    value={targetIntake}
+                    onChange={(e) => setTargetIntake(e.target.value)}
+                    className="w-full h-10 rounded-xl border border-slate-300 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue"
+                  >
+                    <option value="Sep 2026">Sep 2026</option>
+                    <option value="Jan 2027">Jan 2027</option>
+                    <option value="May 2027">May 2027</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="text-xs font-semibold text-slate-700 block mb-1">Target Program (Optional)</label>
+                  <Input
+                    value={targetProgram}
+                    onChange={(e) => setTargetProgram(e.target.value)}
+                    placeholder="e.g. MSc Data Science"
+                    className="rounded-xl h-10"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs font-semibold text-slate-700 block mb-1">Referred Agent ID (Optional)</label>
+                  <Input
+                    value={agencyCode}
+                    onChange={(e) => setAgencyCode(e.target.value.toUpperCase())}
+                    placeholder="e.g. NAW-AGN-001"
+                    className="rounded-xl h-10 font-mono"
+                  />
+                </div>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="text-xs font-semibold text-slate-700 block mb-1">City / Region</label>
+                  <Input
+                    value={city}
+                    onChange={(e) => setCity(e.target.value)}
+                    placeholder="e.g. Tiruchengode / Namakkal"
+                    className="rounded-xl h-10"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-semibold text-slate-700 block mb-1">Agreed Commission Rate (%)</label>
+                  <Input
+                    value={commissionRate}
+                    onChange={(e) => setCommissionRate(e.target.value)}
+                    placeholder="15.00"
+                    className="rounded-xl h-10"
+                  />
+                </div>
+              </div>
+            )}
+
+            <Button
+              type="submit"
+              disabled={isPending}
+              className="w-full sm:w-auto px-8 h-11 bg-brand-blue hover:bg-brand-blue-dark text-white font-semibold rounded-xl transition-all shadow-sm"
+            >
+              {isPending
+                ? "Generating ID..."
+                : creatorType === "student"
+                ? "⚡ Generate Student ID & Send WhatsApp"
+                : "⚡ Register Partner Agency & Send WhatsApp"}
+            </Button>
+          </form>
+        )}
+      </Card>
+
+      {/* Directory Management Table */}
+      <div className="space-y-4">
+        <div className="flex items-center justify-between">
+          <div className="flex gap-2 border-b pb-2">
+            <button
+              onClick={() => setSubTab("students")}
+              className={`text-sm font-bold pb-1 transition-all ${
+                subTab === "students" ? "text-brand-blue border-b-2 border-brand-blue" : "text-slate-500 hover:text-slate-800"
+              }`}
+            >
+              🎓 All Students ({studentsQuery.data?.length ?? 0})
+            </button>
+            <button
+              onClick={() => setSubTab("agencies")}
+              className={`text-sm font-bold pb-1 transition-all ml-4 ${
+                subTab === "agencies" ? "text-brand-blue border-b-2 border-brand-blue" : "text-slate-500 hover:text-slate-800"
+              }`}
+            >
+              🏢 Partner Agencies ({agenciesQuery.data?.length ?? 0})
+            </button>
+          </div>
+          <button
+            onClick={() => { studentsQuery.refetch(); agenciesQuery.refetch(); }}
+            className="text-xs text-brand-blue hover:underline flex items-center gap-1"
+          >
+            <RefreshCw className="w-3.5 h-3.5" /> Refresh List
+          </button>
+        </div>
+
+        {subTab === "students" ? (
+          <div className="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-sm">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-slate-50 border-b text-slate-600 font-semibold uppercase tracking-wider">
+                <tr>
+                  <th className="p-3">Student ID</th>
+                  <th className="p-3">Student Name</th>
+                  <th className="p-3">Phone / Email</th>
+                  <th className="p-3">Destination</th>
+                  <th className="p-3">Agency</th>
+                  <th className="p-3">Application Stage (Live)</th>
+                  <th className="p-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {studentsQuery.data?.length === 0 && (
+                  <tr>
+                    <td colSpan={7} className="p-6 text-center text-slate-400">
+                      No students created yet. Use the generator above to issue the first ID!
+                    </td>
+                  </tr>
+                )}
+                {studentsQuery.data?.map((stu: any) => (
+                  <tr key={stu.id} className="hover:bg-slate-50/70 transition-colors">
+                    <td className="p-3 font-mono font-bold text-brand-blue">{stu.studentCode}</td>
+                    <td className="p-3 font-semibold text-slate-900">{stu.fullName}</td>
+                    <td className="p-3 text-slate-500">{stu.phone}<br />{stu.email}</td>
+                    <td className="p-3">{stu.destinationCountry} ({stu.targetIntake})</td>
+                    <td className="p-3">
+                      {stu.agencyCode ? (
+                        <span className="font-mono bg-blue-50 text-brand-blue px-2 py-0.5 rounded text-[11px]">
+                          {stu.agencyCode}
+                        </span>
+                      ) : (
+                        <span className="text-slate-400">Direct</span>
+                      )}
+                    </td>
+                    <td className="p-3">
+                      <select
+                        value={stu.currentStage}
+                        onChange={(e) =>
+                          updateStageMutation.mutate({
+                            id: stu.id,
+                            stage: e.target.value as any,
+                          })
+                        }
+                        className="h-8 rounded-lg border border-slate-300 text-xs font-semibold px-2 bg-white text-slate-800 focus:ring-1 focus:ring-brand-blue"
+                      >
+                        {CLIENT_STAGES.map((st) => (
+                          <option key={st.value} value={st.value}>
+                            {st.label}
+                          </option>
+                        ))}
+                      </select>
+                    </td>
+                    <td className="p-3 text-right">
+                      <a
+                        href={`/track?id=${stu.studentCode}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-brand-blue hover:underline font-semibold"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" /> Track
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div className="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-sm">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-slate-50 border-b text-slate-600 font-semibold uppercase tracking-wider">
+                <tr>
+                  <th className="p-3">Agency Code</th>
+                  <th className="p-3">Agency Name</th>
+                  <th className="p-3">Contact Person</th>
+                  <th className="p-3">Contact Details</th>
+                  <th className="p-3">Commission</th>
+                  <th className="p-3 text-right">Dedicated Lead Link</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {agenciesQuery.data?.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="p-6 text-center text-slate-400">
+                      No partner agencies registered yet.
+                    </td>
+                  </tr>
+                )}
+                {agenciesQuery.data?.map((ag: any) => {
+                  const leadUrl = `https://nawinsedutech.com/partner/submit?agentId=${ag.agencyCode}`;
+                  return (
+                    <tr key={ag.id} className="hover:bg-slate-50/70 transition-colors">
+                      <td className="p-3 font-mono font-bold text-brand-blue">{ag.agencyCode}</td>
+                      <td className="p-3 font-semibold text-slate-900">{ag.agencyName}</td>
+                      <td className="p-3">{ag.contactPerson}</td>
+                      <td className="p-3 text-slate-500">{ag.phone}<br />{ag.email}</td>
+                      <td className="p-3 font-semibold text-emerald-600">{ag.commissionRate}%</td>
+                      <td className="p-3 text-right space-x-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="h-7 text-xs rounded-lg border-slate-300"
+                          onClick={() => {
+                            navigator.clipboard.writeText(leadUrl);
+                            toast.success("Partner submission link copied!");
+                          }}
+                        >
+                          <Copy className="w-3 h-3 mr-1" /> Copy Link
+                        </Button>
+                        <a href={`/partner/submit?agentId=${ag.agencyCode}`} target="_blank" rel="noreferrer">
+                          <Button size="sm" variant="ghost" className="h-7 text-xs text-brand-blue">
+                            <ExternalLink className="w-3 h-3" />
+                          </Button>
+                        </a>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+

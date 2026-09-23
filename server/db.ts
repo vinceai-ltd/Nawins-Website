@@ -1,4 +1,4 @@
-import { desc, eq, asc } from "drizzle-orm";
+import { desc, eq, asc, sql, like } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import {
   InsertInquiry,
@@ -10,6 +10,12 @@ import {
   InsertPartnerUniversity,
   InsertDestination,
   InsertNewsArticle,
+  InsertAgency,
+  InsertStudent,
+  InsertStudentDocument,
+  Agency,
+  Student,
+  StudentDocument,
   Task,
   blogs,
   siteSettings,
@@ -25,16 +31,82 @@ import {
   testimonials,
   universities,
   users,
+  agencies,
+  students,
+  studentDocuments,
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
+let _tablesInitialized = false;
+
+async function ensureClientTables(database: NonNullable<typeof _db>) {
+  if (_tablesInitialized) return;
+  _tablesInitialized = true;
+  try {
+    await database.execute(sql`
+      CREATE TABLE IF NOT EXISTS agencies (
+        id int AUTO_INCREMENT NOT NULL,
+        agencyCode varchar(30) NOT NULL,
+        agencyName varchar(255) NOT NULL,
+        contactPerson varchar(255) NOT NULL,
+        email varchar(255) NOT NULL,
+        phone varchar(30) NOT NULL,
+        city varchar(100),
+        commissionRate varchar(20) DEFAULT '15.00',
+        status enum('active','pending','suspended') NOT NULL DEFAULT 'active',
+        createdAt timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        updatedAt timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        PRIMARY KEY (id),
+        UNIQUE KEY agencies_agencyCode_unique (agencyCode)
+      );
+    `);
+    await database.execute(sql`
+      CREATE TABLE IF NOT EXISTS students (
+        id int AUTO_INCREMENT NOT NULL,
+        studentCode varchar(30) NOT NULL,
+        fullName varchar(255) NOT NULL,
+        email varchar(255) NOT NULL,
+        phone varchar(30) NOT NULL,
+        passportNumber varchar(50),
+        destinationCountry varchar(100) DEFAULT 'UK',
+        targetUniversity varchar(255),
+        targetProgram varchar(255),
+        targetIntake varchar(50) DEFAULT 'Sep 2026',
+        agencyId int,
+        agencyCode varchar(30),
+        currentStage enum('lead','counselling','documents_pending','applied','conditional_offer','unconditional_offer','cas_issued','visa_approved','enrolled') NOT NULL DEFAULT 'lead',
+        counsellorNotes text,
+        createdAt timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        updatedAt timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        PRIMARY KEY (id),
+        UNIQUE KEY students_studentCode_unique (studentCode)
+      );
+    `);
+    await database.execute(sql`
+      CREATE TABLE IF NOT EXISTS student_documents (
+        id int AUTO_INCREMENT NOT NULL,
+        studentId int NOT NULL,
+        studentCode varchar(30) NOT NULL,
+        documentType varchar(100) NOT NULL,
+        fileName varchar(255) NOT NULL,
+        fileUrl varchar(500) NOT NULL,
+        status enum('pending_review','verified','rejected') NOT NULL DEFAULT 'pending_review',
+        uploadedAt timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (id)
+      );
+    `);
+  } catch (e) {
+    console.warn("[Database] ensureClientTables warning:", e);
+  }
+}
 
 // Lazily create the drizzle instance so local tooling can run without a DB.
 export async function getDb() {
   if (!_db && process.env.DATABASE_URL) {
     try {
       _db = drizzle(process.env.DATABASE_URL);
+      await ensureClientTables(_db);
     } catch (error) {
       console.warn("[Database] Failed to connect:", error);
       _db = null;
@@ -741,3 +813,156 @@ export async function pruneOldNewsArticles(keep = 40) {
     console.error("[Database] Failed to prune old news articles:", error);
   }
 }
+
+// ─── Instant Client Hub: Students ──────────────────────────────────────────
+export async function countStudentsForYear(year: number): Promise<number> {
+  const db = await getDb();
+  if (!db) return 0;
+  try {
+    const pattern = `NAW-STU-${year}-%`;
+    const rows = await db
+      .select({ count: sql<number>`count(*)` })
+      .from(students)
+      .where(like(students.studentCode, pattern));
+    return Number(rows[0]?.count ?? 0);
+  } catch (error) {
+    console.error("[Database] Failed to count students:", error);
+    return 0;
+  }
+}
+
+export async function createStudent(data: InsertStudent) {
+  const db = await getDb();
+  if (!db) return null;
+  try {
+    const inserted = await db.insert(students).values(data).$returningId();
+    const id = inserted[0]?.id;
+    if (!id) return null;
+    const rows = await db.select().from(students).where(eq(students.id, id)).limit(1);
+    return rows.length > 0 ? rows[0] : null;
+  } catch (error) {
+    console.error("[Database] Failed to create student:", error);
+    throw error;
+  }
+}
+
+export async function getStudentByCode(code: string) {
+  const db = await getDb();
+  if (!db) return null;
+  try {
+    const rows = await db.select().from(students).where(eq(students.studentCode, code)).limit(1);
+    return rows.length > 0 ? rows[0] : null;
+  } catch (error) {
+    console.error("[Database] Failed to get student by code:", error);
+    return null;
+  }
+}
+
+export async function getAllStudents() {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    return await db.select().from(students).orderBy(desc(students.createdAt));
+  } catch (error) {
+    console.error("[Database] Failed to get all students:", error);
+    return [];
+  }
+}
+
+export async function updateStudentStage(
+  id: number,
+  stage: Student["currentStage"],
+  notes?: string
+) {
+  const db = await getDb();
+  if (!db) return null;
+  try {
+    const updateData: Partial<InsertStudent> = { currentStage: stage };
+    if (notes !== undefined) updateData.counsellorNotes = notes;
+    await db.update(students).set(updateData).where(eq(students.id, id));
+    const rows = await db.select().from(students).where(eq(students.id, id)).limit(1);
+    return rows.length > 0 ? rows[0] : null;
+  } catch (error) {
+    console.error("[Database] Failed to update student stage:", error);
+    throw error;
+  }
+}
+
+// ─── Instant Client Hub: B2B Partner Agencies ─────────────────────────────
+export async function countAgencies(): Promise<number> {
+  const db = await getDb();
+  if (!db) return 0;
+  try {
+    const rows = await db.select({ count: sql<number>`count(*)` }).from(agencies);
+    return Number(rows[0]?.count ?? 0);
+  } catch (error) {
+    console.error("[Database] Failed to count agencies:", error);
+    return 0;
+  }
+}
+
+export async function createAgency(data: InsertAgency) {
+  const db = await getDb();
+  if (!db) return null;
+  try {
+    const inserted = await db.insert(agencies).values(data).$returningId();
+    const id = inserted[0]?.id;
+    if (!id) return null;
+    const rows = await db.select().from(agencies).where(eq(agencies.id, id)).limit(1);
+    return rows.length > 0 ? rows[0] : null;
+  } catch (error) {
+    console.error("[Database] Failed to create agency:", error);
+    throw error;
+  }
+}
+
+export async function getAgencyByCode(code: string) {
+  const db = await getDb();
+  if (!db) return null;
+  try {
+    const rows = await db.select().from(agencies).where(eq(agencies.agencyCode, code)).limit(1);
+    return rows.length > 0 ? rows[0] : null;
+  } catch (error) {
+    console.error("[Database] Failed to get agency by code:", error);
+    return null;
+  }
+}
+
+export async function getAllAgencies() {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    return await db.select().from(agencies).orderBy(desc(agencies.createdAt));
+  } catch (error) {
+    console.error("[Database] Failed to get all agencies:", error);
+    return [];
+  }
+}
+
+// ─── Student Documents ─────────────────────────────────────────────────────
+export async function getStudentDocuments(studentId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    return await db.select().from(studentDocuments).where(eq(studentDocuments.studentId, studentId)).orderBy(desc(studentDocuments.uploadedAt));
+  } catch (error) {
+    console.error("[Database] Failed to get student documents:", error);
+    return [];
+  }
+}
+
+export async function addStudentDocument(data: InsertStudentDocument) {
+  const db = await getDb();
+  if (!db) return null;
+  try {
+    const inserted = await db.insert(studentDocuments).values(data).$returningId();
+    const id = inserted[0]?.id;
+    if (!id) return null;
+    const rows = await db.select().from(studentDocuments).where(eq(studentDocuments.id, id)).limit(1);
+    return rows.length > 0 ? rows[0] : null;
+  } catch (error) {
+    console.error("[Database] Failed to add student document:", error);
+    throw error;
+  }
+}
+
