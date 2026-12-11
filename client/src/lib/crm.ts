@@ -4,8 +4,12 @@ export function initializeHubSpot() {
   const portalId = import.meta.env.VITE_HUBSPOT_PORTAL_ID;
   if (!portalId) return;
 
+  const region = import.meta.env.VITE_HUBSPOT_REGION || "eu1";
   const script = document.createElement("script");
-  script.src = "https://js.hsforms.net/forms/shell.js";
+  script.src =
+    region === "eu1"
+      ? "https://js-eu1.hsforms.net/forms/shell.js"
+      : "https://js.hsforms.net/forms/shell.js";
   document.body.appendChild(script);
 
   script.onload = () => {
@@ -24,7 +28,7 @@ export function embedHubSpotForm(formId: string, containerId: string) {
   }
 
   (window as any).hbspt.forms.create({
-    region: "na1",
+    region: import.meta.env.VITE_HUBSPOT_REGION || "eu1",
     portalId: portalId,
     formId: formId,
     target: `#${containerId}`,

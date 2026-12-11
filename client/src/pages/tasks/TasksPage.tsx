@@ -194,10 +194,10 @@ export default function Tasks() {
     <div className="min-h-screen bg-white">
       <Navigation />
 
-      <section className="py-20 bg-gradient-to-r from-brand-blue-dark via-brand-blue-dark to-brand-blue-dark">
+      <section className="py-20 bg-gradient-to-r from-[#0C3752] to-[#040F23]">
         <div className="container">
-          <h1 className="text-5xl font-bold text-white mb-6">Tasks</h1>
-          <p className="text-xl text-blue-100 max-w-3xl">
+          <h1 className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white mb-6">Tasks</h1>
+          <p className="text-xl text-[#FAF8F5]/85 max-w-3xl">
             Track counseling, documentation, and admission steps in one place.
           </p>
         </div>
@@ -205,23 +205,23 @@ export default function Tasks() {
 
       <section className="py-16 bg-white">
         <div className="container grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <Card className="p-6 border-0 bg-gradient-to-br from-purple-50 to-blue-50 lg:col-span-1">
+          <Card className="p-6 border border-brand-hairline bg-brand-subtle lg:col-span-1">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-xl font-bold text-gray-900">Notifications</h2>
+              <h2 className="text-xl font-bold text-primary">Notifications</h2>
               {notificationsEnabled ? (
-                <Bell className="w-5 h-5 text-brand-blue-dark" />
+                <Bell className="w-5 h-5 text-accent" />
               ) : (
-                <BellOff className="w-5 h-5 text-gray-500" />
+                <BellOff className="w-5 h-5 text-muted-foreground" />
               )}
             </div>
-            <p className="text-gray-600 mb-6">
+            <p className="text-muted-foreground mb-6">
               Get a browser alert whenever a task is completed.
             </p>
             <Button
               type="button"
               onClick={handleNotificationToggle}
               variant={notificationsEnabled ? "outline" : "default"}
-              className={notificationsEnabled ? "w-full" : "w-full bg-brand-blue-dark hover:bg-brand-blue-dark"}
+              className={notificationsEnabled ? "w-full" : "w-full bg-accent hover:bg-[#0C6B6E] text-white"}
             >
               {notificationsEnabled ? "Disable Notifications" : "Enable Notifications"}
             </Button>
@@ -232,8 +232,8 @@ export default function Tasks() {
             )}
           </Card>
 
-          <Card className="p-6 border-0 bg-white shadow-sm lg:col-span-2">
-            <h2 className="text-xl font-bold text-gray-900 mb-4">Create Task</h2>
+          <Card className="p-6 border border-brand-hairline bg-white shadow-sm lg:col-span-2">
+            <h2 className="text-xl font-bold text-primary mb-4">Create Task</h2>
             <form onSubmit={handleCreateTask} className="space-y-4">
               <Input
                 value={title}
@@ -247,12 +247,12 @@ export default function Tasks() {
                 onChange={e => setDescription(e.target.value)}
                 placeholder="Description (optional)"
                 maxLength={1200}
-                className="w-full min-h-28 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                className="w-full min-h-28 px-4 py-2 border border-brand-hairline rounded-lg focus:outline-none focus:ring-2 focus:ring-accent"
               />
               <Button
                 type="submit"
                 disabled={createTask.isPending}
-                className="bg-brand-blue-dark hover:bg-brand-blue-dark"
+                className="bg-accent hover:bg-[#0C6B6E] text-white"
               >
                 <PlusCircle className="w-4 h-4 mr-2" />
                 {createTask.isPending ? "Creating..." : "Add Task"}
@@ -264,21 +264,21 @@ export default function Tasks() {
 
       <section className="pb-20 bg-white">
         <div className="container grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <Card className="p-6 border-0 bg-gray-50">
+          <Card className="p-6 border border-brand-hairline bg-brand-subtle">
             <div className="flex items-center gap-2 mb-4">
-              <ClipboardList className="w-5 h-5 text-brand-blue-dark" />
-              <h3 className="text-xl font-bold text-gray-900">Pending</h3>
+              <ClipboardList className="w-5 h-5 text-primary" />
+              <h3 className="text-xl font-bold text-primary">Pending</h3>
             </div>
             {isLoading ? (
-              <p className="text-gray-600">Loading tasks...</p>
+              <p className="text-muted-foreground">Loading tasks...</p>
             ) : pendingOnlyTasks.length === 0 ? (
-              <p className="text-gray-600">No pending tasks yet.</p>
+              <p className="text-muted-foreground">No pending tasks yet.</p>
             ) : (
               <div className="space-y-4">
                 {pendingOnlyTasks.map(task => (
-                  <div key={task.id} className="p-4 rounded-lg bg-white border border-gray-200">
-                    <p className="font-semibold text-gray-900">{task.title}</p>
-                    {task.description && <p className="text-gray-600 mt-1">{task.description}</p>}
+                  <div key={task.id} className="p-4 rounded-lg bg-white border border-brand-hairline">
+                    <p className="font-semibold text-primary">{task.title}</p>
+                    {task.description && <p className="text-muted-foreground mt-1">{task.description}</p>}
                     <div className="mt-3 flex gap-2">
                       <Button
                         type="button"
@@ -293,7 +293,7 @@ export default function Tasks() {
                       <Button
                         type="button"
                         size="sm"
-                        className="bg-brand-blue-dark hover:bg-brand-blue-dark"
+                        className="bg-primary hover:bg-[#040F23] text-white"
                         disabled={completeTask.isPending}
                         onClick={() => handleCompleteTask(task.id, task.title)}
                         aria-label={`Mark ${task.title} as complete`}
@@ -308,21 +308,21 @@ export default function Tasks() {
             )}
           </Card>
 
-          <Card className="p-6 border-0 bg-gray-50">
+          <Card className="p-6 border border-brand-hairline bg-brand-subtle">
             <div className="flex items-center gap-2 mb-4">
-              <ClipboardList className="w-5 h-5 text-blue-600" />
-              <h3 className="text-xl font-bold text-gray-900">In Progress</h3>
+              <ClipboardList className="w-5 h-5 text-accent" />
+              <h3 className="text-xl font-bold text-primary">In Progress</h3>
             </div>
             {isLoading ? (
-              <p className="text-gray-600">Loading tasks...</p>
+              <p className="text-muted-foreground">Loading tasks...</p>
             ) : inProgressTasks.length === 0 ? (
-              <p className="text-gray-600">No tasks in progress.</p>
+              <p className="text-muted-foreground">No tasks in progress.</p>
             ) : (
               <div className="space-y-4">
                 {inProgressTasks.map(task => (
-                  <div key={task.id} className="p-4 rounded-lg bg-white border border-blue-200">
-                    <p className="font-semibold text-gray-900">{task.title}</p>
-                    {task.description && <p className="text-gray-600 mt-1">{task.description}</p>}
+                  <div key={task.id} className="p-4 rounded-lg bg-white border border-brand-hairline">
+                    <p className="font-semibold text-primary">{task.title}</p>
+                    {task.description && <p className="text-muted-foreground mt-1">{task.description}</p>}
                     <div className="mt-3 flex gap-2">
                       <Button
                         type="button"
@@ -337,7 +337,7 @@ export default function Tasks() {
                       <Button
                         type="button"
                         size="sm"
-                        className="bg-brand-blue-dark hover:bg-brand-blue-dark"
+                        className="bg-accent hover:bg-[#0C6B6E] text-white"
                         disabled={completeTask.isPending}
                         onClick={() => handleCompleteTask(task.id, task.title)}
                         aria-label={`Mark ${task.title} as complete`}
@@ -352,23 +352,23 @@ export default function Tasks() {
             )}
           </Card>
 
-          <Card className="p-6 border-0 bg-gray-50">
+          <Card className="p-6 border border-brand-hairline bg-brand-subtle">
             <div className="flex items-center gap-2 mb-4">
-              <CheckCircle2 className="w-5 h-5 text-green-600" />
-              <h3 className="text-xl font-bold text-gray-900">Completed</h3>
+              <CheckCircle2 className="w-5 h-5 text-accent" />
+              <h3 className="text-xl font-bold text-primary">Completed</h3>
             </div>
             {isLoading ? (
-              <p className="text-gray-600">Loading tasks...</p>
+              <p className="text-muted-foreground">Loading tasks...</p>
             ) : completedTasks.length === 0 ? (
-              <p className="text-gray-600">No completed tasks yet.</p>
+              <p className="text-muted-foreground">No completed tasks yet.</p>
             ) : (
               <div className="space-y-4">
                 {completedTasks.map(task => (
-                  <div key={task.id} className="p-4 rounded-lg bg-white border border-green-200">
-                    <p className="font-semibold text-gray-900">{task.title}</p>
-                    {task.description && <p className="text-gray-600 mt-1">{task.description}</p>}
+                  <div key={task.id} className="p-4 rounded-lg bg-white border border-brand-hairline">
+                    <p className="font-semibold text-primary">{task.title}</p>
+                    {task.description && <p className="text-muted-foreground mt-1">{task.description}</p>}
                     {task.completedAt && (
-                      <p className="text-xs text-gray-500 mt-2">
+                      <p className="text-xs text-muted-foreground mt-2">
                         Completed on {new Date(task.completedAt).toLocaleString()}
                       </p>
                     )}

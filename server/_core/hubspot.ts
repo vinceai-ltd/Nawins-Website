@@ -29,7 +29,18 @@ export type HubspotLeadContext = {
 };
  
 // Lazy env getters — resolved at call-time, not module-load time
-const getHubspotPat = () => process.env.HUBSPOT_ACCESS_TOKEN;
+const getHubspotPat = () => {
+  const token = process.env.HUBSPOT_ACCESS_TOKEN || process.env.HUBSPOT_API_KEY || "";
+  if (
+    !token ||
+    token === "your-api-key" ||
+    token.startsWith("your-") ||
+    token.includes("your-private-app-token")
+  ) {
+    return undefined;
+  }
+  return token;
+};
 const getPipelineId = () => process.env.HUBSPOT_DEAL_PIPELINE_ID || "default";
 const getStageNewLeadId = () => process.env.HUBSPOT_DEAL_STAGE_NEW_LEAD_ID;
 const getStageCounsellingId = () => process.env.HUBSPOT_DEAL_STAGE_COUNSELLING_SCHEDULED_ID;

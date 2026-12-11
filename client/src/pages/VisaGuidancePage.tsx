@@ -55,13 +55,14 @@ export default function VisaGuidancePage() {
     <div className="min-h-screen bg-brand-subtle">
       <Navigation />
 
-      <section className="py-20 bg-gradient-to-br from-brand-ink via-brand-blue-dark to-brand-blue-dark">
-        <div className="container max-w-4xl">
-          <span className="inline-block rounded-full bg-accent/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-5">
+      <section className="relative overflow-hidden py-20 brand-hero">
+        <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[#108184]/20 blur-3xl" />
+        <div className="container relative z-10 max-w-4xl">
+          <span className="inline-block rounded-full brand-glass-dark px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#7EDAD6] mb-5">
             Visa Guidance
           </span>
-          <h1 className="text-5xl font-bold text-white mb-4">UK Student Visa Support</h1>
-          <p className="text-blue-100/85 text-lg">
+          <h1 className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white mb-4">UK Student Visa Support</h1>
+          <p className="text-[#FAF8F5]/85 text-lg">
             Step-by-step visa guidance for Indian students — from document preparation to post-arrival compliance.
           </p>
         </div>
@@ -70,7 +71,7 @@ export default function VisaGuidancePage() {
       <section className="py-14">
         <div className="container max-w-5xl space-y-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            <Card className="p-6 border border-blue-100 bg-white">
+            <Card className="brand-card p-6">
               <h2 className="text-2xl font-bold text-brand-ink mb-4">How we guide you</h2>
               <div className="space-y-3">
                 {STEPS.map((step, idx) => {
@@ -83,15 +84,15 @@ export default function VisaGuidancePage() {
                       className={
                         "w-full text-left rounded-2xl border p-4 transition-all " +
                         (isActive
-                          ? "border-accent/50 bg-accent/10"
-                          : "border-blue-100 bg-white hover:bg-blue-50/40")
+                          ? "border-accent bg-brand-subtle"
+                          : "border-brand-hairline bg-white hover:bg-brand-subtle/50")
                       }
                     >
                       <div className="flex items-start gap-3">
                         <div
                           className={
                             "w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 " +
-                            (isActive ? "bg-accent text-white" : "bg-blue-50 text-brand-ink")
+                            (isActive ? "bg-accent text-white" : "bg-brand-subtle text-brand-ink")
                           }
                         >
                           <Icon className="w-5 h-5" />
@@ -108,12 +109,12 @@ export default function VisaGuidancePage() {
               </div>
             </Card>
 
-            <Card className="p-6 border border-blue-100 bg-white">
+            <Card className="brand-card p-6">
               <h3 className="text-xl font-bold text-brand-ink mb-4">Document readiness checklist</h3>
               <div className="space-y-3">
                 {checklist.map((item) => (
                   <div key={item} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5" />
+                    <CheckCircle2 className="w-5 h-5 text-accent mt-0.5" />
                     <p className="text-sm text-muted-foreground leading-relaxed">{item}</p>
                   </div>
                 ))}
@@ -121,17 +122,17 @@ export default function VisaGuidancePage() {
 
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button
-                  onClick={() => setLocation("/free-assessment")}
-                  className="bg-accent hover:bg-accent text-white rounded-full px-6"
+                  onClick={() => setLocation("/book-consultation")}
+                  className="bg-accent hover:bg-[#0C6B6E] text-white rounded-full px-6"
                 >
-                  Free Assessment
+                  Book a free consultation
                 </Button>
                 <Button
-                  onClick={() => setLocation("/book-consultation")}
+                  onClick={() => setLocation("/free-assessment")}
                   variant="outline"
-                  className="border-accent/50 text-brand-ink hover:bg-accent/10 rounded-full px-6"
+                  className="border-brand-hairline text-brand-ink hover:bg-brand-subtle rounded-full px-6"
                 >
-                  Book Consultation
+                  Free Assessment
                 </Button>
               </div>
 

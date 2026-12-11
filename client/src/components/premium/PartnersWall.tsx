@@ -31,14 +31,14 @@ function PartnerCard({ name, domain }: (typeof PARTNERS)[number]) {
   const showRealLogo = Boolean(domain) && !failed;
 
   return (
-    <div className="flex shrink-0 flex-col items-center justify-center gap-2.5 h-[100px] w-[190px] rounded-xl bg-white border border-gray-100 shadow-sm px-4 hover:shadow-lg hover:border-accent/50 transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
+    <div className="brand-card flex shrink-0 flex-col items-center justify-center gap-2.5 h-[108px] w-[200px] rounded-xl px-4 cursor-pointer group">
       {showRealLogo ? (
-        <div className="h-11 w-11 rounded-xl bg-brand-subtle border border-brand-hairline flex items-center justify-center flex-shrink-0 overflow-hidden">
+        <div className="h-10 w-10 rounded-lg bg-brand-canvas border border-brand-hairline flex items-center justify-center flex-shrink-0 overflow-hidden">
           <img
             src={faviconUrl(domain as string)}
             alt={`${name} logo`}
             loading="lazy"
-            className="w-8 h-8 object-contain"
+            className="w-7 h-7 object-contain grayscale-[25%] group-hover:grayscale-0 transition-all"
             onError={() => setFailed(true)}
           />
         </div>
@@ -56,7 +56,7 @@ export default function PartnersWall() {
   const R2 = [...combined, ...combined, ...combined].slice().reverse();
 
   return (
-    <section className="py-16 bg-brand-subtle overflow-hidden">
+    <section className="py-16 sm:py-20 bg-[#F7F9FB] overflow-hidden border-b border-brand-hairline">
       <style>{`
         @keyframes scroll-left  { 0%{transform:translateX(0)} 100%{transform:translateX(-33.333%)} }
         @keyframes scroll-right { 0%{transform:translateX(-33.333%)} 100%{transform:translateX(0)} }
@@ -66,14 +66,14 @@ export default function PartnersWall() {
       `}</style>
 
       <div className="container text-center mb-10">
-        <span className="inline-block rounded-full bg-accent/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-3">Our Partners</span>
-        <h2 className="text-3xl font-bold text-brand-ink">Our University Partners</h2>
-        <p className="text-sm text-muted-foreground mt-2">Trusted by leading institutions worldwide</p>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent mb-2 text-center">Institutional Network</p>
+        <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-brand-ink">Our University Partners</h2>
+        <p className="text-sm text-muted-foreground mt-2 text-center">Representing accredited UK and international universities worldwide</p>
       </div>
 
       <div className="relative">
-        <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-24 bg-gradient-to-r from-brand-subtle to-transparent" />
-        <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-24 bg-gradient-to-l from-brand-subtle to-transparent" />
+        <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-24 bg-gradient-to-r from-[#F7F9FB] to-transparent" />
+        <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-24 bg-gradient-to-l from-[#F7F9FB] to-transparent" />
 
         <div className="flex gap-4 mb-4 w-max scroll-left">
           {R1.map((p, i) => <PartnerCard key={`l-${i}`} {...p} />)}

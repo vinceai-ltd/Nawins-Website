@@ -2,7 +2,7 @@ import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/layout/Footer";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Images, Heart } from "lucide-react";
+import { Images, Heart, ArrowRight } from "lucide-react";
 import { useLocation } from "wouter";
 import { useState } from "react";
 import MotionWrapper from "@/components/animations/MotionWrapper";
@@ -17,97 +17,97 @@ export default function Gallery() {
       id: 1,
       category: "Campus Visits",
       title: "Oxford University Tour",
-      desc: "Our students exploring the historic halls of Oxford",
-      image: "🏛️",
+      desc: "Prospective scholars touring the historic colleges of Oxford",
+      photo: "https://images.unsplash.com/photo-1580537659466-0a9bfa916a54?w=800&q=80",
       date: "May 2026",
     },
     {
       id: 2,
       category: "Visa Success Meetups",
-      title: "Celebration of Success",
-      desc: "Students celebrating their visa approvals",
-      image: "🎉",
+      title: "Cohort Offer & Visa Celebration",
+      desc: "Students celebrating unconditional offers and UKVI visa grants",
+      photo: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&q=80",
       date: "April 2026",
     },
     {
       id: 3,
       category: "Student Farewell Events",
-      title: "Farewell Dinner",
-      desc: "NAWINS Edutech team and students sharing memorable moments",
-      image: "🍽️",
+      title: "Pre-Departure Farewell Evening",
+      desc: "Nawins consultants and departing scholars sharing a send-off dinner",
+      photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80",
       date: "March 2026",
     },
     {
       id: 4,
       category: "University Spotlight Series",
       title: "University of Manchester",
-      desc: "Inside look at one of UK's top universities",
-      image: "🎓",
+      desc: "Inside one of the Russell Group's flagship research campuses",
+      photo: "https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=80",
       date: "February 2026",
     },
     {
       id: 5,
       category: "Campus Visits",
       title: "Cambridge University Tour",
-      desc: "Exploring the beautiful Cambridge campus",
-      image: "🌳",
+      desc: "Academic halls and riverfront grounds across Cambridge",
+      photo: "https://images.unsplash.com/photo-1555992336-03a23c7b20ee?w=800&q=80",
       date: "January 2026",
     },
     {
       id: 6,
       category: "Student Achievements",
-      title: "Student Awards",
-      desc: "Our students receiving recognition at universities",
-      image: "🏆",
-      date: "December 2023",
+      title: "Merit Scholarship Awards",
+      desc: "Scholars recognised for academic distinction at partner universities",
+      photo: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80",
+      date: "December 2025",
     },
     {
       id: 7,
       category: "Visa Success Meetups",
-      title: "Success Stories Session",
-      desc: "Students sharing their journey and experiences",
-      image: "💬",
-      date: "November 2023",
+      title: "Alumni Insights Session",
+      desc: "Graduates sharing first-hand transition advice with incoming cohorts",
+      photo: "https://images.unsplash.com/photo-1531545514256-b1400bc00f31?w=800&q=80",
+      date: "November 2025",
     },
     {
       id: 8,
       category: "University Spotlight Series",
       title: "University of Toronto",
-      desc: "Exploring Canadian education excellence",
-      image: "🍁",
-      date: "October 2023",
+      desc: "Exploring North American academic excellence in downtown Toronto",
+      photo: "https://images.unsplash.com/photo-1517935706615-2717063c2225?w=800&q=80",
+      date: "October 2025",
     },
     {
       id: 9,
       category: "Campus Visits",
       title: "Imperial College London",
-      desc: "Engineering and science hub visit",
-      image: "🔬",
-      date: "September 2023",
+      desc: "South Kensington engineering and life-sciences innovation hub",
+      photo: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80",
+      date: "September 2025",
     },
     {
       id: 10,
       category: "Student Farewell Events",
-      title: "Cultural Evening",
-      desc: "Students celebrating diversity and culture",
-      image: "🎭",
-      date: "August 2023",
+      title: "Cultural Orientation Evening",
+      desc: "Preparing outgoing UK & European intakes for international life",
+      photo: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&q=80",
+      date: "August 2025",
     },
     {
       id: 11,
       category: "University Spotlight Series",
       title: "University of Melbourne",
-      desc: "Experience Australian education",
-      image: "🦘",
-      date: "July 2023",
+      desc: "Highlights from Australia's leading Group of Eight institution",
+      photo: "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=800&q=80",
+      date: "July 2025",
     },
     {
       id: 12,
       category: "Visa Success Meetups",
-      title: "Welcome to UK Session",
-      desc: "Pre-departure orientation and support",
-      image: "✈️",
-      date: "June 2023",
+      title: "UK Arrival & Pre-Departure Briefing",
+      desc: "Essential arrival logistics, banking, and accommodation onboarding",
+      photo: "https://images.unsplash.com/photo-1488085061387-422e29b40080?w=800&q=80",
+      date: "June 2025",
     },
   ];
 
@@ -122,11 +122,12 @@ export default function Gallery() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-r from-brand-blue-dark via-brand-blue-dark to-brand-blue-dark">
+      <section className="relative overflow-hidden py-20 brand-hero">
+        <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[#108184]/20 blur-3xl" />
         <MotionWrapper initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-          <div className="container">
-            <h1 className="text-5xl font-bold text-white mb-6">Gallery</h1>
-            <p className="text-xl text-blue-100 max-w-2xl">
+          <div className="container relative z-10">
+            <h1 className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white mb-6">Gallery</h1>
+            <p className="text-xl text-[#FAF8F5]/85 max-w-2xl">
               Moments from our community and partner universities
             </p>
           </div>
@@ -136,7 +137,7 @@ export default function Gallery() {
       {/* Category Filter */}
       <section className="py-8 bg-white border-b border-brand-hairline">
         <div className="container">
-          <p className="text-[#355183] font-semibold mb-4">Filter by Category</p>
+          <p className="text-brand-ink font-semibold mb-4">Filter by Category</p>
           <div className="flex flex-wrap gap-2">
             {categories.map((category) => (
               <button
@@ -144,8 +145,8 @@ export default function Gallery() {
                 onClick={() => setSelectedCategory(category)}
                 className={`px-4 py-2 rounded-full font-semibold transition-all capitalize ${
                   selectedCategory === category
-                    ? "bg-brand-blue-dark text-white"
-                    : "bg-brand-subtle text-[#355183] hover:bg-brand-hairline"
+                    ? "bg-primary text-white"
+                    : "bg-brand-subtle text-brand-ink hover:bg-brand-hairline"
                 }`}
               >
                 {category === "all" ? "All Moments" : category}
@@ -162,34 +163,35 @@ export default function Gallery() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredItems.map((item, idx) => (
                 <Reveal key={item.id} delay={idx * 0.1}>
-                  <Card className="overflow-hidden border border-brand-hairline hover:shadow-xl transition-all cursor-pointer group">
-                    <div className="relative bg-gradient-to-br from-brand-blue-dark to-[#213a5b] h-48 flex items-center justify-center overflow-hidden">
-                      <span className="text-8xl group-hover:scale-110 transition-transform duration-300">
-                        {item.image}
+                  <Card className="brand-card rounded-2xl overflow-hidden cursor-pointer group">
+                    <div className="relative h-52 overflow-hidden bg-[#040F23]">
+                      <img
+                        src={item.photo}
+                        alt={item.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#040F23]/75 via-transparent to-transparent" />
+                      <span className="absolute bottom-3 left-3 rounded-full bg-[#040F23]/75 backdrop-blur-sm border border-white/15 px-3 py-1 text-[10px] font-medium tracking-wide text-[#FAF8F5]">
+                        {item.date}
                       </span>
                     </div>
                     <div className="p-6">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="inline-block px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full">
+                      <div className="flex items-center justify-between mb-2.5">
+                        <span className="inline-block px-3 py-1 bg-brand-canvas text-accent border border-brand-hairline text-[11px] font-semibold rounded-full">
                           {item.category}
                         </span>
-                        <button className="text-gray-400 hover:text-red-500 transition-colors">
-                          <Heart className="w-5 h-5" />
-                        </button>
+                        <Heart className="w-4 h-4 text-muted-foreground/50 group-hover:text-accent transition-colors" />
                       </div>
-                      <h3 className="text-lg font-bold text-brand-ink mb-2">{item.title}</h3>
-                      <p className="text-muted-foreground text-sm mb-4">{item.desc}</p>
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs text-[#355183]">{item.date}</span>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="text-brand-blue-dark hover:text-brand-blue-dark"
-                          onClick={() => setLocation("/contact")}
-                        >
-                          View More →
-                        </Button>
-                      </div>
+                      <h3 className="font-serif text-lg font-medium text-brand-ink mb-1.5 group-hover:text-accent transition-colors">{item.title}</h3>
+                      <p className="text-muted-foreground text-sm mb-4 leading-relaxed">{item.desc}</p>
+                      <button
+                        type="button"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:text-primary transition-colors cursor-pointer"
+                        onClick={() => setLocation("/contact")}
+                      >
+                        Speak with our team <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
                     </div>
                   </Card>
                 </Reveal>
@@ -198,7 +200,7 @@ export default function Gallery() {
           ) : (
             <div className="text-center py-12">
               <Images className="w-16 h-16 text-brand-hairline mx-auto mb-4" />
-              <p className="text-xl text-[#355183]">No Nawins Education community moments found in this category.</p>
+              <p className="text-xl text-brand-ink">No Nawins Education community moments found in this category.</p>
             </div>
           )}
         </div>
@@ -209,7 +211,7 @@ export default function Gallery() {
         <div className="container">
           <Reveal>
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-brand-ink mb-4">Our Community in Numbers</h2>
+              <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-brand-ink mb-4">Our Community in Numbers</h2>
             </div>
           </Reveal>
 
@@ -222,8 +224,8 @@ export default function Gallery() {
             ].map((stat, idx) => (
               <Reveal key={idx} delay={idx * 0.1}>
                 <Card className="p-8 border border-brand-hairline text-center hover:shadow-lg transition-all">
-                  <p className="text-4xl font-bold text-brand-blue-dark mb-2">{stat.number}</p>
-                  <p className="text-[#355183] font-semibold">{stat.label}</p>
+                  <p className="text-4xl font-bold text-primary mb-2">{stat.number}</p>
+                  <p className="text-accent font-semibold">{stat.label}</p>
                 </Card>
               </Reveal>
             ))}
@@ -232,23 +234,23 @@ export default function Gallery() {
       </section>
 
       {/* Share Your Story Section */}
-      <section className="py-20 bg-gradient-to-r from-brand-blue-dark to-brand-blue-dark">
+      <section className="py-20 bg-primary">
         <MotionWrapper initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6 }}>
           <div className="container text-center">
-            <h2 className="text-4xl font-bold text-white mb-4">Share Your Moment</h2>
-            <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+            <h2 className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white mb-4">Share Your Moment</h2>
+            <p className="text-xl text-[#FAF8F5]/85 mb-8 max-w-2xl mx-auto">
               Have an amazing story or photo to share? We'd love to feature your journey!
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Button
                 onClick={() => setLocation("/contact")}
-                className="bg-gradient-to-r from-amber-400 to-amber-500 text-brand-ink hover:from-amber-300 hover:to-amber-400 px-8 py-3"
+                className="rounded-full bg-accent hover:bg-[#0C6B6E] text-white px-8 py-3 font-semibold"
               >
                 Submit Your Story
               </Button>
               <Button
                 variant="outline"
-                className="border border-white text-white hover:bg-white/10 px-8 py-3"
+                className="rounded-full border border-white/30 text-white hover:bg-white/10 px-8 py-3"
                 onClick={() => setLocation("/success-stories")}
               >
                 View Success Stories

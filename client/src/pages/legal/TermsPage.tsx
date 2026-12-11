@@ -14,20 +14,20 @@ const SECTIONS = [
 ];
 
 export default function Terms() {
-  const lastUpdated = "June 20, 2026";
+  const lastUpdated = "December 11, 2026";
 
   return (
     <div className="min-h-screen bg-brand-subtle">
       <Navigation />
 
-      <section className="relative overflow-hidden py-16 bg-gradient-to-br from-brand-ink via-brand-blue-dark to-brand-blue-dark">
-        <div className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-accent/10 blur-3xl" />
+      <section className="relative overflow-hidden py-16 brand-hero">
+        <div className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-accent/20 blur-3xl" />
         <div className="container relative">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#FAF8F5] mb-4">
             <Scale className="w-3.5 h-3.5" /> Legal
           </span>
-          <h1 className="text-4xl sm:text-5xl font-bold text-white mb-2">Terms of Service</h1>
-          <p className="text-blue-100/80">Last updated: {lastUpdated} · Nawins Edutech Private Limited</p>
+          <h1 className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white mb-2">Terms of Service</h1>
+          <p className="text-[#FAF8F5]/85">Last updated: {lastUpdated} · Nawins Edutech Private Limited</p>
         </div>
       </section>
 
@@ -35,7 +35,7 @@ export default function Terms() {
         <div className="container max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-10">
             <aside className="hidden lg:block">
-              <div className="sticky top-24 rounded-2xl bg-white border border-blue-100 p-5 shadow-sm">
+              <div className="sticky top-24 rounded-2xl bg-white border border-brand-hairline p-5 shadow-sm">
                 <p className="text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground mb-4">On This Page</p>
                 <nav className="space-y-1">
                   {SECTIONS.map((s, i) => (
@@ -44,7 +44,7 @@ export default function Terms() {
                       href={`#${s.id}`}
                       className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-muted-foreground hover:bg-brand-subtle hover:text-brand-ink transition-colors"
                     >
-                      <span className="flex-shrink-0 w-5 h-5 rounded-full bg-accent/10 text-accent text-[10px] font-bold flex items-center justify-center">{i + 1}</span>
+                      <span className="flex-shrink-0 w-5 h-5 rounded-full bg-brand-subtle text-accent text-[10px] font-bold flex items-center justify-center">{i + 1}</span>
                       {s.title}
                     </a>
                   ))}
@@ -53,14 +53,14 @@ export default function Terms() {
             </aside>
 
             <div className="space-y-6">
-              <section id="acceptance" className="rounded-2xl bg-white border border-blue-100 p-8 shadow-sm scroll-mt-24">
+              <section id="acceptance" className="rounded-2xl bg-white border border-brand-hairline p-8 shadow-sm scroll-mt-24">
                 <SectionHeading num={1} icon={FileText} title="Acceptance of Terms" />
                 <p className="text-muted-foreground leading-relaxed">
                   By accessing and using the Nawins Edutech website and the services provided by Nawins Edutech Private Limited, you accept and agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our website or services.
                 </p>
               </section>
 
-              <section id="services" className="rounded-2xl bg-white border border-blue-100 p-8 shadow-sm scroll-mt-24">
+              <section id="services" className="rounded-2xl bg-white border border-brand-hairline p-8 shadow-sm scroll-mt-24">
                 <SectionHeading num={2} icon={Scale} title="Description of Services" />
                 <p className="text-muted-foreground mb-3">Nawins Edutech provides overseas education consulting services, including:</p>
                 <ul className="grid sm:grid-cols-2 gap-2">
@@ -72,7 +72,7 @@ export default function Terms() {
                 </ul>
               </section>
 
-              <section id="responsibilities" className="rounded-2xl bg-white border border-blue-100 p-8 shadow-sm scroll-mt-24">
+              <section id="responsibilities" className="rounded-2xl bg-white border border-brand-hairline p-8 shadow-sm scroll-mt-24">
                 <SectionHeading num={3} icon={Users} title="User Responsibilities" />
                 <p className="text-muted-foreground mb-3">As a user of our services, you agree to:</p>
                 <ul className="grid sm:grid-cols-2 gap-2">
@@ -84,7 +84,7 @@ export default function Terms() {
                 </ul>
               </section>
 
-              <section id="fees" className="rounded-2xl bg-white border border-blue-100 p-8 shadow-sm scroll-mt-24">
+              <section id="fees" className="rounded-2xl bg-white border border-brand-hairline p-8 shadow-sm scroll-mt-24">
                 <SectionHeading num={4} icon={CreditCard} title="Fees and Payments" />
                 <p className="text-muted-foreground mb-3">Our service fees are outlined in the service agreement provided during consultation:</p>
                 <ul className="space-y-2">
@@ -108,29 +108,29 @@ export default function Terms() {
                 </ul>
               </section>
 
-              <section id="ip" className="rounded-2xl bg-white border border-blue-100 p-8 shadow-sm scroll-mt-24">
+              <section id="ip" className="rounded-2xl bg-white border border-brand-hairline p-8 shadow-sm scroll-mt-24">
                 <SectionHeading num={6} icon={Copyright} title="Intellectual Property" />
                 <p className="text-muted-foreground leading-relaxed">
                   All content on this website — including text, graphics, logos, and software — is the property of Nawins Edutech Private Limited and is protected by applicable copyright and trademark laws. You may not reproduce, distribute, or create derivative works from this content without our prior written consent.
                 </p>
               </section>
 
-              <section id="termination" className="rounded-2xl bg-white border border-blue-100 p-8 shadow-sm scroll-mt-24">
+              <section id="termination" className="rounded-2xl bg-white border border-brand-hairline p-8 shadow-sm scroll-mt-24">
                 <SectionHeading num={7} icon={XCircle} title="Termination" />
                 <p className="text-muted-foreground leading-relaxed">
                   We reserve the right to terminate or suspend your access to our services if you violate these Terms of Service. Upon termination, you will no longer have access to our consulting services, though any obligations incurred prior to termination (including outstanding fees) will remain in effect.
                 </p>
               </section>
 
-              <section id="contact" className="rounded-2xl bg-gradient-to-br from-brand-blue-dark to-[#1c3354] p-8 shadow-sm scroll-mt-24">
+              <section id="contact" className="rounded-2xl bg-gradient-to-br from-[#0C3752] to-[#040F23] p-8 shadow-sm scroll-mt-24">
                 <div className="flex items-start gap-4">
                   <div className="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-5 h-5 text-accent" />
+                    <Mail className="w-5 h-5 text-[#FAF8F5]" />
                   </div>
                   <div>
                     <h2 className="text-lg font-bold text-white mb-2">Questions About These Terms?</h2>
-                    <p className="text-blue-100/80 text-sm mb-1">Email: <a href="mailto:info@nawinsedutech.com" className="text-accent hover:underline">info@nawinsedutech.com</a></p>
-                    <p className="text-blue-100/80 text-sm">No 59/3 - 13/4, 3rd Floor, HDFC Bank Upstairs, Marappa Gounder Plaza, West Car Street, Tiruchengode, Namakkal – 637211</p>
+                    <p className="text-[#FAF8F5]/85 text-sm mb-1">Email: <a href="mailto:info@nawinsedutech.com" className="text-white underline hover:text-[#FAF8F5]">info@nawinsedutech.com</a></p>
+                    <p className="text-[#FAF8F5]/85 text-sm">No 59/3 - 13/4, 3rd Floor, HDFC Bank Upstairs, Marappa Gounder Plaza, West Car Street, Tiruchengode, Namakkal – 637211</p>
                   </div>
                 </div>
               </section>
@@ -147,9 +147,9 @@ export default function Terms() {
 function SectionHeading({ num, icon: Icon, title }: { num: number; icon: any; title: string }) {
   return (
     <div className="flex items-center gap-3 mb-4">
-      <span className="flex-shrink-0 w-9 h-9 rounded-xl bg-gradient-to-br from-brand-blue-dark to-[#1c3354] text-white text-sm font-bold flex items-center justify-center">{num}</span>
+      <span className="flex-shrink-0 w-9 h-9 rounded-xl bg-primary text-white text-sm font-bold flex items-center justify-center">{num}</span>
       <h2 className="text-xl font-bold text-brand-ink flex items-center gap-2">
-        <Icon className="w-5 h-5 text-brand-blue-dark" /> {title}
+        <Icon className="w-5 h-5 text-accent" /> {title}
       </h2>
     </div>
   );

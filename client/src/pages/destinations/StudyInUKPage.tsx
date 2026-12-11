@@ -74,54 +74,55 @@ export default function StudyInUK() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-r from-brand-blue-dark via-brand-blue-dark to-brand-blue-dark">
-        <div className="container">
+      <section className="relative overflow-hidden py-20 brand-hero">
+        <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[#108184]/20 blur-3xl" />
+        <div className="container relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-amber-400/20 px-4 py-2 text-sm font-semibold text-amber-300 mb-4">
-                <Star className="w-4 h-4" />
+              <span className="inline-flex items-center gap-2 rounded-full brand-glass-dark px-4 py-2 text-sm font-semibold text-[#7EDAD6] mb-4">
+                <Star className="w-4 h-4 text-[#7EDAD6]" />
                 World-Class Education
               </span>
-              <h1 className="text-5xl font-bold text-white mb-6">
+              <h1 className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white mb-6">
                 Study in the United Kingdom
               </h1>
-              <p className="text-xl text-blue-100 mb-8">
+              <p className="text-xl text-[#FAF8F5]/85 mb-8">
                 Experience education at some of the world's most prestigious universities. The UK offers globally recognized degrees, rich cultural heritage, and excellent career opportunities.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Button
-                  onClick={() => setLocation("/contact")}
-                  className="bg-white text-brand-blue-dark hover:bg-blue-50 rounded-full px-8 py-3"
+                  onClick={() => setLocation("/book-consultation")}
+                  className="brand-cta text-white rounded-full px-8 py-3 font-semibold cursor-pointer"
                 >
-                  Apply Now
+                  Book a free consultation
                 </Button>
                 <Button
-                  onClick={() => setLocation("/contact")}
+                  onClick={() => setLocation("/free-assessment")}
                   variant="outline"
-                  className="border-white text-white hover:bg-white/10 rounded-full px-8 py-3"
+                  className="border-white/30 bg-white/10 text-white hover:bg-white/20 rounded-full px-8 py-3 cursor-pointer"
                 >
-                  Free Consultation
+                  Free Assessment
                 </Button>
               </div>
             </div>
             <div className="hidden lg:block">
-              <Card className="bg-white/10 backdrop-blur-md border-white/20 p-8">
+              <Card className="brand-glass-dark p-8">
                 <div className="grid grid-cols-2 gap-6">
                   <div className="text-center">
-                    <p className="text-4xl font-bold text-white">183</p>
-                    <p className="text-blue-200">Universities</p>
+                    <p className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white">183</p>
+                    <p className="text-[#FAF8F5]/80">Universities</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-4xl font-bold text-white">4</p>
-                    <p className="text-blue-200">In Top 10 Global</p>
+                    <p className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white">4</p>
+                    <p className="text-[#FAF8F5]/80">In Top 10 Global</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-4xl font-bold text-white">98%</p>
-                    <p className="text-blue-200">Graduate Employment</p>
+                    <p className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white">98%</p>
+                    <p className="text-[#FAF8F5]/80">Graduate Employment</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-4xl font-bold text-white">2 Years</p>
-                    <p className="text-blue-200">Post-Study Work Visa</p>
+                    <p className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white">2 Years</p>
+                    <p className="text-[#FAF8F5]/80">Post-Study Work Visa</p>
                   </div>
                 </div>
               </Card>
@@ -134,8 +135,8 @@ export default function StudyInUK() {
       <section className="py-20 bg-white">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-brand-ink mb-4">Why Study in the UK?</h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-brand-ink mb-4">Why Study in the UK?</h2>
+            <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto text-center">
               The UK is home to some of the world's oldest and most prestigious universities
             </p>
           </div>
@@ -147,8 +148,8 @@ export default function StudyInUK() {
               { icon: Briefcase, title: "Work Opportunities", desc: "Work 20 hours/week during studies, 2 years post-study" },
               { icon: Globe, title: "Multicultural Environment", desc: "Join students from 200+ countries" },
             ].map((item, idx) => (
-              <Card key={idx} className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
-                <item.icon className="w-12 h-12 text-brand-blue-dark mb-4" />
+              <Card key={idx} className="p-6 border border-brand-hairline shadow-md hover:shadow-lg transition-shadow">
+                <item.icon className="w-12 h-12 text-accent mb-4" />
                 <h3 className="text-xl font-bold text-brand-ink mb-2">{item.title}</h3>
                 <p className="text-muted-foreground">{item.desc}</p>
               </Card>
@@ -161,7 +162,7 @@ export default function StudyInUK() {
       <section className="py-20 bg-brand-subtle">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-brand-ink mb-4">Top UK Universities</h2>
+            <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-brand-ink mb-4">Top UK Universities</h2>
             <p className="text-xl text-muted-foreground">Study at world-renowned institutions</p>
           </div>
 
@@ -169,7 +170,7 @@ export default function StudyInUK() {
             {topUniversities.map((uni, idx) => (
               <Card key={idx} className="p-6 border border-brand-hairline hover:shadow-lg transition-shadow">
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-3xl font-bold text-brand-blue-dark">#{uni.ranking}</span>
+                  <span className="text-3xl font-bold text-accent">#{uni.ranking}</span>
                   <MapPin className="w-5 h-5 text-muted-foreground" />
                 </div>
                 <h3 className="text-lg font-bold text-brand-ink mb-2">{uni.name}</h3>
@@ -184,15 +185,15 @@ export default function StudyInUK() {
       <section className="py-20 bg-white">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-brand-ink mb-4">Popular Courses</h2>
+            <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-brand-ink mb-4">Popular Courses</h2>
             <p className="text-xl text-muted-foreground">Explore in-demand programs in the UK</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {popularCourses.map((course, idx) => (
-              <Card key={idx} className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
+              <Card key={idx} className="p-4 border border-brand-hairline hover:border-accent transition-colors cursor-pointer">
                 <div className="flex items-center gap-3">
-                  <CheckCircle className="w-5 h-5 text-green-500" />
+                  <CheckCircle className="w-5 h-5 text-accent" />
                   <span className="text-brand-ink font-medium">{course}</span>
                 </div>
               </Card>
@@ -205,9 +206,9 @@ export default function StudyInUK() {
       <section className="py-20 bg-brand-subtle">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            <Card className="p-8 border-0 shadow-md">
+            <Card className="p-8 border border-brand-hairline shadow-md">
               <div className="flex items-center gap-4 mb-6">
-                <DollarSign className="w-12 h-12 text-brand-blue-dark" />
+                <DollarSign className="w-12 h-12 text-accent" />
                 <h2 className="text-2xl font-bold text-brand-ink">Costs & Funding</h2>
               </div>
               <ul className="space-y-4">
@@ -221,33 +222,33 @@ export default function StudyInUK() {
                 </li>
                 <li className="flex justify-between">
                   <span className="text-muted-foreground">Scholarships Available</span>
-                  <span className="font-semibold text-green-600">Yes - Multiple Options</span>
+                  <span className="font-semibold text-accent">Yes - Multiple Options</span>
                 </li>
               </ul>
             </Card>
 
-            <Card className="p-8 border-0 shadow-md">
+            <Card className="p-8 border border-brand-hairline shadow-md">
               <div className="flex items-center gap-4 mb-6">
-                <MapPin className="w-12 h-12 text-brand-blue-dark" />
+                <MapPin className="w-12 h-12 text-accent" />
                 <h2 className="text-2xl font-bold text-brand-ink">Visa Information</h2>
               </div>
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
-                  <CheckCircle className="w-5 h-5 text-green-500 mt-1" />
+                  <CheckCircle className="w-5 h-5 text-accent mt-1" />
                   <div>
                     <p className="font-semibold text-brand-ink">Student Visa (Tier 4)</p>
                     <p className="text-sm text-muted-foreground">Valid for duration of course</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <CheckCircle className="w-5 h-5 text-green-500 mt-1" />
+                  <CheckCircle className="w-5 h-5 text-accent mt-1" />
                   <div>
                     <p className="font-semibold text-brand-ink">Work Rights</p>
                     <p className="text-sm text-muted-foreground">20 hours/week during term</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <CheckCircle className="w-5 h-5 text-green-500 mt-1" />
+                  <CheckCircle className="w-5 h-5 text-accent mt-1" />
                   <div>
                     <p className="font-semibold text-brand-ink">Graduate Route</p>
                     <p className="text-sm text-muted-foreground">2 years post-study work visa</p>
@@ -263,7 +264,7 @@ export default function StudyInUK() {
       <section className="py-20 bg-white">
         <div className="container max-w-4xl">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-brand-ink mb-4">Frequently Asked Questions</h2>
+            <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-brand-ink mb-4">Frequently Asked Questions</h2>
             <p className="text-xl text-muted-foreground">Get answers to common questions about studying in the UK</p>
           </div>
 
@@ -298,7 +299,7 @@ export default function StudyInUK() {
               <button
                 key={l.href}
                 onClick={() => setLocation(l.href)}
-                className="text-left rounded-2xl border border-blue-100 bg-white p-5 hover:border-accent/50 hover:bg-accent/5 transition"
+                className="text-left rounded-2xl border border-brand-hairline bg-white p-5 hover:border-accent hover:bg-brand-subtle/40 transition"
               >
                 <p className="text-sm font-semibold text-brand-ink">{l.label}</p>
                 <p className="text-xs text-muted-foreground mt-1">Explore guidance & next steps</p>
@@ -306,22 +307,22 @@ export default function StudyInUK() {
             ))}
           </div>
 
-          <div className="mt-8 rounded-2xl border border-accent/25 bg-white p-6">
+          <div className="mt-8 rounded-2xl border border-brand-hairline bg-white p-6">
             <h3 className="text-xl font-bold text-brand-ink mb-2">Next steps</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Use scholarships page to find funding options, then follow visa guidance to prepare documents. If you're ready,
               book a free consultation so we can verify your exact requirements.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
-              <Button onClick={() => setLocation("/free-assessment")} className="bg-accent hover:bg-accent text-white rounded-full px-6">
-                Free Assessment
+              <Button onClick={() => setLocation("/book-consultation")} className="brand-cta text-white rounded-full px-6 cursor-pointer">
+                Book a free consultation
               </Button>
               <Button
                 variant="outline"
-                onClick={() => setLocation("/book-consultation")}
-                className="border-accent/50 text-brand-ink hover:bg-accent/10 rounded-full px-6"
+                onClick={() => setLocation("/free-assessment")}
+                className="border-brand-hairline text-brand-ink hover:bg-brand-subtle rounded-full px-6"
               >
-                Book Consultation
+                Free Assessment
               </Button>
             </div>
           </div>

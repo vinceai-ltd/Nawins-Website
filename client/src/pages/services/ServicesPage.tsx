@@ -23,9 +23,9 @@ const services = [
       "Course suitability and career alignment",
       "Ongoing support throughout your entire journey",
     ],
-    color: "from-blue-600 to-blue-400",
-    bg: "bg-blue-50",
-    iconColor: "text-blue-700",
+    color: "from-[#108184] to-[#0C3752]",
+    bg: "bg-brand-subtle",
+    iconColor: "text-accent",
   },
   {
     icon: BookOpen,
@@ -40,9 +40,9 @@ const services = [
       "Pathway programme identification if needed",
       "University webinar and open day coordination",
     ],
-    color: "from-indigo-600 to-indigo-400",
-    bg: "bg-indigo-50",
-    iconColor: "text-indigo-700",
+    color: "from-[#108184] to-[#0C3752]",
+    bg: "bg-primary",
+    iconColor: "text-[#FAF8F5]",
   },
   {
     icon: FileText,
@@ -57,9 +57,9 @@ const services = [
       "Application submission via our partner application portal",
       "Real-time application status tracking",
     ],
-    color: "from-purple-600 to-purple-400",
-    bg: "bg-purple-50",
-    iconColor: "text-purple-700",
+    color: "from-[#108184] to-[#0C3752]",
+    bg: "bg-brand-subtle",
+    iconColor: "text-accent",
   },
   {
     icon: Globe,
@@ -74,9 +74,9 @@ const services = [
       "Biometric appointment assistance",
       "Visa tracking until decision received",
     ],
-    color: "from-emerald-600 to-emerald-400",
-    bg: "bg-emerald-50",
-    iconColor: "text-emerald-700",
+    color: "from-[#108184] to-[#0C3752]",
+    bg: "bg-primary",
+    iconColor: "text-[#FAF8F5]",
   },
   {
     icon: Award,
@@ -91,9 +91,9 @@ const services = [
       "Scholarship eligibility assessment",
       "Application essay and documentation support",
     ],
-    color: "from-amber-600 to-amber-400",
-    bg: "bg-amber-50",
-    iconColor: "text-amber-700",
+    color: "from-[#108184] to-[#0C3752]",
+    bg: "bg-brand-subtle",
+    iconColor: "text-accent",
   },
   {
     icon: GraduationCap,
@@ -108,9 +108,9 @@ const services = [
       "Mock test practice and feedback",
       "Speaking and writing module intensive support",
     ],
-    color: "from-rose-600 to-rose-400",
-    bg: "bg-rose-50",
-    iconColor: "text-rose-700",
+    color: "from-[#108184] to-[#0C3752]",
+    bg: "bg-primary",
+    iconColor: "text-[#FAF8F5]",
   },
   {
     icon: MapPin,
@@ -125,9 +125,9 @@ const services = [
       "Packing checklist and essential documentation",
       "24/7 contact for post-arrival questions",
     ],
-    color: "from-teal-600 to-teal-400",
-    bg: "bg-teal-50",
-    iconColor: "text-teal-700",
+    color: "from-[#108184] to-[#0C3752]",
+    bg: "bg-brand-subtle",
+    iconColor: "text-accent",
   },
   {
     icon: Users,
@@ -142,9 +142,9 @@ const services = [
       "UK university NRI admissions support",
       "Dedicated NRI counselor availability",
     ],
-    color: "from-orange-600 to-orange-400",
-    bg: "bg-orange-50",
-    iconColor: "text-orange-700",
+    color: "from-[#108184] to-[#0C3752]",
+    bg: "bg-primary",
+    iconColor: "text-[#FAF8F5]",
   },
 ];
 
@@ -159,9 +159,9 @@ const examDetails = [
     deliveryMode: "Paper-based, Computer-delivered, or IELTS Online",
     typicalRequirement: "Band 6.0 – 7.0 for most UK universities",
     bestFor: "UK, Ireland, Australia & Canada visa applications",
-    color: "from-blue-600 to-blue-400",
-    bg: "bg-blue-50",
-    iconColor: "text-blue-700",
+    color: "from-[#108184] to-[#0C3752]",
+    bg: "bg-brand-subtle",
+    iconColor: "text-accent",
   },
   {
     name: "TOEFL iBT",
@@ -173,9 +173,9 @@ const examDetails = [
     deliveryMode: "TOEFL Home Edition or test centre — fully computer-based",
     typicalRequirement: "80 – 100 points for most UK & US universities",
     bestFor: "USA, Canada & globally recognised institutions",
-    color: "from-purple-600 to-purple-400",
-    bg: "bg-purple-50",
-    iconColor: "text-purple-700",
+    color: "from-[#108184] to-[#0C3752]",
+    bg: "bg-primary",
+    iconColor: "text-[#FAF8F5]",
   },
   {
     name: "Duolingo English Test",
@@ -187,9 +187,9 @@ const examDetails = [
     deliveryMode: "Fully online & at-home, AI-proctored — results in ~48 hours",
     typicalRequirement: "100 – 120 points, accepted by 100+ UK universities",
     bestFor: "Fast turnaround, budget-friendly, remote-first applicants",
-    color: "from-emerald-600 to-emerald-400",
-    bg: "bg-emerald-50",
-    iconColor: "text-emerald-700",
+    color: "from-[#108184] to-[#0C3752]",
+    bg: "bg-brand-subtle",
+    iconColor: "text-accent",
   },
 ];
 
@@ -200,28 +200,32 @@ export default function Services() {
     <div className="min-h-screen bg-white">
       <Navigation />
 
-      <section className="py-24 bg-gradient-to-br from-brand-ink via-brand-blue-dark to-brand-blue-dark">
-        <div className="container">
-          <span className="inline-block rounded-full bg-accent/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-5">
-            Our Services
-          </span>
-          <h1 className="text-5xl font-bold text-white mb-5 max-w-3xl">
+      <section className="relative overflow-hidden py-24 brand-hero">
+        <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[#108184]/15 blur-3xl" />
+        <div className="container relative z-10">
+          <div className="mb-5 flex items-center gap-3">
+            <span className="h-px w-8 bg-[#7EDAD6]" />
+            <span className="text-xs font-medium tracking-[0.16em] uppercase text-[#7EDAD6]">
+              Education Consultancy
+            </span>
+          </div>
+          <h1 className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white mb-5 max-w-3xl">
             Comprehensive Support for Your Study Abroad Journey
           </h1>
-          <p className="text-xl text-blue-100/85 max-w-2xl">
-            From your first free consultation to arrival at your university — we are with you at every stage.
+          <p className="text-base sm:text-lg text-[#FAF8F5]/80 max-w-2xl">
+            Structured counsel across university shortlisting, SOP editing, scholarships, CAS compliance, and arrival readiness.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Button
-              onClick={() => setLocation("/contact")}
-              className="rounded-full bg-gradient-to-r from-accent to-accent px-8 py-3 font-semibold text-primary"
+              onClick={() => setLocation("/book-consultation")}
+              className="brand-cta rounded-full px-8 py-6 font-semibold text-white cursor-pointer"
             >
-              Book Free Consultation
+              Book a free consultation
             </Button>
             <Button
               onClick={() => setLocation("/destinations")}
               variant="outline"
-              className="rounded-full border-white/20 text-white hover:bg-white/10 px-8 py-3"
+              className="rounded-full border-white/25 bg-transparent text-white hover:bg-white/10 px-8 py-6 cursor-pointer"
             >
               Explore Destinations
             </Button>
@@ -229,16 +233,16 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="py-20 bg-brand-subtle">
+      <section className="py-24 bg-brand-canvas">
         <div className="container">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {services.map((service, idx) => (
-              <Card key={idx} className="p-8 border border-blue-100/70 bg-white hover:shadow-xl transition-all">
-                <div className={`inline-flex h-14 w-14 items-center justify-center rounded-2xl ${service.bg} mb-5`}>
-                  <service.icon className={`w-7 h-7 ${service.iconColor}`} />
+              <Card key={idx} className="brand-card p-8 rounded-2xl">
+                <div className={`inline-flex h-12 w-12 items-center justify-center rounded-xl ${service.bg} mb-5`}>
+                  <service.icon className={`w-6 h-6 ${service.iconColor}`} />
                 </div>
-                <h2 className="text-2xl font-bold text-brand-ink mb-1">{service.title}</h2>
-                <p className={`text-sm font-semibold mb-3 bg-gradient-to-r ${service.color} bg-clip-text text-transparent`}>
+                <h2 className="text-2xl font-normal tracking-[-0.015em] text-brand-ink mb-1">{service.title}</h2>
+                <p className="text-sm font-semibold mb-3 text-accent">
                   {service.tagline}
                 </p>
                 <p className="text-muted-foreground mb-5 text-sm leading-relaxed">{service.desc}</p>
@@ -246,7 +250,7 @@ export default function Services() {
                   {service.details.map((d, i) => (
                     <li key={i} className="flex items-start gap-3">
                       <CheckCircle className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
-                      <span className="text-sm text-[#355183]">{d}</span>
+                      <span className="text-sm text-brand-ink/85">{d}</span>
                     </li>
                   ))}
                 </ul>
@@ -260,23 +264,23 @@ export default function Services() {
       <section className="py-20 bg-white">
         <div className="container">
           <div className="text-center mb-14">
-            <span className="inline-block rounded-full bg-accent/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
+            <span className="inline-block rounded-full bg-brand-subtle border border-brand-hairline px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
               Language Test Preparation
             </span>
-            <h2 className="text-4xl font-bold text-brand-ink mb-3">IELTS, TOEFL & Duolingo — Know Your Options</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-brand-ink mb-3">IELTS, TOEFL & Duolingo — Know Your Options</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto text-center">
               Every university and visa route accepts a different mix of English tests. Here's exactly what each one involves, so you can choose the right test for your timeline and budget.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {examDetails.map((exam) => (
-              <Card key={exam.name} className="p-7 border border-blue-100/70 bg-white hover:shadow-xl transition-all flex flex-col">
+              <Card key={exam.name} className="p-7 border border-brand-hairline bg-white hover:shadow-xl transition-all flex flex-col">
                 <div className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${exam.bg} mb-4`}>
                   <BadgeCheck className={`w-6 h-6 ${exam.iconColor}`} />
                 </div>
                 <h3 className="text-xl font-bold text-brand-ink mb-1">{exam.name}</h3>
-                <p className={`text-xs font-semibold mb-5 bg-gradient-to-r ${exam.color} bg-clip-text text-transparent`}>
+                <p className="text-xs font-semibold mb-5 text-accent">
                   {exam.fullName}
                 </p>
 
@@ -322,11 +326,11 @@ export default function Services() {
                   </div>
                 </div>
 
-                <div className="mt-5 pt-5 border-t border-blue-100/70">
-                  <p className="text-xs font-semibold text-brand-blue-dark mb-1">Typical Requirement</p>
-                  <p className="text-sm text-[#355183] mb-3">{exam.typicalRequirement}</p>
-                  <p className="text-xs font-semibold text-brand-blue-dark mb-1">Best For</p>
-                  <p className="text-sm text-[#355183]">{exam.bestFor}</p>
+                <div className="mt-5 pt-5 border-t border-brand-hairline">
+                  <p className="text-xs font-semibold text-accent mb-1">Typical Requirement</p>
+                  <p className="text-sm text-brand-ink/85 mb-3">{exam.typicalRequirement}</p>
+                  <p className="text-xs font-semibold text-accent mb-1">Best For</p>
+                  <p className="text-sm text-brand-ink/85">{exam.bestFor}</p>
                 </div>
               </Card>
             ))}
@@ -334,8 +338,8 @@ export default function Services() {
 
           <div className="mt-10 text-center">
             <Button
-              onClick={() => setLocation("/contact")}
-              className="rounded-full bg-gradient-to-r from-accent to-accent px-8 py-3 font-semibold text-primary"
+              onClick={() => setLocation("/book-consultation")}
+              className="rounded-full bg-accent hover:bg-[#0C6B6E] px-8 py-3 font-semibold text-white"
             >
               Book a Free Test Prep Consultation
             </Button>
@@ -352,8 +356,8 @@ export default function Services() {
               { val: "98%", label: "Visa Success Rate" },
               { val: "2023", label: "Established" },
             ].map((s) => (
-              <div key={s.label} className="rounded-2xl bg-brand-subtle p-6 border border-blue-100/50">
-                <p className="text-3xl font-bold text-brand-blue-dark mb-1">{s.val}</p>
+              <div key={s.label} className="rounded-2xl bg-brand-subtle p-6 border border-brand-hairline">
+                <p className="text-3xl font-bold text-primary mb-1">{s.val}</p>
                 <p className="text-sm text-muted-foreground">{s.label}</p>
               </div>
             ))}
@@ -361,18 +365,18 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="py-16 bg-gradient-to-r from-brand-blue-dark to-brand-blue-dark">
+      <section className="py-16 brand-hero">
         <div className="container text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">Ready to Begin?</h2>
-          <p className="text-blue-100 mb-8 max-w-xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-white mb-4">Ready to Begin?</h2>
+          <p className="text-[#FAF8F5]/85 mb-8 max-w-xl mx-auto text-center">
             Book your free consultation today and let us map out your personalised study abroad journey.
           </p>
           <Button
             size="lg"
-            onClick={() => setLocation("/contact")}
-            className="rounded-full bg-gradient-to-r from-accent to-accent text-primary font-semibold px-10"
+            onClick={() => setLocation("/book-consultation")}
+            className="brand-cta rounded-full text-white font-semibold px-10 cursor-pointer"
           >
-            Get Started — It's Free
+            Book a free consultation
           </Button>
         </div>
       </section>

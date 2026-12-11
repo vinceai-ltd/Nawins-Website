@@ -25,7 +25,7 @@ export default function SuccessStories() {
       quote: "Nawins Education guided me through every document and deadline. The team was always available to answer my questions.",
       currentStatus: "Preparing for departure to London",
       avatar: "EV",
-      color: "from-blue-400 to-blue-600",
+      color: "from-[#0C3752] to-[#108184]",
     },
     {
       id: 2,
@@ -39,7 +39,7 @@ export default function SuccessStories() {
       quote: "My visa was handled with precision. I am now studying in London thanks to the dedicated support from Nawins.",
       currentStatus: "Currently studying in London",
       avatar: "PK",
-      color: "from-indigo-400 to-indigo-600",
+      color: "from-[#108184] to-[#0C3752]",
     },
     {
       id: 3,
@@ -53,7 +53,7 @@ export default function SuccessStories() {
       quote: "The counseling team knew exactly which universities matched my profile. The process was fast and stress-free.",
       currentStatus: "Offer accepted, preparing for enrollment",
       avatar: "DK",
-      color: "from-purple-400 to-purple-600",
+      color: "from-[#0C3752] to-[#11435E]",
     },
     {
       id: 4,
@@ -67,7 +67,7 @@ export default function SuccessStories() {
       quote: "Nawins helped me apply to three universities at the same time. I received offers from all of them and could choose the best.",
       currentStatus: "Offer accepted, HDFC Credila loan in progress",
       avatar: "HJ",
-      color: "from-teal-400 to-teal-600",
+      color: "from-[#108184] to-[#0C6B6E]",
     },
     {
       id: 5,
@@ -81,7 +81,7 @@ export default function SuccessStories() {
       quote: "The application support was exceptional. I couldn't have done it without NAWINS Edutech.",
       currentStatus: "Software Engineer at Goldman Sachs, London",
       avatar: "RP",
-      color: "from-purple-400 to-purple-600",
+      color: "from-[#0C3752] to-[#108184]",
     },
     {
       id: 6,
@@ -95,7 +95,7 @@ export default function SuccessStories() {
       quote: "Professional and thorough counseling. They understood my unique healthcare background.",
       currentStatus: "Working in Canadian Healthcare System",
       avatar: "DK",
-      color: "from-cyan-400 to-cyan-600",
+      color: "from-[#108184] to-[#0C3752]",
     },
   ];
 
@@ -172,11 +172,12 @@ export default function SuccessStories() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-r from-brand-blue-dark via-brand-blue-dark to-brand-blue-dark">
+      <section className="relative overflow-hidden py-20 brand-hero">
+        <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[#108184]/20 blur-3xl" />
         <MotionWrapper initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-          <div className="container">
-            <h1 className="text-5xl font-bold text-white mb-6">Success Stories</h1>
-            <p className="text-xl text-blue-100 max-w-2xl">
+          <div className="container relative z-10">
+            <h1 className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white mb-6">Success Stories</h1>
+            <p className="text-xl text-[#FAF8F5]/85 max-w-2xl">
               Real students, real achievements. Read how our counseling helped transform dreams into reality.
             </p>
           </div>
@@ -188,18 +189,19 @@ export default function SuccessStories() {
         <div className="container">
           <Reveal>
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-brand-ink mb-4">By The Numbers</h2>
-              <p className="text-xl text-muted-foreground">Our proven track record of student success</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-2 text-center">Track Record</p>
+              <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-brand-ink mb-3">By The Numbers</h2>
+              <p className="text-base text-muted-foreground text-center">Verified outcomes across UK and global student placements</p>
             </div>
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {statistics.map((stat, idx) => (
               <Reveal key={idx} delay={idx * 0.1}>
-                <Card className="p-8 border border-brand-hairline text-center hover:shadow-lg transition-all">
-                  <stat.icon className="w-12 h-12 text-brand-blue-dark mx-auto mb-4" />
+                <Card className="brand-card p-8 text-center">
+                  <stat.icon className="w-12 h-12 text-accent mx-auto mb-4" />
                   <p className="text-4xl font-bold text-brand-ink mb-2">{stat.number}</p>
-                  <p className="font-semibold text-[#355183] mb-2">{stat.label}</p>
+                  <p className="font-semibold text-accent mb-2">{stat.label}</p>
                   <p className="text-sm text-muted-foreground">{stat.description}</p>
                 </Card>
               </Reveal>
@@ -213,8 +215,9 @@ export default function SuccessStories() {
         <div className="container">
           <Reveal>
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-brand-ink mb-4">Student Testimonials</h2>
-              <p className="text-xl text-muted-foreground">Inspiring journeys of our successful students</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-2 text-center">Verified Scholars</p>
+              <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-brand-ink mb-3">Student Testimonials</h2>
+              <p className="text-base text-muted-foreground text-center">First-hand stories from applicants guided into international universities</p>
             </div>
           </Reveal>
 
@@ -233,7 +236,7 @@ export default function SuccessStories() {
                     <h3 className="text-xl font-bold text-brand-ink mb-1">{story.name}</h3>
                     <div className="flex items-center gap-2 mb-3">
                       <span className="text-lg">{story.location}</span>
-                      <span className="text-sm font-semibold text-[#355183]">{story.university}</span>
+                      <span className="text-sm font-semibold text-accent">{story.university}</span>
                     </div>
                     <p className="text-sm text-muted-foreground mb-1">
                       <span className="font-semibold">Program:</span> {story.program}
@@ -244,9 +247,9 @@ export default function SuccessStories() {
 
                     {/* Badges */}
                     <div className="space-y-2 mb-4">
-                      <div className="bg-amber-50 p-2 rounded-lg flex items-center gap-2">
-                        <span className="text-amber-600">⭐</span>
-                        <span className="text-sm text-amber-900 font-semibold">{story.achievement}</span>
+                      <div className="bg-brand-subtle border border-brand-hairline p-2 rounded-lg flex items-center gap-2">
+                        <span className="text-accent">⭐</span>
+                        <span className="text-sm text-primary font-semibold">{story.achievement}</span>
                       </div>
                       <div className="bg-green-50 p-2 rounded-lg flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-green-600" />
@@ -255,13 +258,13 @@ export default function SuccessStories() {
                     </div>
 
                     {/* Quote */}
-                    <p className="text-sm italic text-muted-foreground mb-3 border-l-4 border-brand-blue-dark pl-3">
+                    <p className="text-sm italic text-muted-foreground mb-3 border-l-4 border-accent pl-3">
                       "{story.quote}"
                     </p>
 
                     {/* Current Status */}
                     <div className="bg-brand-subtle p-3 rounded-lg">
-                      <p className="text-xs font-semibold text-[#355183] mb-1">Current Status</p>
+                      <p className="text-xs font-semibold text-accent mb-1">Current Status</p>
                       <p className="text-sm text-brand-ink font-semibold">{story.currentStatus}</p>
                     </div>
                   </div>
@@ -277,11 +280,11 @@ export default function SuccessStories() {
         <div className="container">
           <Reveal>
             <div className="text-center mb-16">
-              <span className="inline-block rounded-full bg-accent/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
+              <span className="inline-block rounded-full bg-white border border-brand-hairline px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
                 Our Process
               </span>
-              <h2 className="text-4xl font-bold text-brand-ink mb-3">The Nawins Education Journey</h2>
-              <p className="text-muted-foreground max-w-xl mx-auto">
+              <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-brand-ink mb-3">The Nawins Education Journey</h2>
+              <p className="text-muted-foreground max-w-xl mx-auto text-center">
                 Six thoughtfully designed stages that take you from your first conversation with us all the way to landing at your dream university.
               </p>
             </div>
@@ -299,10 +302,10 @@ export default function SuccessStories() {
                     <div className={`flex flex-col md:flex-row items-center gap-6 ${isLeft ? "" : "md:flex-row-reverse"}`}>
                       {/* Content card */}
                       <div className="flex-1 max-w-sm w-full">
-                        <div className="group rounded-2xl bg-white border border-blue-100 p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div className="group rounded-2xl bg-white border border-brand-hairline p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                           <div className="flex items-start gap-4">
-                            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-blue-dark to-[#1c3354] flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform shadow-md">
-                              <item.icon className="w-5 h-5 text-accent" />
+                            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0C3752] to-[#040F23] flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform shadow-md">
+                              <item.icon className="w-5 h-5 text-[#FAF8F5]" />
                             </div>
                             <div>
                               <p className="text-[11px] font-semibold text-accent mb-0.5 uppercase tracking-widest">Step {item.step}</p>
@@ -315,8 +318,8 @@ export default function SuccessStories() {
 
                       {/* Centre node */}
                       <div className="flex-shrink-0 relative z-10">
-                        <div className="w-14 h-14 rounded-full bg-gradient-to-br from-accent to-amber-400 flex items-center justify-center shadow-lg shadow-accent/30">
-                          <span className="text-primary font-bold text-lg">{item.step}</span>
+                        <div className="w-14 h-14 rounded-full bg-accent flex items-center justify-center shadow-lg shadow-accent/25">
+                          <span className="text-white font-bold text-lg">{item.step}</span>
                         </div>
                       </div>
 

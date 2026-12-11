@@ -86,7 +86,7 @@ export default function BlogDetail() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
             {/* Article body */}
             <div className="lg:col-span-2">
-              <div className="flex items-center gap-5 mb-8 text-sm text-muted-foreground border-b border-blue-100 pb-6">
+              <div className="flex items-center gap-5 mb-8 text-sm text-muted-foreground border-b border-brand-hairline pb-6">
                 <span className="flex items-center gap-1.5"><User className="w-4 h-4" /> {article.author}</span>
                 <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4" /> {article.date}</span>
                 <span className="flex items-center gap-1.5"><Clock className="w-4 h-4" /> {article.readTime} read</span>
@@ -94,17 +94,17 @@ export default function BlogDetail() {
 
               <p className="text-lg text-brand-ink font-medium leading-relaxed mb-8">{article.excerpt}</p>
 
-              <div className="prose prose-blue max-w-none">
+              <div className="prose max-w-none">
                 {article.content.split("\n\n").filter(Boolean).map((para, i) => (
                   <p key={i} className="text-muted-foreground leading-relaxed mb-5 text-[15px]">{para}</p>
                 ))}
               </div>
 
-              <div className="mt-10 rounded-2xl bg-gradient-to-r from-primary to-brand-blue-dark p-8 text-center">
+              <div className="mt-10 rounded-2xl bg-gradient-to-r from-[#0C3752] to-[#040F23] p-8 text-center">
                 <h3 className="text-xl font-bold text-white mb-2">Ready to take the next step?</h3>
-                <p className="text-blue-100 text-sm mb-5">Book a free consultation with our counselors and get personalised guidance for your study abroad journey.</p>
-                <button onClick={() => setLocation("/contact")} className="rounded-full bg-gradient-to-r from-accent to-accent text-primary font-semibold px-8 py-3 text-sm">
-                  Book Free Consultation
+                <p className="text-[#FAF8F5]/85 text-sm mb-5">Book a free consultation with our counselors and get personalised guidance for your study abroad journey.</p>
+                <button onClick={() => setLocation("/book-consultation")} className="rounded-full bg-accent hover:bg-[#0C6B6E] text-white font-semibold px-8 py-3 text-sm transition-colors">
+                  Book a free consultation
                 </button>
               </div>
             </div>
@@ -117,11 +117,11 @@ export default function BlogDetail() {
                   <div
                     key={r.slug}
                     onClick={() => setLocation(`/blogs/${r.slug}`)}
-                    className="flex gap-3 rounded-xl bg-white border border-blue-100 p-3 hover:shadow-md transition-all group cursor-pointer"
+                    className="flex gap-3 rounded-xl bg-white border border-brand-hairline p-3 hover:shadow-md transition-all group cursor-pointer"
                   >
                     <img src={r.img} alt={r.title} className="w-20 h-16 rounded-lg object-cover flex-shrink-0" />
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-brand-ink leading-snug line-clamp-2 group-hover:text-brand-blue transition-colors">{r.title}</p>
+                      <p className="text-xs font-semibold text-brand-ink leading-snug line-clamp-2 group-hover:text-accent transition-colors">{r.title}</p>
                       <p className="text-[10px] text-muted-foreground mt-1">{r.readTime} read</p>
                     </div>
                   </div>

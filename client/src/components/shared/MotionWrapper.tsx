@@ -1,24 +1,27 @@
 import React from "react";
 import { motion, HTMLMotionProps, Variants } from "framer-motion";
 
+export const LUXURY_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 export const pageVariants: Variants = {
   initial: {
     opacity: 0,
-    y: 8,
+    y: 6,
   },
   enter: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.55,
-      ease: "easeOut",
+      duration: 0.48,
+      ease: LUXURY_EASE,
     },
   },
   exit: {
     opacity: 0,
-    y: -8,
+    y: -6,
     transition: {
-      duration: 0.35,
+      duration: 0.28,
+      ease: LUXURY_EASE,
     },
   },
 };

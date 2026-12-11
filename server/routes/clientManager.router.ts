@@ -9,8 +9,12 @@ import {
   getAgencyByCode,
   getAllAgencies,
   getStudentDocuments,
+  getDb,
 } from "../db";
 import { generateStudentId, generateAgencyId } from "../services/idGenerator";
+import { sendAutomationWebhook } from "../_core/crm";
+import { upsertContactAndCreateDeal } from "../_core/hubspot";
+import { sendLeadNotificationEmail, sendStudentConfirmationEmail } from "../_core/email";
 
 const STAGES = [
   "lead",
@@ -23,24 +27,6 @@ const STAGES = [
   "visa_approved",
   "enrolled",
 ] as const;
-
-function getAutomationWebhookUrl(): string | undefined {
-  return process.env.MAKE_WEBHOOK_URL || process.env.WEBHOOK_URL || process.env.N8N_WEBHOOK_URL;
-}
-
-async function sendAutomationWebhook(payload: Record<string, unknown>) {
-  const url = getAutomationWebhookUrl();
-  if (!url) return;
-  try {
-    await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-  } catch (err) {
-    console.warn("[Make.com/Automation Webhook Error]:", err);
-  }
-}
 
 export const clientManagerRouter = router({
   // ─── 1. INSTANT B2C STUDENT ONBOARDING ──────────────────────────────────
@@ -93,19 +79,44 @@ export const clientManagerRouter = router({
 
       const trackingUrl = `/track?id=${studentCode}`;
 
-      // 4. Trigger Instant WhatsApp / CRM alert via Make.com or n8n
-      sendAutomationWebhook({
-        eventType: "STUDENT_ID_GENERATED",
-        studentCode,
-        fullName: input.fullName,
-        phone: input.phone,
-        email: input.email,
-        destination: input.destinationCountry || "UK",
-        intake: input.targetIntake || "Sep 2026",
-        agencyCode: verifiedAgencyCode || "Direct B2C",
-        trackingUrl: `https://nawinsedutech.com${trackingUrl}`,
-        message: `Hello ${input.fullName}! Welcome to Nawins Education. Your unique Student ID is *${studentCode}*.\n\nYou can track your application status anytime at: https://nawinsedutech.com${trackingUrl}\n\nOur expert UK counsellors are currently reviewing your profile.`,
-      });
+      // 4. Fan out CRM webhook, HubSpot deal, and email notifications (non-fatal)
+      await Promise.allSettled([
+        sendAutomationWebhook("STUDENT_ID_GENERATED", {
+          studentCode,
+          fullName: input.fullName,
+          phone: input.phone,
+          email: input.email,
+          destination: input.destinationCountry || "UK",
+          intake: input.targetIntake || "Sep 2026",
+          agencyCode: verifiedAgencyCode || "Direct B2C",
+          trackingUrl: `https://nawinsedutech.com${trackingUrl}`,
+          message: `Hello ${input.fullName}! Welcome to Nawins Education. Your unique Student ID is *${studentCode}*.\n\nYou can track your application status anytime at: https://nawinsedutech.com${trackingUrl}\n\nOur expert UK counsellors are currently reviewing your profile.`,
+        }),
+        upsertContactAndCreateDeal({
+          routeKey: "contact",
+          lead: {
+            fullName: input.fullName,
+            email: input.email,
+            phone: input.phone,
+            subject: input.targetProgram || `Student Registration (${input.destinationCountry})`,
+            message: `Student ID: ${studentCode} | Intake: ${input.targetIntake}`,
+            lead_source: verifiedAgencyCode ? `agency-${verifiedAgencyCode}` : "student-crm",
+          },
+        }),
+        sendLeadNotificationEmail({
+          name: input.fullName,
+          email: input.email,
+          phone: input.phone,
+          subject: `Student Registered (${studentCode}) — ${input.destinationCountry}`,
+          source: verifiedAgencyCode ? `Agency ${verifiedAgencyCode}` : "Admin CRM",
+          message: `Program: ${input.targetProgram || "TBD"} | University: ${input.targetUniversity || "TBD"} | Intake: ${input.targetIntake}`,
+        }),
+        sendStudentConfirmationEmail({
+          name: input.fullName,
+          email: input.email,
+          subject: `${input.destinationCountry} Study Application (${studentCode})`,
+        }),
+      ]);
 
       return {
         success: true,
@@ -145,18 +156,27 @@ export const clientManagerRouter = router({
 
       const partnerSubmitUrl = `/partner/submit?agentId=${agencyCode}`;
 
-      // 3. Send onboarding kit via Make.com or n8n
-      sendAutomationWebhook({
-        eventType: "PARTNER_AGENCY_REGISTERED",
-        agencyCode,
-        agencyName: input.agencyName,
-        contactPerson: input.contactPerson,
-        phone: input.phone,
-        email: input.email,
-        commissionRate: `${input.commissionRate}%`,
-        partnerSubmitUrl: `https://nawinsedutech.com${partnerSubmitUrl}`,
-        message: `Welcome to the Nawins Education Partner Network, ${input.contactPerson} (${input.agencyName})!\n\nYour Partner ID is *${agencyCode}*.\n\nUse your dedicated student submission link to submit leads and earn commission:\nhttps://nawinsedutech.com${partnerSubmitUrl}`,
-      });
+      // 3. Send onboarding kit via webhook + internal admin alert
+      await Promise.allSettled([
+        sendAutomationWebhook("PARTNER_AGENCY_REGISTERED", {
+          agencyCode,
+          agencyName: input.agencyName,
+          contactPerson: input.contactPerson,
+          phone: input.phone,
+          email: input.email,
+          commissionRate: `${input.commissionRate}%`,
+          partnerSubmitUrl: `https://nawinsedutech.com${partnerSubmitUrl}`,
+          message: `Welcome to the Nawins Education Partner Network, ${input.contactPerson} (${input.agencyName})!\n\nYour Partner ID is *${agencyCode}*.\n\nUse your dedicated student submission link to submit leads and earn commission:\nhttps://nawinsedutech.com${partnerSubmitUrl}`,
+        }),
+        sendLeadNotificationEmail({
+          name: `${input.contactPerson} (${input.agencyName})`,
+          email: input.email,
+          phone: input.phone,
+          subject: `Partner Agency Registered — ${agencyCode}`,
+          source: "B2B Partner Network",
+          message: `City: ${input.city || "-"} | Commission: ${input.commissionRate}%`,
+        }),
+      ]);
 
       return {
         success: true,
@@ -218,47 +238,73 @@ export const clientManagerRouter = router({
       })
     )
     .mutation(async ({ input }) => {
-      const agency = await getAgencyByCode(input.agentId.trim().toUpperCase());
-      if (!agency) {
+      const dbAvailable = Boolean(await getDb());
+      const normalizedCode = input.agentId.trim().toUpperCase();
+      const agency = dbAvailable ? await getAgencyByCode(normalizedCode) : null;
+      if (dbAvailable && !agency) {
         throw new Error(`Partner Agency code "${input.agentId}" is invalid or not registered`);
       }
 
+      const effectiveAgencyCode = agency?.agencyCode || normalizedCode;
+      const effectiveAgencyName = agency?.agencyName || `Partner ${normalizedCode}`;
       const studentCode = await generateStudentId();
 
-      const created = await createStudent({
-        studentCode,
-        fullName: input.fullName.trim(),
-        email: input.email.trim().toLowerCase(),
-        phone: input.phone.trim(),
-        destinationCountry: input.destinationCountry || "UK",
-        targetProgram: input.targetProgram?.trim() || null,
-        targetIntake: input.targetIntake || "Sep 2026",
-        agencyId: agency.id,
-        agencyCode: agency.agencyCode,
-        currentStage: "lead",
-        counsellorNotes: input.notes
-          ? `Submitted by Partner [${agency.agencyName} - ${agency.agencyCode}]: ${input.notes}`
-          : `Submitted by Partner [${agency.agencyName} - ${agency.agencyCode}]`,
-      });
+      const created = agency
+        ? await createStudent({
+            studentCode,
+            fullName: input.fullName.trim(),
+            email: input.email.trim().toLowerCase(),
+            phone: input.phone.trim(),
+            destinationCountry: input.destinationCountry || "UK",
+            targetProgram: input.targetProgram?.trim() || null,
+            targetIntake: input.targetIntake || "Sep 2026",
+            agencyId: agency.id,
+            agencyCode: effectiveAgencyCode,
+            currentStage: "lead",
+            counsellorNotes: input.notes
+              ? `Submitted by Partner [${effectiveAgencyName} - ${effectiveAgencyCode}]: ${input.notes}`
+              : `Submitted by Partner [${effectiveAgencyName} - ${effectiveAgencyCode}]`,
+          })
+        : null;
 
-      // Notify both agency and admin via Make.com or n8n
-      sendAutomationWebhook({
-        eventType: "PARTNER_LEAD_SUBMITTED",
-        studentCode,
-        agencyCode: agency.agencyCode,
-        agencyName: agency.agencyName,
-        studentName: input.fullName,
-        studentPhone: input.phone,
-        studentEmail: input.email,
-        program: input.targetProgram || "General",
-        message: `New student lead from Partner *${agency.agencyName}* (${agency.agencyCode})!\nStudent: ${input.fullName} (${studentCode})\nPhone: ${input.phone}\nDestination: ${input.destinationCountry || "UK"}`,
-      });
+      // Notify agency, HubSpot CRM, and Company Gmail desk (works cleanly in No-DB mode)
+      await Promise.allSettled([
+        sendAutomationWebhook("PARTNER_LEAD_SUBMITTED", {
+          studentCode,
+          agencyCode: effectiveAgencyCode,
+          agencyName: effectiveAgencyName,
+          studentName: input.fullName,
+          studentPhone: input.phone,
+          studentEmail: input.email,
+          program: input.targetProgram || "General",
+          message: `New student lead from Partner *${effectiveAgencyName}* (${effectiveAgencyCode})!\nStudent: ${input.fullName} (${studentCode})\nPhone: ${input.phone}\nDestination: ${input.destinationCountry || "UK"}`,
+        }),
+        upsertContactAndCreateDeal({
+          routeKey: "contact",
+          lead: {
+            fullName: input.fullName,
+            email: input.email,
+            phone: input.phone,
+            subject: input.targetProgram || `Partner Lead — ${input.destinationCountry}`,
+            message: `Partner: ${effectiveAgencyName} (${effectiveAgencyCode}) | Student ID: ${studentCode}`,
+            lead_source: `partner-${effectiveAgencyCode}`,
+          },
+        }),
+        sendLeadNotificationEmail({
+          name: input.fullName,
+          email: input.email,
+          phone: input.phone,
+          subject: `Partner Lead [${effectiveAgencyCode}] — ${input.destinationCountry}`,
+          source: `Partner Portal (${effectiveAgencyName})`,
+          message: `Program: ${input.targetProgram || "General"} | Intake: ${input.targetIntake}\nNotes: ${input.notes || "-"}`,
+        }),
+      ]);
 
       return {
         success: true,
         studentCode,
         student: created,
-        agencyName: agency.agencyName,
+        agencyName: effectiveAgencyName,
       };
     }),
 
@@ -299,8 +345,7 @@ export const clientManagerRouter = router({
           enrolled: "Enrolled & Ready to Fly! 🌟",
         };
 
-        sendAutomationWebhook({
-          eventType: "STUDENT_STAGE_UPDATED",
+        await sendAutomationWebhook("STUDENT_STAGE_UPDATED", {
           studentCode: updated.studentCode,
           fullName: updated.fullName,
           phone: updated.phone,

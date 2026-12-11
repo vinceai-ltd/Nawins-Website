@@ -114,15 +114,16 @@ export default function Careers() {
       <Navigation />
 
       {/* Hero */}
-      <section className="py-20 bg-gradient-to-r from-brand-blue-dark via-brand-blue-dark to-brand-blue-dark">
-        <div className="container">
+      <section className="relative overflow-hidden py-20 brand-hero">
+        <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[#108184]/20 blur-3xl" />
+        <div className="container relative z-10">
           <div className="flex items-center gap-4 mb-6">
-            <Briefcase className="w-10 h-10 text-amber-300 flex-shrink-0" />
-            <h1 className="text-4xl lg:text-5xl font-bold text-white">
+            <Briefcase className="w-10 h-10 text-[#7EDAD6] flex-shrink-0" />
+            <h1 className="text-4xl lg:text-5xl font-normal tracking-[-0.025em] text-white">
               Careers at Nawins Education
             </h1>
           </div>
-          <p className="text-lg text-blue-100 max-w-2xl">
+          <p className="text-lg text-[#FAF8F5]/85 max-w-2xl">
             Join a growing international education consultancy and help students achieve their study abroad dreams.
           </p>
         </div>
@@ -132,8 +133,8 @@ export default function Careers() {
       <section className="py-16 bg-white">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-brand-ink mb-3">Why Join Nawins Education?</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-normal tracking-[-0.02em] text-brand-ink mb-3">Why Join Nawins Education?</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto text-center">
               We hire people who combine empathy, precision, and ambition — so every student journey is handled with care and excellence.
             </p>
           </div>
@@ -142,9 +143,9 @@ export default function Careers() {
             {values.map(({ icon: Icon, title, description }) => (
               <Card
                 key={title}
-                className="p-8 text-center border border-blue-100/70 bg-white hover:shadow-lg transition-all"
+                className="p-8 text-center border border-brand-hairline bg-white hover:shadow-lg transition-all"
               >
-                <Icon className="w-10 h-10 text-brand-blue-dark mx-auto mb-4" />
+                <Icon className="w-10 h-10 text-accent mx-auto mb-4" />
                 <h3 className="text-lg font-bold text-brand-ink mb-2">{title}</h3>
                 <p className="text-sm text-muted-foreground">{description}</p>
               </Card>
@@ -157,8 +158,8 @@ export default function Careers() {
       <section className="py-16 bg-brand-subtle">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-brand-ink mb-3">Open Positions</h2>
-            <p className="text-muted-foreground max-w-xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-normal tracking-[-0.02em] text-brand-ink mb-3">Open Positions</h2>
+            <p className="text-muted-foreground max-w-xl mx-auto text-center">
               Click Apply Now on any role — we'll pre-fill the contact form with your chosen position.
             </p>
           </div>
@@ -167,28 +168,28 @@ export default function Careers() {
             {roles.map((role) => (
               <Card
                 key={role.title}
-                className="p-7 border border-blue-100/70 bg-white hover:shadow-lg transition-all flex flex-col"
+                className="p-7 border border-brand-hairline bg-white hover:shadow-lg transition-all flex flex-col"
               >
                 <h3 className="text-xl font-bold text-brand-ink mb-2">{role.title}</h3>
                 <p className="text-sm text-muted-foreground mb-5 flex-1">{role.description}</p>
 
                 <div className="space-y-2 mb-6 text-sm text-muted-foreground">
                   <div className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-brand-blue" />
+                    <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-accent" />
                     <span>{role.location}</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <Clock className="w-4 h-4 mt-0.5 flex-shrink-0 text-brand-blue" />
+                    <Clock className="w-4 h-4 mt-0.5 flex-shrink-0 text-accent" />
                     <span>{role.employmentType}</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <GraduationCap className="w-4 h-4 mt-0.5 flex-shrink-0 text-brand-blue" />
+                    <GraduationCap className="w-4 h-4 mt-0.5 flex-shrink-0 text-accent" />
                     <span>{role.experience}</span>
                   </div>
                 </div>
 
                 <Button
-                  className="w-full rounded-xl bg-gradient-to-r from-brand-blue-dark to-[#213a5b] hover:from-[#1c3c8c] hover:to-[#2a5acb] text-white"
+                  className="w-full rounded-xl bg-primary hover:bg-[#040F23] text-white"
                   onClick={() => handleApply(role.title)}
                 >
                   Apply Now
@@ -200,15 +201,15 @@ export default function Careers() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-gradient-to-r from-brand-blue-dark to-brand-blue-dark">
+      <section className="py-16 bg-primary">
         <div className="container text-center">
-          <h2 className="text-3xl font-bold text-white mb-3">Have Questions?</h2>
-          <p className="text-blue-100 mb-8 max-w-md mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-white mb-3">Have Questions?</h2>
+          <p className="text-[#FAF8F5]/85 mb-8 max-w-md mx-auto">
             Reach our HR team for role-related enquiries.
           </p>
           <Button
             size="lg"
-            className="bg-gradient-to-r from-accent to-accent text-primary font-semibold rounded-full px-8"
+            className="bg-accent hover:bg-[#0C6B6E] text-white font-semibold rounded-full px-8"
             onClick={() => setLocation("/contact?subject=HR%20Enquiry&lead_source=careers")}
           >
             Contact HR

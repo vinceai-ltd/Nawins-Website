@@ -18,10 +18,11 @@ export default function ReferAFriend() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
+      const safePhoneHandle = form.yourPhone.replace(/[^a-zA-Z0-9]/g, "") || "friend";
       await createInquiry.mutateAsync({
         name: form.yourName,
         phone: form.yourPhone,
-        email: `${form.yourPhone}@referral.nawins`,
+        email: `${safePhoneHandle}@referral.nawinsedutech.com`,
         subject: `Referral — Friend: ${form.friendName}`,
         message: `Referrer: ${form.yourName} (${form.yourPhone})\nFriend: ${form.friendName} (${form.friendPhone})\nDestination: ${form.friendDestination}`,
         lead_source: "Refer a Friend",
@@ -36,11 +37,12 @@ export default function ReferAFriend() {
     <div className="min-h-screen bg-brand-subtle">
       <Navigation />
 
-      <section className="py-20 bg-gradient-to-br from-brand-ink via-brand-blue-dark to-brand-blue-dark">
-        <div className="container text-center max-w-2xl mx-auto">
-          <span className="inline-block rounded-full bg-accent/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-5">Referral Programme</span>
-          <h1 className="text-5xl font-bold text-white mb-4">Refer a Friend</h1>
-          <p className="text-blue-100/85 text-lg">Know someone who wants to study abroad? Refer them to Nawins Education and help them achieve their dreams.</p>
+      <section className="relative overflow-hidden py-20 brand-hero">
+        <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[#108184]/20 blur-3xl" />
+        <div className="container relative z-10 text-center max-w-2xl mx-auto">
+          <span className="inline-block rounded-full brand-glass-dark px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#7EDAD6] mb-5">Referral Programme</span>
+          <h1 className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white mb-4">Refer a Friend</h1>
+          <p className="text-[#FAF8F5]/85 text-lg text-center">Know someone who wants to study abroad? Refer them to Nawins Education and help them achieve their dreams.</p>
         </div>
       </section>
 
@@ -53,9 +55,9 @@ export default function ReferAFriend() {
               { icon: Users, title: "We Take Care of Them", desc: "Your friend gets a dedicated counselor, university shortlist, and full application support." },
               { icon: Gift, title: "You Both Benefit", desc: "Your friend gets expert guidance. You get our heartfelt thanks and referral recognition." },
             ].map(b => (
-              <div key={b.title} className="text-center p-6 rounded-2xl bg-brand-subtle border border-blue-100">
+              <div key={b.title} className="text-center p-6 rounded-2xl bg-brand-subtle border border-brand-hairline">
                 <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center mx-auto mb-4">
-                  <b.icon className="w-6 h-6 text-accent" />
+                  <b.icon className="w-6 h-6 text-[#FAF8F5]" />
                 </div>
                 <h3 className="font-bold text-brand-ink mb-2">{b.title}</h3>
                 <p className="text-sm text-muted-foreground">{b.desc}</p>
@@ -70,7 +72,7 @@ export default function ReferAFriend() {
               <p className="text-muted-foreground">Our team will reach out to <strong>{form.friendName}</strong> within 24 hours. Thank you, {form.yourName}!</p>
             </div>
           ) : (
-            <div className="rounded-2xl bg-white border border-blue-100 p-8 shadow-sm">
+            <div className="rounded-2xl bg-white border border-brand-hairline p-8 shadow-sm">
               <h2 className="text-xl font-bold text-brand-ink mb-6">Submit a Referral</h2>
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
@@ -106,7 +108,7 @@ export default function ReferAFriend() {
                   </div>
                 </div>
                 <Button type="submit" disabled={createInquiry.isPending}
-                  className="w-full h-12 rounded-xl bg-gradient-to-r from-accent to-accent text-primary font-bold text-sm">
+                  className="w-full h-12 rounded-xl bg-accent hover:bg-[#0C6B6E] text-white font-bold text-sm">
                   {createInquiry.isPending ? "Submitting..." : "Submit Referral"}
                 </Button>
                 <p className="text-xs text-center text-muted-foreground">Your friend's details will be treated with complete privacy and used only to contact them about Nawins Education services.</p>

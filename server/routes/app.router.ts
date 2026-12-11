@@ -4,7 +4,7 @@ import { systemRouter } from "../_core/systemRouter";
 import { publicProcedure, router } from "../_core/trpc";
 import { z } from "zod";
 import {
-  completeTaskById, createJobApplication, createNewsletterSubscription,
+  completeTaskById, createInquiry, createJobApplication, createNewsletterSubscription,
   createTask, getCourses, getJobApplications, getTasks,
   getTestimonials, getUniversities, getUniversityById, updateTaskStatus,
   getBlogs, getBlogBySlug, getAllBlogsForAdmin, createBlog, updateBlog, deleteBlog, slugifyTitle,
@@ -17,71 +17,16 @@ import {
 } from "../db";
 import { fetchIndustryNews } from "../_core/newsFetcher";
 import { upsertContactAndCreateDeal, upsertContactOnly } from "../_core/hubspot";
+import { sendAutomationWebhook } from "../_core/crm";
+import { sendLeadNotificationEmail, sendStudentConfirmationEmail, getSmtpConfig } from "../_core/email";
 import { clientManagerRouter } from "./clientManager.router";
- 
-// ─── Safe HubSpot helper: inline fetch, never throws ────────────────────────
-async function pushLeadToHubSpot(data: {
-  name: string; email: string; phone?: string;
-  subject?: string; message?: string;
-  stageId?: string; pipeline?: string;
-}) {
-  const PAT = process.env.HUBSPOT_ACCESS_TOKEN;
-  if (!PAT) { console.warn("[HubSpot] HUBSPOT_ACCESS_TOKEN not set — skipping"); return; }
- 
-  const base = "https://api.hubapi.com";
-  const h = { Authorization: `Bearer ${PAT}`, "Content-Type": "application/json" };
- 
-  try {
-    // 1. Find or create contact
-    const searchRes = await fetch(`${base}/crm/v3/objects/contacts/search`, {
-      method: "POST", headers: h,
-      body: JSON.stringify({ filterGroups: [{ filters: [{ propertyName: "email", operator: "EQ", value: data.email }] }], limit: 1 }),
-    });
-    const searchJson = await searchRes.json() as any;
-    let contactId: string | null = searchJson?.results?.[0]?.id ?? null;
- 
-    const props = {
-      email: data.email,
-      firstname: data.name.split(" ")[0] || data.name,
-      lastname: data.name.split(" ").slice(1).join(" ") || "",
-      phone: data.phone || "",
-      message: data.message || "",
-    };
- 
-    if (contactId) {
-      await fetch(`${base}/crm/v3/objects/contacts/${contactId}`, {
-        method: "PATCH", headers: h, body: JSON.stringify({ properties: props }),
-      });
-    } else {
-      const createRes = await fetch(`${base}/crm/v3/objects/contacts`, {
-        method: "POST", headers: h, body: JSON.stringify({ properties: props }),
-      });
-      const createJson = await createRes.json() as any;
-      contactId = createJson?.id ?? null;
-    }
- 
-    // 2. Create deal + associate
-    if (contactId && data.stageId) {
-      const dealRes = await fetch(`${base}/crm/v3/objects/deals`, {
-        method: "POST", headers: h,
-        body: JSON.stringify({ properties: {
-          dealname: `${data.name} - ${data.subject || "Inquiry"}`,
-          dealstage: data.stageId,
-          pipeline: data.pipeline || "default",
-        }}),
-      });
-      const dealJson = await dealRes.json() as any;
-      if (dealJson?.id) {
-        await fetch(`${base}/crm/v4/objects/deals/${dealJson.id}/associations/contacts/${contactId}`, {
-          method: "PUT", headers: h,
-          body: JSON.stringify([{ associationCategory: "HUBSPOT_DEFINED", associationTypeId: 3 }]),
-        });
-      }
-    }
-    console.log("[HubSpot] Lead pushed successfully for:", data.email);
-  } catch (err) {
-    console.error("[HubSpot] Error (non-fatal):", err);
-  }
+
+function resolveHubspotRouteKey(source?: string): "contact" | "premium-home-form" | "book-consultation" | "careers" {
+  const normalized = (source || "").toLowerCase();
+  if (normalized.includes("consultation") || normalized.includes("booking")) return "book-consultation";
+  if (normalized.includes("home")) return "premium-home-form";
+  if (normalized.includes("career")) return "careers";
+  return "contact";
 }
  
 // ─── Blog admin password check ──────────────────────────────────────────
@@ -127,6 +72,7 @@ export const appRouter = router({
         email: z.string().email(),
         phone: z.string().optional(),
         subject: z.string().optional(),
+        preferredCourse: z.string().optional(),
         lead_source: z.string().optional(),
         job_role: z.string().optional(),
         landing_page: z.string().optional(),
@@ -137,35 +83,65 @@ export const appRouter = router({
         utm_campaign: z.string().optional(),
       }))
       .mutation(async ({ input }) => {
-        // Push to HubSpot — never throws, never blocks success
-        pushLeadToHubSpot({
-          name: input.name,
-          email: input.email,
-          phone: input.phone,
-          subject: input.subject,
-          message: input.message,
-          stageId: process.env.HUBSPOT_DEAL_STAGE_NEW_LEAD_ID,
-          pipeline: process.env.HUBSPOT_DEAL_PIPELINE_ID,
-        }).catch(e => console.error("[HubSpot] async error:", e));
- 
-        // WhatsApp via Make.com or n8n — fire and forget
-        const webhookUrl = process.env.MAKE_WEBHOOK_URL || process.env.WEBHOOK_URL || process.env.N8N_WEBHOOK_URL;
-        if (webhookUrl) {
-          fetch(webhookUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              eventType: "INQUIRY_CREATED",
-              name: input.name, email: input.email,
-              phone: input.phone || "Not provided",
-              subject: input.subject || "General Inquiry",
-              message: (input.message || "").slice(0, 300),
-              source: input.lead_source || "Website",
-              time: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
-            }),
-          }).catch(e => console.warn("[Webhook Alert]:", e));
-        }
- 
+        const subject = input.subject || input.preferredCourse || "General Inquiry";
+        const routeKey = resolveHubspotRouteKey(input.lead_source || subject);
+
+        await Promise.allSettled([
+          createInquiry({
+            name: input.name,
+            email: input.email,
+            phone: input.phone,
+            preferredCourse: subject,
+            message: input.message,
+            intakeYear: input.intakeYear,
+          }),
+          upsertContactAndCreateDeal({
+            routeKey,
+            lead: {
+              fullName: input.name,
+              email: input.email,
+              phone: input.phone,
+              subject,
+              message: input.message,
+              intakeYear: input.intakeYear,
+              lead_source: input.lead_source || "Website",
+              job_role: input.job_role,
+              landing_page: input.landing_page,
+              utm_source: input.utm_source,
+              utm_medium: input.utm_medium,
+              utm_campaign: input.utm_campaign,
+            },
+          }),
+          sendLeadNotificationEmail({
+            name: input.name,
+            email: input.email,
+            phone: input.phone,
+            subject,
+            source: input.lead_source || "Website",
+            message: input.message,
+            utmSource: input.utm_source,
+            utmMedium: input.utm_medium,
+            utmCampaign: input.utm_campaign,
+          }),
+          sendStudentConfirmationEmail({
+            name: input.name,
+            email: input.email,
+            subject,
+          }),
+          sendAutomationWebhook("INQUIRY_CREATED", {
+            name: input.name,
+            email: input.email,
+            phone: input.phone || "Not provided",
+            subject,
+            message: (input.message || "").slice(0, 300),
+            lead_source: input.lead_source || "Website",
+            utm_source: input.utm_source,
+            utm_medium: input.utm_medium,
+            utm_campaign: input.utm_campaign,
+            time: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+          }),
+        ]);
+
         return { success: true } as const;
       }),
   }),
@@ -174,10 +150,17 @@ export const appRouter = router({
     subscribe: publicProcedure
       .input(z.object({ email: z.string().email(), name: z.string().optional(), interests: z.string().optional() }))
       .mutation(async ({ input }) => {
-        try { await createNewsletterSubscription({ email: input.email, name: input.name, interests: input.interests }); }
-        catch (e) { console.error("[DB] newsletter:", e); }
-        try { await upsertContactOnly({ fullName: input.name || input.email, email: input.email }); }
-        catch (e) { console.error("[HubSpot] newsletter:", e); }
+        await Promise.allSettled([
+          createNewsletterSubscription({ email: input.email, name: input.name, interests: input.interests }),
+          upsertContactOnly({ fullName: input.name || input.email, email: input.email, lead_source: "newsletter" }),
+          sendLeadNotificationEmail({
+            name: input.name || input.email,
+            email: input.email,
+            subject: "Newsletter Subscription",
+            source: "Blog Newsletter",
+            message: input.interests ? `Interests: ${input.interests}` : "Subscribed via blog newsletter",
+          }),
+        ]);
         return { success: true };
       }),
   }),
@@ -235,15 +218,16 @@ export const appRouter = router({
         utm_campaign: z.string().optional(), landing_page: z.string().optional(),
       }))
       .mutation(async ({ input }) => {
-        try { await createJobApplication({ fullName: input.fullName, email: input.email, phone: input.phone, city: input.city, experience: input.experience, position: input.position, resumeFile: input.resumeFile, coverLetter: input.coverLetter }); }
-        catch (e) { console.error("[DB] job app:", e); }
-        try {
-          await upsertContactAndCreateDeal({ routeKey: "careers", lead: { fullName: input.fullName, email: input.email, phone: input.phone, subject: input.position, lead_source: "careers", job_role: input.position, message: input.coverLetter, utm_source: input.utm_source, utm_medium: input.utm_medium, utm_campaign: input.utm_campaign, landing_page: input.landing_page } });
-        } catch (e) { console.error("[HubSpot] careers:", e); }
-        try {
-          const { sendCareersNotificationEmail } = await import("../_core/email");
-          await sendCareersNotificationEmail({ to: ["careers@nawinsedutech.com"], fullName: input.fullName, email: input.email, phone: input.phone, city: input.city, position: input.position, experience: input.experience, coverLetter: input.coverLetter });
-        } catch (e) { console.error("[Email] careers:", e); }
+        const smtpCfg = getSmtpConfig();
+        const careerRecipients = Array.from(
+          new Set([smtpCfg.adminTo, process.env.CAREERS_EMAIL || "careers@nawinsedutech.com"].filter(Boolean))
+        );
+        const { sendCareersNotificationEmail } = await import("../_core/email");
+        await Promise.allSettled([
+          createJobApplication({ fullName: input.fullName, email: input.email, phone: input.phone, city: input.city, experience: input.experience, position: input.position, resumeFile: input.resumeFile, coverLetter: input.coverLetter }),
+          upsertContactAndCreateDeal({ routeKey: "careers", lead: { fullName: input.fullName, email: input.email, phone: input.phone, subject: input.position, lead_source: "careers", job_role: input.position, message: input.coverLetter, utm_source: input.utm_source, utm_medium: input.utm_medium, utm_campaign: input.utm_campaign, landing_page: input.landing_page } }),
+          sendCareersNotificationEmail({ to: careerRecipients, fullName: input.fullName, email: input.email, phone: input.phone, city: input.city, position: input.position, experience: input.experience, coverLetter: input.coverLetter }),
+        ]);
         return { success: true } as const;
       }),
   }),

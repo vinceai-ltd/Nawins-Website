@@ -46,11 +46,11 @@ function getResults(answers: Record<string, string>): Results {
     return {
       eligible: true,
       universities: [
-        { name: "University of Greenwich", url: "https://www.gre.ac.uk", intake: "Jan / Sep 2026", min_ielts: "IELTS 6.0" },
-        { name: "University of Roehampton", url: "https://www.roehampton.ac.uk", intake: "Jan / Sep 2026", min_ielts: "IELTS 6.0" },
-        { name: "Ulster University London", url: "https://www.ulster.ac.uk", intake: "Jan / Sep 2026", min_ielts: "IELTS 6.0" },
+        { name: "University of Greenwich", url: "https://www.gre.ac.uk", intake: "Jan / Sep 2027", min_ielts: "IELTS 6.0" },
+        { name: "University of Roehampton", url: "https://www.roehampton.ac.uk", intake: "Jan / Sep 2027", min_ielts: "IELTS 6.0" },
+        { name: "Ulster University London", url: "https://www.ulster.ac.uk", intake: "Jan / Sep 2027", min_ielts: "IELTS 6.0" },
         { name: "The University of Law", url: "https://www.law.ac.uk", intake: "Jan / May / Sep", min_ielts: "IELTS 6.5" },
-        { name: "University of East London", url: "https://www.uel.ac.uk", intake: "Jan / Sep 2026", min_ielts: "IELTS 6.0" },
+        { name: "University of East London", url: "https://www.uel.ac.uk", intake: "Jan / Sep 2027", min_ielts: "IELTS 6.0" },
       ],
       message: "Great news! Based on your profile, you are eligible for multiple UK universities.",
       next: "Book a free consultation to get your personalised shortlist and SOP guidance.",
@@ -61,8 +61,8 @@ function getResults(answers: Record<string, string>): Results {
     return {
       eligible: true,
       universities: [
-        { name: "University of the West of Scotland", url: "https://www.uws.ac.uk", intake: "Sep 2026", min_ielts: "IELTS 6.0" },
-        { name: "Regent College London", url: "https://www.rcl.ac.uk", intake: "Jan / Sep 2026", min_ielts: "IELTS 5.5" },
+        { name: "University of the West of Scotland", url: "https://www.uws.ac.uk", intake: "Sep 2027", min_ielts: "IELTS 6.0" },
+        { name: "Regent College London", url: "https://www.rcl.ac.uk", intake: "Jan / Sep 2027", min_ielts: "IELTS 5.5" },
       ],
       message: "You are eligible for UK undergraduate programmes!",
       next: "Book a free consultation to explore 3-year and 4-year undergraduate options.",
@@ -73,8 +73,8 @@ function getResults(answers: Record<string, string>): Results {
     return {
       eligible: true,
       universities: [
-        { name: "University of Greenwich (with pathway)", url: "https://www.gre.ac.uk", intake: "Jan / Sep 2026", min_ielts: "Pre-sessional available" },
-        { name: "University of Roehampton (pre-sessional)", url: "https://www.roehampton.ac.uk", intake: "Sep 2026", min_ielts: "Pre-sessional available" },
+        { name: "University of Greenwich (with pathway)", url: "https://www.gre.ac.uk", intake: "Jan / Sep 2027", min_ielts: "Pre-sessional available" },
+        { name: "University of Roehampton (pre-sessional)", url: "https://www.roehampton.ac.uk", intake: "Sep 2027", min_ielts: "Pre-sessional available" },
       ],
       message: "You can still study in the UK! Many universities offer pre-sessional English programmes.",
       next: "Book a free consultation — we'll help you prepare your IELTS and apply to the right universities.",
@@ -113,13 +113,14 @@ export default function EligibilityChecker() {
     <div className="min-h-screen bg-brand-subtle">
       <Navigation />
 
-      <section className="py-16 bg-gradient-to-br from-brand-ink via-brand-blue-dark to-brand-blue-dark">
-        <div className="container text-center max-w-2xl mx-auto">
-          <span className="inline-block rounded-full bg-accent/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-5">
+      <section className="relative overflow-hidden py-16 brand-hero">
+        <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[#108184]/20 blur-3xl" />
+        <div className="container relative z-10 text-center max-w-2xl mx-auto">
+          <span className="inline-block rounded-full brand-glass-dark px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#7EDAD6] mb-5">
             Free Tool
           </span>
-          <h1 className="text-4xl font-bold text-white mb-3">Eligibility Checker</h1>
-          <p className="text-blue-100/85">Answer 4 quick questions to find out which universities you qualify for.</p>
+          <h1 className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white mb-3">Eligibility Checker</h1>
+          <p className="text-[#FAF8F5]/85 text-center">Answer 4 quick questions to find out which universities you qualify for.</p>
           {!results && (
             <div className="flex justify-center gap-2 mt-6">
               {steps.map((_, i) => (
@@ -133,7 +134,7 @@ export default function EligibilityChecker() {
       <section className="py-12">
         <div className="container max-w-xl mx-auto">
           {!results ? (
-            <div className="bg-white rounded-2xl border border-blue-100 p-8 shadow-sm">
+            <div className="bg-white rounded-2xl border border-brand-hairline p-8 shadow-sm">
               <p className="text-xs font-semibold text-accent uppercase tracking-widest mb-3">
                 Question {step + 1} of {steps.length}
               </p>
@@ -141,21 +142,21 @@ export default function EligibilityChecker() {
               <div className="space-y-3">
                 {current.opts.map(opt => (
                   <button key={opt} onClick={() => select(opt)}
-                    className="w-full text-sm rounded-xl border border-blue-100 p-3.5 text-left text-brand-ink font-medium hover:border-accent hover:bg-amber-50 hover:text-accent transition-all flex items-center justify-between group">
+                    className="w-full text-sm rounded-xl border border-brand-hairline p-3.5 text-left text-brand-ink font-medium hover:border-accent hover:bg-brand-subtle hover:text-accent transition-all flex items-center justify-between group">
                     {opt}
                     <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </button>
                 ))}
               </div>
               {step > 0 && (
-                <button onClick={() => setStep(step - 1)} className="mt-4 text-xs text-muted-foreground hover:text-muted-foreground">
+                <button onClick={() => setStep(step - 1)} className="mt-4 text-xs text-muted-foreground hover:text-brand-ink">
                   ← Back
                 </button>
               )}
             </div>
           ) : (
             <div>
-              <div className={`rounded-2xl p-7 mb-6 text-center ${results.eligible ? "bg-green-50 border border-green-100" : "bg-amber-50 border border-amber-100"}`}>
+              <div className={`rounded-2xl p-7 mb-6 text-center ${results.eligible ? "bg-green-50 border border-green-100" : "bg-brand-subtle border border-brand-hairline"}`}>
                 <CheckCircle className="w-10 h-10 text-green-600 mx-auto mb-3" />
                 <h2 className="text-xl font-bold text-brand-ink mb-2">{results.message}</h2>
                 <p className="text-sm text-muted-foreground">{results.next}</p>
@@ -167,15 +168,15 @@ export default function EligibilityChecker() {
                   <div className="space-y-3">
                     {results.universities.map(u => (
                       <a key={u.name} href={u.url} target="_blank" rel="noopener noreferrer"
-                        className="flex items-center justify-between rounded-xl border border-blue-100 bg-white p-4 hover:border-brand-blue hover:shadow-md transition-all group">
+                        className="flex items-center justify-between rounded-xl border border-brand-hairline bg-white p-4 hover:border-accent hover:shadow-md transition-all group">
                         <div>
                           <div className="flex items-center gap-2 mb-1">
-                            <GraduationCap className="w-4 h-4 text-brand-blue" />
-                            <p className="text-sm font-bold text-brand-ink group-hover:text-brand-blue transition-colors">{u.name}</p>
+                            <GraduationCap className="w-4 h-4 text-accent" />
+                            <p className="text-sm font-bold text-brand-ink group-hover:text-accent transition-colors">{u.name}</p>
                           </div>
                           <p className="text-xs text-muted-foreground">Intake: {u.intake} · Min: {u.min_ielts}</p>
                         </div>
-                        <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-brand-blue flex-shrink-0 transition-colors" />
+                        <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-accent flex-shrink-0 transition-colors" />
                       </a>
                     ))}
                   </div>
@@ -184,11 +185,11 @@ export default function EligibilityChecker() {
 
               <div className="flex flex-col sm:flex-row gap-3">
                 <Button onClick={() => setLocation("/book-consultation")}
-                  className="flex-1 h-12 rounded-xl bg-gradient-to-r from-brand-blue-dark to-brand-blue text-white font-semibold">
-                  Book Free Consultation
+                  className="flex-1 h-12 rounded-xl bg-accent hover:bg-[#0C6B6E] text-white font-semibold">
+                  Book a free consultation
                 </Button>
                 <Button onClick={() => setLocation("/free-assessment")} variant="outline"
-                  className="flex-1 h-12 rounded-xl border-accent text-accent hover:bg-amber-50 font-semibold">
+                  className="flex-1 h-12 rounded-xl border-accent text-accent hover:bg-brand-subtle font-semibold">
                   Get Full Assessment
                 </Button>
               </div>

@@ -68,37 +68,37 @@ export default function TrackStatusPage() {
     : -1;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-blue-50/20 to-white pt-24 pb-20 px-4 sm:px-6">
+    <div className="min-h-screen bg-gradient-to-b from-brand-subtle via-brand-subtle/40 to-white pt-24 pb-20 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto space-y-8">
         {/* Header */}
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-100 text-brand-blue font-semibold text-xs uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-brand-hairline text-accent font-semibold text-xs uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" /> Official Application Tracker
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-ink tracking-tight">
             Track Your Study Abroad Journey
           </h1>
-          <p className="text-slate-600 max-w-xl mx-auto text-sm sm:text-base">
-            Enter your Nawins Student ID (e.g., <span className="font-mono font-bold text-brand-blue">NAW-STU-2026-0001</span>) to see real-time offer, CAS, and visa progress.
+          <p className="text-muted-foreground max-w-xl mx-auto text-sm sm:text-base">
+            Enter your Nawins Student ID (e.g., <span className="font-semibold text-accent">NAW-STU-2026-0001</span>) to see real-time offer, CAS, and visa progress.
           </p>
         </div>
 
         {/* Search Bar */}
-        <Card className="p-4 sm:p-5 border border-slate-200/80 shadow-md rounded-2xl bg-white">
+        <Card className="p-4 sm:p-5 border border-brand-hairline shadow-md rounded-2xl bg-white">
           <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
-              <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+              <Search className="w-5 h-5 text-muted-foreground absolute left-4 top-1/2 -translate-y-1/2" />
               <Input
                 value={inputCode}
                 onChange={(e) => setInputCode(e.target.value.toUpperCase())}
                 placeholder="Enter Student ID (e.g. NAW-STU-2026-0001)"
-                className="pl-12 h-12 text-base font-mono uppercase tracking-wider rounded-xl border-slate-200"
+                className="pl-12 h-12 text-base uppercase tracking-wider rounded-xl border-brand-hairline"
                 required
               />
             </div>
             <Button
               type="submit"
-              className="h-12 px-8 bg-brand-blue hover:bg-brand-blue-dark text-white font-semibold rounded-xl transition-all shadow-sm"
+              className="h-12 px-8 bg-accent hover:bg-[#0C6B6E] text-white font-semibold rounded-xl transition-all shadow-sm"
               disabled={isLoading}
             >
               {isLoading ? "Checking..." : "Track Status"}
@@ -108,11 +108,11 @@ export default function TrackStatusPage() {
 
         {/* Results Area */}
         {activeCode && !isLoading && data && !data.found && (
-          <Card className="p-8 text-center space-y-3 border-amber-200 bg-amber-50/50 rounded-2xl">
-            <AlertCircle className="w-10 h-10 text-amber-500 mx-auto" />
-            <h3 className="text-lg font-bold text-slate-800">Student ID Not Found</h3>
-            <p className="text-sm text-slate-600 max-w-md mx-auto">
-              We couldn't locate any record matching <span className="font-mono font-bold text-slate-900">{activeCode}</span>. Please verify the code on your WhatsApp confirmation or consult your counsellor.
+          <Card className="p-8 text-center space-y-3 border-brand-hairline bg-brand-subtle rounded-2xl">
+            <AlertCircle className="w-10 h-10 text-accent mx-auto" />
+            <h3 className="text-lg font-bold text-primary">Student ID Not Found</h3>
+            <p className="text-sm text-muted-foreground max-w-md mx-auto">
+              We couldn't locate any record matching <span className="font-bold text-primary">{activeCode}</span>. Please verify the code on your WhatsApp confirmation or consult your counsellor.
             </p>
             <div className="pt-2">
               <a
@@ -120,7 +120,7 @@ export default function TrackStatusPage() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <Button variant="outline" className="rounded-xl border-slate-300">
+                <Button variant="outline" className="rounded-xl border-brand-hairline">
                   <MessageCircle className="w-4 h-4 mr-2 text-emerald-600" />
                   Contact Support on WhatsApp
                 </Button>
@@ -132,19 +132,19 @@ export default function TrackStatusPage() {
         {student && (
           <div className="space-y-6 animate-in fade-in-50 duration-300">
             {/* Student Summary Card */}
-            <Card className="p-6 sm:p-8 bg-white border border-slate-200 shadow-sm rounded-2xl">
-              <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-100 pb-6">
+            <Card className="p-6 sm:p-8 bg-white border border-brand-hairline shadow-sm rounded-2xl">
+              <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-brand-hairline pb-6">
                 <div>
                   <div className="flex items-center gap-3">
-                    <h2 className="text-2xl font-bold text-slate-900">{student.fullName}</h2>
-                    <Badge className="bg-brand-blue/10 text-brand-blue font-mono border-0 text-sm px-2.5 py-0.5">
+                    <h2 className="text-2xl font-bold text-primary">{student.fullName}</h2>
+                    <Badge className="bg-brand-subtle text-accent border border-brand-hairline font-semibold text-sm px-2.5 py-0.5">
                       {student.studentCode}
                     </Badge>
                   </div>
-                  <p className="text-sm text-slate-500 mt-1">
-                    Destination: <span className="font-semibold text-slate-700">{student.destinationCountry}</span>
-                    {student.targetProgram && <> • Program: <span className="font-semibold text-slate-700">{student.targetProgram}</span></>}
-                    {student.targetIntake && <> • Intake: <span className="font-semibold text-slate-700">{student.targetIntake}</span></>}
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Destination: <span className="font-semibold text-primary">{student.destinationCountry}</span>
+                    {student.targetProgram && <> • Program: <span className="font-semibold text-primary">{student.targetProgram}</span></>}
+                    {student.targetIntake && <> • Intake: <span className="font-semibold text-primary">{student.targetIntake}</span></>}
                   </p>
                 </div>
 
@@ -164,10 +164,10 @@ export default function TrackStatusPage() {
 
               {/* Counsellor Notes Banner (If any) */}
               {student.counsellorNotes && (
-                <div className="mt-4 p-4 rounded-xl bg-blue-50/70 border border-blue-100 text-sm text-slate-700 flex items-start gap-3">
-                  <Clock className="w-4 h-4 text-brand-blue mt-0.5 flex-shrink-0" />
+                <div className="mt-4 p-4 rounded-xl bg-brand-subtle border border-brand-hairline text-sm text-primary flex items-start gap-3">
+                  <Clock className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
                   <div>
-                    <span className="font-semibold text-brand-blue">Counsellor Latest Update: </span>
+                    <span className="font-semibold text-accent">Counsellor Latest Update: </span>
                     {student.counsellorNotes}
                   </div>
                 </div>
@@ -175,13 +175,13 @@ export default function TrackStatusPage() {
             </Card>
 
             {/* Application Progress Timeline */}
-            <Card className="p-6 sm:p-8 bg-white border border-slate-200 shadow-sm rounded-2xl">
-              <h3 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
-                <GraduationCap className="w-5 h-5 text-brand-blue" />
+            <Card className="p-6 sm:p-8 bg-white border border-brand-hairline shadow-sm rounded-2xl">
+              <h3 className="text-lg font-bold text-primary mb-6 flex items-center gap-2">
+                <GraduationCap className="w-5 h-5 text-accent" />
                 Live Application Milestones
               </h3>
 
-              <div className="relative pl-6 sm:pl-8 space-y-8 before:absolute before:left-3 sm:before:left-4 before:top-3 before:bottom-3 before:w-0.5 before:bg-slate-200">
+              <div className="relative pl-6 sm:pl-8 space-y-8 before:absolute before:left-3 sm:before:left-4 before:top-3 before:bottom-3 before:w-0.5 before:bg-brand-hairline">
                 {MILESTONES.map((step, idx) => {
                   const isCompleted = idx < currentStageIndex;
                   const isCurrent = idx === currentStageIndex;
@@ -194,10 +194,10 @@ export default function TrackStatusPage() {
                       <div
                         className={`absolute -left-6 sm:-left-8 flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 transition-all ${
                           isCompleted
-                            ? "bg-emerald-500 border-emerald-500 text-white shadow-sm"
+                            ? "bg-accent border-accent text-white shadow-sm"
                             : isCurrent
-                            ? "bg-brand-blue border-brand-blue text-white ring-4 ring-blue-100 animate-pulse"
-                            : "bg-white border-slate-300 text-slate-400"
+                            ? "bg-primary border-primary text-white ring-4 ring-brand-subtle animate-pulse"
+                            : "bg-white border-brand-hairline text-muted-foreground"
                         }`}
                       >
                         {isCompleted ? (
@@ -212,21 +212,21 @@ export default function TrackStatusPage() {
                         <div className="flex flex-wrap items-center gap-2">
                           <h4
                             className={`text-base font-semibold ${
-                              isCompleted || isCurrent ? "text-slate-900" : "text-slate-400"
+                              isCompleted || isCurrent ? "text-primary" : "text-muted-foreground/70"
                             }`}
                           >
                             {step.label}
                           </h4>
                           {isCurrent && (
-                            <Badge className="bg-blue-600 text-white text-[11px] font-semibold py-0 px-2 rounded-full">
+                            <Badge className="bg-accent text-white text-[11px] font-semibold py-0 px-2 rounded-full">
                               In Progress
                             </Badge>
                           )}
                           {isCompleted && (
-                            <span className="text-xs text-emerald-600 font-medium">Completed</span>
+                            <span className="text-xs text-accent font-medium">Completed</span>
                           )}
                         </div>
-                        <p className={`text-xs sm:text-sm mt-0.5 ${isCurrent ? "text-slate-700" : "text-slate-500"}`}>
+                        <p className={`text-xs sm:text-sm mt-0.5 ${isCurrent ? "text-primary/80" : "text-muted-foreground"}`}>
                           {step.desc}
                         </p>
                       </div>

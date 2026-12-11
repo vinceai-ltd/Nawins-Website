@@ -41,7 +41,7 @@ export default function AdminDashboard() {
 
   if (!authed) return (
     <div className="min-h-screen bg-brand-subtle flex items-center justify-center p-4">
-      <Card className="p-8 w-full max-w-sm border border-blue-100 shadow-lg">
+      <Card className="p-8 w-full max-w-sm border border-brand-hairline shadow-lg">
         <div className="text-center mb-6">
           <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center mx-auto mb-4">
             <LayoutDashboard className="w-7 h-7 text-accent" />
@@ -54,11 +54,11 @@ export default function AdminDashboard() {
             <label className="text-xs font-semibold text-brand-ink mb-1.5 block">Admin Password</label>
             <Input type="password" value={pw} onChange={e => setPw(e.target.value)} placeholder="Enter admin password" required className="rounded-xl h-11" />
           </div>
-          <Button type="submit" className="w-full h-11 rounded-xl bg-gradient-to-r from-brand-blue-dark to-brand-blue text-white font-semibold">
+          <Button type="submit" className="w-full h-11 rounded-xl bg-accent hover:bg-[#0C6B6E] text-white font-semibold">
             Login to Dashboard
           </Button>
         </form>
-        <button onClick={() => setLocation("/admin/blog")} className="w-full text-center text-xs text-muted-foreground hover:text-brand-blue mt-4 transition-colors">
+        <button onClick={() => setLocation("/admin/blog")} className="w-full text-center text-xs text-muted-foreground hover:text-accent mt-4 transition-colors">
           Go to Blog Admin instead →
         </button>
       </Card>
@@ -69,19 +69,19 @@ export default function AdminDashboard() {
     <div className="min-h-screen bg-brand-subtle">
       <div className="bg-primary text-white px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-full bg-accent/30 flex items-center justify-center">
             <LayoutDashboard className="w-4 h-4 text-accent" />
           </div>
           <span className="font-semibold text-sm">Nawins Admin Dashboard</span>
         </div>
         <div className="flex items-center gap-4">
-          <button onClick={() => setLocation("/admin/blog")} className="text-xs text-blue-200 hover:text-white transition-colors">
+          <button onClick={() => setLocation("/admin/blog")} className="text-xs text-[#FAF8F5]/80 hover:text-white transition-colors">
             Blog Admin →
           </button>
-          <button onClick={() => setLocation("/")} className="text-xs text-blue-200 hover:text-white flex items-center gap-1.5 transition-colors">
+          <button onClick={() => setLocation("/")} className="text-xs text-[#FAF8F5]/80 hover:text-white flex items-center gap-1.5 transition-colors">
             <Eye className="w-3.5 h-3.5" /> View Live Site
           </button>
-          <button onClick={() => { setAuthed(false); setPw(""); }} className="text-xs text-blue-200 hover:text-red-300 flex items-center gap-1.5 transition-colors">
+          <button onClick={() => { setAuthed(false); setPw(""); }} className="text-xs text-[#FAF8F5]/80 hover:text-red-300 flex items-center gap-1.5 transition-colors">
             <LogOut className="w-3.5 h-3.5" /> Logout
           </button>
         </div>
@@ -95,7 +95,7 @@ export default function AdminDashboard() {
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`flex-shrink-0 flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${
-                activeTab === tab.id ? "bg-primary text-white" : "bg-white text-muted-foreground border border-blue-100 hover:bg-brand-subtle"
+                activeTab === tab.id ? "bg-primary text-white" : "bg-white text-muted-foreground border border-brand-hairline hover:bg-brand-subtle"
               }`}
             >
               <tab.icon className="w-4 h-4" /> {tab.label}
@@ -121,7 +121,7 @@ export default function AdminDashboard() {
 
 function EmptyState({ label }: { label: string }) {
   return (
-    <Card className="p-10 text-center border border-blue-100">
+    <Card className="p-10 text-center border border-brand-hairline">
       <p className="text-muted-foreground">{label}</p>
     </Card>
   );
@@ -168,7 +168,7 @@ function SettingsTab({ password }: { password: string }) {
         <p className="text-sm text-muted-foreground mb-4">These numbers appear in the hero section and throughout the site.</p>
         <div className="grid sm:grid-cols-2 gap-4">
           {SETTING_FIELDS.filter(f => f.category === "stats").map(field => (
-            <Card key={field.key} className="p-4 border border-blue-100">
+            <Card key={field.key} className="p-4 border border-brand-hairline">
               <label className="text-xs font-semibold text-brand-ink mb-1.5 block">{field.label}</label>
               <div className="flex gap-2">
                 <Input
@@ -191,7 +191,7 @@ function SettingsTab({ password }: { password: string }) {
         <p className="text-sm text-muted-foreground mb-4">Shown on the Contact page and in the footer.</p>
         <div className="grid sm:grid-cols-2 gap-4">
           {SETTING_FIELDS.filter(f => f.category === "contact").map(field => (
-            <Card key={field.key} className="p-4 border border-blue-100">
+            <Card key={field.key} className="p-4 border border-brand-hairline">
               <label className="text-xs font-semibold text-brand-ink mb-1.5 block">{field.label}</label>
               <div className="flex gap-2">
                 <Input
@@ -227,7 +227,7 @@ function TestimonialsTab({ password }: { password: string }) {
 
   return (
     <div className="space-y-6">
-      <Card className="p-5 border border-blue-100">
+      <Card className="p-5 border border-brand-hairline">
         <h3 className="text-sm font-bold text-brand-ink mb-3">Add Testimonial</h3>
         <div className="grid sm:grid-cols-2 gap-3 mb-3">
           <Input placeholder="Student name" value={form.studentName} onChange={e => setForm(f => ({ ...f, studentName: e.target.value }))} className="rounded-lg" />
@@ -250,7 +250,7 @@ function TestimonialsTab({ password }: { password: string }) {
       {!query.isLoading && (query.data?.length ?? 0) === 0 && <EmptyState label="No testimonials yet." />}
       <div className="space-y-3">
         {query.data?.map((t: any) => (
-          <Card key={t.id} className="p-4 border border-blue-100 flex items-start justify-between gap-4">
+          <Card key={t.id} className="p-4 border border-brand-hairline flex items-start justify-between gap-4">
             <div>
               <p className="font-bold text-sm text-brand-ink">{t.studentName} {t.universityName ? `· ${t.universityName}` : ""}</p>
               <p className="text-sm text-muted-foreground mt-1">{t.testimonialText}</p>
@@ -280,7 +280,7 @@ function FaqsTab({ password }: { password: string }) {
 
   return (
     <div className="space-y-6">
-      <Card className="p-5 border border-blue-100">
+      <Card className="p-5 border border-brand-hairline">
         <h3 className="text-sm font-bold text-brand-ink mb-3">Add FAQ</h3>
         <Input placeholder="Question" value={form.question} onChange={e => setForm(f => ({ ...f, question: e.target.value }))} className="rounded-lg mb-3" />
         <textarea placeholder="Answer" value={form.answer} onChange={e => setForm(f => ({ ...f, answer: e.target.value }))} rows={3}
@@ -301,9 +301,9 @@ function FaqsTab({ password }: { password: string }) {
       {!query.isLoading && (query.data?.length ?? 0) === 0 && <EmptyState label="No FAQs yet." />}
       <div className="space-y-3">
         {query.data?.map((f: any) => (
-          <Card key={f.id} className="p-4 border border-blue-100 flex items-start justify-between gap-4">
+          <Card key={f.id} className="p-4 border border-brand-hairline flex items-start justify-between gap-4">
             <div>
-              <span className="text-[10px] font-semibold text-accent bg-amber-50 px-2 py-0.5 rounded-full">{f.category}</span>
+              <span className="text-[10px] font-semibold text-accent bg-brand-subtle border border-brand-hairline px-2 py-0.5 rounded-full">{f.category}</span>
               <p className="font-bold text-sm text-brand-ink mt-1.5">{f.question}</p>
               <p className="text-sm text-muted-foreground mt-1">{f.answer}</p>
             </div>
@@ -332,7 +332,7 @@ function PartnersTab({ password }: { password: string }) {
 
   return (
     <div className="space-y-6">
-      <Card className="p-5 border border-blue-100">
+      <Card className="p-5 border border-brand-hairline">
         <h3 className="text-sm font-bold text-brand-ink mb-3">Add Partner University</h3>
         <p className="text-xs text-muted-foreground mb-3">"Domain" is the university's website (e.g. gre.ac.uk) — used to fetch their logo automatically. Leave blank if unsure; it will show the name as text instead.</p>
         <div className="grid sm:grid-cols-2 gap-3 mb-3">
@@ -354,7 +354,7 @@ function PartnersTab({ password }: { password: string }) {
       {!query.isLoading && (query.data?.length ?? 0) === 0 && <EmptyState label="No partner universities added yet — the live site is currently showing its built-in default list." />}
       <div className="grid sm:grid-cols-2 gap-3">
         {query.data?.map((p: any) => (
-          <Card key={p.id} className="p-4 border border-blue-100 flex items-center justify-between gap-3">
+          <Card key={p.id} className="p-4 border border-brand-hairline flex items-center justify-between gap-3">
             <div>
               <p className="font-bold text-sm text-brand-ink">{p.name}</p>
               <p className="text-xs text-muted-foreground">{p.domain || "No domain set"}</p>
@@ -384,7 +384,7 @@ function DestinationsTab({ password }: { password: string }) {
 
   return (
     <div className="space-y-6">
-      <Card className="p-5 border border-blue-100">
+      <Card className="p-5 border border-brand-hairline">
         <h3 className="text-sm font-bold text-brand-ink mb-3">Add Destination</h3>
         <p className="text-xs text-muted-foreground mb-3">Adding here supplements the site's built-in destinations — it won't remove the existing ones.</p>
         <div className="grid sm:grid-cols-3 gap-3 mb-3">
@@ -413,7 +413,7 @@ function DestinationsTab({ password }: { password: string }) {
       {!query.isLoading && (query.data?.length ?? 0) === 0 && <EmptyState label="No custom destinations added yet — the live site is showing its built-in default list." />}
       <div className="grid sm:grid-cols-2 gap-3">
         {query.data?.map((d: any) => (
-          <Card key={d.id} className="p-4 border border-blue-100 flex items-center justify-between gap-3">
+          <Card key={d.id} className="p-4 border border-brand-hairline flex items-center justify-between gap-3">
             <div>
               <p className="font-bold text-sm text-brand-ink">{d.flag} {d.name}</p>
               <p className="text-xs text-muted-foreground">{d.tag} · {d.universityCount}</p>
@@ -444,7 +444,7 @@ function NewsTab({ password }: { password: string }) {
 
   return (
     <div className="space-y-6">
-      <Card className="p-5 border border-blue-100 flex items-center justify-between">
+      <Card className="p-5 border border-brand-hairline flex items-center justify-between">
         <div>
           <h3 className="text-sm font-bold text-brand-ink">Industry News (The PIE News)</h3>
           <p className="text-xs text-muted-foreground mt-1">Auto-refreshes every 24 hours. Shows headline + short excerpt + link to the original article — never the full text, to respect their copyright.</p>
@@ -457,10 +457,10 @@ function NewsTab({ password }: { password: string }) {
       {!query.isLoading && (query.data?.length ?? 0) === 0 && <EmptyState label="No articles fetched yet — click Refresh Now, or wait for the next scheduled refresh." />}
       <div className="space-y-3">
         {query.data?.map((n: any) => (
-          <Card key={n.id} className="p-4 border border-blue-100">
+          <Card key={n.id} className="p-4 border border-brand-hairline">
             <p className="font-bold text-sm text-brand-ink">{n.title}</p>
             <p className="text-sm text-muted-foreground mt-1">{n.excerpt}</p>
-            <a href={n.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-brand-blue hover:underline mt-2 inline-block">
+            <a href={n.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-accent hover:underline mt-2 inline-block">
               {n.sourceUrl}
             </a>
           </Card>
@@ -582,11 +582,11 @@ function ClientHubTab() {
   return (
     <div className="space-y-8">
       {/* Top Generator Card */}
-      <Card className="p-6 sm:p-8 border border-blue-200/80 shadow-sm bg-gradient-to-br from-white to-blue-50/40 rounded-2xl">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-blue-100 pb-5 mb-6">
+      <Card className="p-6 sm:p-8 border border-brand-hairline shadow-sm bg-gradient-to-br from-white to-brand-subtle/40 rounded-2xl">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-brand-hairline pb-5 mb-6">
           <div>
             <h2 className="text-xl font-bold text-brand-ink flex items-center gap-2">
-              <UserCheck className="w-5 h-5 text-brand-blue" />
+              <UserCheck className="w-5 h-5 text-accent" />
               Instant Client ID Generator
             </h2>
             <p className="text-xs text-muted-foreground mt-0.5">
@@ -595,11 +595,11 @@ function ClientHubTab() {
           </div>
 
           {/* Toggle Type */}
-          <div className="flex gap-1.5 p-1 bg-blue-100/60 rounded-xl">
+          <div className="flex gap-1.5 p-1 bg-brand-subtle rounded-xl">
             <button
               onClick={() => { setCreatorType("student"); setGeneratedResult(null); }}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                creatorType === "student" ? "bg-white text-brand-blue shadow-sm" : "text-slate-600 hover:text-brand-blue"
+                creatorType === "student" ? "bg-white text-accent shadow-sm" : "text-muted-foreground hover:text-accent"
               }`}
             >
               🎓 B2C Student
@@ -607,7 +607,7 @@ function ClientHubTab() {
             <button
               onClick={() => { setCreatorType("partner"); setGeneratedResult(null); }}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                creatorType === "partner" ? "bg-white text-brand-blue shadow-sm" : "text-slate-600 hover:text-brand-blue"
+                creatorType === "partner" ? "bg-white text-accent shadow-sm" : "text-muted-foreground hover:text-accent"
               }`}
             >
               🏢 B2B Partner Agent
@@ -619,19 +619,19 @@ function ClientHubTab() {
           <div className="p-6 bg-white border border-emerald-200 rounded-2xl text-center space-y-4 shadow-sm animate-in zoom-in-95">
             <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto" />
             <div>
-              <h3 className="text-lg font-bold text-slate-900">
+              <h3 className="text-lg font-bold text-primary">
                 {generatedResult.type === "student" ? "Student ID Created Successfully!" : "Partner Agency Registered!"}
               </h3>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Client: <span className="font-semibold text-slate-800">{generatedResult.name}</span> ({generatedResult.phone})
+              <p className="text-xs text-muted-foreground mt-0.5">
+                Client: <span className="font-semibold text-primary">{generatedResult.name}</span> ({generatedResult.phone})
               </p>
             </div>
 
-            <div className="p-4 bg-blue-50 border border-blue-200 rounded-xl max-w-md mx-auto">
-              <span className="text-[11px] font-bold text-brand-blue uppercase tracking-wider block">
+            <div className="p-4 bg-brand-subtle border border-brand-hairline rounded-xl max-w-md mx-auto">
+              <span className="text-[11px] font-bold text-accent uppercase tracking-wider block">
                 {generatedResult.type === "student" ? "Generated Student Code" : "Generated Agency Code"}
               </span>
-              <div className="text-3xl font-mono font-extrabold text-brand-blue mt-1">
+              <div className="text-3xl font-mono font-extrabold text-accent mt-1">
                 {generatedResult.code}
               </div>
             </div>
@@ -639,7 +639,7 @@ function ClientHubTab() {
             <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto pt-2">
               <Button
                 variant="outline"
-                className="flex-1 rounded-xl h-10 border-slate-300"
+                className="flex-1 rounded-xl h-10 border-brand-hairline"
                 onClick={() => {
                   navigator.clipboard.writeText(generatedResult.code);
                   toast.success("Code copied!");
@@ -649,7 +649,7 @@ function ClientHubTab() {
               </Button>
               <Button
                 variant="outline"
-                className="flex-1 rounded-xl h-10 border-slate-300"
+                className="flex-1 rounded-xl h-10 border-brand-hairline"
                 onClick={() => {
                   navigator.clipboard.writeText(
                     generatedResult.type === "student"
@@ -662,7 +662,7 @@ function ClientHubTab() {
                 <Send className="w-4 h-4 mr-2 text-emerald-600" /> Copy WhatsApp Msg
               </Button>
               <a href={generatedResult.url} target="_blank" rel="noreferrer" className="flex-1">
-                <Button className="w-full rounded-xl h-10 bg-brand-blue text-white">
+                <Button className="w-full rounded-xl h-10 bg-accent hover:bg-[#0C6B6E] text-white">
                   <ExternalLink className="w-4 h-4 mr-2" /> Open Link
                 </Button>
               </a>
@@ -670,7 +670,7 @@ function ClientHubTab() {
 
             <Button
               variant="ghost"
-              className="text-xs text-slate-500 mt-2"
+              className="text-xs text-muted-foreground mt-2"
               onClick={() => {
                 setFullName("");
                 setEmail("");
@@ -689,7 +689,7 @@ function ClientHubTab() {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="text-xs font-semibold text-slate-700 block mb-1">
+                <label className="text-xs font-semibold text-primary block mb-1">
                   {creatorType === "student" ? "Student Full Name *" : "Agency / Company Name *"}
                 </label>
                 <Input
@@ -702,7 +702,7 @@ function ClientHubTab() {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-700 block mb-1">
+                <label className="text-xs font-semibold text-primary block mb-1">
                   Phone / WhatsApp *
                 </label>
                 <Input
@@ -715,7 +715,7 @@ function ClientHubTab() {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-700 block mb-1">
+                <label className="text-xs font-semibold text-primary block mb-1">
                   Email Address *
                 </label>
                 <Input
@@ -732,11 +732,11 @@ function ClientHubTab() {
             {creatorType === "student" ? (
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">Destination</label>
+                  <label className="text-xs font-semibold text-primary block mb-1">Destination</label>
                   <select
                     value={destination}
                     onChange={(e) => setDestination(e.target.value)}
-                    className="w-full h-10 rounded-xl border border-slate-300 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue"
+                    className="w-full h-10 rounded-xl border border-brand-hairline bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
                   >
                     <option value="UK">United Kingdom (UK)</option>
                     <option value="Canada">Canada</option>
@@ -747,11 +747,11 @@ function ClientHubTab() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">Intake</label>
+                  <label className="text-xs font-semibold text-primary block mb-1">Intake</label>
                   <select
                     value={targetIntake}
                     onChange={(e) => setTargetIntake(e.target.value)}
-                    className="w-full h-10 rounded-xl border border-slate-300 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue"
+                    className="w-full h-10 rounded-xl border border-brand-hairline bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
                   >
                     <option value="Sep 2026">Sep 2026</option>
                     <option value="Jan 2027">Jan 2027</option>
@@ -760,7 +760,7 @@ function ClientHubTab() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">Target Program (Optional)</label>
+                  <label className="text-xs font-semibold text-primary block mb-1">Target Program (Optional)</label>
                   <Input
                     value={targetProgram}
                     onChange={(e) => setTargetProgram(e.target.value)}
@@ -770,7 +770,7 @@ function ClientHubTab() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">Referred Agent ID (Optional)</label>
+                  <label className="text-xs font-semibold text-primary block mb-1">Referred Agent ID (Optional)</label>
                   <Input
                     value={agencyCode}
                     onChange={(e) => setAgencyCode(e.target.value.toUpperCase())}
@@ -782,7 +782,7 @@ function ClientHubTab() {
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">City / Region</label>
+                  <label className="text-xs font-semibold text-primary block mb-1">City / Region</label>
                   <Input
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
@@ -791,7 +791,7 @@ function ClientHubTab() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">Agreed Commission Rate (%)</label>
+                  <label className="text-xs font-semibold text-primary block mb-1">Agreed Commission Rate (%)</label>
                   <Input
                     value={commissionRate}
                     onChange={(e) => setCommissionRate(e.target.value)}
@@ -805,7 +805,7 @@ function ClientHubTab() {
             <Button
               type="submit"
               disabled={isPending}
-              className="w-full sm:w-auto px-8 h-11 bg-brand-blue hover:bg-brand-blue-dark text-white font-semibold rounded-xl transition-all shadow-sm"
+              className="w-full sm:w-auto px-8 h-11 bg-accent hover:bg-[#0C6B6E] text-white font-semibold rounded-xl transition-all shadow-sm"
             >
               {isPending
                 ? "Generating ID..."
@@ -824,7 +824,7 @@ function ClientHubTab() {
             <button
               onClick={() => setSubTab("students")}
               className={`text-sm font-bold pb-1 transition-all ${
-                subTab === "students" ? "text-brand-blue border-b-2 border-brand-blue" : "text-slate-500 hover:text-slate-800"
+                subTab === "students" ? "text-accent border-b-2 border-accent" : "text-muted-foreground hover:text-primary"
               }`}
             >
               🎓 All Students ({studentsQuery.data?.length ?? 0})
@@ -832,7 +832,7 @@ function ClientHubTab() {
             <button
               onClick={() => setSubTab("agencies")}
               className={`text-sm font-bold pb-1 transition-all ml-4 ${
-                subTab === "agencies" ? "text-brand-blue border-b-2 border-brand-blue" : "text-slate-500 hover:text-slate-800"
+                subTab === "agencies" ? "text-accent border-b-2 border-accent" : "text-muted-foreground hover:text-primary"
               }`}
             >
               🏢 Partner Agencies ({agenciesQuery.data?.length ?? 0})
@@ -840,16 +840,16 @@ function ClientHubTab() {
           </div>
           <button
             onClick={() => { studentsQuery.refetch(); agenciesQuery.refetch(); }}
-            className="text-xs text-brand-blue hover:underline flex items-center gap-1"
+            className="text-xs text-accent hover:underline flex items-center gap-1"
           >
             <RefreshCw className="w-3.5 h-3.5" /> Refresh List
           </button>
         </div>
 
         {subTab === "students" ? (
-          <div className="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-sm">
+          <div className="bg-white rounded-2xl border border-brand-hairline overflow-x-auto shadow-sm">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b text-slate-600 font-semibold uppercase tracking-wider">
+              <thead className="bg-brand-subtle border-b text-muted-foreground font-semibold uppercase tracking-wider">
                 <tr>
                   <th className="p-3">Student ID</th>
                   <th className="p-3">Student Name</th>
@@ -860,27 +860,27 @@ function ClientHubTab() {
                   <th className="p-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-brand-hairline">
                 {studentsQuery.data?.length === 0 && (
                   <tr>
-                    <td colSpan={7} className="p-6 text-center text-slate-400">
+                    <td colSpan={7} className="p-6 text-center text-muted-foreground">
                       No students created yet. Use the generator above to issue the first ID!
                     </td>
                   </tr>
                 )}
                 {studentsQuery.data?.map((stu: any) => (
-                  <tr key={stu.id} className="hover:bg-slate-50/70 transition-colors">
-                    <td className="p-3 font-mono font-bold text-brand-blue">{stu.studentCode}</td>
-                    <td className="p-3 font-semibold text-slate-900">{stu.fullName}</td>
-                    <td className="p-3 text-slate-500">{stu.phone}<br />{stu.email}</td>
+                  <tr key={stu.id} className="hover:bg-brand-subtle/50 transition-colors">
+                    <td className="p-3 font-mono font-bold text-accent">{stu.studentCode}</td>
+                    <td className="p-3 font-semibold text-primary">{stu.fullName}</td>
+                    <td className="p-3 text-muted-foreground">{stu.phone}<br />{stu.email}</td>
                     <td className="p-3">{stu.destinationCountry} ({stu.targetIntake})</td>
                     <td className="p-3">
                       {stu.agencyCode ? (
-                        <span className="font-mono bg-blue-50 text-brand-blue px-2 py-0.5 rounded text-[11px]">
+                        <span className="font-mono bg-brand-subtle text-accent px-2 py-0.5 rounded text-[11px]">
                           {stu.agencyCode}
                         </span>
                       ) : (
-                        <span className="text-slate-400">Direct</span>
+                        <span className="text-muted-foreground">Direct</span>
                       )}
                     </td>
                     <td className="p-3">
@@ -892,7 +892,7 @@ function ClientHubTab() {
                             stage: e.target.value as any,
                           })
                         }
-                        className="h-8 rounded-lg border border-slate-300 text-xs font-semibold px-2 bg-white text-slate-800 focus:ring-1 focus:ring-brand-blue"
+                        className="h-8 rounded-lg border border-brand-hairline text-xs font-semibold px-2 bg-white text-primary focus:ring-1 focus:ring-accent"
                       >
                         {CLIENT_STAGES.map((st) => (
                           <option key={st.value} value={st.value}>
@@ -906,7 +906,7 @@ function ClientHubTab() {
                         href={`/track?id=${stu.studentCode}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-brand-blue hover:underline font-semibold"
+                        className="inline-flex items-center gap-1 text-accent hover:underline font-semibold"
                       >
                         <ExternalLink className="w-3.5 h-3.5" /> Track
                       </a>
@@ -917,9 +917,9 @@ function ClientHubTab() {
             </table>
           </div>
         ) : (
-          <div className="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-sm">
+          <div className="bg-white rounded-2xl border border-brand-hairline overflow-x-auto shadow-sm">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b text-slate-600 font-semibold uppercase tracking-wider">
+              <thead className="bg-brand-subtle border-b text-muted-foreground font-semibold uppercase tracking-wider">
                 <tr>
                   <th className="p-3">Agency Code</th>
                   <th className="p-3">Agency Name</th>
@@ -929,10 +929,10 @@ function ClientHubTab() {
                   <th className="p-3 text-right">Dedicated Lead Link</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-brand-hairline">
                 {agenciesQuery.data?.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="p-6 text-center text-slate-400">
+                    <td colSpan={6} className="p-6 text-center text-muted-foreground">
                       No partner agencies registered yet.
                     </td>
                   </tr>
@@ -940,17 +940,17 @@ function ClientHubTab() {
                 {agenciesQuery.data?.map((ag: any) => {
                   const leadUrl = `https://nawinsedutech.com/partner/submit?agentId=${ag.agencyCode}`;
                   return (
-                    <tr key={ag.id} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="p-3 font-mono font-bold text-brand-blue">{ag.agencyCode}</td>
-                      <td className="p-3 font-semibold text-slate-900">{ag.agencyName}</td>
+                    <tr key={ag.id} className="hover:bg-brand-subtle/50 transition-colors">
+                      <td className="p-3 font-mono font-bold text-accent">{ag.agencyCode}</td>
+                      <td className="p-3 font-semibold text-primary">{ag.agencyName}</td>
                       <td className="p-3">{ag.contactPerson}</td>
-                      <td className="p-3 text-slate-500">{ag.phone}<br />{ag.email}</td>
+                      <td className="p-3 text-muted-foreground">{ag.phone}<br />{ag.email}</td>
                       <td className="p-3 font-semibold text-emerald-600">{ag.commissionRate}%</td>
                       <td className="p-3 text-right space-x-2">
                         <Button
                           variant="outline"
                           size="sm"
-                          className="h-7 text-xs rounded-lg border-slate-300"
+                          className="h-7 text-xs rounded-lg border-brand-hairline"
                           onClick={() => {
                             navigator.clipboard.writeText(leadUrl);
                             toast.success("Partner submission link copied!");
@@ -959,7 +959,7 @@ function ClientHubTab() {
                           <Copy className="w-3 h-3 mr-1" /> Copy Link
                         </Button>
                         <a href={`/partner/submit?agentId=${ag.agencyCode}`} target="_blank" rel="noreferrer">
-                          <Button size="sm" variant="ghost" className="h-7 text-xs text-brand-blue">
+                          <Button size="sm" variant="ghost" className="h-7 text-xs text-accent">
                             <ExternalLink className="w-3 h-3" />
                           </Button>
                         </a>

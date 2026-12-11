@@ -31,12 +31,18 @@ export default function BookConsultation() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
+      const params = new URLSearchParams(window.location.search);
       await createInquiry.mutateAsync({
         name: formData.name,
         email: formData.email,
         phone: formData.phone || undefined,
         // Primary inquiry subject for CRM/reporting
         subject: formData.courseInterest || "Consultation Booking",
+        lead_source: "book-consultation",
+        landing_page: window.location.pathname,
+        utm_source: params.get("utm_source") ?? undefined,
+        utm_medium: params.get("utm_medium") ?? undefined,
+        utm_campaign: params.get("utm_campaign") ?? undefined,
         message: `Country: ${formData.countryInterest}\nPreferred: ${formData.preferredDate} ${formData.preferredTime}\nNotes: ${formData.notes}`
       });
 
@@ -59,38 +65,39 @@ export default function BookConsultation() {
       <Navigation />
 
       {/* Google Calendar Booking — Primary CTA */}
-      <section className="py-16 bg-gradient-to-br from-brand-ink via-brand-blue-dark to-brand-blue-dark">
-        <div className="container text-center">
-          <span className="inline-block rounded-full bg-accent/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-5">
+      <section className="relative overflow-hidden py-16 brand-hero">
+        <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[#108184]/20 blur-3xl" />
+        <div className="container relative z-10 text-center">
+          <span className="inline-block rounded-full brand-glass-dark px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#7EDAD6] mb-5">
             Book a Session
           </span>
-          <h1 className="text-4xl font-bold text-white mb-4">Book Your Free Consultation</h1>
-          <p className="text-blue-100/85 max-w-xl mx-auto mb-8 text-lg">
-            Schedule a free one-on-one counseling session with our senior advisor. Pick a time that works for you.
+          <h1 className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white mb-4">Book a free consultation</h1>
+          <p className="text-[#FAF8F5]/85 max-w-xl mx-auto mb-8 text-lg text-center">
+            Schedule a free one-on-one counseling session with our senior counselor. Pick a time that works for you.
           </p>
           <a
             href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ25CqKjdcao9zckdQXO71Cbvd4PY8330aKP3Bi2mUHeeuPdrR35_CIXi2gEOH5t8nSdQm54IAEN"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-accent to-accent px-10 py-4 text-base font-bold text-primary shadow-xl hover:opacity-95 transition-all hover:scale-105"
+            className="brand-cta inline-flex items-center gap-3 rounded-full px-10 py-4 text-base font-bold text-white"
           >
             <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor">
               <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM5 7V6h14v1H5z"/>
             </svg>
             Choose Your Appointment Slot
           </a>
-          <p className="text-blue-200/60 text-xs mt-4">Opens Google Calendar · Free · No commitment</p>
+          <p className="text-[#FAF8F5]/65 text-xs mt-4 text-center">Opens Google Calendar · Free · No commitment</p>
         </div>
       </section>
 
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-r from-brand-blue-dark via-brand-blue-dark to-brand-blue-dark">
+      <section className="py-12 bg-white border-b border-brand-hairline">
         <div className="container">
-          <div className="flex items-center gap-4 mb-6">
-            <BookOpen className="w-12 h-12 text-white" />
-            <h1 className="text-5xl font-bold text-white">Book Free Consultation</h1>
+          <div className="flex items-center gap-4 mb-3">
+            <BookOpen className="w-8 h-8 text-accent" />
+            <h2 className="text-3xl font-bold text-primary">Schedule via Request Form</h2>
           </div>
-          <p className="text-xl text-blue-100 max-w-2xl">
+          <p className="text-lg text-muted-foreground max-w-2xl">
             Get personalized guidance from our expert counselors for your study abroad journey
           </p>
         </div>
@@ -99,9 +106,9 @@ export default function BookConsultation() {
       {/* Booking Form */}
       <section className="py-20 bg-white">
         <div className="container max-w-4xl">
-          <Card className="p-8 md:p-12 border border-blue-100/70 bg-white shadow-xl">
+          <Card className="p-8 md:p-12 border border-brand-hairline bg-white shadow-xl">
             <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold text-brand-ink mb-4">Schedule Your Session</h2>
+              <h2 className="text-2xl sm:text-3xl font-normal tracking-[-0.02em] text-brand-ink mb-4">Schedule Your Session</h2>
               <p className="text-muted-foreground">Choose your preferred date and time - all sessions are free</p>
             </div>
 
@@ -118,7 +125,7 @@ export default function BookConsultation() {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="Enter your full name"
-                      className="pl-10 border-blue-100"
+                      className="pl-10 border-brand-hairline"
                       required
                     />
                   </div>
@@ -135,7 +142,7 @@ export default function BookConsultation() {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="Enter your email"
-                      className="pl-10 border-blue-100"
+                      className="pl-10 border-brand-hairline"
                       required
                     />
                   </div>
@@ -155,7 +162,7 @@ export default function BookConsultation() {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="Enter your phone"
-                      className="pl-10 border-blue-100"
+                      className="pl-10 border-brand-hairline"
                     />
                   </div>
                 </div>
@@ -167,7 +174,7 @@ export default function BookConsultation() {
                     name="countryInterest"
                     value={formData.countryInterest}
                     onChange={handleChange}
-                    className="w-full px-4 py-2 border border-blue-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2 border border-brand-hairline rounded-lg focus:outline-none focus:ring-2 focus:ring-accent"
                     required
                   >
                     <option value="">Select country</option>
@@ -189,7 +196,7 @@ export default function BookConsultation() {
                     value={formData.courseInterest}
                     onChange={handleChange}
                     placeholder="e.g., Computer Science, MBA, Engineering"
-                    className="pl-10 border-blue-100"
+                    className="pl-10 border-brand-hairline"
                   />
                 </div>
               </div>
@@ -206,7 +213,7 @@ export default function BookConsultation() {
                       type="date"
                       value={formData.preferredDate}
                       onChange={handleChange}
-                      className="pl-10 border-blue-100"
+                      className="pl-10 border-brand-hairline"
                       required
                     />
                   </div>
@@ -221,7 +228,7 @@ export default function BookConsultation() {
                       name="preferredTime"
                       value={formData.preferredTime}
                       onChange={handleChange}
-                      className="w-full px-4 py-2 border border-blue-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 pl-10"
+                      className="w-full px-4 py-2 border border-brand-hairline rounded-lg focus:outline-none focus:ring-2 focus:ring-accent pl-10"
                       required
                     >
                       <option value="">Select time slot</option>
@@ -243,7 +250,7 @@ export default function BookConsultation() {
                   onChange={handleChange}
                   placeholder="Any specific questions or requirements..."
                   rows={4}
-                  className="w-full px-4 py-2 border border-blue-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-2 border border-brand-hairline rounded-lg focus:outline-none focus:ring-2 focus:ring-accent"
                 />
               </div>
 
@@ -252,14 +259,14 @@ export default function BookConsultation() {
                 <Button
                   type="submit"
                   disabled={createInquiry.isPending}
-                  className="w-full md:w-auto px-12 py-6 text-lg font-semibold bg-gradient-to-r from-brand-blue-dark to-[#213a5b] hover:from-brand-blue-dark hover:to-brand-blue"
+                  className="w-full md:w-auto px-12 py-6 text-lg font-semibold rounded-full bg-accent hover:bg-[#0C6B6E] text-white"
                 >
-                  {createInquiry.isPending ? "Booking..." : "Book Free Consultation"}
+                  {createInquiry.isPending ? "Booking..." : "Book a free consultation"}
                 </Button>
               </div>
 
               <p className="text-sm text-center text-muted-foreground">
-                By booking, you agree to our <button onClick={() => setLocation("/privacy")} className="text-brand-blue-dark hover:underline">Privacy Policy</button>
+                By booking, you agree to our <button onClick={() => setLocation("/privacy")} className="text-accent hover:underline">Privacy Policy</button>
               </p>
             </form>
           </Card>
@@ -269,9 +276,9 @@ export default function BookConsultation() {
       {/* Office Hours */}
       <section className="py-20 bg-brand-subtle">
         <div className="container">
-          <Card className="p-8 border border-blue-100/70 bg-white max-w-2xl mx-auto">
+          <Card className="p-8 border border-brand-hairline bg-white max-w-2xl mx-auto">
             <div className="flex items-start gap-4">
-              <Clock className="w-12 h-12 text-brand-blue-dark flex-shrink-0" />
+              <Clock className="w-12 h-12 text-accent flex-shrink-0" />
               <div>
                 <h3 className="text-xl font-bold text-brand-ink mb-4">Office Hours</h3>
                 <div className="space-y-2 text-muted-foreground">

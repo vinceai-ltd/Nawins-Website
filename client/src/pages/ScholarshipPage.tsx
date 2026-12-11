@@ -58,12 +58,12 @@ const SCHOLARSHIPS: Scholarship[] = [
 function SectionTitle({ icon, title, subtitle }: { icon: React.ReactNode; title: string; subtitle: string }) {
   return (
     <div className="text-center mb-12">
-      <div className="inline-flex items-center gap-3 mb-4 px-4 py-2 rounded-full bg-accent/15 border border-accent/25">
-        {icon}
+      <div className="inline-flex items-center gap-3 mb-4 px-4 py-2 rounded-full bg-white border border-brand-hairline">
+        <span className="text-accent">{icon}</span>
         <span className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Scholarships</span>
       </div>
       <h1 className="text-5xl font-bold text-brand-ink mb-4">{title}</h1>
-      <p className="text-xl text-muted-foreground max-w-2xl mx-auto">{subtitle}</p>
+      <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto text-center">{subtitle}</p>
     </div>
   );
 }
@@ -75,13 +75,14 @@ export default function ScholarshipPage() {
     <div className="min-h-screen bg-brand-subtle">
       <Navigation />
 
-      <section className="py-20 bg-gradient-to-br from-brand-ink via-brand-blue-dark to-brand-blue-dark">
-        <div className="container max-w-4xl">
-          <span className="inline-block rounded-full bg-accent/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-5">
+      <section className="relative overflow-hidden py-20 brand-hero">
+        <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[#108184]/20 blur-3xl" />
+        <div className="container relative z-10 max-w-4xl">
+          <span className="inline-block rounded-full brand-glass-dark px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#7EDAD6] mb-5">
             Scholarships & Bursaries
           </span>
-          <h1 className="text-5xl font-bold text-white mb-4">Find funding for your study abroad journey</h1>
-          <p className="text-blue-100/85 text-lg">
+          <h1 className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white mb-4">Find funding for your study abroad journey</h1>
+          <p className="text-[#FAF8F5]/85 text-lg">
             Nawins Education helps you identify scholarship opportunities and prepare the right application documents.
           </p>
         </div>
@@ -97,10 +98,10 @@ export default function ScholarshipPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {SCHOLARSHIPS.map((s) => (
-              <Card key={`${s.country}-${s.name}`} className="p-6 border border-blue-100 bg-white">
+              <Card key={`${s.country}-${s.name}`} className="p-6 border border-brand-hairline bg-white">
                 <div className="flex items-start justify-between gap-4 mb-4">
                   <div>
-                    <div className="inline-flex items-center gap-2 rounded-full bg-accent/15 border border-accent/25 px-3 py-1 mb-3">
+                    <div className="inline-flex items-center gap-2 rounded-full bg-brand-subtle border border-brand-hairline px-3 py-1 mb-3">
                       <Landmark className="w-4 h-4 text-accent" />
                       <span className="text-xs font-semibold text-accent">{s.country}</span>
                     </div>
@@ -109,13 +110,13 @@ export default function ScholarshipPage() {
                   </div>
                   <div className="text-right">
                     <p className="text-sm text-muted-foreground">Amount</p>
-                    <p className="text-lg font-bold text-green-700">{s.amount}</p>
+                    <p className="text-lg font-bold text-accent">{s.amount}</p>
                   </div>
                 </div>
 
                 <div className="space-y-3">
                   <div className="flex items-start gap-3">
-                    <ShieldCheck className="w-5 h-5 text-green-600 mt-0.5" />
+                    <ShieldCheck className="w-5 h-5 text-accent mt-0.5" />
                     <p className="text-sm text-muted-foreground">{s.eligibility}</p>
                   </div>
                   <div className="flex items-start gap-3">
@@ -127,7 +128,7 @@ export default function ScholarshipPage() {
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Button
                     onClick={() => setLocation("/free-assessment")}
-                    className="bg-accent hover:bg-accent text-white rounded-full px-6"
+                    className="bg-accent hover:bg-[#0C6B6E] text-white rounded-full px-6"
                   >
                     Get scholarship match
                   </Button>
@@ -135,7 +136,7 @@ export default function ScholarshipPage() {
                     <Button
                       onClick={() => window.open(s.applyUrl!, "_blank")}
                       variant="outline"
-                      className="border-accent/50 text-brand-ink hover:bg-accent/10 rounded-full px-6"
+                      className="border-brand-hairline text-brand-ink hover:bg-brand-subtle rounded-full px-6"
                     >
                       Learn more
                       <ExternalLink className="w-4 h-4 ml-2" />
@@ -147,7 +148,7 @@ export default function ScholarshipPage() {
           </div>
 
           <div className="mt-10">
-            <Card className="p-6 border border-blue-100 bg-white">
+            <Card className="p-6 border border-brand-hairline bg-white">
               <h3 className="text-lg font-bold text-brand-ink mb-2">Want a personalized scholarship shortlist?</h3>
               <p className="text-sm text-muted-foreground">
                 Share your academic background, test score (if any), preferred country/intake, and budget. We will identify scholarships that fit your profile.
@@ -155,9 +156,9 @@ export default function ScholarshipPage() {
               <div className="mt-4">
                 <Button
                   onClick={() => setLocation("/book-consultation")}
-                  className="bg-primary hover:bg-brand-blue-dark text-white rounded-full px-6"
+                  className="bg-primary hover:bg-[#040F23] text-white rounded-full px-6"
                 >
-                  Book consultation
+                  Book a free consultation
                 </Button>
               </div>
             </Card>

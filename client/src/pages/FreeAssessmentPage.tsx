@@ -11,7 +11,7 @@ const COUNTRIES = ["United Kingdom", "Ireland", "Germany", "Canada", "Australia"
 const QUALIFICATIONS = ["10th Standard", "12th Standard / HSC", "Diploma", "Bachelor's Degree", "Master's Degree"];
 const IELTS_OPTIONS = ["7.0+", "6.5", "6.0", "5.5", "Not yet taken", "Planning to take"];
 const BUDGETS = ["Under ₹15 Lakhs", "₹15 – ₹25 Lakhs", "₹25 – ₹50 Lakhs", "₹50 Lakhs+"];
-const INTAKES = ["January 2026", "May 2026", "September 2026", "January 2027", "September 2027"];
+const INTAKES = ["January 2027", "May 2027", "September 2027", "January 2028", "September 2028"];
 
 export default function FreeAssessment() {
   const createInquiry = trpc.inquiries.create.useMutation();
@@ -60,13 +60,14 @@ export default function FreeAssessment() {
     <div className="min-h-screen bg-brand-subtle">
       <Navigation />
 
-      <section className="py-16 bg-gradient-to-br from-brand-ink via-brand-blue-dark to-brand-blue-dark">
-        <div className="container text-center max-w-2xl mx-auto">
-          <span className="inline-block rounded-full bg-accent/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-5">
+      <section className="relative overflow-hidden py-16 brand-hero">
+        <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[#108184]/20 blur-3xl" />
+        <div className="container relative z-10 text-center max-w-2xl mx-auto">
+          <span className="inline-block rounded-full brand-glass-dark px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#7EDAD6] mb-5">
             Free Service
           </span>
-          <h1 className="text-4xl font-bold text-white mb-3">Get Your Free Profile Assessment</h1>
-          <p className="text-blue-100/85">Fill in your details and we'll shortlist the best universities for your profile — completely free.</p>
+          <h1 className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white mb-3">Get Your Free Profile Assessment</h1>
+          <p className="text-[#FAF8F5]/85 text-center">Fill in your details and we'll shortlist the best universities for your profile — completely free.</p>
           <div className="flex justify-center gap-2 mt-6">
             {[1,2,3].map(n => (
               <div key={n} className={`h-2 rounded-full transition-all ${n <= step ? "w-12 bg-accent" : "w-6 bg-white/20"}`} />
@@ -77,7 +78,7 @@ export default function FreeAssessment() {
 
       <section className="py-12">
         <div className="container max-w-xl mx-auto">
-          <div className="bg-white rounded-2xl border border-blue-100 p-8 shadow-sm">
+          <div className="brand-card rounded-2xl p-8">
 
             {step === 1 && (
               <div className="space-y-5">
@@ -95,7 +96,7 @@ export default function FreeAssessment() {
                   <Input type="tel" value={form.phone} onChange={e => set("phone", e.target.value)} placeholder="+91 XXXXXXXXXX" className="rounded-xl h-11" />
                 </div>
                 <Button onClick={() => { if (form.name && form.email && form.phone) setStep(2); else toast.error("Please fill all fields"); }}
-                  className="w-full h-12 rounded-xl bg-gradient-to-r from-brand-blue-dark to-brand-blue text-white font-semibold">
+                  className="w-full h-12 rounded-xl bg-accent hover:bg-[#0C6B6E] text-white font-semibold">
                   Continue <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </div>
@@ -109,7 +110,7 @@ export default function FreeAssessment() {
                   <div className="grid grid-cols-2 gap-2">
                     {COUNTRIES.map(c => (
                       <button key={c} onClick={() => set("country", c)}
-                        className={`text-sm rounded-xl border p-2.5 text-left transition-all ${form.country === c ? "border-brand-blue bg-blue-50 text-brand-blue font-semibold" : "border-blue-100 text-muted-foreground hover:border-brand-blue"}`}>
+                        className={`text-sm rounded-xl border p-2.5 text-left transition-all ${form.country === c ? "border-accent bg-brand-subtle text-accent font-semibold" : "border-brand-hairline text-muted-foreground hover:border-accent"}`}>
                         {c}
                       </button>
                     ))}
@@ -120,7 +121,7 @@ export default function FreeAssessment() {
                   <div className="space-y-2">
                     {QUALIFICATIONS.map(q => (
                       <button key={q} onClick={() => set("qualification", q)}
-                        className={`w-full text-sm rounded-xl border p-2.5 text-left transition-all ${form.qualification === q ? "border-brand-blue bg-blue-50 text-brand-blue font-semibold" : "border-blue-100 text-muted-foreground hover:border-brand-blue"}`}>
+                        className={`w-full text-sm rounded-xl border p-2.5 text-left transition-all ${form.qualification === q ? "border-accent bg-brand-subtle text-accent font-semibold" : "border-brand-hairline text-muted-foreground hover:border-accent"}`}>
                         {q}
                       </button>
                     ))}
@@ -129,7 +130,7 @@ export default function FreeAssessment() {
                 <div className="flex gap-2">
                   <Button variant="outline" onClick={() => setStep(1)} className="flex-1 rounded-xl h-11">Back</Button>
                   <Button onClick={() => { if (form.country && form.qualification) setStep(3); else toast.error("Please select country and qualification"); }}
-                    className="flex-1 h-11 rounded-xl bg-gradient-to-r from-brand-blue-dark to-brand-blue text-white font-semibold">
+                    className="flex-1 h-11 rounded-xl bg-accent hover:bg-[#0C6B6E] text-white font-semibold">
                     Continue <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </div>
@@ -144,7 +145,7 @@ export default function FreeAssessment() {
                   <div className="grid grid-cols-2 gap-2">
                     {IELTS_OPTIONS.map(o => (
                       <button key={o} onClick={() => set("ielts", o)}
-                        className={`text-sm rounded-xl border p-2.5 text-left transition-all ${form.ielts === o ? "border-brand-blue bg-blue-50 text-brand-blue font-semibold" : "border-blue-100 text-muted-foreground hover:border-brand-blue"}`}>
+                        className={`text-sm rounded-xl border p-2.5 text-left transition-all ${form.ielts === o ? "border-accent bg-brand-subtle text-accent font-semibold" : "border-brand-hairline text-muted-foreground hover:border-accent"}`}>
                         {o}
                       </button>
                     ))}
@@ -155,7 +156,7 @@ export default function FreeAssessment() {
                   <div className="space-y-2">
                     {BUDGETS.map(b => (
                       <button key={b} onClick={() => set("budget", b)}
-                        className={`w-full text-sm rounded-xl border p-2.5 text-left transition-all ${form.budget === b ? "border-brand-blue bg-blue-50 text-brand-blue font-semibold" : "border-blue-100 text-muted-foreground hover:border-brand-blue"}`}>
+                        className={`w-full text-sm rounded-xl border p-2.5 text-left transition-all ${form.budget === b ? "border-accent bg-brand-subtle text-accent font-semibold" : "border-brand-hairline text-muted-foreground hover:border-accent"}`}>
                         {b}
                       </button>
                     ))}
@@ -166,7 +167,7 @@ export default function FreeAssessment() {
                   <div className="grid grid-cols-2 gap-2">
                     {INTAKES.map(i => (
                       <button key={i} onClick={() => set("intake", i)}
-                        className={`text-sm rounded-xl border p-2.5 text-left transition-all ${form.intake === i ? "border-brand-blue bg-blue-50 text-brand-blue font-semibold" : "border-blue-100 text-muted-foreground hover:border-brand-blue"}`}>
+                        className={`text-sm rounded-xl border p-2.5 text-left transition-all ${form.intake === i ? "border-accent bg-brand-subtle text-accent font-semibold" : "border-brand-hairline text-muted-foreground hover:border-accent"}`}>
                         {i}
                       </button>
                     ))}
@@ -175,7 +176,7 @@ export default function FreeAssessment() {
                 <div className="flex gap-2">
                   <Button variant="outline" onClick={() => setStep(2)} className="flex-1 rounded-xl h-11">Back</Button>
                   <Button onClick={handleSubmit} disabled={createInquiry.isPending}
-                    className="flex-1 h-12 rounded-xl bg-gradient-to-r from-accent to-accent text-primary font-bold">
+                    className="flex-1 h-12 rounded-xl bg-accent hover:bg-[#0C6B6E] text-white font-bold">
                     {createInquiry.isPending ? "Submitting..." : "Get My Free Assessment"}
                   </Button>
                 </div>

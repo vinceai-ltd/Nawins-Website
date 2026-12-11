@@ -15,27 +15,27 @@ const COOKIE_TYPES = [
     icon: ShieldCheck,
     title: "Strictly Necessary",
     badge: "Always On",
-    color: "text-blue-700 bg-blue-50",
+    color: "text-primary bg-brand-subtle border border-brand-hairline",
     desc: "Required for the website to function — page navigation, security, and remembering your cookie preferences. These cannot be disabled.",
   },
   {
     icon: BarChart3,
     title: "Analytics",
     badge: "Optional",
-    color: "text-purple-700 bg-purple-50",
+    color: "text-accent bg-brand-subtle border border-brand-hairline",
     desc: "Help us understand how visitors interact with our site — which pages are most useful and where students drop off in the enquiry process — so we can keep improving it.",
   },
   {
     icon: Megaphone,
     title: "Marketing",
     badge: "Optional",
-    color: "text-amber-700 bg-amber-50",
+    color: "text-primary bg-brand-subtle border border-brand-hairline",
     desc: "Used to show you relevant study-abroad content and remarketing, such as reminders about destinations or scholarships you've shown interest in.",
   },
 ];
 
 export default function Cookies() {
-  const lastUpdated = "June 20, 2026";
+  const lastUpdated = "December 11, 2026";
 
   const reopenPreferences = () => {
     try {
@@ -48,14 +48,14 @@ export default function Cookies() {
     <div className="min-h-screen bg-brand-subtle">
       <Navigation />
 
-      <section className="relative overflow-hidden py-16 bg-gradient-to-br from-brand-ink via-brand-blue-dark to-brand-blue-dark">
-        <div className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-accent/10 blur-3xl" />
+      <section className="relative overflow-hidden py-16 brand-hero">
+        <div className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-accent/20 blur-3xl" />
         <div className="container relative">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#FAF8F5] mb-4">
             <Cookie className="w-3.5 h-3.5" /> Legal
           </span>
-          <h1 className="text-4xl sm:text-5xl font-bold text-white mb-2">Cookie Policy</h1>
-          <p className="text-blue-100/80">Last updated: {lastUpdated} · Nawins Edutech Private Limited</p>
+          <h1 className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white mb-2">Cookie Policy</h1>
+          <p className="text-[#FAF8F5]/85">Last updated: {lastUpdated} · Nawins Edutech Private Limited</p>
         </div>
       </section>
 
@@ -63,7 +63,7 @@ export default function Cookies() {
         <div className="container max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-10">
             <aside className="hidden lg:block">
-              <div className="sticky top-24 rounded-2xl bg-white border border-blue-100 p-5 shadow-sm">
+              <div className="sticky top-24 rounded-2xl bg-white border border-brand-hairline p-5 shadow-sm">
                 <p className="text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground mb-4">On This Page</p>
                 <nav className="space-y-1">
                   {SECTIONS.map((s, i) => (
@@ -72,14 +72,14 @@ export default function Cookies() {
                       href={`#${s.id}`}
                       className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-muted-foreground hover:bg-brand-subtle hover:text-brand-ink transition-colors"
                     >
-                      <span className="flex-shrink-0 w-5 h-5 rounded-full bg-accent/10 text-accent text-[10px] font-bold flex items-center justify-center">{i + 1}</span>
+                      <span className="flex-shrink-0 w-5 h-5 rounded-full bg-brand-subtle text-accent text-[10px] font-bold flex items-center justify-center">{i + 1}</span>
                       {s.title}
                     </a>
                   ))}
                 </nav>
                 <button
                   onClick={reopenPreferences}
-                  className="mt-5 w-full rounded-xl bg-gradient-to-r from-brand-blue-dark to-brand-blue text-white text-xs font-semibold py-2.5 hover:opacity-90 transition-opacity"
+                  className="mt-5 w-full rounded-xl bg-accent hover:bg-[#0C6B6E] text-white text-xs font-semibold py-2.5 transition-colors"
                 >
                   Manage Cookie Preferences
                 </button>
@@ -87,24 +87,24 @@ export default function Cookies() {
             </aside>
 
             <div className="space-y-6">
-              <section id="what-are-cookies" className="rounded-2xl bg-white border border-blue-100 p-8 shadow-sm scroll-mt-24">
+              <section id="what-are-cookies" className="rounded-2xl bg-white border border-brand-hairline p-8 shadow-sm scroll-mt-24">
                 <SectionHeading num={1} icon={Cookie} title="What Are Cookies" />
                 <p className="text-muted-foreground leading-relaxed">
                   Cookies are small text files placed on your device when you visit nawinsedutech.com. They help us provide a better experience by remembering your preferences and understanding how visitors use our site. When you first visit, you'll see a cookie banner where you can accept, reject, or customise which categories you allow.
                 </p>
               </section>
 
-              <section id="types" className="rounded-2xl bg-white border border-blue-100 p-8 shadow-sm scroll-mt-24">
+              <section id="types" className="rounded-2xl bg-white border border-brand-hairline p-8 shadow-sm scroll-mt-24">
                 <SectionHeading num={2} icon={Settings2} title="Types of Cookies We Use" />
                 <div className="grid sm:grid-cols-3 gap-4">
                   {COOKIE_TYPES.map(c => (
-                    <div key={c.title} className="rounded-xl border border-blue-100 p-5 bg-brand-subtle">
+                    <div key={c.title} className="rounded-xl border border-brand-hairline p-5 bg-brand-subtle">
                       <div className={`inline-flex h-9 w-9 items-center justify-center rounded-lg mb-3 ${c.color}`}>
                         <c.icon className="w-4.5 h-4.5" />
                       </div>
                       <div className="flex items-center gap-2 mb-2">
                         <p className="font-bold text-sm text-brand-ink">{c.title}</p>
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white border border-blue-100 text-muted-foreground">{c.badge}</span>
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white border border-brand-hairline text-muted-foreground">{c.badge}</span>
                       </div>
                       <p className="text-xs text-muted-foreground leading-relaxed">{c.desc}</p>
                     </div>
@@ -112,7 +112,7 @@ export default function Cookies() {
                 </div>
               </section>
 
-              <section id="managing" className="rounded-2xl bg-white border border-blue-100 p-8 shadow-sm scroll-mt-24">
+              <section id="managing" className="rounded-2xl bg-white border border-brand-hairline p-8 shadow-sm scroll-mt-24">
                 <SectionHeading num={3} icon={ShieldCheck} title="Managing Your Preferences" />
                 <p className="text-muted-foreground mb-4">
                   You're always in control of your cookie preferences on our site. You can:
@@ -126,27 +126,27 @@ export default function Cookies() {
                 </ul>
                 <button
                   onClick={reopenPreferences}
-                  className="rounded-xl bg-gradient-to-r from-brand-blue-dark to-brand-blue text-white text-sm font-semibold px-6 py-3 hover:opacity-90 transition-opacity"
+                  className="rounded-xl bg-accent hover:bg-[#0C6B6E] text-white text-sm font-semibold px-6 py-3 transition-colors"
                 >
                   Manage Cookie Preferences
                 </button>
               </section>
 
-              <section id="third-party" className="rounded-2xl bg-white border border-blue-100 p-8 shadow-sm scroll-mt-24">
+              <section id="third-party" className="rounded-2xl bg-white border border-brand-hairline p-8 shadow-sm scroll-mt-24">
                 <SectionHeading num={4} icon={Globe} title="Third-Party Cookies" />
                 <p className="text-muted-foreground leading-relaxed">
                   Our website may use services from trusted third parties that set their own cookies — for example, website analytics providers and embedded maps or chat widgets. These third parties have their own privacy and cookie policies, which we encourage you to review.
                 </p>
               </section>
 
-              <section id="contact" className="rounded-2xl bg-gradient-to-br from-brand-blue-dark to-[#1c3354] p-8 shadow-sm scroll-mt-24">
+              <section id="contact" className="rounded-2xl bg-gradient-to-br from-[#0C3752] to-[#040F23] p-8 shadow-sm scroll-mt-24">
                 <div className="flex items-start gap-4">
                   <div className="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-5 h-5 text-accent" />
+                    <Mail className="w-5 h-5 text-[#FAF8F5]" />
                   </div>
                   <div>
                     <h2 className="text-lg font-bold text-white mb-2">Questions About Cookies?</h2>
-                    <p className="text-blue-100/80 text-sm">Email: <a href="mailto:info@nawinsedutech.com" className="text-accent hover:underline">info@nawinsedutech.com</a></p>
+                    <p className="text-[#FAF8F5]/85 text-sm">Email: <a href="mailto:info@nawinsedutech.com" className="text-white underline hover:text-[#FAF8F5]">info@nawinsedutech.com</a></p>
                   </div>
                 </div>
               </section>
@@ -163,9 +163,9 @@ export default function Cookies() {
 function SectionHeading({ num, icon: Icon, title }: { num: number; icon: any; title: string }) {
   return (
     <div className="flex items-center gap-3 mb-4">
-      <span className="flex-shrink-0 w-9 h-9 rounded-xl bg-gradient-to-br from-brand-blue-dark to-[#1c3354] text-white text-sm font-bold flex items-center justify-center">{num}</span>
+      <span className="flex-shrink-0 w-9 h-9 rounded-xl bg-primary text-white text-sm font-bold flex items-center justify-center">{num}</span>
       <h2 className="text-xl font-bold text-brand-ink flex items-center gap-2">
-        <Icon className="w-5 h-5 text-brand-blue-dark" /> {title}
+        <Icon className="w-5 h-5 text-accent" /> {title}
       </h2>
     </div>
   );

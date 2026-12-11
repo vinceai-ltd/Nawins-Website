@@ -1,0 +1,63 @@
+/* Nawins Education — IDP-Style International Platform Theme Anchored to Brand Logo
+ * Crisp Light Neutrals: Cool Mist (#F7F9FB), Pure White (#FFFFFF), Soft Slate (#EFF4F8)
+ * Exact Logo Colors (Nawins_Education_Logo_Kit):
+ *   Site Dark  #040F23 -> --method-bg (hero/footer deep midnight anchor)
+ *   Logo Navy  #0C3752 -> --ink, primary headings & borders
+ *   Logo Teal  #108184 -> --accent (primary focal signal)
+ *   White      #FFFFFF -> --surface, --accent-ink
+ */
+
+:root,
+[data-theme="nawins"] {
+  /* --- Clean Crisp Light Surfaces (IDP daylight clarity tuned to Logo Navy/Teal) --- */
+  --paper: #f7f9fb;
+  --surface: #ffffff;
+  --surface-muted: #eff4f8;
+
+  /* --- Ink (Logo Navy neutral ramp) --- */
+  --ink: #0c3752;
+  --muted: #3d5265;
+  --soft: #566b7e;
+
+  /* --- Structure (crisp blue-slate hairlines) --- */
+  --rule: rgba(12, 55, 82, 0.10);
+  --rule-strong: rgba(12, 55, 82, 0.22);
+
+  /* --- Accent (ONE focal signal: Exact Logo Teal #108184) --- */
+  --accent: #108184;
+  --accent-tint: rgba(16, 129, 132, 0.10);
+  --accent-ink: #ffffff;
+
+  /* --- Semantic status colors --- */
+  --positive: #15803d;
+  --warning: #b45309;
+  --critical: #b91c1c;
+
+  /* --- Dark Architectural Anchor (Exact Logo Kit Site Dark #040F23) --- */
+  --method-bg: #040f23;
+  --method-ink: #ffffff;
+  --method-muted: #cbd5df;
+
+  /* --- Typography (Modern IDP-style sans display + clean UI body) --- */
+  --display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sans: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* --- Geometry --- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+
+  /* --- Voice & Scale --- */
+  --text-base: 1rem;
+  --scale-ratio: 1.25;
+  --display-weight: 700;
+  --display-tracking: -0.025em;
+  --display-leading: 1.12;
+  --display-transform: none;
+
+  --density: 1.05;
+  --hero-rule-width: 2px;
+  --section-rule-width: 1px;
+  --eyebrow-tracking: 0.10em;
+  --eyebrow-transform: none;
+}

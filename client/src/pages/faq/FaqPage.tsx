@@ -2,7 +2,7 @@ import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/layout/Footer";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ChevronDown, ChevronUp, HelpCircle } from "lucide-react";
+import { ChevronDown, ChevronUp, HelpCircle, Search } from "lucide-react";
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 
@@ -91,6 +91,7 @@ const faqCategories = [
 
 export default function Faq() {
   const [openItems, setOpenItems] = useState<Record<string, boolean>>({});
+  const [searchQuery, setSearchQuery] = useState("");
   const adminFaqsQuery = trpc.faqs.list.useQuery();
 
   // Merge any admin-added FAQs into the built-in categories — matching by
@@ -105,7 +106,18 @@ export default function Faq() {
         base.push({ category: f.category || "General", items: [{ question: f.question, answer: f.answer }] });
       }
     }
-    return base;
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return base;
+    return base
+      .map(c => ({
+        ...c,
+        items: c.items.filter(
+          item =>
+            item.question.toLowerCase().includes(q) ||
+            item.answer.toLowerCase().includes(q)
+        ),
+      }))
+      .filter(c => c.items.length > 0);
   })();
 
   const toggleItem = (categoryIndex: number, itemIndex: number) => {
@@ -120,38 +132,56 @@ export default function Faq() {
     <div className="min-h-screen bg-brand-subtle">
       <Navigation />
 
-      <section className="py-20 bg-gradient-to-r from-brand-blue-dark via-brand-blue-dark to-brand-blue-dark">
-        <div className="container">
+      <section className="relative overflow-hidden py-20 brand-hero">
+        <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[#108184]/20 blur-3xl" />
+        <div className="container relative z-10">
           <div className="flex items-center gap-4 mb-6">
-            <HelpCircle className="w-12 h-12 text-white" />
-            <h1 className="text-5xl font-bold text-white">Frequently Asked Questions</h1>
+            <HelpCircle className="w-12 h-12 text-[#7EDAD6]" />
+            <h1 className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white">Frequently Asked Questions</h1>
           </div>
-          <p className="text-xl text-blue-100 max-w-2xl">
+          <p className="text-xl text-[#FAF8F5]/85 max-w-2xl mb-7">
             Find answers to common questions about studying abroad with Nawins Edutech Private Limited.
           </p>
+          <div className="max-w-lg relative">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7EDAD6]" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search questions (e.g., UK visa, IELTS, scholarships)..."
+              className="w-full h-12 rounded-full border border-white/25 bg-white/10 backdrop-blur-sm pl-11 pr-5 text-sm text-white placeholder:text-[#FAF8F5]/65 focus:outline-none focus:border-[#7EDAD6]"
+            />
+          </div>
         </div>
       </section>
 
       <section className="py-20 bg-brand-subtle">
         <div className="container max-w-4xl">
+          {mergedCategories.length === 0 ? (
+            <Card className="brand-card p-8 text-center">
+              <p className="text-brand-ink font-semibold mb-1 text-center">No matching questions found.</p>
+              <p className="text-sm text-muted-foreground text-center">Try a different keyword or clear the search filter.</p>
+            </Card>
+          ) : null}
           {mergedCategories.map((category, catIdx) => (
             <div key={catIdx} className="mb-12">
-              <h2 className="text-3xl font-bold text-brand-ink mb-8">{category.category}</h2>
+              <h2 className="text-2xl sm:text-3xl font-normal tracking-[-0.02em] text-brand-ink mb-8">{category.category}</h2>
               <div className="space-y-4">
                 {category.items.map((item, itemIdx) => {
                   const key = `${catIdx}-${itemIdx}`;
                   const isOpen = openItems[key];
                   return (
-                    <Card key={itemIdx} className="border-0 shadow-md">
+                    <Card key={itemIdx} className="brand-card">
                       <button
+                        type="button"
                         onClick={() => toggleItem(catIdx, itemIdx)}
-                        className="w-full p-6 text-left flex items-start justify-between gap-4"
-                        aria-expanded={isOpen}
+                        className="w-full p-6 text-left flex items-start justify-between gap-4 cursor-pointer"
+                        aria-expanded={Boolean(isOpen)}
                       >
                         <h3 className="text-lg font-semibold text-brand-ink flex-1">
                           {item.question}
                         </h3>
-                        <span className="text-brand-blue-dark flex-shrink-0 mt-1">
+                        <span className="text-brand-blue-dark flex-shrink-0 mt-1 transition-transform duration-200">
                           {isOpen ? (
                             <ChevronUp className="w-5 h-5" />
                           ) : (
@@ -159,11 +189,13 @@ export default function Faq() {
                           )}
                         </span>
                       </button>
-                      {isOpen && (
-                        <div className="px-6 pb-6">
-                          <p className="text-muted-foreground">{item.answer}</p>
+                      <div className="accordion-grid" data-open={Boolean(isOpen)}>
+                        <div className="accordion-inner">
+                          <div className="px-6 pb-6">
+                            <p className="text-muted-foreground leading-relaxed">{item.answer}</p>
+                          </div>
                         </div>
-                      )}
+                      </div>
                     </Card>
                   );
                 })}
@@ -171,17 +203,17 @@ export default function Faq() {
             </div>
           ))}
 
-          <Card className="p-8 mt-12 border-0 shadow-md bg-gradient-to-r from-brand-blue-dark to-brand-blue-dark">
+          <Card className="p-8 mt-12 border-0 shadow-xl brand-hero">
             <div className="text-center">
               <h2 className="text-2xl font-bold text-white mb-4">
                 Still have questions?
               </h2>
-              <p className="text-blue-100 mb-6">
+              <p className="text-[#FAF8F5]/85 mb-6">
                 Our counselors are here to help you with any queries about studying abroad.
               </p>
               <Button
                 onClick={() => window.location.href = '/contact'}
-                className="bg-white text-brand-blue-dark hover:bg-blue-50 rounded-full px-8"
+                className="bg-accent hover:bg-[#0C6B6E] text-white rounded-full px-8 font-semibold"
               >
                 Contact Us
               </Button>

@@ -1,9 +1,13 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./styles/nawins-theme.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-sans: var(--sans);
+  --font-serif: var(--display);
+  --font-mono: var(--mono);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -40,51 +44,55 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  /* Brand-blue CTA family (gradients/links) and ink/surface tints used across
-     marketing pages. Registered as tokens so components stop hardcoding hex. */
+  /* Semantic bridge: Tailwind tokens inherit strictly from nawins-theme.css */
+  --color-muted: var(--surface-muted);
+  --color-muted-foreground: var(--muted);
   --color-brand-blue: var(--brand-blue);
   --color-brand-blue-dark: var(--brand-blue-dark);
-  --color-brand-ink: var(--brand-ink);
-  --color-brand-subtle: var(--brand-subtle);
+  --color-brand-ink: var(--ink);
+  --color-brand-subtle: var(--surface-muted);
   --color-brand-hairline: var(--brand-hairline);
+  --color-brand-canvas: var(--paper);
 }
 
 :root {
-  /* Brand colors from design brief */
-  --primary: #040F23; /* Primary Navy */
-  --primary-foreground: #FFFFFF;
-  --secondary: #293144; /* Secondary */
-  --accent: #C59D50; /* Premium Gold */
-  --gray: #58585F;
-  --light-gray: #818899;
-  --background: #FFFFFF;
-  --foreground: #1b2330;
+  /* Shadcn/Tailwind compatibility aliases backed by nawins-theme.css */
+  --primary: var(--ink);
+  --primary-foreground: var(--accent-ink);
+  --secondary: var(--surface-muted);
+  --secondary-foreground: var(--ink);
+  --accent-foreground: var(--accent-ink);
+  --gray: var(--muted);
+  --light-gray: var(--soft);
+  --background: var(--surface);
+  --foreground: var(--ink);
   --radius: 0.75rem;
-  --chart-1: #0b2a66;
-  --chart-2: #123b8f;
-  --chart-3: #294fca;
-  --card: rgba(255,255,255,0.9);
-  --card-foreground: var(--foreground);
-  --popover: rgba(255,255,255,0.95);
-  --popover-foreground: var(--foreground);
-  --muted: #f3f4f6;
-  --muted-foreground: #565d6b; /* ~5.7:1 on white — was #6b7280 (~4.0:1, below AA) */
-  --destructive: #C0322B; /* was undefined in light mode; ~5.9:1 on white */
+  --chart-1: #0C3752;
+  --chart-2: #108184;
+  --chart-3: #3E4E5E;
+  --chart-4: #7EDAD6;
+  --chart-5: #F2EFE9;
+  --card: rgba(255,255,255,0.98);
+  --card-foreground: var(--ink);
+  --popover: rgba(255,255,255,0.98);
+  --popover-foreground: var(--ink);
+  --muted-foreground: #3E4E5E; /* 8.55:1 on white */
+  --destructive: var(--critical);
   --destructive-foreground: #FFFFFF;
-  --accent-foreground: var(--primary);
-  --border: rgba(8,15,30,0.06);
-  --input: rgba(8,15,30,0.04);
-  --ring: rgba(197,157,80,0.3);
-  --sidebar: #f8fafc;
-  --sidebar-foreground: var(--foreground);
-  /* Brand-blue CTA family + ink/surface tints (snapped from repeated hex):
-     brand-ink ← #07173d (headings), brand-blue ← #294fca / brand-blue-dark ← #17337d
-     (CTA gradient), brand-subtle ← #f7f9ff (section tint), brand-hairline ← #d0d8e8. */
-  --brand-blue: #294fca;
-  --brand-blue-dark: #17337d;
-  --brand-ink: #07173d;
-  --brand-subtle: #f7f9ff;
-  --brand-hairline: #d0d8e8;
+  --border: var(--rule);
+  --input: rgba(12,55,82,0.14);
+  --ring: rgba(16,129,132,0.32);
+  --sidebar: var(--surface-muted);
+  --sidebar-foreground: var(--ink);
+  --brand-blue: #108184;
+  --brand-blue-dark: #0C3752;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --brand-ink: var(--ink);
+  --brand-subtle: var(--surface-muted);
+  --brand-hairline: #DCE5ED;
+  --brand-canvas: var(--paper);
 }
 
 /* Brand logo utility for strong visibility */
@@ -105,63 +113,67 @@
 }
 
 .dark {
-  /* Dark mode derived from the brand navy/gold identity (not inverted).
-     Surfaces are desaturated navy; gold stays the accent so brand reads
-     consistently across modes. All FG/BG pairs target WCAG AA 4.5:1. */
-  --primary: #C59D50;            /* Gold becomes the primary action in dark */
-  --primary-foreground: #0A1428;
-  --secondary: #1C2538;
-  --secondary-foreground: #E6EAF2;
-  --accent: #D6B978;             /* Lifted gold for accents on dark surfaces */
-  --accent-foreground: #0A1428;
-  --gray: #9AA3B2;
-  --light-gray: #6B7488;
-  --background: #0A1428;         /* Deep navy base, tuned from #040F23 */
-  --foreground: #E6EAF2;         /* ~13:1 on background */
+  /* Dark mode anchored in Logo Kit #040F23, #0C3752, #108184 + Warm Alabaster */
+  --primary: #7EDAD6;
+  --primary-foreground: #040F23;
+  --secondary: #0F3F5C;
+  --secondary-foreground: #FAF8F5;
+  --accent: #108184;
+  --accent-foreground: #FFFFFF;
+  --gray: #B8C4CF;
+  --light-gray: #8C9BA8;
+  --background: #040F23;
+  --foreground: #FAF8F5;
   --radius: 0.75rem;
-  --chart-1: #C59D50;
-  --chart-2: #6E8FE0;
-  --chart-3: #4F6FCB;
-  --chart-4: #8FA8E8;
-  --chart-5: #B98CE0;
-  --card: #111C33;
-  --card-foreground: #E6EAF2;
-  --popover: #111C33;
-  --popover-foreground: #E6EAF2;
-  --muted: #1C2538;
-  --muted-foreground: #AEB6C6;   /* ~6.3:1 on background, AA for body */
+  --chart-1: #7EDAD6;
+  --chart-2: #108184;
+  --chart-3: #FAF8F5;
+  --chart-4: #3E4E5E;
+  --chart-5: #0C3752;
+  --card: #0C3752;
+  --card-foreground: #FAF8F5;
+  --popover: #0C3752;
+  --popover-foreground: #FAF8F5;
+  --muted: #0F3F5C;
+  --muted-foreground: #CBD5DF;
   --destructive: #E5675F;
-  --destructive-foreground: #0A1428;
-  --border: rgba(230,234,242,0.12);
-  --input: rgba(230,234,242,0.16);
-  --ring: rgba(197,157,80,0.55);
-  --sidebar: #0E1830;
-  --sidebar-foreground: #E6EAF2;
-  --sidebar-primary: #C59D50;
-  --sidebar-primary-foreground: #0A1428;
-  --sidebar-accent: #1C2538;
-  --sidebar-accent-foreground: #E6EAF2;
-  --sidebar-border: rgba(230,234,242,0.12);
-  --sidebar-ring: rgba(197,157,80,0.55);
-  /* Dark-mode brand tints: lift blues for contrast, ink→light, surfaces→navy. */
-  --brand-blue: #6E8FE0;
-  --brand-blue-dark: #4F6FCB;
-  --brand-ink: #E6EAF2;
-  --brand-subtle: #111C33;
-  --brand-hairline: rgba(230,234,242,0.14);
+  --destructive-foreground: #040F23;
+  --border: rgba(250,248,245,0.12);
+  --input: rgba(250,248,245,0.16);
+  --ring: rgba(126,218,214,0.45);
+  --sidebar: #07192E;
+  --sidebar-foreground: #FAF8F5;
+  --sidebar-primary: #108184;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #0F3F5C;
+  --sidebar-accent-foreground: #FAF8F5;
+  --sidebar-border: rgba(250,248,245,0.12);
+  --sidebar-ring: rgba(126,218,214,0.45);
+  --brand-blue: #7EDAD6;
+  --brand-blue-dark: #0C3752;
+  --brand-ink: #FAF8F5;
+  --brand-subtle: #0A2A40;
+  --brand-hairline: rgba(250,248,245,0.14);
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   * {
     @apply border-border outline-ring/50;
   }
+  ::selection {
+    background-color: rgba(16, 129, 132, 0.16);
+    color: #0C3752;
+  }
   body {
-    @apply bg-background text-foreground;
-    font-family: 'Inter', "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    @apply bg-brand-canvas text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     background-image:
-      radial-gradient(circle at 15% 15%, rgba(32, 76, 255, 0.07), transparent 35%),
-      radial-gradient(circle at 85% 0%, rgba(245, 158, 11, 0.08), transparent 28%),
-      radial-gradient(circle at 50% 100%, rgba(0, 21, 78, 0.06), transparent 40%);
+      radial-gradient(circle at 12% 10%, rgba(16, 129, 132, 0.03), transparent 36%),
+      radial-gradient(circle at 88% 0%, rgba(12, 55, 82, 0.025), transparent 34%);
     background-attachment: fixed;
   }
 
@@ -171,8 +183,10 @@
   h4,
   h5,
   h6 {
-    font-family: 'Fraunces', "Plus Jakarta Sans", serif;
-    letter-spacing: -0.02em;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
   }
 
   /* Left-aligned body copy with comfortable line-height, applied
@@ -184,6 +198,7 @@
   p {
     text-align: left;
     line-height: 1.7;
+    text-wrap: pretty;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -272,11 +287,164 @@
   .glass-surface {
     background: linear-gradient(
       125deg,
-      rgba(255, 255, 255, 0.78),
-      rgba(240, 245, 255, 0.55)
+      rgba(255, 255, 255, 0.92),
+      rgba(250, 248, 245, 0.86)
     );
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(12, 55, 82, 0.09);
+  }
+
+  .brand-hero {
+    background-color: var(--method-bg);
+    background-image:
+      radial-gradient(ellipse 60% 50% at 88% 12%, rgba(16, 129, 132, 0.18), transparent 60%),
+      radial-gradient(ellipse 48% 42% at 8% 90%, rgba(255, 255, 255, 0.04), transparent 60%),
+      linear-gradient(135deg, #040F23 0%, #0C3752 62%, #11435E 100%);
+  }
+
+  .brand-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--brand-hairline);
+    box-shadow: 0 2px 16px -4px rgba(12, 55, 82, 0.05);
+    transition: transform 420ms var(--ease-out),
+                box-shadow 420ms var(--ease-out),
+                border-color 320ms var(--ease-out);
+    will-change: transform;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .brand-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(16, 129, 132, 0.38);
+      box-shadow: 0 20px 40px -16px rgba(12, 55, 82, 0.13), 0 4px 14px -4px rgba(16, 129, 132, 0.10);
+    }
+  }
+
+  .brand-glass-dark {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(250, 248, 245, 0.14);
+  }
+
+  .brand-cta {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #108184 0%, #0C6B6E 100%);
+    color: #FFFFFF;
+    box-shadow: 0 10px 24px -10px rgba(16, 129, 132, 0.48), 0 0 22px -6px rgba(126, 218, 214, 0.35);
+    transition: transform 300ms var(--ease-out), box-shadow 360ms var(--ease-out), filter 300ms var(--ease-out);
+  }
+
+  .brand-cta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-130%) skewX(-20deg);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.24) 50%,
+      transparent 100%
+    );
+    animation: cta-shimmer 5.5s var(--ease-in-out) infinite;
+    pointer-events: none;
+  }
+
+  @keyframes cta-shimmer {
+    0%, 62% {
+      transform: translateX(-130%) skewX(-20deg);
+    }
+    100% {
+      transform: translateX(180%) skewX(-20deg);
+    }
+  }
+
+  @keyframes luxury-aura {
+    0%, 100% {
+      opacity: 0.45;
+      transform: scale(0.98);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.04);
+    }
+  }
+
+  .glow-aura {
+    animation: luxury-aura 6s ease-in-out infinite;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .brand-cta:hover {
+      transform: translateY(-1.5px);
+      filter: brightness(1.06);
+      box-shadow: 0 16px 32px -10px rgba(16, 129, 132, 0.60), 0 0 28px -4px rgba(126, 218, 214, 0.45);
+    }
+  }
+
+  .brand-cta:active {
+    transform: scale(0.97);
+  }
+
+  @keyframes panel-swap-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .panel-swap-enter {
+    animation: panel-swap-in 200ms var(--ease-out) both;
+  }
+
+  @keyframes modal-scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  .modal-enter {
+    animation: modal-scale-in 220ms var(--ease-out) both;
+  }
+
+  .accordion-grid {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 220ms var(--ease-out), opacity 180ms var(--ease-out);
+  }
+
+  .accordion-grid[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .accordion-inner {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel-swap-enter,
+    .modal-enter,
+    .glow-aura,
+    .brand-cta::after {
+      animation: none;
+      transform: none;
+    }
+    .brand-card:hover,
+    .brand-cta:hover,
+    .brand-cta:active {
+      transform: none;
+    }
   }
 
   /* ── Marquee utilities ──────────────────────────────────────────── */
@@ -341,4 +509,26 @@
 }
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
+}
+
+@media print {
+  body,
+  .brand-hero,
+  .brand-glass-dark,
+  .brand-card {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0c3752 !important;
+    box-shadow: none !important;
+  }
+
+  .brand-hero * {
+    color: #0c3752 !important;
+  }
+
+  nav,
+  footer,
+  .brand-cta {
+    box-shadow: none !important;
+  }
 }

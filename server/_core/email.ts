@@ -1,6 +1,4 @@
-// nodemailer is intentionally loaded dynamically to avoid hard dependency
-// (this repo may not include nodemailer in dependencies).
-
+// nodemailer is loaded dynamically so missing SMTP env never crashes startup.
 
 export type SendCareersNotificationEmailInput = {
   to: string[];
@@ -14,31 +12,73 @@ export type SendCareersNotificationEmailInput = {
   resumeFile?: string | null;
 };
 
-const SMTP_HOST = process.env.SMTP_HOST;
-const SMTP_PORT_RAW = process.env.SMTP_PORT;
-const SMTP_USER = process.env.SMTP_USER;
-const SMTP_PASSWORD = process.env.SMTP_PASSWORD;
+export type SendLeadEmailInput = {
+  name: string;
+  email: string;
+  phone?: string | null;
+  subject?: string | null;
+  source?: string | null;
+  message?: string | null;
+  utmSource?: string | null;
+  utmMedium?: string | null;
+  utmCampaign?: string | null;
+};
 
-const ADMIN_FROM = process.env.ADMIN_EMAIL || SMTP_USER;
+export function getSmtpConfig() {
+  // Default to Company Google Mail (Gmail SMTP) when SMTP_USER + App Password are provided
+  const host = process.env.SMTP_HOST?.trim() || "smtp.gmail.com";
+  const portRaw = process.env.SMTP_PORT?.trim() || "587";
+  const user = process.env.SMTP_USER?.trim() || "";
+  const pass = process.env.SMTP_PASSWORD?.trim() || "";
+  const adminTo = process.env.ADMIN_EMAIL?.trim() || user || "info@nawinsedutech.com";
+  const from = user || adminTo;
+  const parsedPort = Number(portRaw);
+  const port = Number.isFinite(parsedPort) && parsedPort > 0 ? parsedPort : 587;
+  const isPlaceholder =
+    !pass || pass === "your-app-password" || pass.startsWith("your-");
+
+  return {
+    host,
+    port,
+    secure: port === 465,
+    user,
+    pass,
+    from,
+    adminTo,
+    configured: Boolean(host && user && !isPlaceholder),
+  };
+}
+
+export function getSmtpStatus() {
+  const cfg = getSmtpConfig();
+  return {
+    configured: cfg.configured,
+    host: cfg.host || "(not set)",
+    port: cfg.port,
+    user: cfg.user || "(not set)",
+    adminTo: cfg.adminTo,
+  };
+}
 
 function safeLogEmailError(err: unknown, context: string) {
-  // Email failures must never break submission.
-  // Log errors only.
   console.error(`[Email] ${context}`, err);
 }
 
-function isReady(): boolean {
-  return !!(
-    SMTP_HOST &&
-    SMTP_PORT_RAW &&
-    SMTP_USER &&
-    SMTP_PASSWORD
-  );
-}
+async function createSmtpTransporter() {
+  const cfg = getSmtpConfig();
+  if (!cfg.configured) return null;
 
-function getPort(): number {
-  const port = Number(SMTP_PORT_RAW);
-  return Number.isFinite(port) ? port : 587;
+  const nodemailer = (await import("nodemailer")) as any;
+  const transporter = nodemailer.createTransport({
+    host: cfg.host,
+    port: cfg.port,
+    secure: cfg.secure,
+    auth: {
+      user: cfg.user,
+      pass: cfg.pass,
+    },
+  });
+  return { transporter, cfg };
 }
 
 function buildCareersSubject(position: string, fullName: string) {
@@ -58,7 +98,7 @@ function buildCareersBody(input: SendCareersNotificationEmailInput) {
     `Position: ${input.position}`,
     `Experience: ${input.experience || ""}`,
     "",
-    `Cover Letter:`,
+    "Cover Letter:",
     `${input.coverLetter || ""}`,
     "",
     `Resume: ${input.resumeFile || ""}`,
@@ -69,53 +109,115 @@ function buildCareersBody(input: SendCareersNotificationEmailInput) {
 
 export async function sendCareersNotificationEmail(
   input: SendCareersNotificationEmailInput
-): Promise<void> {
+): Promise<boolean> {
   try {
-    if (!isReady()) {
-      // Failures must never break the request.
+    const setup = await createSmtpTransporter();
+    if (!setup) {
       safeLogEmailError(
-        {
-          reason: "SMTP not configured",
-          missing: {
-            SMTP_HOST: !!SMTP_HOST,
-            SMTP_PORT: !!SMTP_PORT_RAW,
-            SMTP_USER: !!SMTP_USER,
-            SMTP_PASSWORD: !!SMTP_PASSWORD,
-          },
-        },
+        { reason: "SMTP not configured" },
         "SMTP not configured; skipping careers email"
       );
-      return;
+      return false;
     }
 
-    // Use dynamic import without type resolution (TS may not have nodemailer types).
-    const nodemailer = (await import("nodemailer")) as any;
-
-
-    const transporter = nodemailer.createTransport({
-      host: SMTP_HOST,
-      port: getPort(),
-      secure: false,
-      auth: {
-        user: SMTP_USER,
-        pass: SMTP_PASSWORD,
-      },
-    });
-
-
-    const subject = buildCareersSubject(input.position, input.fullName);
-    const text = buildCareersBody(input);
-
-    await transporter.sendMail({
-      from: ADMIN_FROM,
+    await setup.transporter.sendMail({
+      from: setup.cfg.from,
       to: input.to.join(","),
-      subject,
-      text,
-      // Resume attachment is not available as a file buffer in current backend inputs
-      // (resumeFile is a string). Intentionally not attaching to avoid incorrect behavior.
+      subject: buildCareersSubject(input.position, input.fullName),
+      text: buildCareersBody(input),
     });
+    return true;
   } catch (err) {
     safeLogEmailError(err, "sendCareersNotificationEmail failed");
+    return false;
   }
 }
 
+/**
+ * Send internal alert email to counselor / admin desk when a student or partner submits a lead.
+ */
+export async function sendLeadNotificationEmail(input: SendLeadEmailInput): Promise<boolean> {
+  try {
+    const setup = await createSmtpTransporter();
+    if (!setup) {
+      console.warn("[Email] SMTP not configured — skipping admin lead email");
+      return false;
+    }
+
+    const utmLine = [input.utmSource, input.utmMedium, input.utmCampaign]
+      .filter(Boolean)
+      .join(" / ");
+
+    const text = [
+      "New Lead Received — Nawins Education",
+      "",
+      `Name: ${input.name}`,
+      `Email: ${input.email}`,
+      `Phone: ${input.phone || "Not provided"}`,
+      `Subject / Interest: ${input.subject || "General Inquiry"}`,
+      `Source: ${input.source || "Website"}`,
+      utmLine ? `UTM Attribution: ${utmLine}` : "",
+      "",
+      "Details:",
+      input.message || "(No additional message)",
+      "",
+      `Submitted At: ${new Date().toISOString()}`,
+    ]
+      .filter((line) => line !== undefined)
+      .join("\n");
+
+    await setup.transporter.sendMail({
+      from: `"Nawins Education Desk" <${setup.cfg.from}>`,
+      to: setup.cfg.adminTo,
+      replyTo: input.email,
+      subject: `[Nawins Lead] ${input.subject || "New Enquiry"} — ${input.name}`,
+      text,
+    });
+    return true;
+  } catch (err) {
+    safeLogEmailError(err, "sendLeadNotificationEmail failed");
+    return false;
+  }
+}
+
+/**
+ * Send confirmation email to a student when SMTP is configured (skips synthetic referral addresses).
+ */
+export async function sendStudentConfirmationEmail(input: {
+  name: string;
+  email: string;
+  subject?: string | null;
+}): Promise<boolean> {
+  if (!input.email || input.email.includes("@referral.")) return false;
+
+  try {
+    const setup = await createSmtpTransporter();
+    if (!setup) return false;
+
+    const firstName = input.name.split(" ")[0] || input.name;
+    const text = [
+      `Dear ${firstName},`,
+      "",
+      "Thank you for contacting Nawins Education — Global Education Consultants.",
+      `We have received your request regarding "${input.subject || "Study Abroad Counselling"}".`,
+      "A senior admissions counselor from our Tiruchengode or London desk will review your profile and reach out within 24 hours.",
+      "",
+      "Direct Helpline: +91 97876 96933 (India) | +44 77780 99414 (UK)",
+      "Website: https://www.nawinsedutech.com",
+      "",
+      "Warm regards,",
+      "Nawins Education Admissions Desk",
+    ].join("\n");
+
+    await setup.transporter.sendMail({
+      from: `"Nawins Education" <${setup.cfg.from}>`,
+      to: input.email,
+      subject: "We received your study abroad enquiry — Nawins Education",
+      text,
+    });
+    return true;
+  } catch (err) {
+    safeLogEmailError(err, "sendStudentConfirmationEmail failed");
+    return false;
+  }
+}

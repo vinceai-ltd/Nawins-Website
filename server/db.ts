@@ -101,14 +101,21 @@ async function ensureClientTables(database: NonNullable<typeof _db>) {
   }
 }
 
-// Lazily create the drizzle instance so local tooling can run without a DB.
+function isDatabaseConfigured(): boolean {
+  const url = process.env.DATABASE_URL?.trim() || "";
+  if (!url) return false;
+  if (url.includes("user:password@localhost") || url.includes("your-db")) return false;
+  return true;
+}
+
+// Lazily create the drizzle instance so the site runs cleanly with no DB (Gmail + HubSpot mode).
 export async function getDb() {
-  if (!_db && process.env.DATABASE_URL) {
+  if (!_db && isDatabaseConfigured()) {
     try {
-      _db = drizzle(process.env.DATABASE_URL);
+      _db = drizzle(process.env.DATABASE_URL!);
       await ensureClientTables(_db);
     } catch (error) {
-      console.warn("[Database] Failed to connect:", error);
+      console.warn("[Database] Not reachable — continuing in No-DB mode");
       _db = null;
     }
   }
@@ -222,10 +229,27 @@ export async function getCourses() {
   }
 }
 
-// Contact Us submission no longer depends on the database.
-// Kept for backward compatibility with other parts of the codebase/tests.
-export async function createInquiry(_data: InsertInquiry) {
-  return null;
+export async function createInquiry(data: InsertInquiry) {
+  const db = await getDb();
+  if (!db) return null;
+
+  try {
+    const inserted = await db
+      .insert(inquiries)
+      .values({
+        name: data.name.slice(0, 255),
+        email: data.email.slice(0, 255),
+        phone: data.phone ? data.phone.slice(0, 20) : null,
+        preferredCourse: data.preferredCourse ? data.preferredCourse.slice(0, 255) : null,
+        message: data.message ?? null,
+        intakeYear: data.intakeYear ?? null,
+      })
+      .$returningId();
+    return inserted[0]?.id ?? null;
+  } catch (error) {
+    console.error("[Database] Failed to save inquiry (non-fatal):", error);
+    return null;
+  }
 }
 
 

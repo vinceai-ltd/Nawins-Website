@@ -6,6 +6,8 @@ import React, { Suspense } from "react";
 import NawinsAssistant from "@/components/shared/NawinsAssistant";
 import CookieConsent from "@/components/shared/CookieConsent";
 import PageLoader from "@/components/shared/PageLoader";
+import ScrollProgress from "@/components/shared/ScrollProgress";
+import { MotionConfig } from "framer-motion";
 import ErrorBoundary from "./components/layout/ErrorBoundary";
 import SeoManager from "./components/layout/SeoManager";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -64,10 +66,10 @@ function Router() {
     <Suspense fallback={
       <div className="min-h-screen bg-primary flex flex-col items-center justify-center">
         <div className="relative w-14 h-14 mb-6">
-          <div className="absolute inset-0 rounded-full border-2 border-accent/15" />
-          <div className="absolute inset-0 rounded-full border-2 border-accent border-t-transparent animate-spin" />
+          <div className="absolute inset-0 rounded-full border-2 border-[#FAF8F5]/20" />
+          <div className="absolute inset-0 rounded-full border-2 border-[#108184] border-t-[#FAF8F5] animate-spin" />
         </div>
-        <p className="text-accent text-[11px] font-semibold uppercase tracking-[0.25em]" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
+        <p className="text-[#FAF8F5] text-[11px] font-semibold uppercase tracking-[0.25em]">
           Nawins Education
         </p>
       </div>
@@ -132,22 +134,25 @@ function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light">
-        <TooltipProvider>
-          <Toaster />
-          <SeoManager />
-          <a
-            href="#main-content"
-            className="skip-link sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:text-brand-ink focus:px-3 focus:py-2"
-          >
-            Skip to content
-          </a>
-          <main id="main-content">
-            <Router />
-          </main>
-          <NawinsAssistant />
-          <CookieConsent />
-          <PageLoader />
-        </TooltipProvider>
+        <MotionConfig reducedMotion="user" transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.55 }}>
+          <TooltipProvider>
+            <ScrollProgress />
+            <Toaster />
+            <SeoManager />
+            <a
+              href="#main-content"
+              className="skip-link sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:text-brand-ink focus:px-3 focus:py-2"
+            >
+              Skip to content
+            </a>
+            <main id="main-content">
+              <Router />
+            </main>
+            <NawinsAssistant />
+            <CookieConsent />
+            <PageLoader />
+          </TooltipProvider>
+        </MotionConfig>
       </ThemeProvider>
     </ErrorBoundary>
   );

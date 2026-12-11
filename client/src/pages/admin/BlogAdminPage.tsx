@@ -109,10 +109,10 @@ export default function BlogAdmin() {
 
   if (!authed) return (
     <div className="min-h-screen bg-brand-subtle flex items-center justify-center p-4">
-      <Card className="p-8 w-full max-w-sm border border-blue-100 shadow-lg">
+      <Card className="p-8 w-full max-w-sm border border-brand-hairline shadow-lg">
         <div className="text-center mb-6">
           <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center mx-auto mb-4">
-            <BookOpen className="w-7 h-7 text-accent" />
+            <BookOpen className="w-7 h-7 text-[#FAF8F5]" />
           </div>
           <h1 className="text-xl font-bold text-brand-ink">Nawins Blog Admin</h1>
           <p className="text-sm text-muted-foreground mt-1">Enter your admin password to manage blog posts</p>
@@ -122,7 +122,7 @@ export default function BlogAdmin() {
             <label className="text-xs font-semibold text-brand-ink mb-1.5 block">Admin Password</label>
             <Input type="password" value={pw} onChange={e => setPw(e.target.value)} placeholder="Enter admin password" required className="rounded-xl h-11" />
           </div>
-          <Button type="submit" className="w-full h-11 rounded-xl bg-gradient-to-r from-brand-blue-dark to-brand-blue text-white font-semibold">
+          <Button type="submit" className="w-full h-11 rounded-xl bg-accent hover:bg-[#0C6B6E] text-white font-semibold">
             Login to Dashboard
           </Button>
         </form>
@@ -133,18 +133,18 @@ export default function BlogAdmin() {
 
   return (
     <div className="min-h-screen bg-brand-subtle">
-      <div className="bg-primary text-white px-6 py-4 flex items-center justify-between">
+      <div className="bg-primary text-white px-6 py-4 flex items-center justify-between border-b-2 border-accent">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center">
-            <BookOpen className="w-4 h-4 text-accent" />
+          <div className="w-8 h-8 rounded-full bg-accent/30 flex items-center justify-center">
+            <BookOpen className="w-4 h-4 text-[#FAF8F5]" />
           </div>
           <span className="font-semibold text-sm">Nawins Blog Admin</span>
         </div>
         <div className="flex items-center gap-4">
-          <button onClick={() => setLocation("/blogs")} className="text-xs text-blue-200 hover:text-white flex items-center gap-1.5 transition-colors">
+          <button onClick={() => setLocation("/blogs")} className="text-xs text-[#FAF8F5]/80 hover:text-white flex items-center gap-1.5 transition-colors">
             <Eye className="w-3.5 h-3.5" /> View Live Blog
           </button>
-          <button onClick={() => { setAuthed(false); setPw(""); }} className="text-xs text-blue-200 hover:text-red-300 flex items-center gap-1.5 transition-colors">
+          <button onClick={() => { setAuthed(false); setPw(""); }} className="text-xs text-[#FAF8F5]/80 hover:text-red-300 flex items-center gap-1.5 transition-colors">
             <LogOut className="w-3.5 h-3.5" /> Logout
           </button>
         </div>
@@ -162,14 +162,14 @@ export default function BlogAdmin() {
               </div>
               <Button
                 onClick={startCreate}
-                className="rounded-xl bg-gradient-to-r from-brand-blue-dark to-brand-blue text-white font-semibold flex items-center gap-2 px-5"
+                className="rounded-xl bg-accent hover:bg-[#0C6B6E] text-white font-semibold flex items-center gap-2 px-5"
               >
                 <PlusCircle className="w-4 h-4" /> New Post
               </Button>
             </div>
 
             {!postsQuery.isLoading && posts.length === 0 ? (
-              <Card className="p-10 text-center border border-blue-100">
+              <Card className="p-10 text-center border border-brand-hairline">
                 <BookOpen className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
                 <p className="text-muted-foreground font-medium">No blog posts yet.</p>
                 <p className="text-sm text-muted-foreground">Click "New Post" to publish your first article. Until then, the live blog page shows its built-in starter articles.</p>
@@ -177,7 +177,7 @@ export default function BlogAdmin() {
             ) : (
               <div className="space-y-3">
                 {posts.map((post: any) => (
-                  <Card key={post.id} className="p-5 border border-blue-100 bg-white hover:shadow-md transition-shadow">
+                  <Card key={post.id} className="p-5 border border-brand-hairline bg-white hover:shadow-md transition-shadow">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex gap-4 flex-1 min-w-0">
                         <div className="w-20 h-16 rounded-lg overflow-hidden bg-brand-subtle flex-shrink-0 flex items-center justify-center">
@@ -189,14 +189,14 @@ export default function BlogAdmin() {
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 mb-1 flex-wrap">
-                            <span className="text-xs font-semibold text-accent bg-amber-50 px-2 py-0.5 rounded-full">{post.category}</span>
+                            <span className="text-xs font-semibold text-accent bg-brand-subtle border border-brand-hairline px-2 py-0.5 rounded-full">{post.category}</span>
                             {!!post.featured && (
-                              <span className="text-xs font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full flex items-center gap-1">
+                              <span className="text-xs font-semibold text-white bg-accent px-2 py-0.5 rounded-full flex items-center gap-1">
                                 <Star className="w-3 h-3" /> Featured
                               </span>
                             )}
                             {post.published === 0 && (
-                              <span className="text-xs font-semibold text-gray-600 bg-gray-100 px-2 py-0.5 rounded-full">Draft</span>
+                              <span className="text-xs font-semibold text-muted-foreground bg-brand-subtle px-2 py-0.5 rounded-full">Draft</span>
                             )}
                             <span className="text-xs text-muted-foreground">{new Date(post.createdAt).toLocaleDateString()} · {post.readTime}</span>
                           </div>
@@ -206,7 +206,7 @@ export default function BlogAdmin() {
                         </div>
                       </div>
                       <div className="flex items-center gap-2 flex-shrink-0">
-                        <button onClick={() => startEdit(post)} className="rounded-lg border border-blue-100 p-2 hover:bg-blue-50 text-brand-blue transition-colors" title="Edit">
+                        <button onClick={() => startEdit(post)} className="rounded-lg border border-brand-hairline p-2 hover:bg-brand-subtle text-accent transition-colors" title="Edit">
                           <Edit className="w-4 h-4" />
                         </button>
                         <button onClick={() => handleDelete(post.id)} className="rounded-lg border border-red-100 p-2 hover:bg-red-50 text-red-500 transition-colors" title="Delete">
@@ -231,7 +231,7 @@ export default function BlogAdmin() {
               <h2 className="text-xl font-bold text-brand-ink">{view === "create" ? "Create New Post" : "Edit Post"}</h2>
             </div>
 
-            <Card className="p-7 border border-blue-100 bg-white shadow-sm">
+            <Card className="p-7 border border-brand-hairline bg-white shadow-sm">
               <form onSubmit={handleSave} className="space-y-5">
                 <div>
                   <label className="text-xs font-semibold text-brand-ink mb-1.5 block">Article Title *</label>
@@ -255,7 +255,7 @@ export default function BlogAdmin() {
                     value={form.slug}
                     onChange={e => { setSlugTouched(true); setForm(p => ({ ...p, slug: slugify(e.target.value) })); }}
                     placeholder="auto-generated-from-title"
-                    className="rounded-xl h-11 font-mono text-sm"
+                    className="rounded-xl h-11 text-sm"
                   />
                 </div>
 
@@ -270,7 +270,7 @@ export default function BlogAdmin() {
                     className="rounded-xl h-11"
                   />
                   {form.imageUrl && (
-                    <div className="mt-3 h-32 w-full max-w-xs rounded-xl overflow-hidden border border-blue-100 bg-brand-subtle">
+                    <div className="mt-3 h-32 w-full max-w-xs rounded-xl overflow-hidden border border-brand-hairline bg-brand-subtle">
                       <img src={form.imageUrl} alt="Preview" className="w-full h-full object-cover" onError={(e) => (e.currentTarget.style.display = "none")} />
                     </div>
                   )}
@@ -295,13 +295,13 @@ export default function BlogAdmin() {
                   <label className="text-xs font-semibold text-brand-ink mb-1.5 block">Excerpt / Summary * <span className="font-normal text-muted-foreground">(shown on blog listing page)</span></label>
                   <textarea value={form.excerpt} onChange={e => setForm(p => ({ ...p, excerpt: e.target.value }))} rows={3} required
                     placeholder="Write a 2-3 sentence summary that will appear on the blog listing page..."
-                    className="w-full rounded-xl border border-brand-hairline bg-brand-subtle px-4 py-3 text-sm text-brand-ink placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue transition" />
+                    className="w-full rounded-xl border border-brand-hairline bg-brand-subtle px-4 py-3 text-sm text-brand-ink placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition" />
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-brand-ink mb-1.5 block">Full Article Content * <span className="font-normal text-muted-foreground">(the complete blog post — separate paragraphs with a blank line)</span></label>
                   <textarea value={form.content} onChange={e => setForm(p => ({ ...p, content: e.target.value }))} rows={14} required
                     placeholder="Write your full blog article content here. Use a blank line to separate paragraphs..."
-                    className="w-full rounded-xl border border-brand-hairline bg-brand-subtle px-4 py-3 text-sm text-brand-ink placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue transition font-mono" />
+                    className="w-full rounded-xl border border-brand-hairline bg-brand-subtle px-4 py-3 text-sm text-brand-ink placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition" />
                 </div>
 
                 <div className="flex flex-wrap items-center gap-6 pt-1">
@@ -316,7 +316,7 @@ export default function BlogAdmin() {
                 </div>
 
                 <div className="flex items-center gap-3 pt-2">
-                  <Button type="submit" disabled={isSaving} className="rounded-xl bg-gradient-to-r from-brand-blue-dark to-brand-blue text-white font-semibold px-8 h-11">
+                  <Button type="submit" disabled={isSaving} className="rounded-xl bg-accent hover:bg-[#0C6B6E] text-white font-semibold px-8 h-11">
                     {isSaving ? "Saving…" : view === "create" ? "Publish Post" : "Save Changes"}
                   </Button>
                   <Button type="button" variant="outline" onClick={() => setView("list")} className="rounded-xl h-11">

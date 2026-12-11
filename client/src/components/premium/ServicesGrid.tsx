@@ -1,7 +1,7 @@
 import React from 'react';
 import { useLocation } from 'wouter';
 import {
-  Users, BookOpen, Briefcase, Award, Globe, FileText, GraduationCap, MapPin
+  Users, BookOpen, Award, Globe, FileText, MapPin, ArrowRight
 } from 'lucide-react';
 
 const services = [
@@ -10,88 +10,133 @@ const services = [
     title: 'Free Student Counseling',
     desc: 'Personalised one-on-one guidance to help you choose the right course, country, and university based on your academic profile and career goals.',
     icon: Users,
-    color: 'bg-blue-50 text-blue-700 border-blue-100',
+    color: 'bg-brand-subtle text-accent border-brand-hairline',
   },
   {
     id: 'course',
     title: 'Course & University Selection',
     desc: 'We match your qualifications and ambitions with the best-fit universities and programs across the UK, Ireland, Germany, and beyond.',
     icon: BookOpen,
-    color: 'bg-amber-50 text-amber-700 border-amber-100',
+    color: 'bg-primary text-white border-primary',
   },
   {
     id: 'application',
     title: 'Application & SOP Support',
     desc: 'End-to-end application management — from crafting your Statement of Purpose to submitting verified documents to partner universities.',
     icon: FileText,
-    color: 'bg-purple-50 text-purple-700 border-purple-100',
+    color: 'bg-brand-subtle text-accent border-brand-hairline',
   },
   {
     id: 'visa',
     title: 'Visa Guidance & CAS',
     desc: 'Expert support for UK Student Visa applications, CAS Shield processing, financial document preparation, and UKVI compliance.',
     icon: Globe,
-    color: 'bg-green-50 text-green-700 border-green-100',
+    color: 'bg-primary text-white border-primary',
   },
   {
     id: 'scholar',
     title: 'Scholarship Assistance',
     desc: 'We identify and help you apply for scholarships, bursaries, and tuition waivers available at partner universities.',
     icon: Award,
-    color: 'bg-rose-50 text-rose-700 border-rose-100',
+    color: 'bg-brand-subtle text-accent border-brand-hairline',
   },
   {
     id: 'predep',
     title: 'Pre-Departure Orientation',
     desc: 'Comprehensive briefings on accommodation, travel, banking, student life, and what to expect on arrival in your chosen country.',
     icon: MapPin,
-    color: 'bg-teal-50 text-teal-700 border-teal-100',
+    color: 'bg-primary text-white border-primary',
   },
 ];
 
 export default function ServicesGrid() {
   const [, setLocation] = useLocation();
+  const [featured, ...otherServices] = services;
+  const FeaturedIcon = featured.icon;
 
   return (
-    <section className="py-20 bg-brand-subtle">
+    <section className="py-16 sm:py-20 bg-[#F7F9FB] border-b border-brand-hairline">
       <div className="container">
-        <div className="text-center mb-14">
-          <span className="inline-block rounded-full bg-accent/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
-            What We Offer
-          </span>
-          <h2 className="text-4xl font-bold text-brand-ink mb-3">Our Services</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            End-to-end support — from your first consultation to the moment you land at your university.
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 pb-6 border-b border-brand-hairline">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent mb-2">
+              Education Consultancy
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-brand-ink">
+              How Nawins Helps You
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base text-muted-foreground max-w-md">
+            Personalised admissions support — from initial profile counseling to pre-departure arrival guidance.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((s) => {
-            const Icon = s.icon;
-            return (
-              <div
-                key={s.id}
-                className="group rounded-2xl bg-white border border-blue-100/70 p-7 hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer"
-                onClick={() => setLocation('/services')}
-              >
-                <div className={`mb-5 inline-flex h-13 w-13 items-center justify-center rounded-xl border p-3 ${s.color}`}>
-                  <Icon className="w-6 h-6" />
+        <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-6 items-stretch">
+          {/* Flagship Advisory Anchor */}
+          <div
+            onClick={() => setLocation('/book-consultation')}
+            className="group brand-hero rounded-2xl p-8 sm:p-10 text-white cursor-pointer flex flex-col justify-between border border-white/10 shadow-xl"
+          >
+            <div>
+              <div className="flex items-center justify-between mb-8">
+                <div className="h-12 w-12 rounded-xl border border-white/15 bg-white/[0.06] flex items-center justify-center text-[#7EDAD6]">
+                  <FeaturedIcon className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-brand-ink mb-2 group-hover:text-[#1a3a8c] transition-colors">
-                  {s.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
+                <span className="rounded-full border border-white/20 px-3 py-1 text-[11px] font-semibold tracking-wide text-white">
+                  Complimentary Session
+                </span>
               </div>
-            );
-          })}
+              <h3 className="text-2xl sm:text-3xl font-bold text-white mb-4">
+                {featured.title}
+              </h3>
+              <p className="text-sm sm:text-base text-white/80 leading-relaxed mb-8">
+                {featured.desc}
+              </p>
+            </div>
+
+            <div className="pt-6 border-t border-white/15 flex items-center justify-between text-xs sm:text-sm font-semibold text-[#7EDAD6]">
+              <span>Book a free consultation</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+            </div>
+          </div>
+
+          {/* 5 Advisory Disciplines */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {otherServices.map((s, idx) => {
+              const Icon = s.icon;
+              const isLast = idx === otherServices.length - 1;
+              return (
+                <div
+                  key={s.id}
+                  className={`group brand-card rounded-2xl p-6 cursor-pointer flex flex-col justify-between ${
+                    isLast ? 'sm:col-span-2' : ''
+                  }`}
+                  onClick={() => setLocation('/services')}
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="h-10 w-10 rounded-xl border border-brand-hairline bg-brand-canvas flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white group-hover:border-accent transition-colors">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-muted-foreground/60 group-hover:text-accent group-hover:translate-x-0.5 transition-all" />
+                    </div>
+                    <h3 className="text-lg font-bold text-brand-ink mb-2 group-hover:text-accent transition-colors">
+                      {s.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-10 flex justify-end">
           <button
             onClick={() => setLocation('/services')}
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-blue-dark to-brand-blue px-8 py-3 text-sm font-semibold text-white hover:from-brand-blue-dark hover:to-brand-blue transition-all shadow-md"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent transition-colors cursor-pointer"
           >
-            View All Services
+            View all consultancy services <ArrowRight className="w-4 h-4" />
           </button>
         </div>
       </div>

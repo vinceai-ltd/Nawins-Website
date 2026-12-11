@@ -129,7 +129,7 @@ export default function GenericDestinationPage({ country }: { country: string })
         <div className="container py-32 text-center">
           <h1 className="text-3xl font-bold text-brand-ink mb-4">Coming Soon</h1>
           <p className="text-muted-foreground mb-6">We're adding detailed information for this destination. Contact us to learn more.</p>
-          <Button onClick={() => setLocation("/contact")} className="rounded-full bg-gradient-to-r from-brand-blue-dark to-brand-blue text-white font-semibold px-8">
+          <Button onClick={() => setLocation("/contact")} className="rounded-full bg-accent hover:bg-[#0C6B6E] text-white font-semibold px-8">
             Contact Us
           </Button>
         </div>
@@ -149,10 +149,10 @@ export default function GenericDestinationPage({ country }: { country: string })
         <div className="relative container h-full flex flex-col justify-end pb-10">
           <div className="flex items-center gap-3 mb-2">
             <span className="text-5xl">{cfg.flag}</span>
-            <span className="inline-block rounded-full bg-accent/20 px-3 py-1 text-xs font-semibold text-accent">Study Destination</span>
+            <span className="inline-block rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">Study Destination</span>
           </div>
-          <h1 className="text-4xl font-extrabold text-white mb-1">Study in {cfg.name}</h1>
-          <p className="text-blue-100/90 text-lg">{cfg.tagline}</p>
+          <h1 className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white mb-1">Study in {cfg.name}</h1>
+          <p className="text-[#FAF8F5]/90 text-lg">{cfg.tagline}</p>
         </div>
       </section>
 
@@ -164,7 +164,7 @@ export default function GenericDestinationPage({ country }: { country: string })
             {/* Main content */}
             <div className="lg:col-span-2 space-y-8">
               {/* Why study here */}
-              <div className="bg-white rounded-2xl border border-blue-100/70 p-7">
+              <div className="brand-card rounded-2xl p-7">
                 <h2 className="text-xl font-bold text-brand-ink mb-5">Why Study in {cfg.name}?</h2>
                 <div className="space-y-3">
                   {cfg.why.map(w => (
@@ -177,12 +177,12 @@ export default function GenericDestinationPage({ country }: { country: string })
               </div>
 
               {/* Entry requirements */}
-              <div className="bg-white rounded-2xl border border-blue-100/70 p-7">
+              <div className="bg-white rounded-2xl border border-brand-hairline p-7">
                 <h2 className="text-xl font-bold text-brand-ink mb-5">Entry Requirements</h2>
                 <div className="space-y-3">
                   {cfg.requirements.map(r => (
                     <div key={r} className="flex items-start gap-3">
-                      <ArrowRight className="w-4 h-4 text-brand-blue flex-shrink-0 mt-0.5" />
+                      <ArrowRight className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
                       <p className="text-muted-foreground text-sm">{r}</p>
                     </div>
                   ))}
@@ -190,11 +190,11 @@ export default function GenericDestinationPage({ country }: { country: string })
               </div>
 
               {/* Popular courses */}
-              <div className="bg-white rounded-2xl border border-blue-100/70 p-7">
+              <div className="bg-white rounded-2xl border border-brand-hairline p-7">
                 <h2 className="text-xl font-bold text-brand-ink mb-5">Popular Courses</h2>
                 <div className="flex flex-wrap gap-2">
                   {cfg.popular.map(p => (
-                    <span key={p} className="rounded-full bg-blue-50 border border-blue-100 px-4 py-1.5 text-sm text-brand-blue font-medium">
+                    <span key={p} className="rounded-full bg-brand-subtle border border-brand-hairline px-4 py-1.5 text-sm text-primary font-medium">
                       {p}
                     </span>
                   ))}
@@ -204,33 +204,33 @@ export default function GenericDestinationPage({ country }: { country: string })
 
             {/* Sidebar */}
             <div className="space-y-5">
-              <div className="bg-gradient-to-br from-primary to-brand-blue-dark rounded-2xl p-6 text-white">
+              <div className="brand-hero rounded-2xl p-6 text-white">
                 <div className="flex items-center gap-2 mb-4">
-                  <GraduationCap className="w-5 h-5 text-accent" />
+                  <GraduationCap className="w-5 h-5 text-[#FAF8F5]" />
                   <span className="font-semibold">Quick Facts</span>
                 </div>
                 <div className="space-y-3 text-sm">
                   <div className="flex justify-between border-b border-white/10 pb-2">
-                    <span className="text-blue-200">Intakes</span>
+                    <span className="text-[#FAF8F5]/80">Intakes</span>
                     <span className="text-white font-medium">{cfg.intakes.join(" · ")}</span>
                   </div>
                   <div className="flex justify-between border-b border-white/10 pb-2">
-                    <span className="text-blue-200">Language</span>
+                    <span className="text-[#FAF8F5]/80">Language</span>
                     <span className="text-white font-medium">English</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-blue-200">Support</span>
+                    <span className="text-[#FAF8F5]/80">Support</span>
                     <span className="text-white font-medium">End-to-end</span>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-2xl border border-blue-100 p-6">
+              <div className="bg-white rounded-2xl border border-brand-hairline p-6">
                 <h3 className="font-bold text-brand-ink mb-3">Get Expert Guidance</h3>
                 <p className="text-sm text-muted-foreground mb-4">Our counselors specialise in {cfg.name} admissions. Book a free session today.</p>
-                <Button onClick={() => setLocation("/contact")}
-                  className="w-full rounded-xl bg-gradient-to-r from-brand-blue-dark to-brand-blue text-white font-semibold mb-2">
-                  Book Free Consultation
+                <Button onClick={() => setLocation("/book-consultation")}
+                  className="w-full rounded-xl brand-cta text-white font-semibold mb-2 cursor-pointer">
+                  Book a free consultation
                 </Button>
                 <a href="https://wa.me/919943738177" target="_blank" rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 w-full rounded-xl bg-[#25D366] py-2.5 text-sm font-semibold text-white hover:bg-[#20c25c] transition">

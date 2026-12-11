@@ -1,49 +1,110 @@
 import React from 'react';
 import { Card } from '@/components/ui/card';
+import { Quote, Star } from 'lucide-react';
 
 const testimonials = [
   {
     name: 'Eshanth V.',
     uni: 'University of the West of Scotland, London',
+    country: 'United Kingdom',
     text: 'Nawins guided me through every step — from shortlisting universities to getting my offer letter. The team made a complex process feel simple.',
   },
   {
     name: 'Praveen K.',
     uni: 'Ulster University London (MSc International Business)',
+    country: 'United Kingdom',
     text: 'My CAS and visa were handled with precision. I am now studying in London thanks to the dedicated support from Nawins Education.',
   },
   {
     name: 'Deepan K.',
     uni: 'The University of Law, Business School',
+    country: 'United Kingdom',
     text: 'Received my conditional offer within weeks of applying. The counseling team knew exactly which universities matched my profile.',
   },
 ];
 
 export default function TestimonialsPremium() {
+  const [featured, ...others] = testimonials;
+
   return (
-    <section className="py-20 bg-[var(--sidebar)]">
+    <section className="py-16 sm:py-20 bg-[#F7F9FB] border-b border-brand-hairline">
       <div className="container">
 
-        {/* Heading */}
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-[var(--primary)]">Success Stories</h2>
-          <p className="text-sm text-[var(--light-gray)] mt-2">Real students. Real results.</p>
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-6 border-b border-brand-hairline">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent mb-2">
+              Student Reviews
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-primary">
+              Success Stories
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base text-muted-foreground max-w-md">
+            Verified graduates and offer-holders placed across UK and international universities.
+          </p>
         </div>
 
-        {/* Testimonial cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {testimonials.map(t => (
-            <Card key={t.name} className="rounded-3xl p-6 border border-[rgba(4,15,35,0.04)]">
-              <p className="italic text-[var(--primary)] mb-4">"{t.text}"</p>
-              <p className="font-semibold">{t.name}</p>
-              <p className="text-sm text-[var(--light-gray)]">{t.uni}</p>
-            </Card>
-          ))}
+        {/* Featured spotlight + stacked cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-6 items-stretch">
+          <Card className="brand-hero rounded-2xl p-8 sm:p-11 text-white border border-white/10 shadow-xl flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between mb-8">
+                <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#7EDAD6]">
+                  Verified UK Placement
+                </span>
+                <div className="flex items-center gap-1" aria-label="5 out of 5 stars">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="w-3.5 h-3.5 fill-[#7EDAD6] text-[#7EDAD6]" />
+                  ))}
+                </div>
+              </div>
+              <p className="text-xl sm:text-2xl font-semibold text-white leading-[1.45] mb-10">
+                "{featured.text}"
+              </p>
+            </div>
+            <div className="pt-5 border-t border-white/15 flex items-center justify-between gap-3">
+              <div>
+                <p className="font-bold text-white">{featured.name}</p>
+                <p className="text-xs text-white/75">{featured.uni}</p>
+              </div>
+              <span className="shrink-0 rounded-full border border-white/20 px-3 py-1 text-xs font-semibold text-white">
+                {featured.country}
+              </span>
+            </div>
+          </Card>
+
+          <div className="flex flex-col gap-5">
+            {others.map(t => (
+              <Card key={t.name} className="brand-card rounded-2xl p-7 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-0.5" aria-label="5 out of 5 stars">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star key={i} className="w-3.5 h-3.5 fill-accent text-accent" />
+                      ))}
+                    </div>
+                    <Quote className="w-4 h-4 text-accent/40" />
+                  </div>
+                  <p className="text-primary leading-relaxed mb-5 text-sm sm:text-base">"{t.text}"</p>
+                </div>
+                <div className="pt-4 border-t border-brand-hairline flex items-center justify-between gap-2">
+                  <div>
+                    <p className="font-semibold text-primary text-sm">{t.name}</p>
+                    <p className="text-xs text-muted-foreground">{t.uni}</p>
+                  </div>
+                  <span className="shrink-0 text-[11px] font-medium text-accent">
+                    {t.country}
+                  </span>
+                </div>
+              </Card>
+            ))}
+          </div>
         </div>
 
         {/* Google Form CTA */}
         <div className="text-center mt-12">
-          <p className="text-sm text-[var(--light-gray)] mb-4">
+          <p className="text-sm text-muted-foreground mb-4 text-center">
             Are you a Nawins Education student? Share your experience!
           </p>
           <a

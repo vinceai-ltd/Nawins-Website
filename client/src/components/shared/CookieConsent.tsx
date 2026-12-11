@@ -62,12 +62,12 @@ export default function CookieConsent() {
       aria-modal="true"
       aria-label="Cookie consent"
     >
-      <div className="rounded-2xl bg-white border border-blue-100 shadow-2xl overflow-hidden">
+      <div className="rounded-2xl bg-white border border-brand-hairline shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 pt-5 pb-3 border-b border-blue-50">
+        <div className="flex items-center justify-between px-5 pt-5 pb-3 border-b border-brand-hairline">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center">
-              <Cookie className="w-4 h-4 text-accent" />
+              <Cookie className="w-4 h-4 text-[#FAF8F5]" />
             </div>
             <div>
               <p className="font-bold text-sm text-brand-ink">Cookie Preferences</p>
@@ -76,7 +76,7 @@ export default function CookieConsent() {
           </div>
           <button
             onClick={reject}
-            className="rounded-lg p-1.5 text-muted-foreground hover:bg-blue-50 hover:text-brand-ink transition-colors"
+            className="rounded-lg p-1.5 text-muted-foreground hover:bg-brand-subtle hover:text-brand-ink transition-colors"
             aria-label="Decline and close"
           >
             <X className="w-4 h-4" />
@@ -93,7 +93,7 @@ export default function CookieConsent() {
                 See our{" "}
                 <button
                   onClick={() => { setVisible(false); setLocation("/cookies"); }}
-                  className="text-brand-blue underline underline-offset-2 hover:text-brand-ink transition-colors"
+                  className="text-accent underline underline-offset-2 hover:text-brand-ink transition-colors"
                 >
                   Cookie Policy
                 </button>{" "}
@@ -103,19 +103,19 @@ export default function CookieConsent() {
               <div className="flex flex-wrap gap-2">
                 <button
                   onClick={accept}
-                  className="flex-1 min-w-[120px] rounded-xl bg-gradient-to-r from-brand-blue-dark to-brand-blue text-white text-sm font-semibold py-2.5 px-4 hover:opacity-90 transition-opacity"
+                  className="flex-1 min-w-[120px] rounded-xl bg-accent hover:bg-[#0C6B6E] text-white text-sm font-semibold py-2.5 px-4 transition-colors"
                 >
                   Accept All
                 </button>
                 <button
                   onClick={reject}
-                  className="flex-1 min-w-[90px] rounded-xl border border-blue-100 bg-white text-brand-ink text-sm font-semibold py-2.5 px-4 hover:bg-blue-50 transition-colors"
+                  className="flex-1 min-w-[90px] rounded-xl border border-brand-hairline bg-white text-brand-ink text-sm font-semibold py-2.5 px-4 hover:bg-brand-subtle transition-colors"
                 >
                   Reject All
                 </button>
                 <button
                   onClick={() => setShowSettings(true)}
-                  className="w-full rounded-xl border border-blue-100 bg-white text-muted-foreground text-xs font-medium py-2 px-4 hover:bg-blue-50 transition-colors mt-0.5"
+                  className="w-full rounded-xl border border-brand-hairline bg-white text-muted-foreground text-xs font-medium py-2 px-4 hover:bg-brand-subtle transition-colors mt-0.5"
                 >
                   Cookie Settings
                 </button>
@@ -129,11 +129,11 @@ export default function CookieConsent() {
 
               {/* Always on */}
               <div className="flex items-start gap-3 mb-3 p-3 rounded-xl bg-brand-subtle">
-                <ShieldCheck className="w-4 h-4 text-brand-blue mt-0.5 flex-shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
                 <div className="flex-1">
                   <div className="flex items-center justify-between mb-0.5">
                     <p className="text-sm font-semibold text-brand-ink">Strictly Necessary</p>
-                    <span className="text-[10px] bg-blue-100 text-blue-700 font-semibold px-2 py-0.5 rounded-full">Always On</span>
+                    <span className="text-[10px] bg-accent/15 text-accent font-semibold px-2 py-0.5 rounded-full">Always On</span>
                   </div>
                   <p className="text-xs text-muted-foreground">Essential for the website to function. Cannot be disabled.</p>
                 </div>
@@ -141,7 +141,7 @@ export default function CookieConsent() {
 
               {/* Analytics toggle */}
               <div className="flex items-start gap-3 mb-3 p-3 rounded-xl bg-brand-subtle">
-                <BarChart3 className="w-4 h-4 text-brand-blue mt-0.5 flex-shrink-0" />
+                <BarChart3 className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
                 <div className="flex-1">
                   <div className="flex items-center justify-between mb-0.5">
                     <p className="text-sm font-semibold text-brand-ink">Analytics</p>
@@ -152,7 +152,7 @@ export default function CookieConsent() {
                         onChange={e => setAnalytics(e.target.checked)}
                         className="sr-only peer"
                       />
-                      <div className="w-9 h-5 bg-gray-200 peer-focus:ring-2 peer-focus:ring-brand-blue/30 rounded-full peer peer-checked:after:translate-x-4 peer-checked:bg-brand-blue-dark after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all" />
+                      <div className="w-9 h-5 bg-[#CBE6E4] peer-focus:ring-2 peer-focus:ring-accent/30 rounded-full peer peer-checked:after:translate-x-4 peer-checked:bg-accent after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all" />
                     </label>
                   </div>
                   <p className="text-xs text-muted-foreground">Help us understand how visitors use our site.</p>
@@ -161,7 +161,7 @@ export default function CookieConsent() {
 
               {/* Marketing toggle */}
               <div className="flex items-start gap-3 mb-4 p-3 rounded-xl bg-brand-subtle">
-                <Cookie className="w-4 h-4 text-brand-blue mt-0.5 flex-shrink-0" />
+                <Cookie className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
                 <div className="flex-1">
                   <div className="flex items-center justify-between mb-0.5">
                     <p className="text-sm font-semibold text-brand-ink">Marketing</p>
@@ -172,7 +172,7 @@ export default function CookieConsent() {
                         onChange={e => setMarketing(e.target.checked)}
                         className="sr-only peer"
                       />
-                      <div className="w-9 h-5 bg-gray-200 peer-focus:ring-2 peer-focus:ring-brand-blue/30 rounded-full peer peer-checked:after:translate-x-4 peer-checked:bg-brand-blue-dark after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all" />
+                      <div className="w-9 h-5 bg-[#CBE6E4] peer-focus:ring-2 peer-focus:ring-accent/30 rounded-full peer peer-checked:after:translate-x-4 peer-checked:bg-accent after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all" />
                     </label>
                   </div>
                   <p className="text-xs text-muted-foreground">Used to show you relevant study abroad content.</p>
@@ -182,13 +182,13 @@ export default function CookieConsent() {
               <div className="flex gap-2">
                 <button
                   onClick={saveCustom}
-                  className="flex-1 rounded-xl bg-gradient-to-r from-brand-blue-dark to-brand-blue text-white text-sm font-semibold py-2.5 px-4 hover:opacity-90 transition-opacity"
+                  className="flex-1 rounded-xl bg-accent hover:bg-[#0C6B6E] text-white text-sm font-semibold py-2.5 px-4 transition-colors"
                 >
                   Save Preferences
                 </button>
                 <button
                   onClick={() => setShowSettings(false)}
-                  className="rounded-xl border border-blue-100 bg-white text-muted-foreground text-sm font-medium py-2.5 px-4 hover:bg-blue-50 transition-colors"
+                  className="rounded-xl border border-brand-hairline bg-white text-muted-foreground text-sm font-medium py-2.5 px-4 hover:bg-brand-subtle transition-colors"
                 >
                   Back
                 </button>

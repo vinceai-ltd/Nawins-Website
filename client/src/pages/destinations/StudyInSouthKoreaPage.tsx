@@ -29,49 +29,50 @@ export default function StudyInSouthKorea() {
       <Navigation />
 
       {/* Hero */}
-      <section className="py-20 bg-gradient-to-r from-[#003478] via-[#ffffff] to-[#cd2e3a]">
-        <div className="container">
+      <section className="relative overflow-hidden py-20 brand-hero">
+        <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[#108184]/20 blur-3xl" />
+        <div className="container relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <span className="inline-block rounded-full bg-white/20 px-4 py-1.5 text-sm font-semibold text-white mb-4">
+              <span className="inline-block rounded-full bg-white/10 border border-white/15 px-4 py-1.5 text-sm font-semibold text-[#FAF8F5] mb-4">
                 🇰🇷 K-Tech, Innovation & Academic Excellence
               </span>
-              <h1 className="text-5xl font-bold text-white mb-6">Study in South Korea</h1>
-              <p className="text-xl text-blue-100 mb-8">South Korea is Asia's innovation powerhouse, home to Samsung, LG, Hyundai, and POSCO. A top destination for technology, engineering, and business students seeking an Asian career advantage.</p>
+              <h1 className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white mb-6">Study in South Korea</h1>
+              <p className="text-xl text-[#FAF8F5]/85 mb-8">South Korea is Asia's innovation powerhouse, home to Samsung, LG, Hyundai, and POSCO. A top destination for technology, engineering, and business students seeking an Asian career advantage.</p>
               <div className="flex flex-wrap gap-4">
                 <Button
-                  onClick={() => setLocation("/free-assessment")}
-                  className="bg-white text-brand-ink hover:bg-blue-50 rounded-full px-8 py-3 font-semibold"
+                  onClick={() => setLocation("/book-consultation")}
+                  className="brand-cta text-white rounded-full px-8 py-3 font-semibold cursor-pointer"
                 >
-                  Free Assessment
+                  Book a free consultation
                 </Button>
                 <Button
-                  onClick={() => setLocation("/book-consultation")}
+                  onClick={() => setLocation("/free-assessment")}
                   variant="outline"
-                  className="border-white text-white hover:bg-white/10 rounded-full px-8 py-3"
+                  className="border-white/30 text-white hover:bg-white/10 rounded-full px-8 py-3"
                 >
-                  Book Consultation
+                  Free Assessment
                 </Button>
               </div>
             </div>
             <div className="hidden lg:block">
-              <Card className="bg-white/10 backdrop-blur-md border-white/20 p-8">
+              <Card className="brand-glass-dark p-8">
                 <div className="grid grid-cols-2 gap-6">
                   <div className="text-center">
-                    <p className="text-4xl font-bold text-white">200+</p>
-                    <p className="text-blue-200 text-sm mt-1">Universities</p>
+                    <p className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white">200+</p>
+                    <p className="text-[#FAF8F5]/80 text-sm mt-1">Universities</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-4xl font-bold text-white">₩4M–8M</p>
-                    <p className="text-blue-200 text-sm mt-1">Annual Tuition</p>
+                    <p className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white">₩4M–8M</p>
+                    <p className="text-[#FAF8F5]/80 text-sm mt-1">Annual Tuition</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-4xl font-bold text-white">Top 3 in Asia</p>
-                    <p className="text-blue-200 text-sm mt-1">QS Rankings</p>
+                    <p className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white">Top 3 in Asia</p>
+                    <p className="text-[#FAF8F5]/80 text-sm mt-1">QS Rankings</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-4xl font-bold text-white">20hrs/wk</p>
-                    <p className="text-blue-200 text-sm mt-1">Work Rights</p>
+                    <p className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white">20hrs/wk</p>
+                    <p className="text-[#FAF8F5]/80 text-sm mt-1">Work Rights</p>
                   </div>
                 </div>
               </Card>
@@ -84,28 +85,28 @@ export default function StudyInSouthKorea() {
       <section className="py-20 bg-white">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-brand-ink mb-4">Why Study in South Korea?</h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">Discover what makes South Korea a top destination for international students</p>
+            <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-brand-ink mb-4">Why Study in South Korea?</h2>
+            <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto text-center">Discover what makes South Korea a top destination for international students</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
-              <div className="text-4xl mb-4">📱</div>
-              <h3 className="text-xl font-bold text-brand-ink mb-2">Technology Powerhouse</h3>
+            <Card className="brand-card rounded-2xl p-6">
+              <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-brand-hairline bg-brand-canvas font-serif text-sm font-medium text-accent mb-4">01</div>
+              <h3 className="font-serif text-lg font-medium text-brand-ink mb-2">Technology Powerhouse</h3>
               <p className="text-muted-foreground">Home to Samsung, LG, SK Hynix, Hyundai — incredible industry exposure</p>
             </Card>
-            <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
-              <div className="text-4xl mb-4">🎓</div>
-              <h3 className="text-xl font-bold text-brand-ink mb-2">World-Class Universities</h3>
+            <Card className="brand-card rounded-2xl p-6">
+              <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-brand-hairline bg-brand-canvas font-serif text-sm font-medium text-accent mb-4">02</div>
+              <h3 className="font-serif text-lg font-medium text-brand-ink mb-2">World-Class Universities</h3>
               <p className="text-muted-foreground">KAIST and POSTECH rank among world's top engineering universities</p>
             </Card>
-            <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
-              <div className="text-4xl mb-4">🏆</div>
-              <h3 className="text-xl font-bold text-brand-ink mb-2">Government Scholarships</h3>
+            <Card className="brand-card rounded-2xl p-6">
+              <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-brand-hairline bg-brand-canvas font-serif text-sm font-medium text-accent mb-4">03</div>
+              <h3 className="font-serif text-lg font-medium text-brand-ink mb-2">Government Scholarships</h3>
               <p className="text-muted-foreground">KGSP (Korean Government Scholarship Program) — fully funded for 4 years</p>
             </Card>
-            <Card className="p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
-              <div className="text-4xl mb-4">🌏</div>
-              <h3 className="text-xl font-bold text-brand-ink mb-2">Gateway to Asia</h3>
+            <Card className="brand-card rounded-2xl p-6">
+              <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-brand-hairline bg-brand-canvas font-serif text-sm font-medium text-accent mb-4">04</div>
+              <h3 className="font-serif text-lg font-medium text-brand-ink mb-2">Gateway to Asia</h3>
               <p className="text-muted-foreground">Korean degree opens doors across East and Southeast Asia</p>
             </Card>
           </div>
@@ -116,7 +117,7 @@ export default function StudyInSouthKorea() {
       <section className="py-20 bg-brand-subtle">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-brand-ink mb-4">Top Universities in South Korea</h2>
+            <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-brand-ink mb-4">Top Universities in South Korea</h2>
             <p className="text-xl text-muted-foreground">QS World University Rankings</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -176,55 +177,55 @@ export default function StudyInSouthKorea() {
       <section className="py-20 bg-white">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-brand-ink mb-4">Popular Courses</h2>
+            <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-brand-ink mb-4">Popular Courses</h2>
             <p className="text-xl text-muted-foreground">High-demand programmes in South Korea</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-accent transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
-                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <CheckCircle className="w-5 h-5 text-accent flex-shrink-0" />
                 <span className="text-brand-ink font-medium text-sm">Semiconductor & Electrical Engineering</span>
               </div>
             </Card>
-            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-accent transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
-                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <CheckCircle className="w-5 h-5 text-accent flex-shrink-0" />
                 <span className="text-brand-ink font-medium text-sm">Computer Science & AI</span>
               </div>
             </Card>
-            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-accent transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
-                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <CheckCircle className="w-5 h-5 text-accent flex-shrink-0" />
                 <span className="text-brand-ink font-medium text-sm">Business (Global MBA)</span>
               </div>
             </Card>
-            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-accent transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
-                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <CheckCircle className="w-5 h-5 text-accent flex-shrink-0" />
                 <span className="text-brand-ink font-medium text-sm">Automotive Engineering</span>
               </div>
             </Card>
-            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-accent transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
-                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <CheckCircle className="w-5 h-5 text-accent flex-shrink-0" />
                 <span className="text-brand-ink font-medium text-sm">Biotechnology</span>
               </div>
             </Card>
-            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-accent transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
-                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <CheckCircle className="w-5 h-5 text-accent flex-shrink-0" />
                 <span className="text-brand-ink font-medium text-sm">Architecture</span>
               </div>
             </Card>
-            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-accent transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
-                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <CheckCircle className="w-5 h-5 text-accent flex-shrink-0" />
                 <span className="text-brand-ink font-medium text-sm">Korean Studies</span>
               </div>
             </Card>
-            <Card className="p-4 border border-brand-hairline hover:border-brand-blue-dark transition-colors cursor-pointer">
+            <Card className="p-4 border border-brand-hairline hover:border-accent transition-colors cursor-pointer">
               <div className="flex items-center gap-3">
-                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                <CheckCircle className="w-5 h-5 text-accent flex-shrink-0" />
                 <span className="text-brand-ink font-medium text-sm">Game Design & Animation</span>
               </div>
             </Card>
@@ -238,26 +239,26 @@ export default function StudyInSouthKorea() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <Card className="p-8 border-0 shadow-md">
               <div className="flex items-center gap-4 mb-6">
-                <DollarSign className="w-12 h-12 text-brand-blue-dark" />
+                <DollarSign className="w-12 h-12 text-accent" />
                 <h2 className="text-2xl font-bold text-brand-ink">Costs & Funding</h2>
               </div>
               <ul className="space-y-4">
-                <li className="flex justify-between items-center border-b border-gray-100 pb-3">
+                <li className="flex justify-between items-center border-b border-brand-hairline pb-3">
                   <span className="text-muted-foreground">Tuition Fees</span>
                   <span className="font-semibold text-brand-ink text-right max-w-[55%]">₩4,000,000 – ₩8,000,000/year (~₹2.5–5 Lakhs)</span>
                 </li>
-                <li className="flex justify-between items-center border-b border-gray-100 pb-3">
+                <li className="flex justify-between items-center border-b border-brand-hairline pb-3">
                   <span className="text-muted-foreground">Living Costs</span>
                   <span className="font-semibold text-brand-ink text-right max-w-[55%]">₩8,000,000 – ₩15,000,000/year (~₹5–10 Lakhs)</span>
                 </li>
                 <li className="flex justify-between items-center">
                   <span className="text-muted-foreground">Scholarships</span>
-                  <span className="font-semibold text-green-600 text-right max-w-[55%]">Yes — KGSP (fully funded) + GKS + university scholarships</span>
+                  <span className="font-semibold text-accent text-right max-w-[55%]">Yes — KGSP (fully funded) + GKS + university scholarships</span>
                 </li>
               </ul>
               <Button
                 onClick={() => setLocation("/scholarships")}
-                className="mt-6 bg-accent hover:bg-accent text-white rounded-full px-6 w-full"
+                className="mt-6 bg-accent hover:bg-[#0C6B6E] text-white rounded-full px-6 w-full"
               >
                 View Scholarship Options
               </Button>
@@ -265,26 +266,26 @@ export default function StudyInSouthKorea() {
 
             <Card className="p-8 border-0 shadow-md">
               <div className="flex items-center gap-4 mb-6">
-                <MapPin className="w-12 h-12 text-brand-blue-dark" />
+                <MapPin className="w-12 h-12 text-accent" />
                 <h2 className="text-2xl font-bold text-brand-ink">Visa Information</h2>
               </div>
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
-                  <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+                  <CheckCircle className="w-5 h-5 text-accent mt-1 flex-shrink-0" />
                   <div>
                     <p className="font-semibold text-brand-ink">Student Visa (D-2)</p>
                     <p className="text-sm text-muted-foreground">Duration of course, renewable</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+                  <CheckCircle className="w-5 h-5 text-accent mt-1 flex-shrink-0" />
                   <div>
                     <p className="font-semibold text-brand-ink">Work Rights</p>
                     <p className="text-sm text-muted-foreground">20 hours per week during term</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+                  <CheckCircle className="w-5 h-5 text-accent mt-1 flex-shrink-0" />
                   <div>
                     <p className="font-semibold text-brand-ink">Post-Study</p>
                     <p className="text-sm text-muted-foreground">D-10 job seeker visa after graduation</p>
@@ -294,7 +295,7 @@ export default function StudyInSouthKorea() {
               <Button
                 onClick={() => setLocation("/visa-guidance")}
                 variant="outline"
-                className="mt-6 border-accent/50 text-brand-ink hover:bg-accent/10 rounded-full px-6 w-full"
+                className="mt-6 border-brand-hairline text-brand-ink hover:bg-brand-subtle rounded-full px-6 w-full"
               >
                 Full Visa Guidance
               </Button>
@@ -307,7 +308,7 @@ export default function StudyInSouthKorea() {
       <section className="py-20 bg-white">
         <div className="container max-w-4xl">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-brand-ink mb-4">Frequently Asked Questions</h2>
+            <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-brand-ink mb-4">Frequently Asked Questions</h2>
             <p className="text-xl text-muted-foreground">Common questions about studying in South Korea</p>
           </div>
           <div className="space-y-4">
@@ -321,7 +322,7 @@ export default function StudyInSouthKorea() {
                   <span className={`transform transition-transform flex-shrink-0 ${openFaq === idx ? "rotate-180" : ""}`}>▼</span>
                 </button>
                 {openFaq === idx && (
-                  <div className="px-6 pb-6 border-t border-gray-100">
+                  <div className="px-6 pb-6 border-t border-brand-hairline">
                     <p className="text-muted-foreground leading-relaxed pt-4">{faq.answer}</p>
                   </div>
                 )}
@@ -339,24 +340,24 @@ export default function StudyInSouthKorea() {
               <button
                 key={l.href}
                 onClick={() => setLocation(l.href)}
-                className="text-left rounded-2xl border border-blue-100 bg-white p-5 hover:border-accent/50 hover:bg-accent/5 transition"
+                className="text-left rounded-2xl border border-brand-hairline bg-white p-5 hover:border-accent hover:bg-brand-subtle/40 transition"
               >
                 <p className="text-sm font-semibold text-brand-ink">{l.label}</p>
                 <p className="text-xs text-muted-foreground mt-1">Explore guidance & next steps</p>
               </button>
             ))}
           </div>
-          <div className="mt-8 rounded-2xl border border-accent/25 bg-white p-6">
-            <h3 className="text-xl font-bold text-brand-ink mb-2">Ready to study in South Korea?</h3>
+          <div className="mt-8 rounded-2xl border border-brand-hairline bg-white p-6">
+            <h3 className="font-serif text-lg font-medium text-brand-ink mb-2">Ready to study in South Korea?</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Our counsellors specialise in South Korea admissions. Get a personalised plan covering university selection, visa preparation, and scholarship opportunities.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
-              <Button onClick={() => setLocation("/free-assessment")} className="bg-accent hover:bg-accent text-white rounded-full px-6">
-                Free Assessment
+              <Button onClick={() => setLocation("/book-consultation")} className="brand-cta text-white rounded-full px-6 cursor-pointer">
+                Book a free consultation
               </Button>
-              <Button variant="outline" onClick={() => setLocation("/book-consultation")} className="border-accent/50 text-brand-ink hover:bg-accent/10 rounded-full px-6">
-                Book Consultation
+              <Button variant="outline" onClick={() => setLocation("/free-assessment")} className="border-brand-hairline text-brand-ink hover:bg-brand-subtle rounded-full px-6">
+                Free Assessment
               </Button>
             </div>
           </div>

@@ -14,10 +14,12 @@ export const ENV = {
   adminEmail:     process.env.ADMIN_EMAIL             ?? "info@nawinsedutech.com",
 
   // HubSpot CRM
-  hubspotApiKey:  process.env.HUBSPOT_API_KEY         ?? "",
+  hubspotAccessToken:     process.env.HUBSPOT_ACCESS_TOKEN ?? process.env.HUBSPOT_API_KEY ?? "",
+  hubspotApiKey:          process.env.HUBSPOT_API_KEY      ?? process.env.HUBSPOT_ACCESS_TOKEN ?? "",
   hubspotPipelineId:      process.env.HUBSPOT_DEAL_PIPELINE_ID              ?? "default",
   hubspotStageNewLead:    process.env.HUBSPOT_DEAL_STAGE_NEW_LEAD_ID        ?? "",
   hubspotStageCounselling:process.env.HUBSPOT_DEAL_STAGE_COUNSELLING_SCHEDULED_ID ?? "",
+  crmWebhookUrl:          process.env.CRM_WEBHOOK_URL      ?? process.env.BUILT_IN_CRM_WEBHOOK ?? "",
 
   // n8n Webhook (WhatsApp notifications via n8n + whapi.cloud)
   n8nWebhookUrl:  process.env.N8N_WEBHOOK_URL         ?? "",

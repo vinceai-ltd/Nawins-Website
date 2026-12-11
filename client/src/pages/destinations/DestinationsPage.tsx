@@ -43,13 +43,14 @@ export default function DestinationsPage() {
       <Navigation />
 
       {/* Hero */}
-      <section className="py-20 bg-gradient-to-br from-brand-ink via-brand-blue-dark to-brand-blue-dark">
-        <div className="container text-center max-w-3xl mx-auto">
-          <span className="inline-block rounded-full bg-accent/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-5">
+      <section className="relative overflow-hidden py-20 brand-hero">
+        <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[#108184]/20 blur-3xl" />
+        <div className="container relative z-10 text-center max-w-3xl mx-auto">
+          <span className="inline-block rounded-full brand-glass-dark px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#7EDAD6] mb-5">
             1 Primary · 20 Secondary Study Destinations
           </span>
-          <h1 className="text-5xl font-extrabold text-white mb-4">Study Destinations</h1>
-          <p className="text-blue-100/85 text-lg">
+          <h1 className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white mb-4">Study Destinations</h1>
+          <p className="text-[#FAF8F5]/85 text-lg text-center">
             From the UK to Japan, we guide students to 21 countries across the globe. Click any destination to explore universities, requirements, and scholarships.
           </p>
         </div>
@@ -66,20 +67,20 @@ export default function DestinationsPage() {
             onClick={() => setLocation(PRIMARY.href)}
           >
             <img src={PRIMARY.image} alt="UK" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/92 via-primary/60 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/70 to-transparent" />
             <div className="absolute inset-0 flex flex-col justify-end p-8 md:p-10">
               <div className="flex items-center gap-3 mb-3">
                 <span className="text-5xl">{PRIMARY.flag}</span>
-                <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold text-primary">{PRIMARY.tag}</span>
+                <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold text-white">{PRIMARY.tag}</span>
               </div>
-              <h2 className="text-4xl font-extrabold text-white mb-2">{PRIMARY.name}</h2>
-              <p className="text-blue-200/90 text-sm max-w-lg mb-4">{PRIMARY.desc}</p>
+              <h2 className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white mb-2">{PRIMARY.name}</h2>
+              <p className="text-[#FAF8F5]/90 text-sm max-w-lg mb-4">{PRIMARY.desc}</p>
               <div className="flex flex-wrap gap-3 mb-4">
                 {PRIMARY.stats.map(s => (
-                  <span key={s} className="rounded-full bg-white/10 border border-white/20 px-3 py-1 text-xs text-blue-100">{s}</span>
+                  <span key={s} className="rounded-full bg-white/10 border border-white/20 px-3 py-1 text-xs text-[#FAF8F5]">{s}</span>
                 ))}
               </div>
-              <span className="inline-flex items-center gap-2 text-accent font-semibold text-sm">
+              <span className="inline-flex items-center gap-2 text-[#FAF8F5] font-semibold text-sm">
                 Explore UK universities <ArrowRight className="w-4 h-4" />
               </span>
             </div>
@@ -102,9 +103,9 @@ export default function DestinationsPage() {
               >
                 <img src={dest.img} alt={dest.name} loading="lazy"
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/35 to-transparent" />
                 {/* Tag */}
-                <span className="absolute top-2 left-2 rounded-full bg-accent px-2 py-0.5 text-[9px] font-bold text-primary">
+                <span className="absolute top-2 left-2 rounded-full bg-accent px-2.5 py-0.5 text-[9px] font-bold text-white">
                   {dest.tag}
                 </span>
                 {/* Content */}
@@ -113,7 +114,7 @@ export default function DestinationsPage() {
                     <span className="text-xl">{dest.flag}</span>
                     <span className="text-white font-bold text-xs leading-tight">{dest.name}</span>
                   </div>
-                  <p className="text-[10px] text-blue-200/80">{dest.count} universities</p>
+                  <p className="text-[10px] text-[#FAF8F5]/85">{dest.count} universities</p>
                   <div className="flex flex-wrap gap-1 mt-1.5">
                     {dest.popular.slice(0,2).map(p => (
                       <span key={p} className="rounded bg-white/15 px-1.5 py-0.5 text-[9px] text-white">{p}</span>
