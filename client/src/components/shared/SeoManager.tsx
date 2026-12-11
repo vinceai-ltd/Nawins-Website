@@ -34,7 +34,7 @@ const META_BY_PATH: Record<string, { title: string; description: string }> = {
   "/success-stories": {
     title: "Student Success Stories | Nawins Education",
     description:
-      "Read inspiring stories of 1200+ students who achieved their dreams with Nawins Education counseling and guidance.",
+      "Read inspiring stories of 200+ students who achieved their dreams with Nawins Education counseling and guidance.",
   },
   "/universities": {
     title: "Top UK Universities | Nawins Education",
@@ -312,7 +312,7 @@ streetAddress:
         name: "What is the success rate of Nawins Education?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Nawins Education has helped 1200+ students get admitted to leading universities with a 98% visa success rate.",
+          text: "Nawins Education has helped 200+ students get admitted to leading universities with a 98% visa success rate.",
         },
       },
     ],

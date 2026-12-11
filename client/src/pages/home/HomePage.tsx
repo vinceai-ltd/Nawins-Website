@@ -116,7 +116,7 @@ export default function Home() {
                 Study abroad with confidence — from shortlist to visa approval.
               </h1>
               <p className="mb-8 max-w-xl text-base sm:text-lg leading-relaxed text-white/85">
-                Get free personalised guidance from Nawins Education to compare 100+ partner universities across 21 countries, apply for scholarships, and file your visa with our {setting("stat_visa_success", "98%")} approval record.
+                Get free personalised guidance from Nawins Education to compare 50+ partner universities across 21 countries, apply for scholarships, and file your visa with our {setting("stat_visa_success", "98%")} approval record.
               </p>
 
               <div className="mb-8 flex flex-wrap items-center gap-3.5">
@@ -184,8 +184,8 @@ export default function Home() {
                   <div className="grid grid-cols-3 divide-x divide-white/15 border-t border-white/15 bg-[#0C3752]/65 backdrop-blur-md">
                     {[
                       { label: "Visa Approval", value: setting("stat_visa_success", "98%") },
-                      { label: "Partner Univs", value: setting("stat_university_partners", "100+") },
-                      { label: "Students Guided", value: setting("stat_students_guided", "500+") },
+                      { label: "Partner Univs", value: setting("stat_university_partners", "50+") },
+                      { label: "Students Guided", value: setting("stat_students_guided", "200+") },
                     ].map(s => (
                       <div key={s.label} className="py-4 px-3 text-center">
                         <p className="text-xl sm:text-2xl font-extrabold text-white text-center">{s.value}</p>

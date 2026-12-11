@@ -133,8 +133,8 @@ function EmptyState({ label }: { label: string }) {
 
 const SETTING_FIELDS = [
   { key: "stat_visa_success", label: "Visa Success Rate", placeholder: "98%", category: "stats" },
-  { key: "stat_students_guided", label: "Students Guided", placeholder: "500+", category: "stats" },
-  { key: "stat_university_partners", label: "University Partners", placeholder: "100+", category: "stats" },
+  { key: "stat_students_guided", label: "Students Guided", placeholder: "200+", category: "stats" },
+  { key: "stat_university_partners", label: "University Partners", placeholder: "50+", category: "stats" },
   { key: "stat_destinations", label: "Total Destinations", placeholder: "21", category: "stats" },
   { key: "contact_email", label: "Email", placeholder: "info@nawinsedutech.com", category: "contact" },
   { key: "contact_phone_india", label: "Phone (India)", placeholder: "+91 99437 38177", category: "contact" },

@@ -102,7 +102,7 @@ export default function SuccessStories() {
   const statistics = [
     {
       icon: GraduationCap,
-      number: "1200+",
+      number: "200+",
       label: "Students Placed",
       description: "Successfully admitted to leading universities",
     },
@@ -114,7 +114,7 @@ export default function SuccessStories() {
     },
     {
       icon: Award,
-      number: "750+",
+      number: "50+",
       label: "Partner Universities",
       description: "Network across UK, Canada, Australia, Ireland & Europe",
     },
