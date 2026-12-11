@@ -13,7 +13,7 @@ import { trpc } from "@/lib/trpc";
 
 // NOTE: shares the same password as the blog admin (BLOG_ADMIN_PASSWORD on
 // the server). Change both before client handover.
-const ADMIN_PASSWORD = "Nawins@Admin2026";
+const ADMIN_PASSWORD = "Nawins@123";
 
 const TABS = [
   { id: "clients", label: "⚡ Client ID Hub", icon: UserCheck },

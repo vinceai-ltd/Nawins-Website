@@ -33,7 +33,7 @@ function resolveHubspotRouteKey(source?: string): "contact" | "premium-home-form
 // NOTE: this mirrors the client-side gate in BlogAdminPage.tsx. Set
 // BLOG_ADMIN_PASSWORD in the environment before client handover so the
 // password isn't shipped as a hardcoded string.
-const BLOG_ADMIN_PASSWORD = process.env.BLOG_ADMIN_PASSWORD || "Nawins@Admin2026";
+const BLOG_ADMIN_PASSWORD = process.env.BLOG_ADMIN_PASSWORD || "Nawins@123";
 function assertBlogAdmin(password: string) {
   if (password !== BLOG_ADMIN_PASSWORD) {
     throw new Error("Invalid admin password");
