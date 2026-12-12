@@ -202,7 +202,7 @@ export async function sendStudentConfirmationEmail(input: {
       `We have received your request regarding "${input.subject || "Study Abroad Counselling"}".`,
       "A senior admissions counselor from our Tiruchengode or London desk will review your profile and reach out within 24 hours.",
       "",
-      "Direct Helpline: +91 97876 96933 (India) | +44 77780 99414 (UK)",
+      "Direct Helpline: +91 99437 38177 (India) | +44 77780 99414 (UK)",
       "Website: https://www.nawinsedutech.com",
       "",
       "Warm regards,",

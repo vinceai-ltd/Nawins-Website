@@ -76,11 +76,11 @@ export default function Navigation() {
               Student Essentials
             </button>
             <a
-              href="tel:+919787696933"
+              href="tel:+919943738177"
               className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-[#7EDAD6] transition-colors"
             >
               <Phone className="w-3 h-3 text-[#7EDAD6]" />
-              +91 97876 96933
+              +91 99437 38177
             </a>
           </div>
         </div>
@@ -103,14 +103,14 @@ export default function Navigation() {
             aria-label="Nawins Education — Home"
           >
             <div
-              className="h-12 w-12 sm:h-[52px] sm:w-[52px] flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
+              className="h-14 w-14 sm:h-16 sm:w-16 flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
               title="Nawins Education"
             >
               <Logo
                 variant="primary"
-                className="h-12 w-12 sm:h-[52px] sm:w-[52px] object-contain scale-[1.06]"
-                width={52}
-                height={52}
+                className="h-14 w-14 sm:h-16 sm:w-16 object-contain scale-[1.08]"
+                width={64}
+                height={64}
               />
             </div>
             <div className="leading-none">
