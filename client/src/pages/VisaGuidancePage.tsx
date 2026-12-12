@@ -24,13 +24,13 @@ const STEPS = [
     icon: ShieldCheck,
     title: "3) Visa application + compliance",
     body:
-      "We verify your visa readiness, timelines, and key compliance points. We also guide you on CAS, BRP/biometrics steps, and travel planning.",
+      "We verify your visa readiness, timelines, and key compliance points. We also guide you on CAS, UKVI eVisa/biometrics steps, and travel planning.",
   },
   {
     icon: Clock,
     title: "4) Post-arrival support",
     body:
-      "Get support after arrival for BRP/registration tasks and how to stay compliant throughout your studies to avoid issues with UKVI.",
+      "Get support after arrival for UKVI eVisa verification, university registration, and staying compliant throughout your studies.",
   },
 ];
 
@@ -45,7 +45,7 @@ export default function VisaGuidancePage() {
       "SOP guidance and course rationale",
       "Financial proof review",
       "Biometrics appointment timeline guidance",
-      "Arrival + BRP collection planning",
+      "Arrival + UKVI eVisa setup planning",
       "Compliance tips for attendance & reporting",
     ],
     []

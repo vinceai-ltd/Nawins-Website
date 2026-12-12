@@ -47,7 +47,7 @@ const FLOWS: Record<string, Flow> = {
   },
 
   uk_visa: {
-    message: "🇬🇧 UK Student Visa (Tier 4) key requirements:\n\n✅ Unconditional offer letter from UK university\n✅ CAS (Confirmation of Acceptance for Studies)\n✅ IELTS 6.0+ or equivalent\n✅ Financial proof (1 year tuition + £1,334/month living costs)\n✅ Valid passport (6+ months validity)\n✅ TB test (from India - required)\n\nWe guide you through every step of the visa process!",
+    message: "🇬🇧 UK Student Visa key requirements:\n\n✅ Unconditional offer letter from UK university\n✅ CAS (Confirmation of Acceptance for Studies)\n✅ IELTS 6.0+ or equivalent\n✅ Financial proof (1 year tuition + £1,483/month London or £1,136/month outside London)\n✅ Valid passport (6+ months validity)\n✅ TB test (from India - required)\n\nWe guide you through every step of the visa process!",
     options: [
       { label: "📋 Full visa guidance page", next: "visa_page" },
       { label: "📅 Book visa consultation",  next: "book" },

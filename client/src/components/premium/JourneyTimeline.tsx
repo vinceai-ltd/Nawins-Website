@@ -16,7 +16,7 @@ const steps = [
   { num: 7, title: 'Payment & CAS',       duration: 'Weeks 9–10', desc: 'Tuition deposit and CAS Shield processing', detail: 'Guidance on international fee transfers, education loan disbursements, TB testing, and CAS verification.', deliverable: 'Verified CAS / CoE / I-20 issued', icon: CreditCard },
   { num: 8, title: 'Visa Application',    duration: 'Weeks 11–13', desc: 'UKVI student visa submission and tracking', detail: 'Complete visa file review, IHS/VFS biometric booking, and live status tracking until passport return.', deliverable: 'Approved student visa vignette', icon: ShieldCheck },
   { num: 9, title: 'Pre-Departure',       duration: 'Week 14', desc: 'Travel, accommodation and arrival briefing', detail: 'Help booking student halls, forex cards, flight deals, packing checklists, and airport pickup coordination.', deliverable: 'Pre-departure & housing checklist', icon: Plane },
-  { num: 10,title: 'Enrollment',          duration: 'Arrival Week', desc: 'Arrive, enroll, and begin your new journey', detail: 'Post-arrival check-in for BRP/eVisa collection, university registration, NHS/healthcare, and part-time job tips.', deliverable: 'Active university enrollment', icon: GraduationCap },
+  { num: 10,title: 'Enrollment',          duration: 'Arrival Week', desc: 'Arrive, enroll, and begin your new journey', detail: 'Post-arrival check-in for UKVI eVisa verification, university registration, NHS/healthcare, and part-time job tips.', deliverable: 'Active university enrollment', icon: GraduationCap },
 ];
 
 export default function JourneyTimeline() {

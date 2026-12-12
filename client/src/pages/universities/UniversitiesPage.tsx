@@ -186,7 +186,7 @@ export default function Universities() {
               <p>No universities match your search. Try different keywords.</p>
             </div>
           )}
-          <p className="text-center text-xs text-muted-foreground mt-8">Source: QS World University Rankings 2025 · Click any card to visit the university website directly</p>
+          <p className="text-center text-xs text-muted-foreground mt-8">Source: QS World University Rankings 2026 · Click any card to visit the university website directly</p>
         </div>
       </section>
 

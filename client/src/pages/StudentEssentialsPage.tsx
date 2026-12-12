@@ -31,7 +31,7 @@ const ESSENTIALS = [
     color: "bg-white border-brand-hairline",
     iconBg: "bg-primary",
     items: [
-      { title: "BRP (Biometric Residence Permit)", desc: "Collect your BRP within 10 days of arrival from the specified post office.", icon: FileCheck2 },
+      { title: "UKVI eVisa (Digital Status)", desc: "Set up and link your online UKVI eVisa account before travel (replacing physical BRP cards).", icon: FileCheck2 },
       { title: "Register with GP (Doctor)", desc: "Register with a local NHS GP as soon as possible for free healthcare.", icon: Stethoscope },
       { title: "UK Bank Account", desc: "Open a bank account with Barclays, Lloyds, or use Monzo/Starling for instant setup.", icon: Landmark },
       { title: "University Registration", desc: "Complete online enrollment and collect your student ID card.", icon: GraduationCap },
