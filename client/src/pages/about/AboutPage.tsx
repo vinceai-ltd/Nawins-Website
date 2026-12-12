@@ -42,7 +42,7 @@ export default function About() {
     const Icon = props.icon;
 
     return (
-      <Card className="p-6 text-center border border-white/15 bg-white/5">
+      <Card className="p-6 text-center border border-white/15 brand-glass-dark text-white">
         <Icon className="w-10 h-10 text-[#FAF8F5] mx-auto mb-3" />
         <p className="text-3xl font-bold text-white mb-1">
           {AnimatedValue}

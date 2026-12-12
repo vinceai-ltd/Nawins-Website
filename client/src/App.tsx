@@ -77,20 +77,27 @@ function Router() {
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/about" component={About} />
+        <Route path="/about-us" component={About} />
         <Route path="/services" component={Services} />
         <Route path="/destinations" component={Destinations} />
         <Route path="/success-stories" component={SuccessStories} />
         <Route path="/universities" component={Universities} />
         <Route path="/blogs" component={Blogs} />
+        <Route path="/blog" component={Blogs} />
         <Route path="/blogs/:slug" component={BlogDetail} />
         <Route path="/gallery" component={Gallery} />
         <Route path="/contact" component={Contact} />
+        <Route path="/contact-us" component={Contact} />
         <Route path="/tasks" component={Tasks} />
         <Route path="/privacy" component={Privacy} />
+        <Route path="/privacy-policy" component={Privacy} />
         <Route path="/terms" component={Terms} />
+        <Route path="/terms-of-service" component={Terms} />
         <Route path="/cookies" component={Cookies} />
+        <Route path="/cookie-policy" component={Cookies} />
         <Route path="/faq" component={Faq} />
         <Route path="/study-in-uk" component={StudyInUK} />
+        <Route path="/uk" component={StudyInUK} />
         <Route path="/study-in-canada" component={StudyInCanada} />
         <Route path="/study-in-australia" component={StudyInAustralia} />
         <Route path="/study-in-ireland" component={StudyInIreland} />
@@ -100,9 +107,12 @@ function Router() {
         <Route path="/study-in-new-zealand" component={StudyInNewZealand} />
         <Route path="/careers" component={Careers} />
         <Route path="/book-consultation" component={BookConsultation} />
+        <Route path="/consultation" component={BookConsultation} />
         <Route path="/admin/blog" component={BlogAdmin} />
+        <Route path="/admin/blogs" component={BlogAdmin} />
         <Route path="/admin" component={AdminDashboard} />
         <Route path="/track" component={TrackStatusPage} />
+        <Route path="/track-status" component={TrackStatusPage} />
         <Route path="/partner/submit" component={PartnerLeadPage} />
         <Route path="/free-assessment" component={FreeAssessment} />
         <Route path="/eligibility-checker" component={EligibilityChecker} />
