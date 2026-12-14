@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Phone, MessageCircle, CheckCircle, ArrowRight, X } from "lucide-react";
+import { Phone, MessageCircle, CheckCircle, ArrowRight, X, Users } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import AmbientSparks from "@/components/shared/AmbientSparks";
@@ -234,6 +234,14 @@ export default function CTASection({
               >
                 <MessageCircle className="w-5 h-5" />
                 WhatsApp Us
+              </a>
+              <a
+                href="https://chat.whatsapp.com/Bqy00y2F3qX1jNQLMJmi0P"
+                target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#7EDAD6]/50 bg-[#108184]/25 backdrop-blur-sm px-7 py-4 text-base font-semibold text-white hover:bg-[#108184]/40 transition hover:-translate-y-0.5"
+              >
+                <Users className="w-5 h-5 text-[#7EDAD6]" />
+                Join WhatsApp Community
               </a>
               <a
                 href="tel:+919943738177"

@@ -2,7 +2,7 @@ import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Mail, Phone, MapPin, MessageCircle, CheckCircle, ArrowRight, Clock } from "lucide-react";
+import { Mail, Phone, MapPin, MessageCircle, CheckCircle, ArrowRight, Clock, Users } from "lucide-react";
 import { useState, useEffect } from "react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
@@ -91,6 +91,11 @@ export default function Contact() {
                target="_blank" rel="noopener noreferrer"
                className="inline-flex items-center gap-3 rounded-full bg-[#25D366] px-8 py-3.5 text-sm font-bold text-white shadow-lg hover:bg-[#20c25c] transition hover:scale-105">
               <MessageCircle className="w-5 h-5" /> WhatsApp Us Now
+            </a>
+            <a href="https://chat.whatsapp.com/Bqy00y2F3qX1jNQLMJmi0P"
+               target="_blank" rel="noopener noreferrer"
+               className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/10 backdrop-blur-sm px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/20 transition hover:scale-105">
+              <Users className="w-5 h-5 text-[#7EDAD6]" /> Join WhatsApp Community
             </a>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
-import { Menu, X, ArrowRight, MapPin, Phone, Award, Compass, GraduationCap } from "lucide-react";
+import { Menu, X, ArrowRight, MapPin, Phone, Award, Compass, GraduationCap, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Logo from "@/components/shared/Logo";
@@ -75,6 +75,15 @@ export default function Navigation() {
               <Compass className="w-3.5 h-3.5 text-[#7EDAD6]" />
               Student Essentials
             </button>
+            <a
+              href="https://chat.whatsapp.com/Bqy00y2F3qX1jNQLMJmi0P"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[#7EDAD6] hover:text-white font-semibold transition-colors"
+            >
+              <Users className="w-3.5 h-3.5" />
+              WhatsApp Community
+            </a>
             <a
               href="tel:+919943738177"
               className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-[#7EDAD6] transition-colors"

@@ -1,4 +1,4 @@
-import { Facebook, Linkedin, Instagram, Mail, Phone, MapPin } from "lucide-react";
+import { Facebook, Linkedin, Instagram, Mail, Phone, MapPin, Users } from "lucide-react";
 import { useLocation } from "wouter";
 import Logo from "@/components/shared/Logo";
 
@@ -68,7 +68,7 @@ export default function Footer() {
             <p className="text-sm text-white/80 leading-relaxed mb-4">
               Trusted overseas education consultancy helping students secure admissions, scholarships, and visas across 21 global study destinations.
             </p>
-            <div className="flex gap-2">
+            <div className="flex gap-2 mb-4">
               {socialLinks.map((social) => (
                 <a
                   key={social.id}
@@ -82,6 +82,15 @@ export default function Footer() {
                 </a>
               ))}
             </div>
+            <a
+              href="https://chat.whatsapp.com/Bqy00y2F3qX1jNQLMJmi0P"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-[#7EDAD6]/35 bg-[#108184]/20 px-4 py-1.5 text-xs font-semibold text-[#7EDAD6] hover:bg-[#108184]/35 hover:text-white transition-colors"
+            >
+              <Users className="w-3.5 h-3.5" />
+              Join Nawins WhatsApp Community
+            </a>
           </div>
 
           {/* Compact 3 link columns */}
