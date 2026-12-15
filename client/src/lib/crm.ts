@@ -84,3 +84,51 @@ export function trackUtmParams() {
 
   return utmData;
 }
+
+const ATTRIBUTION_STORAGE_KEY = "nawins_attribution_v1";
+
+export interface AttributionData {
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  utm_term?: string;
+  utm_content?: string;
+  landing_page?: string;
+}
+
+/**
+ * Reads UTM parameters and landing_page from the current URL, merges them
+ * with any previously persisted sessionStorage values, and returns the result.
+ */
+export function getPersistedAttribution(): AttributionData {
+  if (typeof window === "undefined") return {};
+  let stored: AttributionData = {};
+  try {
+    const raw = window.sessionStorage.getItem(ATTRIBUTION_STORAGE_KEY);
+    if (raw) stored = JSON.parse(raw) as AttributionData;
+  } catch {
+    // ignore storage errors
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const current: AttributionData = {};
+  const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"] as const;
+  for (const k of keys) {
+    const val = params.get(k);
+    if (val) current[k] = val;
+  }
+
+  const merged: AttributionData = {
+    ...stored,
+    ...current,
+    landing_page: stored.landing_page || window.location.pathname,
+  };
+
+  try {
+    window.sessionStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(merged));
+  } catch {
+    // ignore storage errors
+  }
+
+  return merged;
+}

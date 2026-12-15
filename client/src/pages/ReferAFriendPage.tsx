@@ -3,6 +3,7 @@ import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { trpc } from "@/lib/trpc";
+import { getPersistedAttribution } from "@/lib/crm";
 import { toast } from "sonner";
 import { useState } from "react";
 import { Gift, Users, CheckCircle, Share2 } from "lucide-react";
@@ -18,14 +19,14 @@ export default function ReferAFriend() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const safePhoneHandle = form.yourPhone.replace(/[^a-zA-Z0-9]/g, "") || "friend";
       await createInquiry.mutateAsync({
         name: form.yourName,
         phone: form.yourPhone,
-        email: `${safePhoneHandle}@referral.nawinsedutech.com`,
+        email: null,
         subject: `Referral — Friend: ${form.friendName}`,
         message: `Referrer: ${form.yourName} (${form.yourPhone})\nFriend: ${form.friendName} (${form.friendPhone})\nDestination: ${form.friendDestination}`,
         lead_source: "Refer a Friend",
+        ...getPersistedAttribution(),
       });
       setSubmitted(true);
     } catch {
@@ -69,7 +70,7 @@ export default function ReferAFriend() {
             <div className="text-center py-10 rounded-2xl bg-green-50 border border-green-200">
               <CheckCircle className="w-14 h-14 text-green-600 mx-auto mb-4" />
               <h2 className="text-2xl font-bold text-brand-ink mb-2">Referral Submitted!</h2>
-              <p className="text-muted-foreground">Our team will reach out to <strong>{form.friendName}</strong> within 24 hours. Thank you, {form.yourName}!</p>
+              <p className="text-muted-foreground">Thank you, {form.yourName}! Our counseling team has logged your referral and will reach out to <strong>{form.friendName}</strong> via phone or WhatsApp within 24 hours.</p>
             </div>
           ) : (
             <div className="rounded-2xl bg-white border border-brand-hairline p-8 shadow-sm">

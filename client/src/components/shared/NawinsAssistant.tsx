@@ -7,7 +7,7 @@ const INDIA_PHONE   = "+91 99437 38177";
 const UK_PHONE      = "+44 77780 99414";
 const WA_INDIA      = "https://wa.me/919943738177?text=Hi%20Nawins%20Education!%20I%20want%20to%20know%20more%20about%20studying%20abroad.";
 const WA_UK         = "https://wa.me/447778099414?text=Hi%20Nawins%20Education!%20I%20want%20to%20know%20more%20about%20studying%20abroad.";
-const CALENDAR_LINK = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ25";
+const CALENDAR_LINK = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ25CqKjdcao9zckdQXO71Cbvd4PY8330aKP3Bi2mUHeeuPdrR35_CIXi2gEOH5t8nSdQm54IAEN";
 
 // ── Conversation flows ────────────────────────────────────────────
 type Option = { label: string; next: string };

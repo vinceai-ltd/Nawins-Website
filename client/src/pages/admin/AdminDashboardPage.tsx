@@ -11,9 +11,7 @@ import {
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 
-// NOTE: shares the same password as the blog admin (BLOG_ADMIN_PASSWORD on
-// the server). Change both before client handover.
-const ADMIN_PASSWORD = "Nawins@123";
+// Admin password is verified server-side against BLOG_ADMIN_PASSWORD.
 
 const TABS = [
   { id: "clients", label: "⚡ Client ID Hub", icon: UserCheck },
@@ -35,8 +33,8 @@ export default function AdminDashboard() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (pw === ADMIN_PASSWORD) { setAuthed(true); toast.success("Logged in successfully."); }
-    else toast.error("Incorrect password. Please try again.");
+    if (pw.trim()) { setAuthed(true); }
+    else toast.error("Please enter the admin password.");
   };
 
   if (!authed) return (
@@ -103,7 +101,7 @@ export default function AdminDashboard() {
           ))}
         </div>
 
-        {activeTab === "clients" && <ClientHubTab />}
+        {activeTab === "clients" && <ClientHubTab password={pw} />}
         {activeTab === "settings" && <SettingsTab password={pw} />}
         {activeTab === "testimonials" && <TestimonialsTab password={pw} />}
         {activeTab === "faqs" && <FaqsTab password={pw} />}
@@ -486,7 +484,7 @@ const CLIENT_STAGES = [
   { value: "enrolled", label: "9. Enrolled / Flown 🌟" },
 ] as const;
 
-function ClientHubTab() {
+function ClientHubTab({ password }: { password: string }) {
   const [creatorType, setCreatorType] = useState<"student" | "partner">("student");
   const [subTab, setSubTab] = useState<"students" | "agencies">("students");
 
@@ -511,8 +509,8 @@ function ClientHubTab() {
     url: string;
   } | null>(null);
 
-  const studentsQuery = trpc.clientManager.listStudents.useQuery();
-  const agenciesQuery = trpc.clientManager.listAgencies.useQuery();
+  const studentsQuery = trpc.clientManager.listStudents.useQuery({ password });
+  const agenciesQuery = trpc.clientManager.listAgencies.useQuery({ password });
 
   const createStudentMutation = trpc.clientManager.createStudent.useMutation({
     onSuccess: (data) => {
@@ -556,6 +554,7 @@ function ClientHubTab() {
     e.preventDefault();
     if (creatorType === "student") {
       createStudentMutation.mutate({
+        password,
         fullName,
         email,
         phone,
@@ -567,6 +566,7 @@ function ClientHubTab() {
       });
     } else {
       createPartnerMutation.mutate({
+        password,
         agencyName: fullName,
         contactPerson: fullName,
         email,
@@ -888,6 +888,7 @@ function ClientHubTab() {
                         value={stu.currentStage}
                         onChange={(e) =>
                           updateStageMutation.mutate({
+                            password,
                             id: stu.id,
                             stage: e.target.value as any,
                           })

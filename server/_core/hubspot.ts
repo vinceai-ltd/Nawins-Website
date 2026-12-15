@@ -26,6 +26,7 @@ export type HubspotLeadContext = {
   utm_source?: string | undefined;
   utm_medium?: string | undefined;
   utm_campaign?: string | undefined;
+  commissionPartner?: string | undefined;
 };
  
 // Lazy env getters — resolved at call-time, not module-load time
@@ -160,6 +161,7 @@ function buildContactProperties(input: HubspotLeadContext): Record<string, unkno
   if (anyInput.utm_source) properties["utm_source"] = String(anyInput.utm_source);
   if (anyInput.utm_medium) properties["utm_medium"] = String(anyInput.utm_medium);
   if (anyInput.utm_campaign) properties["utm_campaign"] = String(anyInput.utm_campaign);
+  if (anyInput.commissionPartner) properties["commission_partner"] = String(anyInput.commissionPartner);
   if (anyInput.landing_page) properties["landing_page"] = String(anyInput.landing_page);
  
   return properties;

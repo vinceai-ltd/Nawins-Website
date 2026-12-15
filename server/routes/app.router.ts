@@ -33,8 +33,11 @@ function resolveHubspotRouteKey(source?: string): "contact" | "premium-home-form
 // NOTE: this mirrors the client-side gate in BlogAdminPage.tsx. Set
 // BLOG_ADMIN_PASSWORD in the environment before client handover so the
 // password isn't shipped as a hardcoded string.
-const BLOG_ADMIN_PASSWORD = process.env.BLOG_ADMIN_PASSWORD || "Nawins@123";
+const BLOG_ADMIN_PASSWORD = process.env.BLOG_ADMIN_PASSWORD;
 function assertBlogAdmin(password: string) {
+  if (!BLOG_ADMIN_PASSWORD) {
+    throw new Error("BLOG_ADMIN_PASSWORD is not configured on the server");
+  }
   if (password !== BLOG_ADMIN_PASSWORD) {
     throw new Error("Invalid admin password");
   }
@@ -43,6 +46,27 @@ function assertBlogAdmin(password: string) {
 // testimonials) shares the same password as the blog admin, so site owners
 // only need to remember one login.
 const assertAdmin = assertBlogAdmin;
+
+function inspectSettledDelivery(
+  context: string,
+  targets: string[],
+  results: PromiseSettledResult<unknown>[]
+) {
+  let succeeded = 0;
+  results.forEach((res, idx) => {
+    const target = targets[idx] ?? `target_${idx}`;
+    if (res.status === "rejected") {
+      console.error(`[${context}] ${target} failed:`, res.reason);
+    } else if (res.value === false) {
+      console.warn(`[${context}] ${target} returned false (unconfigured or skipped)`);
+    } else {
+      succeeded++;
+    }
+  });
+  if (succeeded === 0) {
+    throw new Error(`[${context}] All downstream delivery targets failed or are unconfigured.`);
+  }
+}
 
 export const appRouter = router({
   system: systemRouter,
@@ -69,7 +93,7 @@ export const appRouter = router({
     create: publicProcedure
       .input(z.object({
         name: z.string().min(1),
-        email: z.string().email(),
+        email: z.string().email().optional().nullable(),
         phone: z.string().optional(),
         subject: z.string().optional(),
         preferredCourse: z.string().optional(),
@@ -81,40 +105,47 @@ export const appRouter = router({
         utm_source: z.string().optional(),
         utm_medium: z.string().optional(),
         utm_campaign: z.string().optional(),
+        utm_term: z.string().optional(),
+        utm_content: z.string().optional(),
+        commissionPartner: z.enum(["ConnectedHE", "GeeBee", "Edvoy", "AHZ", "Direct", "Other"]).optional(),
       }))
       .mutation(async ({ input }) => {
         const subject = input.subject || input.preferredCourse || "General Inquiry";
         const routeKey = resolveHubspotRouteKey(input.lead_source || subject);
+        const emailOrEmpty = input.email || "";
 
-        await Promise.allSettled([
+        const results = await Promise.allSettled([
           createInquiry({
             name: input.name,
-            email: input.email,
+            email: emailOrEmpty,
             phone: input.phone,
             preferredCourse: subject,
             message: input.message,
             intakeYear: input.intakeYear,
           }),
-          upsertContactAndCreateDeal({
-            routeKey,
-            lead: {
-              fullName: input.name,
-              email: input.email,
-              phone: input.phone,
-              subject,
-              message: input.message,
-              intakeYear: input.intakeYear,
-              lead_source: input.lead_source || "Website",
-              job_role: input.job_role,
-              landing_page: input.landing_page,
-              utm_source: input.utm_source,
-              utm_medium: input.utm_medium,
-              utm_campaign: input.utm_campaign,
-            },
-          }),
+          emailOrEmpty
+            ? upsertContactAndCreateDeal({
+                routeKey,
+                lead: {
+                  fullName: input.name,
+                  email: emailOrEmpty,
+                  phone: input.phone,
+                  subject,
+                  message: input.message,
+                  intakeYear: input.intakeYear,
+                  lead_source: input.lead_source || "Website",
+                  job_role: input.job_role,
+                  landing_page: input.landing_page,
+                  utm_source: input.utm_source,
+                  utm_medium: input.utm_medium,
+                  utm_campaign: input.utm_campaign,
+                  commissionPartner: input.commissionPartner,
+                },
+              })
+            : Promise.resolve(false),
           sendLeadNotificationEmail({
             name: input.name,
-            email: input.email,
+            email: emailOrEmpty || "Not provided",
             phone: input.phone,
             subject,
             source: input.lead_source || "Website",
@@ -123,24 +154,37 @@ export const appRouter = router({
             utmMedium: input.utm_medium,
             utmCampaign: input.utm_campaign,
           }),
-          sendStudentConfirmationEmail({
-            name: input.name,
-            email: input.email,
-            subject,
-          }),
+          emailOrEmpty
+            ? sendStudentConfirmationEmail({
+                name: input.name,
+                email: emailOrEmpty,
+                subject,
+              })
+            : Promise.resolve(false),
           sendAutomationWebhook("INQUIRY_CREATED", {
             name: input.name,
-            email: input.email,
+            email: emailOrEmpty || "Not provided",
             phone: input.phone || "Not provided",
             subject,
+            preferredCourse: input.preferredCourse,
+            intakeYear: input.intakeYear,
+            commissionPartner: input.commissionPartner,
             message: (input.message || "").slice(0, 300),
             lead_source: input.lead_source || "Website",
+            landing_page: input.landing_page,
             utm_source: input.utm_source,
             utm_medium: input.utm_medium,
             utm_campaign: input.utm_campaign,
+            utm_term: input.utm_term,
+            utm_content: input.utm_content,
             time: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
           }),
         ]);
+        inspectSettledDelivery(
+          "inquiries.create",
+          ["db", "hubspot", "adminEmail", "studentEmail", "webhook"],
+          results
+        );
 
         return { success: true } as const;
       }),
@@ -150,7 +194,7 @@ export const appRouter = router({
     subscribe: publicProcedure
       .input(z.object({ email: z.string().email(), name: z.string().optional(), interests: z.string().optional() }))
       .mutation(async ({ input }) => {
-        await Promise.allSettled([
+        const results = await Promise.allSettled([
           createNewsletterSubscription({ email: input.email, name: input.name, interests: input.interests }),
           upsertContactOnly({ fullName: input.name || input.email, email: input.email, lead_source: "newsletter" }),
           sendLeadNotificationEmail({
@@ -161,6 +205,7 @@ export const appRouter = router({
             message: input.interests ? `Interests: ${input.interests}` : "Subscribed via blog newsletter",
           }),
         ]);
+        inspectSettledDelivery("newsletter.subscribe", ["db", "hubspot", "adminEmail"], results);
         return { success: true };
       }),
   }),
@@ -223,19 +268,24 @@ export const appRouter = router({
           new Set([smtpCfg.adminTo, process.env.CAREERS_EMAIL || "careers@nawinsedutech.com"].filter(Boolean))
         );
         const { sendCareersNotificationEmail } = await import("../_core/email");
-        await Promise.allSettled([
+        const results = await Promise.allSettled([
           createJobApplication({ fullName: input.fullName, email: input.email, phone: input.phone, city: input.city, experience: input.experience, position: input.position, resumeFile: input.resumeFile, coverLetter: input.coverLetter }),
           upsertContactAndCreateDeal({ routeKey: "careers", lead: { fullName: input.fullName, email: input.email, phone: input.phone, subject: input.position, lead_source: "careers", job_role: input.position, message: input.coverLetter, utm_source: input.utm_source, utm_medium: input.utm_medium, utm_campaign: input.utm_campaign, landing_page: input.landing_page } }),
           sendCareersNotificationEmail({ to: careerRecipients, fullName: input.fullName, email: input.email, phone: input.phone, city: input.city, position: input.position, experience: input.experience, coverLetter: input.coverLetter }),
         ]);
+        inspectSettledDelivery("jobApplications.create", ["db", "hubspot", "careersEmail"], results);
         return { success: true } as const;
       }),
   }),
  
   admin: router({
     jobApplications: publicProcedure
-      .input(z.object({ position: z.string().optional(), status: z.enum(["New", "Reviewing", "Interview Scheduled", "Selected", "Rejected"]).optional() }).optional())
-      .query(async ({ input }) => await getJobApplications(input)),
+      .input(z.object({ password: z.string(), position: z.string().optional(), status: z.enum(["New", "Reviewing", "Interview Scheduled", "Selected", "Rejected"]).optional() }))
+      .query(async ({ input }) => {
+        assertAdmin(input.password);
+        const { password: _pw, ...filters } = input;
+        return await getJobApplications(filters);
+      }),
 
     blogs: router({
       list: publicProcedure

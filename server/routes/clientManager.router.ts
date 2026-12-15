@@ -28,11 +28,22 @@ const STAGES = [
   "enrolled",
 ] as const;
 
+function assertClientManagerAdmin(password: string) {
+  const expected = process.env.BLOG_ADMIN_PASSWORD;
+  if (!expected) {
+    throw new Error("BLOG_ADMIN_PASSWORD is not configured on the server");
+  }
+  if (password !== expected) {
+    throw new Error("Invalid admin password");
+  }
+}
+
 export const clientManagerRouter = router({
   // ─── 1. INSTANT B2C STUDENT ONBOARDING ──────────────────────────────────
   createStudent: publicProcedure
     .input(
       z.object({
+        password: z.string(),
         fullName: z.string().min(2, "Full name must be at least 2 characters"),
         email: z.string().email("Valid email required"),
         phone: z.string().min(8, "Phone number required"),
@@ -46,6 +57,7 @@ export const clientManagerRouter = router({
       })
     )
     .mutation(async ({ input }) => {
+      assertClientManagerAdmin(input.password);
       // 1. Generate unique sequential student code
       const studentCode = await generateStudentId();
 
@@ -130,6 +142,7 @@ export const clientManagerRouter = router({
   createPartnerAgency: publicProcedure
     .input(
       z.object({
+        password: z.string(),
         agencyName: z.string().min(2, "Agency name required"),
         contactPerson: z.string().min(2, "Contact person required"),
         email: z.string().email("Valid email required"),
@@ -139,6 +152,7 @@ export const clientManagerRouter = router({
       })
     )
     .mutation(async ({ input }) => {
+      assertClientManagerAdmin(input.password);
       // 1. Generate unique agency code
       const agencyCode = await generateAgencyId();
 
@@ -235,6 +249,13 @@ export const clientManagerRouter = router({
         targetProgram: z.string().optional(),
         targetIntake: z.string().default("Sep 2026"),
         notes: z.string().optional(),
+        commissionPartner: z.enum(["ConnectedHE", "GeeBee", "Edvoy", "AHZ", "Direct", "Other"]).optional(),
+        utm_source: z.string().optional(),
+        utm_medium: z.string().optional(),
+        utm_campaign: z.string().optional(),
+        utm_term: z.string().optional(),
+        utm_content: z.string().optional(),
+        landing_page: z.string().optional(),
       })
     )
     .mutation(async ({ input }) => {
@@ -309,23 +330,31 @@ export const clientManagerRouter = router({
     }),
 
   // ─── 5. ADMIN QUERIES & MUTATIONS ────────────────────────────────────────
-  listStudents: publicProcedure.query(async () => {
-    return await getAllStudents();
-  }),
+  listStudents: publicProcedure
+    .input(z.object({ password: z.string() }))
+    .query(async ({ input }) => {
+      assertClientManagerAdmin(input.password);
+      return await getAllStudents();
+    }),
 
-  listAgencies: publicProcedure.query(async () => {
-    return await getAllAgencies();
-  }),
+  listAgencies: publicProcedure
+    .input(z.object({ password: z.string() }))
+    .query(async ({ input }) => {
+      assertClientManagerAdmin(input.password);
+      return await getAllAgencies();
+    }),
 
   updateStudentStage: publicProcedure
     .input(
       z.object({
+        password: z.string(),
         id: z.number(),
         stage: z.enum(STAGES),
         notes: z.string().optional(),
       })
     )
     .mutation(async ({ input }) => {
+      assertClientManagerAdmin(input.password);
       const updated = await updateStudentStage(input.id, input.stage, input.notes);
       if (!updated) {
         throw new Error("Student record not found");

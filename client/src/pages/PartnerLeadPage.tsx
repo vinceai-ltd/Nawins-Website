@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
+import { getPersistedAttribution } from "@/lib/crm";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -64,6 +65,7 @@ export default function PartnerLeadPage() {
       targetProgram: targetProgram || undefined,
       targetIntake,
       notes: notes || undefined,
+      ...getPersistedAttribution(),
     });
   };
 

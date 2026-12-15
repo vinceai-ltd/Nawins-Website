@@ -4,6 +4,7 @@ import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { trpc } from "@/lib/trpc";
+import { getPersistedAttribution } from "@/lib/crm";
 import { toast } from "sonner";
 import { CheckCircle, ArrowRight, Star } from "lucide-react";
 
@@ -31,6 +32,7 @@ export default function FreeAssessment() {
         subject: `Free Assessment — ${form.country}`,
         message: `Country: ${form.country} | Qualification: ${form.qualification} | IELTS: ${form.ielts} | Budget: ${form.budget} | Intake: ${form.intake}`,
         lead_source: "Free Assessment Form",
+        ...getPersistedAttribution(),
       });
       setSubmitted(true);
     } catch {
@@ -46,7 +48,7 @@ export default function FreeAssessment() {
           <CheckCircle className="w-10 h-10 text-green-600" />
         </div>
         <h1 className="text-3xl font-bold text-brand-ink mb-3">Assessment Submitted!</h1>
-        <p className="text-muted-foreground mb-6">Our senior counselor will review your profile and contact you within 24 hours with your personalised university shortlist.</p>
+        <p className="text-muted-foreground mb-6">Your profile has been received. A senior counselor from our Tiruchengode, London, or Dubai team will review your academic background, test status, and budget to share a personalised university shortlist within 24 hours.</p>
         <a href="https://wa.me/919943738177" target="_blank" rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-8 py-3 text-sm font-semibold text-white hover:bg-[#20c25c] transition">
           Chat on WhatsApp

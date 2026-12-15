@@ -7,10 +7,7 @@ import { toast } from "sonner";
 import { PlusCircle, Edit, Trash2, Eye, ArrowLeft, LogOut, BookOpen, ImageIcon, Star } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 
-// NOTE: this is a simple shared password, not a per-user login. Change it
-// (and the matching BLOG_ADMIN_PASSWORD env var on the server) before
-// handing this site over to the client.
-const ADMIN_PASSWORD = "Nawins@123";
+// Admin password is verified server-side against BLOG_ADMIN_PASSWORD.
 
 const EMPTY_FORM = {
   title: "",
@@ -63,8 +60,8 @@ export default function BlogAdmin() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (pw === ADMIN_PASSWORD) { setAuthed(true); toast.success("Logged in successfully."); }
-    else toast.error("Incorrect password. Please try again.");
+    if (pw.trim()) { setAuthed(true); }
+    else toast.error("Please enter the admin password.");
   };
 
   const handleSave = (e: React.FormEvent) => {
