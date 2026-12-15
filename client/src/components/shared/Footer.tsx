@@ -16,6 +16,7 @@ const footerLinks: Record<string, { label: string; href: string }[]> = {
     { label: "Services", href: "/services" },
     { label: "Destinations", href: "/destinations" },
     { label: "Universities", href: "/universities" },
+    { label: "Careers", href: "/careers" },
     { label: "Contact", href: "/contact" },
   ],
   Resources: [
@@ -55,12 +56,12 @@ export default function Footer() {
           {/* Brand */}
           <div className="max-w-sm">
             <div className="mb-4 flex items-center gap-3.5">
-              <div className="h-13 w-13 sm:h-14 sm:w-14 flex items-center justify-center flex-shrink-0">
-                <Logo variant="inverse" className="h-13 w-13 sm:h-14 sm:w-14 object-contain scale-[1.06]" width={56} height={56} />
+              <div className="h-16 w-16 sm:h-[72px] sm:w-[72px] flex items-center justify-center flex-shrink-0">
+                <Logo variant="inverse" className="h-16 w-16 sm:h-[72px] sm:w-[72px] object-contain scale-[1.12]" width={72} height={72} />
               </div>
               <div className="min-w-0 leading-none">
-                <p className="font-bold text-white text-xl sm:text-[22px] tracking-[-0.025em]">Nawins Education</p>
-                <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#7EDAD6] font-bold mt-1">
+                <p className="font-extrabold text-white text-2xl sm:text-[26px] tracking-[-0.025em]">Nawins Education</p>
+                <p className="text-[10.5px] sm:text-[11.5px] uppercase tracking-[0.14em] text-[#7EDAD6] font-bold mt-1">
                   Global Education Consultants
                 </p>
               </div>

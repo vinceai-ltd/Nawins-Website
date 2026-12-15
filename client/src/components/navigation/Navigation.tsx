@@ -107,26 +107,26 @@ export default function Navigation() {
           {/* IDP-style prominent Brand Mark + Wordmark (always visible) */}
           <button
             type="button"
-            className="flex items-center gap-2.5 sm:gap-3 text-left group focus-visible:outline-none rounded-xl shrink-0 py-0.5"
+            className="flex items-center gap-3 sm:gap-4 text-left group focus-visible:outline-none rounded-xl shrink-0 py-0.5"
             onClick={() => navigate("/")}
             aria-label="Nawins Education — Home"
           >
             <div
-              className="h-14 w-14 sm:h-16 sm:w-16 flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
+              className="h-16 w-16 sm:h-[72px] sm:w-[72px] lg:h-[78px] lg:w-[78px] flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
               title="Nawins Education"
             >
               <Logo
                 variant="primary"
-                className="h-14 w-14 sm:h-16 sm:w-16 object-contain scale-[1.08]"
-                width={64}
-                height={64}
+                className="h-16 w-16 sm:h-[72px] sm:w-[72px] lg:h-[78px] lg:w-[78px] object-contain scale-[1.12]"
+                width={78}
+                height={78}
               />
             </div>
             <div className="leading-none">
-              <p className="font-bold text-[#0C3752] tracking-[-0.025em] text-[19px] sm:text-[22px]">
+              <p className="font-extrabold text-[#0C3752] tracking-[-0.025em] text-[21px] sm:text-[25px] lg:text-[27px]">
                 Nawins Education
               </p>
-              <p className="text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.12em] text-[#108184] font-bold mt-1">
+              <p className="text-[10px] sm:text-[11.5px] uppercase tracking-[0.12em] text-[#108184] font-bold mt-1">
                 Global Education Consultants
               </p>
             </div>
