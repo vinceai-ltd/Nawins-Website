@@ -3,7 +3,7 @@ import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { trpc } from "@/lib/trpc";
+import { useInquirySubmission } from "@/lib/trpc";
 import { getPersistedAttribution } from "@/lib/crm";
 import { toast } from "sonner";
 import { CheckCircle, ArrowRight, Star } from "lucide-react";
@@ -15,7 +15,7 @@ const BUDGETS = ["Under ₹15 Lakhs", "₹15 – ₹25 Lakhs", "₹25 – ₹50 
 const INTAKES = ["January 2027", "May 2027", "September 2027", "January 2028", "September 2028"];
 
 export default function FreeAssessment() {
-  const createInquiry = trpc.inquiries.create.useMutation();
+  const createInquiry = useInquirySubmission();
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({

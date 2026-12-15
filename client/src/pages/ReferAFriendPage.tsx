@@ -2,14 +2,14 @@ import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { trpc } from "@/lib/trpc";
+import { useInquirySubmission } from "@/lib/trpc";
 import { getPersistedAttribution } from "@/lib/crm";
 import { toast } from "sonner";
 import { useState } from "react";
 import { Gift, Users, CheckCircle, Share2 } from "lucide-react";
 
 export default function ReferAFriend() {
-  const createInquiry = trpc.inquiries.create.useMutation();
+  const createInquiry = useInquirySubmission();
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({
     yourName: "", yourPhone: "", friendName: "", friendPhone: "", friendDestination: "",

@@ -1,3 +1,4 @@
+import { COMMISSION_PARTNERS } from "@shared/const";
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { getPersistedAttribution } from "@/lib/crm";
@@ -29,6 +30,7 @@ export default function PartnerLeadPage() {
   const [destinationCountry, setDestinationCountry] = useState("UK");
   const [targetProgram, setTargetProgram] = useState("");
   const [targetIntake, setTargetIntake] = useState("Jan 2027");
+  const [commissionPartner, setCommissionPartner] = useState<(typeof COMMISSION_PARTNERS)[number] | "">("");
   const [notes, setNotes] = useState("");
   const [submittedLead, setSubmittedLead] = useState<{
     studentCode: string;
@@ -64,6 +66,7 @@ export default function PartnerLeadPage() {
       destinationCountry,
       targetProgram: targetProgram || undefined,
       targetIntake,
+      commissionPartner: commissionPartner || undefined,
       notes: notes || undefined,
       ...getPersistedAttribution(),
     });
@@ -242,6 +245,23 @@ export default function PartnerLeadPage() {
                     placeholder="e.g. MSc Data Science, MBA, BEng Mechanical"
                     className="rounded-xl h-11"
                   />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label htmlFor="commission-partner" className="text-xs font-semibold text-primary block mb-1">
+                    Commission Partner (Optional)
+                  </label>
+                  <select
+                    id="commission-partner"
+                    value={commissionPartner}
+                    onChange={(e) => setCommissionPartner(COMMISSION_PARTNERS.find((partner) => partner === e.target.value) ?? "")}
+                    className="w-full h-11 rounded-xl border border-brand-hairline bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+                  >
+                    <option value="">Select a partner</option>
+                    {COMMISSION_PARTNERS.map((partner) => (
+                      <option key={partner} value={partner}>{partner}</option>
+                    ))}
+                  </select>
                 </div>
 
                 <div className="sm:col-span-2">

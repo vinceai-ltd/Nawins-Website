@@ -4,13 +4,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Mail, Phone, MapPin, MessageCircle, CheckCircle, ArrowRight, Clock, Users } from "lucide-react";
 import { useState, useEffect } from "react";
-import { trpc } from "@/lib/trpc";
+import { trpc, useInquirySubmission } from "@/lib/trpc";
 import { toast } from "sonner";
-import { trackLeadCapture, trackUtmParams } from "@/lib/crm";
+import { getPersistedAttribution, trackLeadCapture, trackUtmParams } from "@/lib/crm";
 import { trackEvent } from "@/lib/analytics";
 
 export default function Contact() {
-  const createInquiry = trpc.inquiries.create.useMutation();
+  const createInquiry = useInquirySubmission();
   const settingsQuery = trpc.siteSettings.list.useQuery();
   const setting = (key: string, fallback: string) =>
     settingsQuery.data?.find(s => s.settingKey === key)?.settingValue || fallback;
@@ -59,9 +59,7 @@ export default function Contact() {
         message: formData.message,
         lead_source: params.get("lead_source") ?? undefined,
         job_role: params.get("job_role") ?? undefined,
-        utm_source: params.get("utm_source") ?? undefined,
-        utm_medium: params.get("utm_medium") ?? undefined,
-        utm_campaign: params.get("utm_campaign") ?? undefined,
+        ...getPersistedAttribution(),
       });
       trackLeadCapture({ name: formData.name, email: formData.email, phone: formData.phone, preferredCourse: formData.subject });
       toast.success("Message sent!", { description: "Our team will contact you within 24 hours." });

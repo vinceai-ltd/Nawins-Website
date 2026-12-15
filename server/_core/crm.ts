@@ -11,6 +11,7 @@ type LeadPayload = {
 
 const PLACEHOLDER_WEBHOOK_SNIPPETS = [
   "your-custom-webhook-id",
+  "your-zapier-hook-id",
   "yourname.app.n8n.cloud",
   "example.com",
 ];
@@ -23,6 +24,7 @@ export function getConfiguredWebhookUrl(): string | undefined {
   const candidates = [
     process.env.CRM_WEBHOOK_URL,
     process.env.BUILT_IN_CRM_WEBHOOK,
+    process.env.ZAPIER_WEBHOOK_URL,
     process.env.MAKE_WEBHOOK_URL,
     process.env.WEBHOOK_URL,
     process.env.N8N_WEBHOOK_URL,
@@ -59,8 +61,8 @@ export async function sendAutomationWebhook(
       { timeout: 6000 }
     );
     return true;
-  } catch (err) {
-    console.warn(`[CRM Webhook] Dispatch failed for ${eventType}:`, err);
+  } catch {
+    console.warn(`[CRM Webhook] Dispatch failed for ${eventType}`);
     return false;
   }
 }

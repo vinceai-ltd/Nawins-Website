@@ -67,7 +67,7 @@ function safeLogHubspotError(err: unknown, message: string) {
   console.error(`[HubSpot] ${message}`, err);
 }
  
-async function hubspotFetch<T>(path: string, init: RequestInit): Promise<T | null> {
+async function hubspotRequest(path: string, init: RequestInit): Promise<Response | null> {
   const HUBSPOT_PAT = getHubspotPat();
   if (!HUBSPOT_PAT) return null;
  
@@ -82,14 +82,24 @@ async function hubspotFetch<T>(path: string, init: RequestInit): Promise<T | nul
     });
  
     if (!res.ok) {
-      const text = await res.text().catch(() => "");
-      safeLogHubspotError({ status: res.status, text }, `Request failed: ${path}`);
+      console.error(`[HubSpot] ${init.method} request failed (HTTP ${res.status})`);
       return null;
     }
  
-    return (await res.json()) as T;
-  } catch (err) {
-    safeLogHubspotError(err, `Network error: ${path}`);
+    return res;
+  } catch {
+    console.error(`[HubSpot] ${init.method} network request failed`);
+    return null;
+  }
+}
+
+async function hubspotFetch<T>(path: string, init: RequestInit): Promise<T | null> {
+  const response = await hubspotRequest(path, init);
+  if (!response) return null;
+  try {
+    return (await response.json()) as T;
+  } catch {
+    console.error(`[HubSpot] ${init.method} response was not valid JSON`);
     return null;
   }
 }
@@ -103,7 +113,7 @@ type SearchContactsResponse = {
   results: HubspotContact[];
 };
  
-async function findContactIdByEmail(email: string): Promise<string | null> {
+async function findContactIdByEmail(email: string): Promise<string | null | undefined> {
   if (!email) return null;
  
   const body = {
@@ -129,7 +139,8 @@ async function findContactIdByEmail(email: string): Promise<string | null> {
     { method: "POST", body: JSON.stringify(body) }
   );
  
-  const contact = data?.results?.[0];
+  if (!Array.isArray(data?.results)) return undefined;
+  const contact = data.results[0];
   if (!contact?.id) return null;
   return String(contact.id);
 }
@@ -145,7 +156,7 @@ function buildContactProperties(input: HubspotLeadContext): Record<string, unkno
       input.fullName.split(" ").slice(1).join(" ") ||
       input.fullName.split(" ")[0] ||
       "",
-    phone: input.phone || "",
+    ...(input.phone?.trim() ? { phone: input.phone.trim() } : {}),
   };
  
   // Map to standard HubSpot contact properties
@@ -169,14 +180,15 @@ function buildContactProperties(input: HubspotLeadContext): Record<string, unkno
  
 async function upsertContactByEmail(input: HubspotLeadContext): Promise<string | null> {
   const existingId = await findContactIdByEmail(input.email);
+  if (existingId === undefined) return null;
   const properties = buildContactProperties(input);
  
   if (existingId) {
-    await hubspotFetch(`/crm/v3/objects/contacts/${existingId}`, {
+    const updated = await hubspotRequest(`/crm/v3/objects/contacts/${existingId}`, {
       method: "PATCH",
       body: JSON.stringify({ properties }),
     });
-    return existingId;
+    return updated ? existingId : null;
   }
  
   const created = await hubspotFetch<{ id: string }>(`/crm/v3/objects/contacts`, {
@@ -190,11 +202,9 @@ async function upsertContactByEmail(input: HubspotLeadContext): Promise<string |
 type HubspotDealCreateResponse = { id: string };
  
 async function createDealForContact(params: {
-  contactId: string;
-  stageId: string | undefined;
+  stageId: string;
   lead: HubspotLeadContext;
 }): Promise<string | null> {
-  if (!params.stageId) return null;
  
   const dealProperties: Record<string, unknown> = {
     pipeline: getPipelineId(),
@@ -210,10 +220,10 @@ async function createDealForContact(params: {
   return created?.id ? String(created.id) : null;
 }
  
-async function associateDealToContact(dealId: string, contactId: string): Promise<void> {
+async function associateDealToContact(dealId: string, contactId: string): Promise<boolean> {
   // Use CRM Associations v4 API — v3 PUT with empty body no longer works.
   // associationTypeId 3 = HUBSPOT_DEFINED Deal → Contact
-  await hubspotFetch(
+  const response = await hubspotRequest(
     `/crm/v4/objects/deals/${dealId}/associations/contacts/${contactId}`,
     {
       method: "PUT",
@@ -222,6 +232,7 @@ async function associateDealToContact(dealId: string, contactId: string): Promis
       ]),
     }
   );
+  return response !== null;
 }
  
 function getStageIdForRouteKey(
@@ -289,6 +300,7 @@ async function upsertContactByEmailOrThrow(input: HubspotLeadContext): Promise<s
   // FIX 1 applied: sort direction is now "DESCENDING" so this actually finds
   // existing contacts and takes the PATCH path instead of hitting POST conflicts.
   const existingId = await findContactIdByEmail(input.email);
+  if (existingId === undefined) throw new Error("HubSpot contact lookup failed");
   const properties = buildContactProperties(input);
  
   if (existingId) {
@@ -366,30 +378,66 @@ async function associateDealToContactOrThrow(
   );
 }
  
+type HubspotRecordOutcome =
+  | { status: "succeeded"; id: string }
+  | { status: "failed" | "skipped" };
+
+type HubspotDeliveryOutcome = {
+  contact: HubspotRecordOutcome;
+  deal: HubspotRecordOutcome;
+  association: "succeeded" | "failed" | "skipped";
+};
+
 export async function upsertContactAndCreateDeal(params: {
   routeKey: "contact" | "premium-home-form" | "book-consultation" | "careers";
   lead: HubspotLeadContext;
-}): Promise<void> {
- 
-  try {
-    const contactId = await upsertContactByEmail(params.lead);
-    if (!contactId) return;
- 
-    const stageId = getStageIdForRouteKey(params.routeKey);
-    const dealId = await createDealForContact({ contactId, stageId, lead: params.lead });
-    if (!dealId) return;
- 
-    await associateDealToContact(dealId, contactId);
-  } catch (err) {
-    safeLogHubspotError(err, "upsertContactAndCreateDeal failed");
+  // Reuse known record IDs when retrying the same submission.
+  previous?: HubspotDeliveryOutcome;
+}): Promise<HubspotDeliveryOutcome> {
+  const outcome: HubspotDeliveryOutcome = {
+    contact: { status: "skipped" },
+    deal: { status: "skipped" },
+    association: "skipped",
+  };
+  if (!getHubspotPat()) return outcome;
+
+  const contactId = params.previous?.contact.status === "succeeded"
+    ? params.previous.contact.id
+    : await upsertContactByEmail(params.lead);
+
+  if (!contactId) {
+    outcome.contact = { status: "failed" };
+    console.error("[HubSpot] Contact sync failed");
+    return outcome;
   }
+  outcome.contact = { status: "succeeded", id: contactId };
+
+  const stageId = getStageIdForRouteKey(params.routeKey);
+  const previousDeal = params.previous?.deal;
+  const dealId = previousDeal?.status === "succeeded"
+    ? previousDeal.id
+    : stageId && await createDealForContact({ stageId, lead: params.lead });
+  if (dealId === undefined || dealId === "") return outcome;
+  if (!dealId) {
+    outcome.deal = { status: "failed" };
+    console.error("[HubSpot] Deal sync failed after contact sync");
+    return outcome;
+  }
+  outcome.deal = { status: "succeeded", id: dealId };
+
+  const associated = params.previous?.association === "succeeded"
+    || await associateDealToContact(dealId, contactId);
+  outcome.association = associated ? "succeeded" : "failed";
+  if (!associated) console.error("[HubSpot] Deal association failed after deal sync");
+  return outcome;
 }
- 
-export async function upsertContactOnly(lead: HubspotLeadContext): Promise<void> {
+
+export async function upsertContactOnly(lead: HubspotLeadContext): Promise<boolean> {
   try {
-    await upsertContactByEmail(lead);
+    return Boolean(await upsertContactByEmail(lead));
   } catch (err) {
     safeLogHubspotError(err, "upsertContactOnly failed");
+    return false;
   }
 }
  

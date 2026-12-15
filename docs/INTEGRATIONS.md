@@ -99,8 +99,8 @@ NAWINS Edutech website is configured with multiple integrations for analytics, C
 ## Environment Variables Required
 
 ```env
-# Database
-DATABASE_URL=mysql://user:password@localhost:3306/nawins_db
+# Supabase Postgres (server only, copy the session pooler URI from Connect)
+SUPABASE_DATABASE_URL=
 
 # Analytics
 VITE_GOOGLE_ANALYTICS_ID=GA-XXXXXXXXX-X
@@ -135,3 +135,6 @@ ADMIN_EMAIL=admin@nawins.com
 | WhatsApp | ✅ Active | Working phone link |
 | SMTP Email | ✅ Configured | Ready for credentials |
 | AWS S3 | ✅ Configured | For file uploads |
+## Database migrations
+
+The Nawins server connects with `SUPABASE_DATABASE_URL`. Store it in the ignored local `.env` file or in the hosting service environment. Keep the URL out of the browser bundle. For PostgreSQL schema changes, use the SQL migrations in `supabase/migrations`. Preview a hosted change with `pnpm db:push --dry-run`.

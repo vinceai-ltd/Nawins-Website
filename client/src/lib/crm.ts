@@ -1,3 +1,4 @@
+import { ATTRIBUTION_FIELDS, normalizeAttribution, type AttributionData } from "@shared/attribution";
 import { trackEvent } from "./analytics";
 
 export function initializeHubSpot() {
@@ -87,48 +88,28 @@ export function trackUtmParams() {
 
 const ATTRIBUTION_STORAGE_KEY = "nawins_attribution_v1";
 
-export interface AttributionData {
-  utm_source?: string;
-  utm_medium?: string;
-  utm_campaign?: string;
-  utm_term?: string;
-  utm_content?: string;
-  landing_page?: string;
-}
-
-/**
- * Reads UTM parameters and landing_page from the current URL, merges them
- * with any previously persisted sessionStorage values, and returns the result.
- */
+/** Return the first landing page and its campaign for this browser session. */
 export function getPersistedAttribution(): AttributionData {
   if (typeof window === "undefined") return {};
-  let stored: AttributionData = {};
+
   try {
     const raw = window.sessionStorage.getItem(ATTRIBUTION_STORAGE_KEY);
-    if (raw) stored = JSON.parse(raw) as AttributionData;
+    const stored = raw ? normalizeAttribution(JSON.parse(raw)) : {};
+    if (stored.landing_page) return stored;
   } catch {
-    // ignore storage errors
+    // A blocked or invalid storage entry can be replaced with the current snapshot.
   }
 
   const params = new URLSearchParams(window.location.search);
-  const current: AttributionData = {};
-  const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"] as const;
-  for (const k of keys) {
-    const val = params.get(k);
-    if (val) current[k] = val;
-  }
-
-  const merged: AttributionData = {
-    ...stored,
-    ...current,
-    landing_page: stored.landing_page || window.location.pathname,
-  };
+  const snapshot = normalizeAttribution({
+    ...Object.fromEntries(ATTRIBUTION_FIELDS.map((field) => [field, params.get(field)])),
+    landing_page: window.location.pathname,
+  });
 
   try {
-    window.sessionStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(merged));
+    window.sessionStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(snapshot));
   } catch {
-    // ignore storage errors
+    // The current URL is still usable when storage is blocked.
   }
-
-  return merged;
+  return snapshot;
 }

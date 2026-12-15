@@ -1,3 +1,5 @@
+import { TRPCError } from "@trpc/server";
+import { COMMISSION_PARTNERS } from "@shared/const";
 import { z } from "zod";
 import { publicProcedure, router } from "../_core/trpc";
 import {
@@ -89,6 +91,10 @@ export const clientManagerRouter = router({
         counsellorNotes: input.counsellorNotes?.trim() || null,
       });
 
+      if (!created) {
+        throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Student registration is temporarily unavailable." });
+      }
+
       const trackingUrl = `/track?id=${studentCode}`;
 
       // 4. Fan out CRM webhook, HubSpot deal, and email notifications (non-fatal)
@@ -167,6 +173,10 @@ export const clientManagerRouter = router({
         commissionRate: input.commissionRate || "15.00",
         status: "active",
       });
+
+      if (!created) {
+        throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Agency registration is temporarily unavailable." });
+      }
 
       const partnerSubmitUrl = `/partner/submit?agentId=${agencyCode}`;
 
@@ -249,7 +259,7 @@ export const clientManagerRouter = router({
         targetProgram: z.string().optional(),
         targetIntake: z.string().default("Sep 2026"),
         notes: z.string().optional(),
-        commissionPartner: z.enum(["ConnectedHE", "GeeBee", "Edvoy", "AHZ", "Direct", "Other"]).optional(),
+        commissionPartner: z.enum(COMMISSION_PARTNERS).optional(),
         utm_source: z.string().optional(),
         utm_medium: z.string().optional(),
         utm_campaign: z.string().optional(),
@@ -259,36 +269,37 @@ export const clientManagerRouter = router({
       })
     )
     .mutation(async ({ input }) => {
-      const dbAvailable = Boolean(await getDb());
+      if (!(await getDb())) {
+        throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Partner registration is temporarily unavailable." });
+      }
       const normalizedCode = input.agentId.trim().toUpperCase();
-      const agency = dbAvailable ? await getAgencyByCode(normalizedCode) : null;
-      if (dbAvailable && !agency) {
-        throw new Error(`Partner Agency code "${input.agentId}" is invalid or not registered`);
+      const agency = await getAgencyByCode(normalizedCode);
+      if (!agency) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "Partner agency code is invalid or unregistered." });
       }
 
-      const effectiveAgencyCode = agency?.agencyCode || normalizedCode;
-      const effectiveAgencyName = agency?.agencyName || `Partner ${normalizedCode}`;
+      const effectiveAgencyCode = agency.agencyCode;
+      const effectiveAgencyName = agency.agencyName;
       const studentCode = await generateStudentId();
+      const created = await createStudent({
+        studentCode,
+        fullName: input.fullName.trim(),
+        email: input.email.trim().toLowerCase(),
+        phone: input.phone.trim(),
+        destinationCountry: input.destinationCountry || "UK",
+        targetProgram: input.targetProgram?.trim() || null,
+        targetIntake: input.targetIntake || "Sep 2026",
+        agencyId: agency.id,
+        agencyCode: effectiveAgencyCode,
+        currentStage: "lead",
+        counsellorNotes: input.notes
+          ? `Submitted by Partner [${effectiveAgencyName} - ${effectiveAgencyCode}]: ${input.notes}`
+          : `Submitted by Partner [${effectiveAgencyName} - ${effectiveAgencyCode}]`,
+      });
+      if (!created) {
+        throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Student registration is temporarily unavailable." });
+      }
 
-      const created = agency
-        ? await createStudent({
-            studentCode,
-            fullName: input.fullName.trim(),
-            email: input.email.trim().toLowerCase(),
-            phone: input.phone.trim(),
-            destinationCountry: input.destinationCountry || "UK",
-            targetProgram: input.targetProgram?.trim() || null,
-            targetIntake: input.targetIntake || "Sep 2026",
-            agencyId: agency.id,
-            agencyCode: effectiveAgencyCode,
-            currentStage: "lead",
-            counsellorNotes: input.notes
-              ? `Submitted by Partner [${effectiveAgencyName} - ${effectiveAgencyCode}]: ${input.notes}`
-              : `Submitted by Partner [${effectiveAgencyName} - ${effectiveAgencyCode}]`,
-          })
-        : null;
-
-      // Notify agency, HubSpot CRM, and Company Gmail desk (works cleanly in No-DB mode)
       await Promise.allSettled([
         sendAutomationWebhook("PARTNER_LEAD_SUBMITTED", {
           studentCode,
@@ -297,6 +308,13 @@ export const clientManagerRouter = router({
           studentName: input.fullName,
           studentPhone: input.phone,
           studentEmail: input.email,
+          commissionPartner: input.commissionPartner,
+          landing_page: input.landing_page,
+          utm_source: input.utm_source,
+          utm_medium: input.utm_medium,
+          utm_campaign: input.utm_campaign,
+          utm_term: input.utm_term,
+          utm_content: input.utm_content,
           program: input.targetProgram || "General",
           message: `New student lead from Partner *${effectiveAgencyName}* (${effectiveAgencyCode})!\nStudent: ${input.fullName} (${studentCode})\nPhone: ${input.phone}\nDestination: ${input.destinationCountry || "UK"}`,
         }),
@@ -309,6 +327,11 @@ export const clientManagerRouter = router({
             subject: input.targetProgram || `Partner Lead — ${input.destinationCountry}`,
             message: `Partner: ${effectiveAgencyName} (${effectiveAgencyCode}) | Student ID: ${studentCode}`,
             lead_source: `partner-${effectiveAgencyCode}`,
+            commissionPartner: input.commissionPartner,
+            landing_page: input.landing_page,
+            utm_source: input.utm_source,
+            utm_medium: input.utm_medium,
+            utm_campaign: input.utm_campaign,
           },
         }),
         sendLeadNotificationEmail({
@@ -360,7 +383,7 @@ export const clientManagerRouter = router({
         throw new Error("Student record not found");
       }
 
-      // Notify student via WhatsApp / Make.com / n8n of stage progress
+      // Notify student via WhatsApp automation of stage progress
       if (updated.phone) {
         const stageLabels: Record<string, string> = {
           lead: "Lead Created",

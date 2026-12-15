@@ -1,8 +1,9 @@
+import { getPersistedAttribution } from "@/lib/crm";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Phone, MessageCircle, CheckCircle, ArrowRight, X, Users } from "lucide-react";
-import { trpc } from "@/lib/trpc";
+import { useInquirySubmission } from "@/lib/trpc";
 import { toast } from "sonner";
 import AmbientSparks from "@/components/shared/AmbientSparks";
 
@@ -18,7 +19,7 @@ interface CTASectionProps {
 
 // ── IDP-style Enquiry Modal ──────────────────────────────────────────
 function EnquiryModal({ onClose }: { onClose: () => void }) {
-  const createInquiry = trpc.inquiries.create.useMutation();
+  const createInquiry = useInquirySubmission();
   const [step, setStep] = useState(1);
   const [done, setDone] = useState(false);
   const [form, setForm] = useState({
@@ -34,7 +35,6 @@ function EnquiryModal({ onClose }: { onClose: () => void }) {
 
   const submit = async () => {
     try {
-      const params = new URLSearchParams(window.location.search);
       await createInquiry.mutateAsync({
         name: `${form.firstName} ${form.lastName}`.trim(),
         email: form.email,
@@ -42,10 +42,7 @@ function EnquiryModal({ onClose }: { onClose: () => void }) {
         subject: `Enquiry — ${form.destination || "Study Abroad"}`,
         message: `Destination: ${form.destination} | Intake: ${form.intake} | Level: ${form.studyLevel} | Budget: ${form.budget}`,
         lead_source: "Enquiry Modal",
-        landing_page: window.location.pathname,
-        utm_source: params.get("utm_source") ?? undefined,
-        utm_medium: params.get("utm_medium") ?? undefined,
-        utm_campaign: params.get("utm_campaign") ?? undefined,
+        ...getPersistedAttribution(),
       });
       setDone(true);
     } catch {

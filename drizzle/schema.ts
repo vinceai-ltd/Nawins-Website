@@ -1,4 +1,4 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { integer, pgTable, text, timestamp, varchar } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
 
 /**
@@ -6,111 +6,111 @@ import { relations } from "drizzle-orm";
  * Extend this file with additional tables as your product grows.
  * Columns use camelCase to match both database fields and generated types.
  */
-export const users = mysqlTable("users", {
+export const users = pgTable("users", {
   /**
    * Surrogate primary key. Auto-incremented numeric value managed by the database.
    * Use this for relations between tables.
    */
-  id: int("id").autoincrement().primaryKey(),
+  id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
   /** OAuth identifier (openId) returned from the OAuth callback. Unique per user. */
   openId: varchar("openId", { length: 64 }).notNull().unique(),
   name: text("name"),
   email: varchar("email", { length: 320 }),
   loginMethod: varchar("loginMethod", { length: 64 }),
-  role: mysqlEnum("role", ["user", "admin"]).default("user").notNull(),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
-  lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),
+  role: text("role", { enum: ["user", "admin"] }).default("user").notNull(),
+  createdAt: timestamp("createdAt", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt", { withTimezone: true }).defaultNow().notNull(),
+  lastSignedIn: timestamp("lastSignedIn", { withTimezone: true }).defaultNow().notNull(),
 });
 
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
-export const universities = mysqlTable("universities", {
-  id: int("id").autoincrement().primaryKey(),
+export const universities = pgTable("universities", {
+  id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
   name: varchar("name", { length: 255 }).notNull(),
   location: varchar("location", { length: 255 }).notNull(),
   description: text("description"),
   imageUrl: varchar("imageUrl", { length: 500 }),
-  ranking: int("ranking"),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  ranking: integer("ranking"),
+  createdAt: timestamp("createdAt", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt", { withTimezone: true }).defaultNow().notNull(),
 });
 
 export type University = typeof universities.$inferSelect;
 export type InsertUniversity = typeof universities.$inferInsert;
 
-export const courses = mysqlTable("courses", {
-  id: int("id").autoincrement().primaryKey(),
+export const courses = pgTable("courses", {
+  id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
   name: varchar("name", { length: 255 }).notNull(),
   category: varchar("category", { length: 100 }).notNull(),
   description: text("description"),
-  universityId: int("universityId"),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  universityId: integer("universityId").references(() => universities.id),
+  createdAt: timestamp("createdAt", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt", { withTimezone: true }).defaultNow().notNull(),
 });
 
 export type Course = typeof courses.$inferSelect;
 export type InsertCourse = typeof courses.$inferInsert;
 
-export const inquiries = mysqlTable("inquiries", {
-  id: int("id").autoincrement().primaryKey(),
+export const inquiries = pgTable("inquiries", {
+  id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
   name: varchar("name", { length: 255 }).notNull(),
   email: varchar("email", { length: 255 }).notNull(),
   phone: varchar("phone", { length: 20 }),
   preferredCourse: varchar("preferredCourse", { length: 255 }),
   message: text("message"),
-  intakeYear: int("intakeYear"),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  intakeYear: integer("intakeYear"),
+  createdAt: timestamp("createdAt", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt", { withTimezone: true }).defaultNow().notNull(),
 });
 
 export type Inquiry = typeof inquiries.$inferSelect;
 export type InsertInquiry = typeof inquiries.$inferInsert;
 
-export const testimonials = mysqlTable("testimonials", {
-  id: int("id").autoincrement().primaryKey(),
+export const testimonials = pgTable("testimonials", {
+  id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
   studentName: varchar("studentName", { length: 255 }).notNull(),
   testimonialText: text("testimonialText").notNull(),
-  rating: int("rating"),
+  rating: integer("rating"),
   imageUrl: varchar("imageUrl", { length: 500 }),
   universityName: varchar("universityName", { length: 255 }),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  createdAt: timestamp("createdAt", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt", { withTimezone: true }).defaultNow().notNull(),
 });
 
 export type Testimonial = typeof testimonials.$inferSelect;
 export type InsertTestimonial = typeof testimonials.$inferInsert;
 
-export const tasks = mysqlTable("tasks", {
-  id: int("id").autoincrement().primaryKey(),
+export const tasks = pgTable("tasks", {
+  id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
   title: varchar("title", { length: 180 }).notNull(),
   description: text("description"),
-  status: mysqlEnum("status", ["pending", "in_progress", "completed"])
+  status: text("status", { enum: ["pending", "in_progress", "completed"] })
     .default("pending")
     .notNull(),
-  completedAt: timestamp("completedAt"),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  completedAt: timestamp("completedAt", { withTimezone: true }),
+  createdAt: timestamp("createdAt", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt", { withTimezone: true }).defaultNow().notNull(),
 });
 
 export type Task = typeof tasks.$inferSelect;
 export type InsertTask = typeof tasks.$inferInsert;
 
-export const newsletterSubscribers = mysqlTable("newsletter_subscribers", {
-  id: int("id").autoincrement().primaryKey(),
+export const newsletterSubscribers = pgTable("newsletter_subscribers", {
+  id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
   email: varchar("email", { length: 255 }).notNull(),
   name: varchar("name", { length: 255 }),
   interests: varchar("interests", { length: 255 }),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  createdAt: timestamp("createdAt", { withTimezone: true }).defaultNow().notNull(),
 });
 
 export type NewsletterSubscriber = typeof newsletterSubscribers.$inferSelect;
 export type InsertNewsletterSubscriber = typeof newsletterSubscribers.$inferInsert;
 
-export const jobApplications = mysqlTable("job_applications", {
-  id: int("id").autoincrement().primaryKey(),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
+export const jobApplications = pgTable("job_applications", {
+  id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
+  createdAt: timestamp("createdAt", { withTimezone: true }).defaultNow().notNull(),
   fullName: varchar("fullName", { length: 255 }).notNull(),
   email: varchar("email", { length: 255 }).notNull(),
   phone: varchar("phone", { length: 20 }),
@@ -119,7 +119,7 @@ export const jobApplications = mysqlTable("job_applications", {
   position: varchar("position", { length: 255 }).notNull(),
   resumeFile: varchar("resumeFile", { length: 500 }),
   coverLetter: text("coverLetter"),
-  status: mysqlEnum("status", ["New", "Reviewing", "Interview Scheduled", "Selected", "Rejected"])
+  status: text("status", { enum: ["New", "Reviewing", "Interview Scheduled", "Selected", "Rejected"] })
     .default("New")
     .notNull(),
 });
@@ -138,8 +138,8 @@ export const coursesRelations = relations(courses, ({ one }) => ({
     references: [universities.id],
   }),
 }));
-export const blogs = mysqlTable("blogs", {
-  id: int("id").autoincrement().primaryKey(),
+export const blogs = pgTable("blogs", {
+  id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
   title: varchar("title", { length: 255 }).notNull(),
   slug: varchar("slug", { length: 255 }).notNull().unique(),
   excerpt: text("excerpt"),
@@ -147,18 +147,18 @@ export const blogs = mysqlTable("blogs", {
   category: varchar("category", { length: 100 }).default("General"),
   author: varchar("author", { length: 255 }).default("Nawins Education"),
   readTime: varchar("readTime", { length: 50 }).default("5 min read"),
-  featured: int("featured").default(0),
-  published: int("published").default(1),
+  featured: integer("featured").default(0),
+  published: integer("published").default(1),
   imageUrl: varchar("imageUrl", { length: 500 }),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  createdAt: timestamp("createdAt", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt", { withTimezone: true }).defaultNow().notNull(),
 });
 
 export type Blog = typeof blogs.$inferSelect;
 export type InsertBlog = typeof blogs.$inferInsert;
 
-export const consultations = mysqlTable("consultations", {
-  id: int("id").autoincrement().primaryKey(),
+export const consultations = pgTable("consultations", {
+  id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
   studentName: varchar("studentName", { length: 255 }).notNull(),
   email: varchar("email", { length: 255 }).notNull(),
   phone: varchar("phone", { length: 20 }),
@@ -167,8 +167,8 @@ export const consultations = mysqlTable("consultations", {
   ieltsScore: varchar("ieltsScore", { length: 20 }),
   budget: varchar("budget", { length: 100 }),
   intake: varchar("intake", { length: 50 }),
-  status: mysqlEnum("status", ["pending","confirmed","completed","cancelled"]).default("pending"),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  status: text("status", { enum: ["pending","confirmed","completed","cancelled"] }).default("pending"),
+  createdAt: timestamp("createdAt", { withTimezone: true }).defaultNow().notNull(),
 });
 
 export type Consultation = typeof consultations.$inferSelect;
@@ -178,27 +178,27 @@ export type InsertConsultation = typeof consultations.$inferInsert;
 
 // Generic key/value store for small, frequently-changed numbers and text:
 // visa success %, students guided, partner count, contact phone/email/address.
-export const siteSettings = mysqlTable("site_settings", {
-  id: int("id").autoincrement().primaryKey(),
+export const siteSettings = pgTable("site_settings", {
+  id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
   settingKey: varchar("settingKey", { length: 100 }).notNull().unique(),
   settingValue: text("settingValue"),
   label: varchar("label", { length: 255 }),
   category: varchar("category", { length: 100 }).default("general"),
-  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  updatedAt: timestamp("updatedAt", { withTimezone: true }).defaultNow().notNull(),
 });
 
 export type SiteSetting = typeof siteSettings.$inferSelect;
 export type InsertSiteSetting = typeof siteSettings.$inferInsert;
 
-export const faqs = mysqlTable("faqs", {
-  id: int("id").autoincrement().primaryKey(),
+export const faqs = pgTable("faqs", {
+  id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
   question: varchar("question", { length: 500 }).notNull(),
   answer: text("answer").notNull(),
   category: varchar("category", { length: 100 }).default("General"),
-  sortOrder: int("sortOrder").default(0),
-  published: int("published").default(1),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  sortOrder: integer("sortOrder").default(0),
+  published: integer("published").default(1),
+  createdAt: timestamp("createdAt", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt", { withTimezone: true }).defaultNow().notNull(),
 });
 
 export type Faq = typeof faqs.$inferSelect;
@@ -206,22 +206,22 @@ export type InsertFaq = typeof faqs.$inferInsert;
 
 // Partner universities shown in the PartnersWall logo strip — distinct from
 // the global `universities` rankings table used on the Universities page.
-export const partnerUniversities = mysqlTable("partner_universities", {
-  id: int("id").autoincrement().primaryKey(),
+export const partnerUniversities = pgTable("partner_universities", {
+  id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
   name: varchar("name", { length: 255 }).notNull(),
   domain: varchar("domain", { length: 255 }),
-  sortOrder: int("sortOrder").default(0),
-  published: int("published").default(1),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  sortOrder: integer("sortOrder").default(0),
+  published: integer("published").default(1),
+  createdAt: timestamp("createdAt", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt", { withTimezone: true }).defaultNow().notNull(),
 });
 
 export type PartnerUniversity = typeof partnerUniversities.$inferSelect;
 export type InsertPartnerUniversity = typeof partnerUniversities.$inferInsert;
 
 // Secondary study destinations shown on the homepage and Destinations page.
-export const destinations = mysqlTable("destinations", {
-  id: int("id").autoincrement().primaryKey(),
+export const destinations = pgTable("destinations", {
+  id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
   name: varchar("name", { length: 100 }).notNull(),
   flag: varchar("flag", { length: 10 }),
   tag: varchar("tag", { length: 100 }),
@@ -229,11 +229,11 @@ export const destinations = mysqlTable("destinations", {
   programs: text("programs"), // comma-separated
   imageUrl: varchar("imageUrl", { length: 500 }),
   href: varchar("href", { length: 255 }),
-  isPrimary: int("isPrimary").default(0),
-  sortOrder: int("sortOrder").default(0),
-  published: int("published").default(1),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  isPrimary: integer("isPrimary").default(0),
+  sortOrder: integer("sortOrder").default(0),
+  published: integer("published").default(1),
+  createdAt: timestamp("createdAt", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt", { withTimezone: true }).defaultNow().notNull(),
 });
 
 export type Destination = typeof destinations.$inferSelect;
@@ -242,23 +242,23 @@ export type InsertDestination = typeof destinations.$inferInsert;
 // Auto-fetched industry news (e.g. The PIE News RSS) — headline + short
 // excerpt + outbound link only, never full article text, to respect the
 // source's copyright. Refreshed on a schedule by the server.
-export const newsArticles = mysqlTable("news_articles", {
-  id: int("id").autoincrement().primaryKey(),
+export const newsArticles = pgTable("news_articles", {
+  id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
   title: varchar("title", { length: 500 }).notNull(),
   excerpt: text("excerpt"),
   sourceUrl: varchar("sourceUrl", { length: 1000 }).notNull(),
   sourceName: varchar("sourceName", { length: 100 }).default("The PIE News"),
   imageUrl: varchar("imageUrl", { length: 500 }),
-  publishedAt: timestamp("publishedAt"),
-  fetchedAt: timestamp("fetchedAt").defaultNow().notNull(),
+  publishedAt: timestamp("publishedAt", { withTimezone: true }),
+  fetchedAt: timestamp("fetchedAt", { withTimezone: true }).defaultNow().notNull(),
 });
 
 export type NewsArticle = typeof newsArticles.$inferSelect;
 export type InsertNewsArticle = typeof newsArticles.$inferInsert;
 
 // ─── B2B Partner Agencies ──────────────────────────────────────────────────
-export const agencies = mysqlTable("agencies", {
-  id: int("id").autoincrement().primaryKey(),
+export const agencies = pgTable("agencies", {
+  id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
   agencyCode: varchar("agencyCode", { length: 30 }).notNull().unique(), // e.g. NAW-AGN-001
   agencyName: varchar("agencyName", { length: 255 }).notNull(),
   contactPerson: varchar("contactPerson", { length: 255 }).notNull(),
@@ -266,17 +266,17 @@ export const agencies = mysqlTable("agencies", {
   phone: varchar("phone", { length: 30 }).notNull(),
   city: varchar("city", { length: 100 }),
   commissionRate: varchar("commissionRate", { length: 20 }).default("15.00"), // e.g. "15%"
-  status: mysqlEnum("status", ["active", "pending", "suspended"]).default("active").notNull(),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  status: text("status", { enum: ["active", "pending", "suspended"] }).default("active").notNull(),
+  createdAt: timestamp("createdAt", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt", { withTimezone: true }).defaultNow().notNull(),
 });
 
 export type Agency = typeof agencies.$inferSelect;
 export type InsertAgency = typeof agencies.$inferInsert;
 
 // ─── B2C Students ──────────────────────────────────────────────────────────
-export const students = mysqlTable("students", {
-  id: int("id").autoincrement().primaryKey(),
+export const students = pgTable("students", {
+  id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
   studentCode: varchar("studentCode", { length: 30 }).notNull().unique(), // e.g. NAW-STU-2026-0001
   fullName: varchar("fullName", { length: 255 }).notNull(),
   email: varchar("email", { length: 255 }).notNull(),
@@ -286,9 +286,9 @@ export const students = mysqlTable("students", {
   targetUniversity: varchar("targetUniversity", { length: 255 }),
   targetProgram: varchar("targetProgram", { length: 255 }),
   targetIntake: varchar("targetIntake", { length: 50 }).default("Sep 2026"),
-  agencyId: int("agencyId"), // Foreign key ID if referred by partner
+  agencyId: integer("agencyId").references(() => agencies.id), // Foreign key ID if referred by partner
   agencyCode: varchar("agencyCode", { length: 30 }), // e.g. NAW-AGN-001
-  currentStage: mysqlEnum("currentStage", [
+  currentStage: text("currentStage", { enum: [
     "lead",
     "counselling",
     "documents_pending",
@@ -298,25 +298,25 @@ export const students = mysqlTable("students", {
     "cas_issued",
     "visa_approved",
     "enrolled",
-  ]).default("lead").notNull(),
+  ] }).default("lead").notNull(),
   counsellorNotes: text("counsellorNotes"),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  createdAt: timestamp("createdAt", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt", { withTimezone: true }).defaultNow().notNull(),
 });
 
 export type Student = typeof students.$inferSelect;
 export type InsertStudent = typeof students.$inferInsert;
 
 // ─── Student Document Vault ────────────────────────────────────────────────
-export const studentDocuments = mysqlTable("student_documents", {
-  id: int("id").autoincrement().primaryKey(),
-  studentId: int("studentId").notNull(),
+export const studentDocuments = pgTable("student_documents", {
+  id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
+  studentId: integer("studentId").notNull().references(() => students.id),
   studentCode: varchar("studentCode", { length: 30 }).notNull(),
   documentType: varchar("documentType", { length: 100 }).notNull(), // e.g. passport, transcript, ielts, offer_letter
   fileName: varchar("fileName", { length: 255 }).notNull(),
   fileUrl: varchar("fileUrl", { length: 500 }).notNull(),
-  status: mysqlEnum("status", ["pending_review", "verified", "rejected"]).default("pending_review").notNull(),
-  uploadedAt: timestamp("uploadedAt").defaultNow().notNull(),
+  status: text("status", { enum: ["pending_review", "verified", "rejected"] }).default("pending_review").notNull(),
+  uploadedAt: timestamp("uploadedAt", { withTimezone: true }).defaultNow().notNull(),
 });
 
 export type StudentDocument = typeof studentDocuments.$inferSelect;

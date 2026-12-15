@@ -1,3 +1,4 @@
+import { getPersistedAttribution } from "@/lib/crm";
 import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/shared/Footer";
 import { Card } from "@/components/ui/card";
@@ -180,7 +181,6 @@ export default function Careers() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const params = new URLSearchParams(window.location.search);
       await submitApplication.mutateAsync({
         fullName: form.fullName,
         email: form.email,
@@ -190,10 +190,7 @@ export default function Careers() {
         experience: form.experience || undefined,
         resumeFile: form.resumeFile || undefined,
         coverLetter: form.coverLetter || undefined,
-        landing_page: window.location.pathname,
-        utm_source: params.get("utm_source") ?? undefined,
-        utm_medium: params.get("utm_medium") ?? undefined,
-        utm_campaign: params.get("utm_campaign") ?? undefined,
+        ...getPersistedAttribution(),
       });
       setSubmitted(true);
       toast.success("Application submitted!", {

@@ -2,7 +2,7 @@ export const ENV = {
   // App
   appId:          process.env.VITE_APP_ID             ?? "",
   cookieSecret:   process.env.JWT_SECRET              ?? "",
-  databaseUrl:    process.env.DATABASE_URL            ?? "",
+  databaseUrl:    process.env.SUPABASE_DATABASE_URL            ?? "",
   isProduction:   process.env.NODE_ENV === "production",
   port:           parseInt(process.env.PORT ?? "3000", 10),
 

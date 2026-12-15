@@ -1,31 +1,28 @@
+import { getPersistedAttribution } from "@/lib/crm";
 import React, { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, CheckCircle2, Clock, Phone, MessageCircle } from 'lucide-react';
 import { toast } from 'sonner';
-import { trpc } from '@/lib/trpc';
+import { useInquirySubmission } from '@/lib/trpc';
 
 const QUICK_DESTINATIONS = ['United Kingdom', 'Canada', 'Germany', 'Australia', 'Ireland'];
 
 export default function ContactFormPremium(){
-  const createInquiry = trpc.inquiries.create.useMutation();
+  const createInquiry = useInquirySubmission();
   const [data,setData] = useState({name:'',email:'',phone:'',destination:'United Kingdom',course:'',message:''});
   const handleChange = (e:any)=> setData(prev=>({...prev,[e.target.name]:e.target.value}));
 
   const handleSubmit = async (e:any)=>{
     e.preventDefault();
     try {
-      const params = new URLSearchParams(window.location.search);
       await createInquiry.mutateAsync({
         name: data.name,
         email: data.email,
         phone: data.phone || undefined,
         subject: data.course || 'Premium Home Form',
         lead_source: 'premium-home-form',
-        landing_page: window.location.pathname,
-        utm_source: params.get('utm_source') ?? undefined,
-        utm_medium: params.get('utm_medium') ?? undefined,
-        utm_campaign: params.get('utm_campaign') ?? undefined,
+        ...getPersistedAttribution(),
         message: `[premium-home-form]\nDestination: ${data.destination}\n${data.message || ''}`.trim(),
       });
       toast.success('Inquiry sent.');

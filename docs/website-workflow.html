@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nawins · Website workflow</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #172b29; background: #f1f5f1; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1220px; margin: auto; padding: clamp(16px, 4vw, 60px); }
+header { background: #103d35; color: white; padding: clamp(24px, 4vw, 48px); border-radius: 22px; }
+header p { margin: 0; color: #bde5d5; }
+h1 { font-size: clamp(30px, 5vw, 56px); margin: 8px 0 0; letter-spacing: -.045em; }
+section { margin-top: 24px; background: white; border: 1px solid #dbe5dd; border-radius: 18px; padding: clamp(16px, 2.5vw, 28px); }
+h2 { margin: 0 0 16px; font-size: 21px; }
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1.25fr); gap: 12px; align-items: stretch; }
+.card { background: #eaf5ef; border-radius: 12px; padding: 16px; }
+.card:last-child { background: #f8f0dc; }
+h3 { margin: 0 0 5px; font-size: 16px; }
+.card p, footer { margin: 0; color: #425750; font-size: 14px; line-height: 1.55; }
+.arrow { align-self: center; color: #386a5b; font-size: 22px; }
+footer { margin-top: 18px; }
+@media (max-width: 660px) {
+  .flow { grid-template-columns: 1fr; gap: 6px; }
+  .arrow { justify-self: center; transform: rotate(90deg); }
+}
+@media print {
+  main { padding: 0; }
+  section { break-inside: avoid; }
+  header { print-color-adjust: exact; }
+}
+</style>
+<main>
+  <header><p>Nawins Edutech</p><h1>Website workflow</h1></header>
+  <section>
+    <h2>Visitor inquiries</h2>
+    <div class="flow">
+      <div class="card"><h3>Explore the site</h3><p>Destinations, universities, services, scholarships, visa guidance, and blogs.</p></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="card"><h3>Submit a form</h3><p>Contact, book a consultation, or request a free assessment. The site returns an inquiry ID.</p></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="card"><h3>Route the inquiry</h3><p>The backend attempts to save to MySQL, email staff, and call the automation webhook. With an email address, it also attempts HubSpot sync and sends a confirmation.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Student registration and tracking</h2>
+    <div class="flow">
+      <div class="card"><h3>Register a student</h3><p>Staff create a student record or a partner submits a lead using an agency code.</p></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="card"><h3>Get a tracking code</h3><p>The student uses this code on the Track Status page.</p></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="card"><h3>Follow application progress</h3><p>Staff update the stage in Admin. The update can trigger a WhatsApp notification through the automation webhook.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Careers, newsletter, and site management</h2>
+    <div class="flow" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr))">
+      <div class="card"><h3>Careers</h3><p>Applications go to the database and HubSpot, with an email notification to the hiring team.</p></div>
+      <div class="card"><h3>Newsletter</h3><p>Signup attempts to save a subscription, sync a HubSpot contact, and notify staff.</p></div>
+      <div class="card"><h3>Admin dashboard</h3><p>Staff manage content, site settings, student records, and partner agencies.</p></div>
+    </div>
+  </section>
+  <footer>Workflow based on the local website code. Live delivery through connected services has yet to be verified.</footer>
+</main>
+</html>

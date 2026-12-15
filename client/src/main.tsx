@@ -9,6 +9,10 @@ import { getLoginUrl } from "./const";
 import "./index.css";
 import { initializeGoogleAnalytics, initializeGTM, initializeMetaPixel } from "./lib/analytics";
 
+import { getPersistedAttribution } from "./lib/crm";
+
+getPersistedAttribution();
+
 // Initialize analytics and tracking (must never block React boot)
 if (typeof window !== "undefined") {
   try {

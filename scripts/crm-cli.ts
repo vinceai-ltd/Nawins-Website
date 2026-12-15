@@ -336,7 +336,7 @@ async function cmdLeadsList(flags: Record<string, string | boolean>) {
         console.log(`${s.studentCode} | ${s.fullName.padEnd(22)} | ${s.email.padEnd(28)} | ${s.currentStage} | ${s.destinationCountry}`);
       }
     } else {
-      console.log("[Database] Skipped — MySQL DATABASE_URL not available.");
+      console.log("[Database] Skipped — Supabase PostgreSQL connection not available.");
     }
   }
   console.log("");
@@ -365,11 +365,14 @@ async function cmdLeadsPush(flags: Record<string, string | boolean>) {
 
   if (token) {
     console.log(`Pushing contact & deal (${stage}) to HubSpot for ${email}...`);
-    await upsertContactAndCreateDeal({
+    const result = await upsertContactAndCreateDeal({
       routeKey: stage,
       lead: { fullName: name, email, phone, subject, lead_source: "crm-cli" },
     });
-    console.log("HubSpot push complete.");
+    console.log(`HubSpot contact: ${result.contact.status}, deal: ${result.deal.status}, association: ${result.association}`);
+    if (result.contact.status !== "succeeded" || result.deal.status === "failed" || result.association === "failed") {
+      process.exitCode = 1;
+    }
   }
 
   if (webhookUrl) {
@@ -399,7 +402,7 @@ async function cmdEmailTest() {
 async function cmdWebhookTest() {
   const webhook = getConfiguredWebhookUrl();
   if (!webhook) {
-    console.error("No CRM_WEBHOOK_URL / MAKE_WEBHOOK_URL / N8N_WEBHOOK_URL configured in .env.");
+    console.error("No CRM_WEBHOOK_URL / ZAPIER_WEBHOOK_URL / N8N_WEBHOOK_URL configured in .env.");
     process.exitCode = 1;
     return;
   }

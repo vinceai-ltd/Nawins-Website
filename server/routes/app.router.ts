@@ -1,4 +1,7 @@
-import { COOKIE_NAME } from "@shared/const";
+import { normalizeAttribution } from "@shared/attribution";
+import { nanoid } from "nanoid";
+import { TRPCError } from "@trpc/server";
+import { COMMISSION_PARTNERS, COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "../_core/cookies";
 import { systemRouter } from "../_core/systemRouter";
 import { publicProcedure, router } from "../_core/trpc";
@@ -56,15 +59,18 @@ function inspectSettledDelivery(
   results.forEach((res, idx) => {
     const target = targets[idx] ?? `target_${idx}`;
     if (res.status === "rejected") {
-      console.error(`[${context}] ${target} failed:`, res.reason);
-    } else if (res.value === false) {
-      console.warn(`[${context}] ${target} returned false (unconfigured or skipped)`);
-    } else {
+      console.error(`[${context}] ${target} failed`);
+    } else if (res.value === false || res.value == null) {
+      console.warn(`[${context}] ${target} did not deliver (failed, unconfigured, or skipped)`);
+    } else if (target !== "studentEmail") {
       succeeded++;
     }
   });
   if (succeeded === 0) {
-    throw new Error(`[${context}] All downstream delivery targets failed or are unconfigured.`);
+    throw new TRPCError({
+      code: "SERVICE_UNAVAILABLE",
+      message: "We could not receive your submission. Please try again later.",
+    });
   }
 }
 
@@ -92,6 +98,7 @@ export const appRouter = router({
   inquiries: router({
     create: publicProcedure
       .input(z.object({
+        inquiryId: z.string().regex(/^[A-Za-z0-9_-]{16,64}$/).optional(),
         name: z.string().min(1),
         email: z.string().email().optional().nullable(),
         phone: z.string().optional(),
@@ -99,17 +106,19 @@ export const appRouter = router({
         preferredCourse: z.string().optional(),
         lead_source: z.string().optional(),
         job_role: z.string().optional(),
-        landing_page: z.string().optional(),
+        landing_page: z.string().nullish(),
         message: z.string().max(2000).optional(),
         intakeYear: z.number().optional(),
-        utm_source: z.string().optional(),
-        utm_medium: z.string().optional(),
-        utm_campaign: z.string().optional(),
-        utm_term: z.string().optional(),
-        utm_content: z.string().optional(),
-        commissionPartner: z.enum(["ConnectedHE", "GeeBee", "Edvoy", "AHZ", "Direct", "Other"]).optional(),
+        utm_source: z.string().nullish(),
+        utm_medium: z.string().nullish(),
+        utm_campaign: z.string().nullish(),
+        utm_term: z.string().nullish(),
+        utm_content: z.string().nullish(),
+        commissionPartner: z.enum(COMMISSION_PARTNERS).optional(),
       }))
       .mutation(async ({ input }) => {
+        const inquiryId = input.inquiryId ?? nanoid();
+        const attribution = normalizeAttribution(input);
         const subject = input.subject || input.preferredCourse || "General Inquiry";
         const routeKey = resolveHubspotRouteKey(input.lead_source || subject);
         const emailOrEmpty = input.email || "";
@@ -133,15 +142,12 @@ export const appRouter = router({
                   subject,
                   message: input.message,
                   intakeYear: input.intakeYear,
-                  lead_source: input.lead_source || "Website",
+                  lead_source: "website",
                   job_role: input.job_role,
-                  landing_page: input.landing_page,
-                  utm_source: input.utm_source,
-                  utm_medium: input.utm_medium,
-                  utm_campaign: input.utm_campaign,
+                  ...attribution,
                   commissionPartner: input.commissionPartner,
                 },
-              })
+              }).then(({ contact }) => contact.status === "succeeded")
             : Promise.resolve(false),
           sendLeadNotificationEmail({
             name: input.name,
@@ -150,9 +156,9 @@ export const appRouter = router({
             subject,
             source: input.lead_source || "Website",
             message: input.message,
-            utmSource: input.utm_source,
-            utmMedium: input.utm_medium,
-            utmCampaign: input.utm_campaign,
+            utmSource: attribution.utm_source,
+            utmMedium: attribution.utm_medium,
+            utmCampaign: attribution.utm_campaign,
           }),
           emailOrEmpty
             ? sendStudentConfirmationEmail({
@@ -162,21 +168,17 @@ export const appRouter = router({
               })
             : Promise.resolve(false),
           sendAutomationWebhook("INQUIRY_CREATED", {
+            inquiryId,
             name: input.name,
-            email: emailOrEmpty || "Not provided",
-            phone: input.phone || "Not provided",
+            email: input.email ?? null,
+            phone: input.phone || null,
             subject,
             preferredCourse: input.preferredCourse,
             intakeYear: input.intakeYear,
             commissionPartner: input.commissionPartner,
             message: (input.message || "").slice(0, 300),
             lead_source: input.lead_source || "Website",
-            landing_page: input.landing_page,
-            utm_source: input.utm_source,
-            utm_medium: input.utm_medium,
-            utm_campaign: input.utm_campaign,
-            utm_term: input.utm_term,
-            utm_content: input.utm_content,
+            ...attribution,
             time: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
           }),
         ]);
@@ -186,7 +188,7 @@ export const appRouter = router({
           results
         );
 
-        return { success: true } as const;
+        return { success: true, inquiryId } as const;
       }),
   }),
  
@@ -261,6 +263,7 @@ export const appRouter = router({
         resumeFile: z.string().optional(), coverLetter: z.string().optional(),
         utm_source: z.string().optional(), utm_medium: z.string().optional(),
         utm_campaign: z.string().optional(), landing_page: z.string().optional(),
+        utm_term: z.string().optional(), utm_content: z.string().optional(),
       }))
       .mutation(async ({ input }) => {
         const smtpCfg = getSmtpConfig();
@@ -270,7 +273,7 @@ export const appRouter = router({
         const { sendCareersNotificationEmail } = await import("../_core/email");
         const results = await Promise.allSettled([
           createJobApplication({ fullName: input.fullName, email: input.email, phone: input.phone, city: input.city, experience: input.experience, position: input.position, resumeFile: input.resumeFile, coverLetter: input.coverLetter }),
-          upsertContactAndCreateDeal({ routeKey: "careers", lead: { fullName: input.fullName, email: input.email, phone: input.phone, subject: input.position, lead_source: "careers", job_role: input.position, message: input.coverLetter, utm_source: input.utm_source, utm_medium: input.utm_medium, utm_campaign: input.utm_campaign, landing_page: input.landing_page } }),
+          upsertContactAndCreateDeal({ routeKey: "careers", lead: { fullName: input.fullName, email: input.email, phone: input.phone, subject: input.position, lead_source: "careers", job_role: input.position, message: input.coverLetter, utm_source: input.utm_source, utm_medium: input.utm_medium, utm_campaign: input.utm_campaign, landing_page: input.landing_page } }).then(({ contact }) => contact.status === "succeeded"),
           sendCareersNotificationEmail({ to: careerRecipients, fullName: input.fullName, email: input.email, phone: input.phone, city: input.city, position: input.position, experience: input.experience, coverLetter: input.coverLetter }),
         ]);
         inspectSettledDelivery("jobApplications.create", ["db", "hubspot", "careersEmail"], results);

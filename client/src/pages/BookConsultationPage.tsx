@@ -1,3 +1,4 @@
+import { getPersistedAttribution } from "@/lib/crm";
 import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/layout/Footer";
 import { Card } from "@/components/ui/card";
@@ -5,13 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useLocation } from "wouter";
 import { useState } from "react";
-import { trpc } from "@/lib/trpc";
+import { useInquirySubmission } from "@/lib/trpc";
 import { toast } from "sonner";
 import { Calendar, Clock, User, Mail, Phone, BookOpen, GraduationCap, MapPin } from "lucide-react";
 
 export default function BookConsultation() {
   const [, setLocation] = useLocation();
-  const createInquiry = trpc.inquiries.create.useMutation();
+  const createInquiry = useInquirySubmission();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -31,7 +32,6 @@ export default function BookConsultation() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const params = new URLSearchParams(window.location.search);
       await createInquiry.mutateAsync({
         name: formData.name,
         email: formData.email,
@@ -39,10 +39,7 @@ export default function BookConsultation() {
         // Primary inquiry subject for CRM/reporting
         subject: formData.courseInterest || "Consultation Booking",
         lead_source: "book-consultation",
-        landing_page: window.location.pathname,
-        utm_source: params.get("utm_source") ?? undefined,
-        utm_medium: params.get("utm_medium") ?? undefined,
-        utm_campaign: params.get("utm_campaign") ?? undefined,
+        ...getPersistedAttribution(),
         message: `Country: ${formData.countryInterest}\nPreferred: ${formData.preferredDate} ${formData.preferredTime}\nNotes: ${formData.notes}`
       });
 

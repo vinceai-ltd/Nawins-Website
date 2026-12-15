@@ -1,5 +1,6 @@
 import { desc, eq, asc, sql, like } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/mysql2";
+import { drizzle } from "drizzle-orm/postgres-js";
+import postgres from "postgres";
 import {
   InsertInquiry,
   InsertTask,
@@ -37,89 +38,20 @@ import {
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
-let _db: ReturnType<typeof drizzle> | null = null;
-let _tablesInitialized = false;
+let database: ReturnType<typeof drizzle> | null = null;
 
-async function ensureClientTables(database: NonNullable<typeof _db>) {
-  if (_tablesInitialized) return;
-  _tablesInitialized = true;
-  try {
-    await database.execute(sql`
-      CREATE TABLE IF NOT EXISTS agencies (
-        id int AUTO_INCREMENT NOT NULL,
-        agencyCode varchar(30) NOT NULL,
-        agencyName varchar(255) NOT NULL,
-        contactPerson varchar(255) NOT NULL,
-        email varchar(255) NOT NULL,
-        phone varchar(30) NOT NULL,
-        city varchar(100),
-        commissionRate varchar(20) DEFAULT '15.00',
-        status enum('active','pending','suspended') NOT NULL DEFAULT 'active',
-        createdAt timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        updatedAt timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-        PRIMARY KEY (id),
-        UNIQUE KEY agencies_agencyCode_unique (agencyCode)
-      );
-    `);
-    await database.execute(sql`
-      CREATE TABLE IF NOT EXISTS students (
-        id int AUTO_INCREMENT NOT NULL,
-        studentCode varchar(30) NOT NULL,
-        fullName varchar(255) NOT NULL,
-        email varchar(255) NOT NULL,
-        phone varchar(30) NOT NULL,
-        passportNumber varchar(50),
-        destinationCountry varchar(100) DEFAULT 'UK',
-        targetUniversity varchar(255),
-        targetProgram varchar(255),
-        targetIntake varchar(50) DEFAULT 'Sep 2026',
-        agencyId int,
-        agencyCode varchar(30),
-        currentStage enum('lead','counselling','documents_pending','applied','conditional_offer','unconditional_offer','cas_issued','visa_approved','enrolled') NOT NULL DEFAULT 'lead',
-        counsellorNotes text,
-        createdAt timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        updatedAt timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-        PRIMARY KEY (id),
-        UNIQUE KEY students_studentCode_unique (studentCode)
-      );
-    `);
-    await database.execute(sql`
-      CREATE TABLE IF NOT EXISTS student_documents (
-        id int AUTO_INCREMENT NOT NULL,
-        studentId int NOT NULL,
-        studentCode varchar(30) NOT NULL,
-        documentType varchar(100) NOT NULL,
-        fileName varchar(255) NOT NULL,
-        fileUrl varchar(500) NOT NULL,
-        status enum('pending_review','verified','rejected') NOT NULL DEFAULT 'pending_review',
-        uploadedAt timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        PRIMARY KEY (id)
-      );
-    `);
-  } catch (e) {
-    console.warn("[Database] ensureClientTables warning:", e);
-  }
-}
-
-function isDatabaseConfigured(): boolean {
-  const url = process.env.DATABASE_URL?.trim() || "";
-  if (!url) return false;
-  if (url.includes("user:password@localhost") || url.includes("your-db")) return false;
-  return true;
-}
-
-// Lazily create the drizzle instance so the site runs cleanly with no DB (Gmail + HubSpot mode).
 export async function getDb() {
-  if (!_db && isDatabaseConfigured()) {
-    try {
-      _db = drizzle(process.env.DATABASE_URL!);
-      await ensureClientTables(_db);
-    } catch (error) {
-      console.warn("[Database] Not reachable — continuing in No-DB mode");
-      _db = null;
-    }
+  if (database) return database;
+
+  const url = process.env.SUPABASE_DATABASE_URL?.trim();
+  if (!url) return null;
+  if (!/^postgres(?:ql)?:\/\//.test(url)) {
+    throw new Error("SUPABASE_DATABASE_URL must be a PostgreSQL connection string");
   }
-  return _db;
+
+  // Disabling prepared statements also supports the Supabase transaction pooler.
+  database = drizzle(postgres(url, { prepare: false, max: 5, connect_timeout: 5 }));
+  return database;
 }
 
 export async function upsertUser(user: InsertUser): Promise<void> {
@@ -172,7 +104,8 @@ export async function upsertUser(user: InsertUser): Promise<void> {
       updateSet.lastSignedIn = new Date();
     }
 
-    await db.insert(users).values(values).onDuplicateKeyUpdate({
+    await db.insert(users).values(values).onConflictDoUpdate({
+      target: users.openId,
       set: updateSet,
     });
   } catch (error) {
@@ -244,7 +177,7 @@ export async function createInquiry(data: InsertInquiry) {
         message: data.message ?? null,
         intakeYear: data.intakeYear ?? null,
       })
-      .$returningId();
+      .returning({ id: inquiries.id });
     return inserted[0]?.id ?? null;
   } catch (error) {
     console.error("[Database] Failed to save inquiry (non-fatal):", error);
@@ -292,7 +225,7 @@ export async function createTask(data: InsertTask) {
   }
 
   try {
-    const inserted = await db.insert(tasks).values(data).$returningId();
+    const inserted = await db.insert(tasks).values(data).returning();
     const taskId = inserted[0]?.id;
     if (!taskId) return null;
 
@@ -398,11 +331,8 @@ export async function createJobApplication(data: {
       position: data.position,
       resumeFile: data.resumeFile,
       coverLetter: data.coverLetter,
-    }).$returningId();
-    const appId = inserted[0]?.id;
-    if (!appId) return null;
-    const rows = await db.select().from(jobApplications).where(eq(jobApplications.id, appId)).limit(1);
-    return rows.length > 0 ? rows[0] : null;
+    }).returning();
+    return inserted[0] ?? null;
   } catch (error) {
     console.error("[Database] Failed to create job application:", error);
     throw error;
@@ -491,11 +421,8 @@ export async function createBlog(data: InsertBlog) {
     return null;
   }
   try {
-    const inserted = await db.insert(blogs).values(data).$returningId();
-    const id = inserted[0]?.id;
-    if (!id) return null;
-    const rows = await db.select().from(blogs).where(eq(blogs.id, id)).limit(1);
-    return rows.length > 0 ? rows[0] : null;
+    const inserted = await db.insert(blogs).values(data).returning();
+    return inserted[0] ?? null;
   } catch (error) {
     console.error("[Database] Failed to create blog:", error);
     throw error;
@@ -538,11 +465,8 @@ export async function createTestimonial(data: any) {
   const db = await getDb();
   if (!db) return null;
   try {
-    const inserted = await db.insert(testimonials).values(data).$returningId();
-    const id = inserted[0]?.id;
-    if (!id) return null;
-    const rows = await db.select().from(testimonials).where(eq(testimonials.id, id)).limit(1);
-    return rows.length > 0 ? rows[0] : null;
+    const inserted = await db.insert(testimonials).values(data).returning();
+    return inserted[0] ?? null;
   } catch (error) {
     console.error("[Database] Failed to create testimonial:", error);
     throw error;
@@ -631,11 +555,8 @@ export async function createFaq(data: InsertFaq) {
   const db = await getDb();
   if (!db) return null;
   try {
-    const inserted = await db.insert(faqs).values(data).$returningId();
-    const id = inserted[0]?.id;
-    if (!id) return null;
-    const rows = await db.select().from(faqs).where(eq(faqs.id, id)).limit(1);
-    return rows.length > 0 ? rows[0] : null;
+    const inserted = await db.insert(faqs).values(data).returning();
+    return inserted[0] ?? null;
   } catch (error) {
     console.error("[Database] Failed to create faq:", error);
     throw error;
@@ -694,11 +615,8 @@ export async function createPartnerUniversity(data: InsertPartnerUniversity) {
   const db = await getDb();
   if (!db) return null;
   try {
-    const inserted = await db.insert(partnerUniversities).values(data).$returningId();
-    const id = inserted[0]?.id;
-    if (!id) return null;
-    const rows = await db.select().from(partnerUniversities).where(eq(partnerUniversities.id, id)).limit(1);
-    return rows.length > 0 ? rows[0] : null;
+    const inserted = await db.insert(partnerUniversities).values(data).returning();
+    return inserted[0] ?? null;
   } catch (error) {
     console.error("[Database] Failed to create partner university:", error);
     throw error;
@@ -757,11 +675,8 @@ export async function createDestination(data: InsertDestination) {
   const db = await getDb();
   if (!db) return null;
   try {
-    const inserted = await db.insert(destinations).values(data).$returningId();
-    const id = inserted[0]?.id;
-    if (!id) return null;
-    const rows = await db.select().from(destinations).where(eq(destinations.id, id)).limit(1);
-    return rows.length > 0 ? rows[0] : null;
+    const inserted = await db.insert(destinations).values(data).returning();
+    return inserted[0] ?? null;
   } catch (error) {
     console.error("[Database] Failed to create destination:", error);
     throw error;
@@ -798,7 +713,7 @@ export async function getNewsArticles(limit = 20) {
   const db = await getDb();
   if (!db) return [];
   try {
-    return await db.select().from(newsArticles).orderBy(desc(newsArticles.publishedAt)).limit(limit);
+    return await db.select().from(newsArticles).orderBy(sql`${newsArticles.publishedAt} desc nulls last`).limit(limit);
   } catch (error) {
     console.error("[Database] Failed to get news articles:", error);
     return [];
@@ -813,11 +728,8 @@ export async function upsertNewsArticle(data: InsertNewsArticle) {
     if (existing.length > 0) {
       return existing[0];
     }
-    const inserted = await db.insert(newsArticles).values(data).$returningId();
-    const id = inserted[0]?.id;
-    if (!id) return null;
-    const rows = await db.select().from(newsArticles).where(eq(newsArticles.id, id)).limit(1);
-    return rows.length > 0 ? rows[0] : null;
+    const inserted = await db.insert(newsArticles).values(data).returning();
+    return inserted[0] ?? null;
   } catch (error) {
     console.error("[Database] Failed to upsert news article:", error);
     return null;
@@ -828,7 +740,7 @@ export async function pruneOldNewsArticles(keep = 40) {
   const db = await getDb();
   if (!db) return;
   try {
-    const all = await db.select().from(newsArticles).orderBy(desc(newsArticles.publishedAt));
+    const all = await db.select().from(newsArticles).orderBy(sql`${newsArticles.publishedAt} desc nulls last`);
     const toDelete = all.slice(keep);
     for (const row of toDelete) {
       await db.delete(newsArticles).where(eq(newsArticles.id, row.id));
@@ -859,11 +771,8 @@ export async function createStudent(data: InsertStudent) {
   const db = await getDb();
   if (!db) return null;
   try {
-    const inserted = await db.insert(students).values(data).$returningId();
-    const id = inserted[0]?.id;
-    if (!id) return null;
-    const rows = await db.select().from(students).where(eq(students.id, id)).limit(1);
-    return rows.length > 0 ? rows[0] : null;
+    const inserted = await db.insert(students).values(data).returning();
+    return inserted[0] ?? null;
   } catch (error) {
     console.error("[Database] Failed to create student:", error);
     throw error;
@@ -929,11 +838,8 @@ export async function createAgency(data: InsertAgency) {
   const db = await getDb();
   if (!db) return null;
   try {
-    const inserted = await db.insert(agencies).values(data).$returningId();
-    const id = inserted[0]?.id;
-    if (!id) return null;
-    const rows = await db.select().from(agencies).where(eq(agencies.id, id)).limit(1);
-    return rows.length > 0 ? rows[0] : null;
+    const inserted = await db.insert(agencies).values(data).returning();
+    return inserted[0] ?? null;
   } catch (error) {
     console.error("[Database] Failed to create agency:", error);
     throw error;
@@ -979,11 +885,8 @@ export async function addStudentDocument(data: InsertStudentDocument) {
   const db = await getDb();
   if (!db) return null;
   try {
-    const inserted = await db.insert(studentDocuments).values(data).$returningId();
-    const id = inserted[0]?.id;
-    if (!id) return null;
-    const rows = await db.select().from(studentDocuments).where(eq(studentDocuments.id, id)).limit(1);
-    return rows.length > 0 ? rows[0] : null;
+    const inserted = await db.insert(studentDocuments).values(data).returning();
+    return inserted[0] ?? null;
   } catch (error) {
     console.error("[Database] Failed to add student document:", error);
     throw error;
