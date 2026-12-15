@@ -88,7 +88,7 @@ export default function ContactFormPremium(){
                   <Phone className="w-3.5 h-3.5 text-[#7EDAD6]" /> +91 99437 38177
                 </a>
                 <a
-                  href="https://wa.me/447741020324"
+                  href="https://wa.me/447778099414"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs font-medium text-white hover:bg-white/10 transition"
