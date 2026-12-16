@@ -1,4 +1,4 @@
-import { normalizeAttribution } from "@shared/attribution";
+import { ATTRIBUTION_FIELDS, normalizeAttribution } from "@shared/attribution";
 import { nanoid } from "nanoid";
 import { TRPCError } from "@trpc/server";
 import { COMMISSION_PARTNERS, COOKIE_NAME } from "@shared/const";
@@ -7,7 +7,7 @@ import { systemRouter } from "../_core/systemRouter";
 import { publicProcedure, router } from "../_core/trpc";
 import { z } from "zod";
 import {
-  completeTaskById, createInquiry, createJobApplication, createNewsletterSubscription,
+  completeTaskById, createInquiry, deliverInquiry, reserveInquiryDeal, createJobApplication, createNewsletterSubscription,
   createTask, getCourses, getJobApplications, getTasks,
   getTestimonials, getUniversities, getUniversityById, updateTaskStatus,
   getBlogs, getBlogBySlug, getAllBlogsForAdmin, createBlog, updateBlog, deleteBlog, slugifyTitle,
@@ -19,9 +19,10 @@ import {
   getNewsArticles,
 } from "../db";
 import { fetchIndustryNews } from "../_core/newsFetcher";
-import { upsertContactAndCreateDeal, upsertContactOnly } from "../_core/hubspot";
-import { sendAutomationWebhook } from "../_core/crm";
-import { sendLeadNotificationEmail, sendStudentConfirmationEmail, getSmtpConfig } from "../_core/email";
+import { upsertContactAndCreateDeal, upsertContactOnly, isHubspotConfigured, type HubspotDeliveryOutcome } from "../_core/hubspot";
+import { buildInquiryHandoff, inquiryQualificationFields } from "../_core/inquiryHandoff";
+import { getConfiguredWebhookUrl, sendAutomationWebhook } from "../_core/crm";
+import { sendLeadNotificationEmail, getSmtpConfig } from "../_core/email";
 import { clientManagerRouter } from "./clientManager.router";
 
 function resolveHubspotRouteKey(source?: string): "contact" | "premium-home-form" | "book-consultation" | "careers" {
@@ -74,6 +75,116 @@ function inspectSettledDelivery(
   }
 }
 
+const inquiryInput = z.object({
+  nawins_inquiry_id: z.string().regex(/^[A-Za-z0-9_-]{16,64}$/).optional(),
+  inquiryId: z.string().regex(/^[A-Za-z0-9_-]{16,64}$/).optional(),
+  name: z.string().min(1),
+  email: z.string().email().optional().nullable(),
+  phone: z.string().optional(),
+  subject: z.string().optional(),
+  preferredCourse: z.string().optional(),
+  ...inquiryQualificationFields,
+  lead_source: z.string().nullish(),
+  job_role: z.string().optional(),
+  landing_page: z.string().nullish(),
+  message: z.string().max(2000).optional(),
+  intakeYear: z.number().optional(),
+  utm_source: z.string().nullish(),
+  utm_medium: z.string().nullish(),
+  utm_campaign: z.string().nullish(),
+  utm_term: z.string().nullish(),
+  utm_content: z.string().nullish(),
+  commissionPartner: z.enum(COMMISSION_PARTNERS).optional(),
+});
+
+type DeliveryStatus = "succeeded" | "failed" | "skipped";
+type InquiryDelivery = {
+  targets: Record<"hubspot" | "webhook", DeliveryStatus>;
+  attempts: number;
+  lastAttemptAt: string;
+  hubspot?: HubspotDeliveryOutcome;
+  dealReserved?: boolean;
+};
+
+export async function retryInquiryDelivery(inquiryId: string) {
+  const canCreateDeal = isHubspotConfigured() && await reserveInquiryDeal(inquiryId);
+  return deliverInquiry(inquiryId, saved =>
+    dispatchInquiry(inquiryId, inquiryInput.parse(saved.submission), saved, canCreateDeal)
+  );
+}
+
+async function dispatchInquiry(
+  inquiryId: string,
+  input: z.infer<typeof inquiryInput>,
+  saved: { delivery: unknown; createdAt: Date },
+  canCreateDeal: boolean,
+): Promise<InquiryDelivery> {
+  const previous = saved.delivery as InquiryDelivery | null;
+  const attribution = normalizeAttribution(input);
+  const subject = input.subject || input.preferredCourse || "General Inquiry";
+  const source = attribution.lead_source ?? "Website";
+  const email = input.email ?? null;
+  const phone = input.phone?.trim() || undefined;
+  const handoff = buildInquiryHandoff(inquiryId, { ...input, phone, subject });
+  let hubspot = previous?.hubspot;
+
+  async function attempt(
+    target: keyof InquiryDelivery["targets"],
+    configured: boolean,
+    send: () => Promise<boolean>,
+  ): Promise<DeliveryStatus> {
+    if (previous?.targets?.[target] === "succeeded") return "succeeded";
+    if (target === "hubspot" && !configured && previous?.targets?.hubspot !== "failed") return "skipped";
+    try {
+      if (configured && await send()) return "succeeded";
+    } catch {
+      // Keep provider errors and payloads out of application logs.
+    }
+    console.warn("[inquiries.create] delivery failed", { inquiryId, target });
+    return "failed";
+  }
+
+  const [crm, webhook] = await Promise.all([
+    attempt("hubspot", isHubspotConfigured(), async () => {
+      hubspot = await upsertContactAndCreateDeal({
+        routeKey: resolveHubspotRouteKey(attribution.lead_source || subject),
+        inquiryId,
+        canCreateDeal,
+        previous: hubspot,
+        lead: {
+          fullName: input.name, email, phone, subject, message: input.message,
+          handoffBrief: handoff.handoff_brief,
+          intakeYear: input.intakeYear, job_role: input.job_role,
+          commissionPartner: input.commissionPartner, ...attribution,
+          lead_source: source,
+        },
+      });
+      return hubspot.deal.status === "succeeded"
+        && (!email || hubspot.association === "succeeded");
+    }),
+    attempt("webhook", Boolean(getConfiguredWebhookUrl()), () =>
+      sendAutomationWebhook("INQUIRY_CREATED", {
+        inquiryId, nawins_inquiry_id: inquiryId,
+        name: input.name, email, phone: phone ?? null, subject,
+        ...handoff,
+        preferredCourse: input.preferredCourse, intakeYear: input.intakeYear,
+        commissionPartner: input.commissionPartner, message: (input.message || "").slice(0, 300),
+        ...attribution, lead_source: source,
+        timestamp: saved.createdAt.toISOString(),
+        time: saved.createdAt.toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+      })),
+  ]);
+  return {
+    targets: { hubspot: crm, webhook },
+    attempts: (previous?.attempts ?? 0) + 1,
+    lastAttemptAt: new Date().toISOString(),
+    hubspot,
+    dealReserved: canCreateDeal
+      ? !hubspot || hubspot.dealCreation === "uncertain" || hubspot.deal.status === "succeeded"
+      : previous?.dealReserved,
+  };
+}
+
 export const appRouter = router({
   system: systemRouter,
  
@@ -97,98 +208,40 @@ export const appRouter = router({
  
   inquiries: router({
     create: publicProcedure
-      .input(z.object({
-        inquiryId: z.string().regex(/^[A-Za-z0-9_-]{16,64}$/).optional(),
-        name: z.string().min(1),
-        email: z.string().email().optional().nullable(),
-        phone: z.string().optional(),
-        subject: z.string().optional(),
-        preferredCourse: z.string().optional(),
-        lead_source: z.string().optional(),
-        job_role: z.string().optional(),
-        landing_page: z.string().nullish(),
-        message: z.string().max(2000).optional(),
-        intakeYear: z.number().optional(),
-        utm_source: z.string().nullish(),
-        utm_medium: z.string().nullish(),
-        utm_campaign: z.string().nullish(),
-        utm_term: z.string().nullish(),
-        utm_content: z.string().nullish(),
-        commissionPartner: z.enum(COMMISSION_PARTNERS).optional(),
-      }))
+      .input(inquiryInput)
       .mutation(async ({ input }) => {
-        const inquiryId = input.inquiryId ?? nanoid();
-        const attribution = normalizeAttribution(input);
-        const subject = input.subject || input.preferredCourse || "General Inquiry";
-        const routeKey = resolveHubspotRouteKey(input.lead_source || subject);
-        const emailOrEmpty = input.email || "";
-
-        const results = await Promise.allSettled([
-          createInquiry({
-            name: input.name,
-            email: emailOrEmpty,
-            phone: input.phone,
-            preferredCourse: subject,
-            message: input.message,
-            intakeYear: input.intakeYear,
-          }),
-          emailOrEmpty
-            ? upsertContactAndCreateDeal({
-                routeKey,
-                lead: {
-                  fullName: input.name,
-                  email: emailOrEmpty,
-                  phone: input.phone,
-                  subject,
-                  message: input.message,
-                  intakeYear: input.intakeYear,
-                  lead_source: "website",
-                  job_role: input.job_role,
-                  ...attribution,
-                  commissionPartner: input.commissionPartner,
-                },
-              }).then(({ contact }) => contact.status === "succeeded")
-            : Promise.resolve(false),
-          sendLeadNotificationEmail({
-            name: input.name,
-            email: emailOrEmpty || "Not provided",
-            phone: input.phone,
-            subject,
-            source: input.lead_source || "Website",
-            message: input.message,
-            utmSource: attribution.utm_source,
-            utmMedium: attribution.utm_medium,
-            utmCampaign: attribution.utm_campaign,
-          }),
-          emailOrEmpty
-            ? sendStudentConfirmationEmail({
-                name: input.name,
-                email: emailOrEmpty,
-                subject,
-              })
-            : Promise.resolve(false),
-          sendAutomationWebhook("INQUIRY_CREATED", {
-            inquiryId,
+        if (input.nawins_inquiry_id && input.inquiryId && input.nawins_inquiry_id !== input.inquiryId) {
+          throw new TRPCError({ code: "BAD_REQUEST", message: "Inquiry IDs must match." });
+        }
+        const inquiryId = input.nawins_inquiry_id ?? input.inquiryId ?? nanoid();
+        const submission = { ...input };
+        for (const field of ATTRIBUTION_FIELDS) delete submission[field];
+        Object.assign(submission, normalizeAttribution(input));
+        try {
+          await createInquiry({
+            nawins_inquiry_id: inquiryId,
             name: input.name,
             email: input.email ?? null,
-            phone: input.phone || null,
-            subject,
-            preferredCourse: input.preferredCourse,
+            phone: input.phone?.trim(),
+            preferredCourse: input.subject || input.preferredCourse || "General Inquiry",
+            message: input.message,
             intakeYear: input.intakeYear,
-            commissionPartner: input.commissionPartner,
-            message: (input.message || "").slice(0, 300),
-            lead_source: input.lead_source || "Website",
-            ...attribution,
-            time: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
-          }),
-        ]);
-        inspectSettledDelivery(
-          "inquiries.create",
-          ["db", "hubspot", "adminEmail", "studentEmail", "webhook"],
-          results
-        );
-
-        return { success: true, inquiryId } as const;
+            submission,
+          });
+          const delivery = await retryInquiryDelivery(inquiryId);
+          return {
+            success: true,
+            inquiryId,
+            nawins_inquiry_id: inquiryId,
+            delivery: delivery.targets,
+          } as const;
+        } catch {
+          console.error("[inquiries.create] persistence or checkpoint failed", { inquiryId });
+          throw new TRPCError({
+            code: "SERVICE_UNAVAILABLE",
+            message: "We could not confirm your submission. Please retry.",
+          });
+        }
       }),
   }),
  

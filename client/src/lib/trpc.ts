@@ -12,8 +12,13 @@ export function useInquirySubmission() {
   return {
     isPending: mutation.isPending,
     async mutateAsync(input: Parameters<typeof mutation.mutateAsync>[0]) {
-      const inquiryId = input.inquiryId ?? (pendingId.current ??= nanoid());
-      const result = await mutation.mutateAsync({ ...input, inquiryId });
+      const inquiryId = input.nawins_inquiry_id ?? input.inquiryId ?? (pendingId.current ??= nanoid());
+      const result = await mutation.mutateAsync({
+        contactTimeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        ...input,
+        email: input.email?.trim() || null,
+        nawins_inquiry_id: inquiryId,
+      });
       if (pendingId.current === inquiryId) pendingId.current = null;
       return result;
     },

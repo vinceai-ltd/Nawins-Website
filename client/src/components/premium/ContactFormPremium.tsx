@@ -21,6 +21,8 @@ export default function ContactFormPremium(){
         email: data.email,
         phone: data.phone || undefined,
         subject: data.course || 'Premium Home Form',
+        destination: data.destination,
+        program: data.course,
         lead_source: 'premium-home-form',
         ...getPersistedAttribution(),
         message: `[premium-home-form]\nDestination: ${data.destination}\n${data.message || ''}`.trim(),
@@ -118,7 +120,7 @@ export default function ContactFormPremium(){
               </div>
 
               <Input name="name" value={data.name} onChange={handleChange} placeholder="Full Name" className="bg-white border-brand-hairline" required />
-              <Input name="email" type="email" value={data.email} onChange={handleChange} placeholder="Email" className="bg-white border-brand-hairline" required />
+              <Input name="email" type="email" value={data.email} onChange={handleChange} placeholder="Email (required if no phone)" className="bg-white border-brand-hairline" required={!data.phone.trim()} />
               <Input name="phone" value={data.phone} onChange={handleChange} placeholder="Phone" className="bg-white border-brand-hairline" />
               <Input name="destination" value={data.destination} onChange={handleChange} placeholder="Destination (UK, Canada...)" className="bg-white border-brand-hairline" />
               <Input name="course" value={data.course} onChange={handleChange} placeholder="Preferred Course" className="md:col-span-2 bg-white border-brand-hairline" />

@@ -122,6 +122,7 @@ Commands:
     --phone "<Phone>"          Optional phone number
     --subject "<Subject>"      Optional course / inquiry subject
     --stage new|counselling    Deal stage route (default: new)
+  inquiries:retry <id>         Retry webhook and CRM delivery for a saved inquiry
   webhook:test                 Send a test payload to your configured CRM webhook
   email:test                   Send a test notification email using configured SMTP
 
@@ -436,6 +437,24 @@ async function main() {
     case "leads:push":
       await cmdLeadsPush(flags);
       break;
+    case "inquiries:retry": {
+      const inquiryId = positional[1];
+      if (!inquiryId || !/^[A-Za-z0-9_-]{16,64}$/.test(inquiryId)) {
+        console.error("Provide a valid inquiry ID.");
+        process.exitCode = 1;
+        break;
+      }
+      try {
+        const { retryInquiryDelivery } = await import("../server/routes/app.router");
+        const delivery = await retryInquiryDelivery(inquiryId);
+        console.log({ inquiryId, ...delivery });
+        if (Object.values(delivery.targets).includes("failed")) process.exitCode = 1;
+      } catch {
+        console.error("Could not load or checkpoint the saved inquiry.", { inquiryId });
+        process.exitCode = 1;
+      }
+      break;
+    }
     case "webhook:test":
       await cmdWebhookTest();
       break;

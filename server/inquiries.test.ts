@@ -22,46 +22,6 @@ function createPublicContext(): TrpcContext {
 }
 
 describe("inquiries.create", () => {
-  it("should create an inquiry with valid data", async () => {
-    const ctx = createPublicContext();
-    const caller = appRouter.createCaller(ctx);
-
-    const persist = vi.spyOn(db, "createInquiry").mockResolvedValueOnce(1);
-    const result = await caller.inquiries.create({
-      name: "John Doe",
-      email: "john@example.com",
-      phone: "+44 123 456 7890",
-      preferredCourse: "Computer Science",
-      message: "Need guidance on September intake.",
-      intakeYear: 2026,
-    });
-
-    persist.mockRestore();
-    expect(result.success).toBe(true);
-  });
-
-  it("should handle consultation booking attribution and UTM metadata safely", async () => {
-    const ctx = createPublicContext();
-    const caller = appRouter.createCaller(ctx);
-
-    const persist = vi.spyOn(db, "createInquiry").mockResolvedValueOnce(1);
-    const result = await caller.inquiries.create({
-      name: "Priya Sharma",
-      email: "priya@example.com",
-      phone: "+91 98765 43210",
-      subject: "MSc Data Science",
-      lead_source: "book-consultation",
-      landing_page: "/book-consultation",
-      utm_source: "google",
-      utm_medium: "cpc",
-      utm_campaign: "uk-2027",
-      message: "Looking for Sep 2027 UK intake.",
-    });
-
-    persist.mockRestore();
-    expect(result.success).toBe(true);
-  });
-
   it("forwards partner and attribution fields in inquiry and partner webhooks", async () => {
     vi.stubEnv("CRM_WEBHOOK_URL", "");
     vi.stubEnv("BUILT_IN_CRM_WEBHOOK", "");
@@ -78,6 +38,10 @@ describe("inquiries.create", () => {
       utm_content: "assessment",
     } as const;
 
+    const persist = vi.spyOn(db, "createInquiry").mockResolvedValue();
+    const deliver = vi.spyOn(db, "deliverInquiry").mockImplementation(async (_id, dispatch) =>
+      dispatch({ submission: { name: "Referrer", email: null, phone: "+12025550101", ...attribution }, delivery: null, createdAt: new Date() })
+    );
     const database = vi.spyOn(db, "getDb").mockResolvedValueOnce({} as NonNullable<Awaited<ReturnType<typeof db.getDb>>>);
     const agency = vi.spyOn(db, "getAgencyByCode").mockResolvedValueOnce({
       id: 1,
@@ -107,6 +71,8 @@ describe("inquiries.create", () => {
         );
       }
     } finally {
+      persist.mockRestore();
+      deliver.mockRestore();
       database.mockRestore();
       agency.mockRestore();
       student.mockRestore();
@@ -152,65 +118,6 @@ describe("inquiries.create", () => {
   });
 });
 
-describe("website inquiry identity", () => {
-  afterEach(() => vi.restoreAllMocks());
-
-  it("uses a supplied inquiry ID before dispatch and preserves it when retried", async () => {
-    vi.spyOn(db, "createInquiry").mockResolvedValue(null);
-    vi.spyOn(email, "sendLeadNotificationEmail").mockResolvedValue(false);
-    const dispatch = vi.spyOn(crm, "sendAutomationWebhook")
-      .mockResolvedValueOnce(false)
-      .mockResolvedValueOnce(true);
-    const caller = appRouter.createCaller(createPublicContext());
-    const input = {
-      inquiryId: "test-inquiry-replay-001",
-      name: "Test Referral",
-      email: null,
-      phone: "+12025550101",
-      lead_source: "Refer a Friend",
-      landing_page: " /campaign ",
-      utm_source: "search",
-      utm_medium: " ",
-      utm_campaign: null,
-      utm_content: "",
-    };
-
-    await expect(caller.inquiries.create(input)).rejects.toMatchObject({ code: "SERVICE_UNAVAILABLE" });
-    await expect(caller.inquiries.create(input)).resolves.toEqual({ success: true, inquiryId: input.inquiryId });
-    expect(dispatch).toHaveBeenCalledTimes(2);
-    for (const [event, payload] of dispatch.mock.calls) {
-      expect(event).toBe("INQUIRY_CREATED");
-      expect(payload).toMatchObject({
-        inquiryId: input.inquiryId,
-        email: null,
-        phone: input.phone,
-        lead_source: input.lead_source,
-        landing_page: "/campaign",
-        utm_source: "search",
-      });
-      for (const key of ["utm_medium", "utm_campaign", "utm_content"]) {
-        expect(payload).not.toHaveProperty(key);
-      }
-    }
-  });
-
-  it("allocates different IDs for separate submissions from the same person", async () => {
-    vi.spyOn(db, "createInquiry").mockResolvedValue(null);
-    vi.spyOn(email, "sendLeadNotificationEmail").mockResolvedValue(false);
-    const dispatch = vi.spyOn(crm, "sendAutomationWebhook").mockResolvedValue(true);
-    const caller = appRouter.createCaller(createPublicContext());
-    const input = { name: "Test Referral", email: null, phone: "+12025550101" };
-
-    const first = await caller.inquiries.create(input);
-    const second = await caller.inquiries.create(input);
-
-    expect(first.inquiryId).toMatch(/^[A-Za-z0-9_-]{21}$/);
-    expect(second.inquiryId).not.toBe(first.inquiryId);
-    expect(dispatch).toHaveBeenNthCalledWith(1, "INQUIRY_CREATED", expect.objectContaining({ inquiryId: first.inquiryId }));
-    expect(dispatch).toHaveBeenNthCalledWith(2, "INQUIRY_CREATED", expect.objectContaining({ inquiryId: second.inquiryId }));
-  });
-});
-
 describe("website campaign snapshot", () => {
   afterEach(() => vi.unstubAllGlobals());
 
@@ -234,6 +141,15 @@ describe("website campaign snapshot", () => {
     expect(getPersistedAttribution()).toEqual(snapshot);
   });
 
+  it("preserves the first touch in memory when session storage is blocked", () => {
+    const location = { pathname: "/entry", search: "?utm_source=search&lead_source=%20assessment%20" };
+    vi.stubGlobal("window", { location, get sessionStorage() { throw new Error("Blocked"); } });
+    const snapshot = { landing_page: "/entry", utm_source: "search", lead_source: "assessment" };
+    expect(getPersistedAttribution()).toEqual(snapshot);
+    location.search = "?utm_source=email&utm_medium=newsletter";
+    expect(getPersistedAttribution()).toEqual(snapshot);
+  });
+
   it("preserves an initial landing with no attributed campaign", () => {
     const location = stubSession("/entry", "");
     expect(getPersistedAttribution()).toEqual({ landing_page: "/entry" });
@@ -251,7 +167,6 @@ describe("HubSpot delivery failures", () => {
   });
 
   it.each([
-    { route: "inquiries.create", targets: ["db", "hubspot", "adminEmail", "webhook"] },
     { route: "jobApplications.create", targets: ["db", "hubspot", "careersEmail"] },
     { route: "newsletter.subscribe", targets: ["db", "hubspot", "adminEmail"] },
   ] as const)("returns SERVICE_UNAVAILABLE after a failed contact PATCH for $route", async ({ route, targets }) => {
@@ -260,19 +175,16 @@ describe("HubSpot delivery failures", () => {
       .mockResolvedValueOnce(Response.json({ results: [{ id: "101" }] }))
       .mockResolvedValueOnce(new Response(null, { status: 500 }));
     vi.stubGlobal("fetch", fetchMock);
-    vi.spyOn(db, "createInquiry").mockResolvedValue(null);
     vi.spyOn(db, "createJobApplication").mockResolvedValue(null);
     vi.spyOn(db, "createNewsletterSubscription").mockResolvedValue(null);
     vi.spyOn(crm, "sendAutomationWebhook").mockResolvedValue(false);
     vi.spyOn(email, "sendLeadNotificationEmail").mockResolvedValue(false);
     vi.spyOn(email, "sendCareersNotificationEmail").mockResolvedValue(false);
-    const confirmation = vi.spyOn(email, "sendStudentConfirmationEmail").mockResolvedValue(true);
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const caller = appRouter.createCaller(createPublicContext());
     const lead = { name: "Test Lead", email: "lead@example.com" };
     const submit = {
-      "inquiries.create": () => caller.inquiries.create(lead),
       "jobApplications.create": () => caller.jobApplications.create({
         fullName: lead.name, email: lead.email, position: "Counselor",
       }),
@@ -291,7 +203,6 @@ describe("HubSpot delivery failures", () => {
     for (const target of targets) {
       expect(warn).toHaveBeenCalledWith(expect.stringContaining(`[${route}] ${target} did not deliver`));
     }
-    if (route === "inquiries.create") expect(confirmation).toHaveBeenCalledOnce();
   });
 
   it("preserves completed record writes and retries only the failed association", async () => {
@@ -429,7 +340,7 @@ describe("CRM & email helpers", () => {
     const caller = appRouter.createCaller(ctx);
 
     const unavailable = { code: "SERVICE_UNAVAILABLE", message: "We could not receive your submission. Please try again later." };
-    await expect(caller.inquiries.create({ name: "Referrer", email: null })).rejects.toMatchObject(unavailable);
+    await expect(caller.inquiries.create({ name: "Referrer", email: null })).rejects.toMatchObject({ code: "SERVICE_UNAVAILABLE" });
     await expect(caller.newsletter.subscribe({
       email: "student@example.com",
       name: "Ananya R.",

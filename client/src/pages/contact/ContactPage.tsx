@@ -231,8 +231,8 @@ export default function Contact() {
                     <Input name="name" value={formData.name} onChange={handleChange} placeholder="Your name" required className="rounded-xl bg-brand-subtle" />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-brand-ink mb-1 block">Email *</label>
-                    <Input name="email" type="email" value={formData.email} onChange={handleChange} placeholder="you@email.com" required className="rounded-xl bg-brand-subtle" />
+                    <label className="text-xs font-semibold text-brand-ink mb-1 block">Email (required if no phone)</label>
+                    <Input name="email" type="email" value={formData.email} onChange={handleChange} placeholder="you@email.com" required={!formData.phone.trim()} className="rounded-xl bg-brand-subtle" />
                   </div>
                   <div>
                     <label className="text-xs font-semibold text-brand-ink mb-1 block">Phone</label>

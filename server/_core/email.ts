@@ -14,7 +14,7 @@ export type SendCareersNotificationEmailInput = {
 
 export type SendLeadEmailInput = {
   name: string;
-  email: string;
+  email: string | null;
   phone?: string | null;
   subject?: string | null;
   source?: string | null;
@@ -60,8 +60,8 @@ export function getSmtpStatus() {
   };
 }
 
-function safeLogEmailError(err: unknown, context: string) {
-  console.error(`[Email] ${context}`, err);
+function safeLogEmailError(context: string) {
+  console.error(`[Email] ${context}`);
 }
 
 async function createSmtpTransporter() {
@@ -73,6 +73,9 @@ async function createSmtpTransporter() {
     host: cfg.host,
     port: cfg.port,
     secure: cfg.secure,
+    connectionTimeout: 6000,
+    greetingTimeout: 6000,
+    socketTimeout: 10000,
     auth: {
       user: cfg.user,
       pass: cfg.pass,
@@ -113,10 +116,7 @@ export async function sendCareersNotificationEmail(
   try {
     const setup = await createSmtpTransporter();
     if (!setup) {
-      safeLogEmailError(
-        { reason: "SMTP not configured" },
-        "SMTP not configured; skipping careers email"
-      );
+      safeLogEmailError("SMTP not configured; skipping careers email");
       return false;
     }
 
@@ -127,8 +127,8 @@ export async function sendCareersNotificationEmail(
       text: buildCareersBody(input),
     });
     return true;
-  } catch (err) {
-    safeLogEmailError(err, "sendCareersNotificationEmail failed");
+  } catch {
+    safeLogEmailError("sendCareersNotificationEmail failed");
     return false;
   }
 }
@@ -152,7 +152,7 @@ export async function sendLeadNotificationEmail(input: SendLeadEmailInput): Prom
       "New Lead Received — Nawins Education",
       "",
       `Name: ${input.name}`,
-      `Email: ${input.email}`,
+      `Email: ${input.email || "Not provided"}`,
       `Phone: ${input.phone || "Not provided"}`,
       `Subject / Interest: ${input.subject || "General Inquiry"}`,
       `Source: ${input.source || "Website"}`,
@@ -169,13 +169,13 @@ export async function sendLeadNotificationEmail(input: SendLeadEmailInput): Prom
     await setup.transporter.sendMail({
       from: `"Nawins Education Desk" <${setup.cfg.from}>`,
       to: setup.cfg.adminTo,
-      replyTo: input.email,
+      replyTo: input.email ?? undefined,
       subject: `[Nawins Lead] ${input.subject || "New Enquiry"} — ${input.name}`,
       text,
     });
     return true;
-  } catch (err) {
-    safeLogEmailError(err, "sendLeadNotificationEmail failed");
+  } catch {
+    safeLogEmailError("sendLeadNotificationEmail failed");
     return false;
   }
 }
@@ -216,8 +216,8 @@ export async function sendStudentConfirmationEmail(input: {
       text,
     });
     return true;
-  } catch (err) {
-    safeLogEmailError(err, "sendStudentConfirmationEmail failed");
+  } catch {
+    safeLogEmailError("sendStudentConfirmationEmail failed");
     return false;
   }
 }

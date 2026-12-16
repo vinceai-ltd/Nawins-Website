@@ -86,6 +86,8 @@ export function trackUtmParams() {
   return utmData;
 }
 
+const memoryAttribution = new WeakMap<Window, AttributionData>();
+
 const ATTRIBUTION_STORAGE_KEY = "nawins_attribution_v1";
 
 /** Return the first landing page and its campaign for this browser session. */
@@ -97,8 +99,10 @@ export function getPersistedAttribution(): AttributionData {
     const stored = raw ? normalizeAttribution(JSON.parse(raw)) : {};
     if (stored.landing_page) return stored;
   } catch {
-    // A blocked or invalid storage entry can be replaced with the current snapshot.
+    // Fall back to the in-memory first touch when session storage is blocked.
   }
+  const fallback = memoryAttribution.get(window);
+  if (fallback) return fallback;
 
   const params = new URLSearchParams(window.location.search);
   const snapshot = normalizeAttribution({
@@ -109,7 +113,7 @@ export function getPersistedAttribution(): AttributionData {
   try {
     window.sessionStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(snapshot));
   } catch {
-    // The current URL is still usable when storage is blocked.
+    memoryAttribution.set(window, snapshot);
   }
   return snapshot;
 }

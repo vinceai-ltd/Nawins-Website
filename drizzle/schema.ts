@@ -1,4 +1,4 @@
-import { integer, pgTable, text, timestamp, varchar } from "drizzle-orm/pg-core";
+import { integer, jsonb, pgTable, text, timestamp, varchar } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
 
 /**
@@ -54,9 +54,12 @@ export type Course = typeof courses.$inferSelect;
 export type InsertCourse = typeof courses.$inferInsert;
 
 export const inquiries = pgTable("inquiries", {
+  nawins_inquiry_id: varchar("nawins_inquiry_id", { length: 64 }).unique(),
+  submission: jsonb("submission"),
+  delivery: jsonb("delivery"),
   id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
   name: varchar("name", { length: 255 }).notNull(),
-  email: varchar("email", { length: 255 }).notNull(),
+  email: varchar("email", { length: 255 }),
   phone: varchar("phone", { length: 20 }),
   preferredCourse: varchar("preferredCourse", { length: 255 }),
   message: text("message"),

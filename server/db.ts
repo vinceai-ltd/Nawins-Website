@@ -162,27 +162,53 @@ export async function getCourses() {
   }
 }
 
-export async function createInquiry(data: InsertInquiry) {
+export async function createInquiry(data: InsertInquiry & { nawins_inquiry_id: string }) {
   const db = await getDb();
-  if (!db) return null;
+  if (!db) throw new Error("Inquiry database is unavailable");
 
-  try {
-    const inserted = await db
-      .insert(inquiries)
-      .values({
-        name: data.name.slice(0, 255),
-        email: data.email.slice(0, 255),
-        phone: data.phone ? data.phone.slice(0, 20) : null,
-        preferredCourse: data.preferredCourse ? data.preferredCourse.slice(0, 255) : null,
-        message: data.message ?? null,
-        intakeYear: data.intakeYear ?? null,
-      })
-      .returning({ id: inquiries.id });
-    return inserted[0]?.id ?? null;
-  } catch (error) {
-    console.error("[Database] Failed to save inquiry (non-fatal):", error);
-    return null;
-  }
+  await db.insert(inquiries).values({
+    ...data,
+    name: data.name.slice(0, 255),
+    email: data.email?.slice(0, 255) ?? null,
+    phone: data.phone?.slice(0, 20) || null,
+    preferredCourse: data.preferredCourse?.slice(0, 255) || null,
+  }).onConflictDoNothing({ target: inquiries.nawins_inquiry_id });
+}
+
+// Commit the reservation before contacting HubSpot so a lost response cannot
+// cause a second create. The existing delivery JSON holds the reservation.
+export async function reserveInquiryDeal(inquiryId: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Inquiry database is unavailable");
+  const [reserved] = await db.update(inquiries).set({
+    delivery: sql`coalesce(${inquiries.delivery}, '{}'::jsonb) || jsonb_build_object('dealReserved', true)`,
+  }).where(sql`${inquiries.nawins_inquiry_id} = ${inquiryId}
+    and coalesce(${inquiries.delivery}->>'dealReserved', 'false') = 'false'
+    and coalesce(${inquiries.delivery}#>>'{hubspot,deal,status}', '') <> 'succeeded'`)
+    .returning({ id: inquiries.id });
+  return Boolean(reserved);
+}
+
+export async function deliverInquiry<T>(
+  inquiryId: string,
+  deliver: (saved: { submission: unknown; delivery: unknown; createdAt: Date }) => Promise<T>,
+) {
+  const db = await getDb();
+  if (!db) throw new Error("Inquiry database is unavailable");
+
+  return db.transaction(async tx => {
+    const key = eq(inquiries.nawins_inquiry_id, inquiryId);
+    const [saved] = await tx.select({
+      submission: inquiries.submission,
+      delivery: inquiries.delivery,
+      createdAt: inquiries.createdAt,
+    }).from(inquiries).where(key).for("update");
+    if (!saved) throw new Error("Inquiry was not persisted");
+
+    const delivery = await deliver(saved);
+    await tx.update(inquiries).set({ delivery }).where(key);
+    return delivery;
+  });
 }
 
 

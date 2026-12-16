@@ -21,6 +21,7 @@ export default function BookConsultation() {
     courseInterest: "",
     preferredDate: "",
     preferredTime: "",
+    preferredContactChannel: "",
     notes: ""
   });
 
@@ -38,6 +39,10 @@ export default function BookConsultation() {
         phone: formData.phone || undefined,
         // Primary inquiry subject for CRM/reporting
         subject: formData.courseInterest || "Consultation Booking",
+        destination: formData.countryInterest,
+        program: formData.courseInterest,
+        preferredContactChannel: formData.preferredContactChannel,
+        preferredContactTime: `${formData.preferredDate} ${formData.preferredTime}`,
         lead_source: "book-consultation",
         ...getPersistedAttribution(),
         message: `Country: ${formData.countryInterest}\nPreferred: ${formData.preferredDate} ${formData.preferredTime}\nNotes: ${formData.notes}`
@@ -46,7 +51,7 @@ export default function BookConsultation() {
       toast.success("Consultation booked successfully!", {
         description: "Our team will contact you within 24 hours to confirm your appointment.",
       });
-      setFormData({ name: "", email: "", phone: "", countryInterest: "", courseInterest: "", preferredDate: "", preferredTime: "", notes: "" });
+      setFormData({ name: "", email: "", phone: "", countryInterest: "", courseInterest: "", preferredDate: "", preferredTime: "", preferredContactChannel: "", notes: "" });
     } catch (error) {
       toast.error("Failed to book consultation", {
         description: "Please try again or contact us directly.",
@@ -129,7 +134,7 @@ export default function BookConsultation() {
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-sm font-semibold text-brand-ink mb-2">Email *</label>
+                  <label htmlFor="email" className="block text-sm font-semibold text-brand-ink mb-2">Email (required if no phone)</label>
                   <div className="relative">
                     <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                     <Input
@@ -140,7 +145,7 @@ export default function BookConsultation() {
                       onChange={handleChange}
                       placeholder="Enter your email"
                       className="pl-10 border-brand-hairline"
-                      required
+                      required={!formData.phone.trim()}
                     />
                   </div>
                 </div>
@@ -235,6 +240,22 @@ export default function BookConsultation() {
                     </select>
                   </div>
                 </div>
+              </div>
+
+              <div>
+                <label htmlFor="preferredContactChannel" className="block text-sm font-semibold text-brand-ink mb-2">Preferred contact channel (optional)</label>
+                <select
+                  id="preferredContactChannel"
+                  name="preferredContactChannel"
+                  value={formData.preferredContactChannel}
+                  onChange={handleChange}
+                  className="w-full px-4 py-2 border border-brand-hairline rounded-lg"
+                >
+                  <option value="">No preference</option>
+                  <option value="phone">Phone call</option>
+                  <option value="whatsapp">WhatsApp</option>
+                  <option value="email">Email</option>
+                </select>
               </div>
 
               {/* Notes */}

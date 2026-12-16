@@ -40,6 +40,9 @@ function EnquiryModal({ onClose }: { onClose: () => void }) {
         email: form.email,
         phone: form.phone,
         subject: `Enquiry — ${form.destination || "Study Abroad"}`,
+        destination: form.destination,
+        intake: form.intake,
+        programLevel: form.studyLevel,
         message: `Destination: ${form.destination} | Intake: ${form.intake} | Level: ${form.studyLevel} | Budget: ${form.budget}`,
         lead_source: "Enquiry Modal",
         ...getPersistedAttribution(),
@@ -94,7 +97,7 @@ function EnquiryModal({ onClose }: { onClose: () => void }) {
                 </div>
               </div>
               <div>
-                <label className="text-xs font-semibold text-brand-ink mb-1.5 block">Email Address *</label>
+                <label className="text-xs font-semibold text-brand-ink mb-1.5 block">Email (optional)</label>
                 <Input type="email" value={form.email} onChange={e => set("email", e.target.value)} placeholder="you@email.com" className="rounded-xl h-10 text-sm" />
               </div>
               <div>
@@ -105,7 +108,7 @@ function EnquiryModal({ onClose }: { onClose: () => void }) {
                 </div>
               </div>
               <Button
-                onClick={() => { if (form.firstName && form.email && form.phone) setStep(2); else toast.error("Please fill all required fields"); }}
+                onClick={() => { if (form.firstName && form.phone) setStep(2); else toast.error("Please fill all required fields"); }}
                 className="w-full h-11 rounded-xl bg-accent hover:bg-[#0C6B6E] text-white font-semibold">
                 Continue <ArrowRight className="w-4 h-4 ml-2" />
               </Button>

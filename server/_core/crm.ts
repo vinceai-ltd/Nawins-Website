@@ -58,7 +58,12 @@ export async function sendAutomationWebhook(
         timestamp: new Date().toISOString(),
         ...payload,
       },
-      { timeout: 6000 }
+      {
+        timeout: 6000,
+        ...(typeof payload.nawins_inquiry_id === "string"
+          ? { headers: { "Idempotency-Key": payload.nawins_inquiry_id } }
+          : {}),
+      }
     );
     return true;
   } catch {

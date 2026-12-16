@@ -24,6 +24,7 @@ export default function ReferAFriend() {
         phone: form.yourPhone,
         email: null,
         subject: `Referral — Friend: ${form.friendName}`,
+        destination: form.friendDestination,
         message: `Referrer: ${form.yourName} (${form.yourPhone})\nFriend: ${form.friendName} (${form.friendPhone})\nDestination: ${form.friendDestination}`,
         lead_source: "Refer a Friend",
         ...getPersistedAttribution(),

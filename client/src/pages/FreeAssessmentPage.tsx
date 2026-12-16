@@ -30,6 +30,9 @@ export default function FreeAssessment() {
       await createInquiry.mutateAsync({
         name: form.name, email: form.email, phone: form.phone,
         subject: `Free Assessment — ${form.country}`,
+        destination: form.country,
+        qualification: form.qualification,
+        intake: form.intake,
         message: `Country: ${form.country} | Qualification: ${form.qualification} | IELTS: ${form.ielts} | Budget: ${form.budget} | Intake: ${form.intake}`,
         lead_source: "Free Assessment Form",
         ...getPersistedAttribution(),
@@ -90,14 +93,14 @@ export default function FreeAssessment() {
                   <Input value={form.name} onChange={e => set("name", e.target.value)} placeholder="Your full name" className="rounded-xl h-11" />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-brand-ink mb-1.5 block">Email *</label>
+                  <label className="text-xs font-semibold text-brand-ink mb-1.5 block">Email (optional)</label>
                   <Input type="email" value={form.email} onChange={e => set("email", e.target.value)} placeholder="you@email.com" className="rounded-xl h-11" />
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-brand-ink mb-1.5 block">Phone / WhatsApp *</label>
                   <Input type="tel" value={form.phone} onChange={e => set("phone", e.target.value)} placeholder="+91 XXXXXXXXXX" className="rounded-xl h-11" />
                 </div>
-                <Button onClick={() => { if (form.name && form.email && form.phone) setStep(2); else toast.error("Please fill all fields"); }}
+                <Button onClick={() => { if (form.name && form.phone) setStep(2); else toast.error("Please fill all fields"); }}
                   className="w-full h-12 rounded-xl bg-accent hover:bg-[#0C6B6E] text-white font-semibold">
                   Continue <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
