@@ -24,7 +24,7 @@ const SCHOLARSHIPS: Scholarship[] = [
     university: "Partner University",
     eligibility: "Strong academics + relevant course fit.",
     deadline: "Varies by intake (typically Jan/Aug)",
-    applyUrl: "https://www.nawinsedutech.com",
+    applyUrl: "https://nawinseducation.com",
   },
   {
     country: "UK",
@@ -33,7 +33,7 @@ const SCHOLARSHIPS: Scholarship[] = [
     university: "Partner University",
     eligibility: "Excellent grade profile + completed application requirements.",
     deadline: "Varies by university",
-    applyUrl: "https://www.nawinsedutech.com",
+    applyUrl: "https://nawinseducation.com",
   },
   {
     country: "Canada",
@@ -42,7 +42,7 @@ const SCHOLARSHIPS: Scholarship[] = [
     university: "Partner University",
     eligibility: "Academic excellence + supporting documents.",
     deadline: "Typically spring/summer intakes",
-    applyUrl: "https://www.nawinsedutech.com",
+    applyUrl: "https://nawinseducation.com",
   },
   {
     country: "Australia",
@@ -51,7 +51,7 @@ const SCHOLARSHIPS: Scholarship[] = [
     university: "Partner University",
     eligibility: "Strong grades + course eligibility.",
     deadline: "Depends on intake",
-    applyUrl: "https://www.nawinsedutech.com",
+    applyUrl: "https://nawinseducation.com",
   },
 ];
 

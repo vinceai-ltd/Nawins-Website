@@ -5,7 +5,7 @@ const SITE_NAME = "Nawins Education";
 const BASE_URL = 
   typeof window !== "undefined" && window.location.hostname === "localhost"
     ? `${window.location.protocol}//${window.location.host}`
-    : (import.meta.env.VITE_DOMAIN || "https://www.nawinsedutech.com");
+    : (import.meta.env.VITE_DOMAIN || "https://nawinseducation.com");
 const LOGO_URL = "/Nawins-static/wordmarks/logo-horizontal-primary-1200.png?v=20261212";
 
 type SchemaPayload = Record<string, any>;

@@ -101,8 +101,8 @@ export const clientManagerRouter = router({
           destination: input.destinationCountry || "UK",
           intake: input.targetIntake || "Sep 2026",
           agencyCode: verifiedAgencyCode || "Direct B2C",
-          trackingUrl: `https://nawinsedutech.com${trackingUrl}`,
-          message: `Hello ${input.fullName}! Welcome to Nawins Education. Your unique Student ID is *${studentCode}*.\n\nYou can track your application status anytime at: https://nawinsedutech.com${trackingUrl}\n\nOur expert UK counsellors are currently reviewing your profile.`,
+          trackingUrl: `https://nawinseducation.com${trackingUrl}`,
+          message: `Hello ${input.fullName}! Welcome to Nawins Education. Your unique Student ID is *${studentCode}*.\n\nYou can track your application status anytime at: https://nawinseducation.com${trackingUrl}\n\nOur expert UK counsellors are currently reviewing your profile.`,
         }),
         upsertContactAndCreateDeal({
           routeKey: "contact",
@@ -179,8 +179,8 @@ export const clientManagerRouter = router({
           phone: input.phone,
           email: input.email,
           commissionRate: `${input.commissionRate}%`,
-          partnerSubmitUrl: `https://nawinsedutech.com${partnerSubmitUrl}`,
-          message: `Welcome to the Nawins Education Partner Network, ${input.contactPerson} (${input.agencyName})!\n\nYour Partner ID is *${agencyCode}*.\n\nUse your dedicated student submission link to submit leads and earn commission:\nhttps://nawinsedutech.com${partnerSubmitUrl}`,
+          partnerSubmitUrl: `https://nawinseducation.com${partnerSubmitUrl}`,
+          message: `Welcome to the Nawins Education Partner Network, ${input.contactPerson} (${input.agencyName})!\n\nYour Partner ID is *${agencyCode}*.\n\nUse your dedicated student submission link to submit leads and earn commission:\nhttps://nawinseducation.com${partnerSubmitUrl}`,
         }),
         sendLeadNotificationEmail({
           name: `${input.contactPerson} (${input.agencyName})`,
@@ -379,7 +379,7 @@ export const clientManagerRouter = router({
           fullName: updated.fullName,
           phone: updated.phone,
           newStage: stageLabels[input.stage] || input.stage,
-          message: `Hello ${updated.fullName}! Great news: Your Nawins application (*${updated.studentCode}*) status is now: *${stageLabels[input.stage] || input.stage}*.\n\nTrack progress: https://nawinsedutech.com/track?id=${updated.studentCode}`,
+          message: `Hello ${updated.fullName}! Great news: Your Nawins application (*${updated.studentCode}*) status is now: *${stageLabels[input.stage] || input.stage}*.\n\nTrack progress: https://nawinseducation.com/track?id=${updated.studentCode}`,
         });
       }
 
