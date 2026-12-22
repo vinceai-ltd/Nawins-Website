@@ -2,10 +2,10 @@ import { useEffect } from "react";
 import { useLocation } from "wouter";
 
 const SITE_NAME = "Nawins Education";
-const BASE_URL = 
+const BASE_URL =
   typeof window !== "undefined" && window.location.hostname === "localhost"
     ? `${window.location.protocol}//${window.location.host}`
-    : (import.meta.env.VITE_DOMAIN || "https://nawinseducation.com");
+    : (import.meta.env.VITE_DOMAIN || "https://www.nawinseducation.com");
 const LOGO_URL = "/Nawins-static/wordmarks/logo-horizontal-primary-1200.png?v=20261212";
 
 type SchemaPayload = Record<string, any>;
@@ -34,7 +34,7 @@ const META_BY_PATH: Record<string, { title: string; description: string }> = {
   "/success-stories": {
     title: "Student Success Stories | Nawins Education",
     description:
-      "Read inspiring stories of 200+ students who achieved their dreams with Nawins Education counseling and guidance.",
+      "Explore student admission journeys, scholarship experiences, and international education guidance from Nawins Education.",
   },
   "/universities": {
     title: "Top UK Universities | Nawins Education",
@@ -135,6 +135,31 @@ const META_BY_PATH: Record<string, { title: string; description: string }> = {
     title: "Blog Admin | Nawins Education",
     description: "Admin dashboard for managing blog posts.",
   },
+  "/budget-calculator": {
+    title: "Study Abroad Budget Calculator (INR & Local Currency) | Nawins Education",
+    description:
+      "Estimate tuition, living costs, accommodation, visa fees, travel, insurance, and scholarships for UK, Germany, Ireland, Australia, France, and Canada.",
+  },
+  "/country-comparison": {
+    title: "Compare Study Abroad Countries | Nawins Education",
+    description:
+      "Compare tuition fees, living costs, course duration, English requirements, scholarships, and post-study work guidance across top destinations.",
+  },
+  "/intake-planner": {
+    title: "2027 Intake & Application Timeline Planner | Nawins Education",
+    description:
+      "Generate a personalised study abroad application preparation timeline for January 2027, May 2027, and September 2027 intakes.",
+  },
+  "/college-connect": {
+    title: "Nawins Global Education & Career Roadshow 2027 | College Connect",
+    description:
+      "Partner with Nawins Education for campus seminars, scholarship workshops, parent guidance sessions, and student profile assessments across Tamil Nadu.",
+  },
+  "/partners": {
+    title: "Institutional & University Partnerships | Nawins Education",
+    description:
+      "Explore university recruitment, college collaboration, and B2B partnership opportunities with Nawins EduTech Private Limited.",
+  },
 };
 
 function setMetaByName(name: string, content: string) {
@@ -171,7 +196,8 @@ function setStructuredData(path: string) {
   const orgSchema = {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
-    name: "NAWINS EDUTECH PRIVATE LIMITED",
+    name: "Nawins EduTech Private Limited",
+    alternateName: "Nawins Education",
     url: BASE_URL,
     logo: `${BASE_URL}${LOGO_URL}`,
     email: "info@nawinsedutech.com",
@@ -312,7 +338,7 @@ streetAddress:
         name: "What is the success rate of Nawins Education?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Nawins Education has helped 200+ students get admitted to leading universities with a 98% visa success rate.",
+          text: "Nawins Education provides free initial profile assessment, personalised university shortlisting, scholarship guidance, and visa application support.",
         },
       },
     ],

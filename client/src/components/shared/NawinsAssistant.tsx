@@ -1,13 +1,15 @@
 import { useState, useRef, useEffect } from "react";
 import { X, Send, MessageCircle, Phone, MessageSquare } from "lucide-react";
 import { useLocation } from "wouter";
+import { CONTACT_CONFIG, buildWhatsAppUrl } from "@shared/nawinsConfig";
+import { trackEvent } from "@/lib/analytics";
 
 // ── Contact constants ─────────────────────────────────────────────
-const INDIA_PHONE   = "+91 99437 38177";
-const UK_PHONE      = "+44 77780 99414";
-const WA_INDIA      = "https://wa.me/919943738177?text=Hi%20Nawins%20Education!%20I%20want%20to%20know%20more%20about%20studying%20abroad.";
-const WA_UK         = "https://wa.me/447778099414?text=Hi%20Nawins%20Education!%20I%20want%20to%20know%20more%20about%20studying%20abroad.";
-const CALENDAR_LINK = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ25CqKjdcao9zckdQXO71Cbvd4PY8330aKP3Bi2mUHeeuPdrR35_CIXi2gEOH5t8nSdQm54IAEN";
+const INDIA_PHONE   = CONTACT_CONFIG.phones.india.display;
+const UK_PHONE      = CONTACT_CONFIG.phones.uk.display;
+const WA_INDIA      = buildWhatsAppUrl({ office: "india", context: "homepage" });
+const WA_UK         = buildWhatsAppUrl({ office: "uk", context: "uk" });
+const CALENDAR_LINK = CONTACT_CONFIG.calendarBookingUrl;
 
 // ── Conversation flows ────────────────────────────────────────────
 type Option = { label: string; next: string };
@@ -207,7 +209,7 @@ const FLOWS: Record<string, Flow> = {
   },
 
   contact: {
-    message: "📞 Get in touch with our counsellors:\n\n🇮🇳 India: +91 99437 38177\n🇬🇧 UK: +44 77780 99414\n📧 info@nawinsedutech.com\n🌐 www.nawinsedutech.com\n\nAvailable Mon–Sat, 10am–6pm IST. We typically respond within 2 hours!",
+    message: "📞 Get in touch with our counsellors:\n\n🇮🇳 India: +91 99437 38177\n🇬🇧 UK: +44 77780 99414\n📧 info@nawinsedutech.com\n🌐 www.nawinseducation.com\n\nAvailable Mon–Sat, 9am–6pm IST.",
     action: "show_contact",
     options: [
       { label: "🆓 Fill free assessment",   next: "goto_assessment" },
@@ -307,13 +309,28 @@ export default function NawinsAssistant() {
 
   return (
     <>
-      {/* Floating buttons */}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+      {/* Floating buttons (desktop only — mobile uses MobileStickyBar to avoid overlap) */}
+      <div className="hidden md:flex fixed bottom-6 right-6 z-50 flex-col items-end gap-3">
+        {/* WhatsApp button */}
+        <a
+          href={WA_INDIA}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackEvent("whatsapp_click", { cta_location: "floating_whatsapp", office: "india" })}
+          className="w-12 h-12 rounded-full bg-[#25D366] text-white shadow-lg flex items-center justify-center hover:bg-[#1fb857] hover:shadow-xl transition-all"
+          title="Chat on WhatsApp"
+          aria-label="Chat on WhatsApp with Nawins Education"
+        >
+          <MessageSquare className="w-5 h-5" />
+        </a>
+
         {/* Phone button */}
         <a
-          href={`tel:${INDIA_PHONE}`}
+          href={`tel:${CONTACT_CONFIG.phones.india.e164}`}
+          onClick={() => trackEvent("phone_click", { cta_location: "floating_phone", office: "india" })}
           className="w-12 h-12 rounded-full bg-white border border-brand-hairline shadow-lg flex items-center justify-center hover:shadow-xl hover:border-accent transition-all"
           title={`Call ${INDIA_PHONE}`}
+          aria-label={`Call ${INDIA_PHONE}`}
         >
           <Phone className="w-5 h-5 text-primary" />
         </a>
@@ -321,7 +338,7 @@ export default function NawinsAssistant() {
         {/* Chat button */}
         <button
           onClick={() => setOpen(o => !o)}
-          className="w-14 h-14 rounded-full shadow-xl flex items-center justify-center transition-all hover:scale-105"
+          className="w-14 h-14 rounded-full shadow-xl flex items-center justify-center transition-all hover:scale-105 cursor-pointer"
           style={{ background: "linear-gradient(135deg, #108184 0%, #0C3752 100%)" }}
           aria-label="Open chat assistant"
         >

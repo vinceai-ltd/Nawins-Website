@@ -19,9 +19,9 @@ const ESSENTIALS = [
     icon: Building2,
   },
   {
-    title: "CAS Shield & UKVI Filing",
-    tag: "98% Approval Record",
-    desc: "End-to-end document audits, financial maintenance checks, and mock credibility interviews so your student visa succeeds.",
+    title: "CAS & UKVI Visa Guidance",
+    tag: "Structured Compliance Review",
+    desc: "Document checklists, financial maintenance checks, and credibility interview preparation aligned with current UKVI guidance.",
     cta: "View Visa Support",
     href: "/visa-guidance",
     icon: ShieldCheck,

@@ -13,23 +13,30 @@ function XIcon({ className }: { className?: string }) {
 const footerLinks: Record<string, { label: string; href: string }[]> = {
   Company: [
     { label: "About Us", href: "/about" },
-    { label: "Services", href: "/services" },
-    { label: "Destinations", href: "/destinations" },
-    { label: "Universities", href: "/universities" },
+    { label: "Student Services", href: "/services" },
+    { label: "Study Destinations", href: "/destinations" },
+    { label: "Universities & Courses", href: "/universities" },
+    { label: "Partner With Us", href: "/partners" },
+    { label: "College Connect 2027", href: "/college-connect" },
     { label: "Careers", href: "/careers" },
     { label: "Contact", href: "/contact" },
   ],
   Resources: [
+    { label: "Eligibility Checker", href: "/eligibility-checker" },
+    { label: "Budget Calculator", href: "/budget-calculator" },
+    { label: "Country Comparison", href: "/country-comparison" },
+    { label: "Intake Planner", href: "/intake-planner" },
     { label: "Book Consultation", href: "/book-consultation" },
     { label: "Visa Guidance", href: "/visa-guidance" },
     { label: "Scholarships", href: "/scholarships" },
-    { label: "Success Stories", href: "/success-stories" },
-    { label: "FAQ", href: "/faq" },
+    { label: "Tamil Nadu Guidance", href: "/study-abroad-consultants/tiruchengode" },
   ],
   Legal: [
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Terms of Service", href: "/terms" },
     { label: "Cookie Policy", href: "/cookies" },
+    { label: "FAQ", href: "/faq" },
+    { label: "தமிழ் / Tamil", href: "/ta" },
   ],
 };
 
@@ -148,7 +155,7 @@ export default function Footer() {
         {/* Copyright & Developer Attribution */}
         <div className="flex flex-col items-center justify-between gap-2 border-t border-white/12 pt-5 sm:flex-row text-xs">
           <p className="text-[#FAF8F5]/60 text-center sm:text-left">
-            © {new Date().getFullYear()} Nawins Edutech Private Limited. All rights reserved.
+            © {new Date().getFullYear()} Nawins EduTech Private Limited (Brand: Nawins Education). All rights reserved.
           </p>
           <a
             href="https://www.linkedin.com/in/shahul-hameed16/"

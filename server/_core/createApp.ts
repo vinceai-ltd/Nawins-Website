@@ -9,9 +9,12 @@ import { createContext } from "./context.js";
 export async function createApp() {
   const app = express();
 
-  // Permanent 301 redirect to canonical domain https://nawinseducation.com
-  // Preserves full path and query string; skips localhost and *.railway.app previews.
+  // Permanent 301 redirect to canonical domain https://www.nawinseducation.com
+  // Gated by ENABLE_CANONICAL_REDIRECT=true so production redirects are only activated after DNS/SSL review.
   app.use((req, res, next) => {
+    if (process.env.ENABLE_CANONICAL_REDIRECT !== "true") {
+      return next();
+    }
     const rawHost = (req.headers["x-forwarded-host"] || req.headers.host || "")
       .toString()
       .split(",")[0]
@@ -21,12 +24,13 @@ export async function createApp() {
 
     if (
       hostname &&
-      hostname !== "nawinseducation.com" &&
+      hostname !== "www.nawinseducation.com" &&
       hostname !== "localhost" &&
       hostname !== "127.0.0.1" &&
-      !hostname.endsWith(".railway.app")
+      !hostname.endsWith(".railway.app") &&
+      !hostname.endsWith(".vercel.app")
     ) {
-      return res.redirect(301, `https://nawinseducation.com${req.originalUrl}`);
+      return res.redirect(301, `https://www.nawinseducation.com${req.originalUrl}`);
     }
     return next();
   });

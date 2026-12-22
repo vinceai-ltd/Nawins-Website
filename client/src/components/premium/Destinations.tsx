@@ -95,7 +95,7 @@ export default function Destinations() {
                     <Star className="w-3 h-3" /> {d.tag}
                   </span>
                   <div className="hidden sm:flex items-center gap-2">
-                    {["120+ Universities", "2-Yr Graduate Visa", "CAS Shield Support"].map(chip => (
+                    {["UK Universities", "18-Mo Graduate Route (Jan 2027)", "CAS & Visa Support"].map(chip => (
                       <span key={chip} className="rounded-full brand-glass-dark px-3.5 py-1 text-[11px] font-medium text-[#FAF8F5]">
                         {chip}
                       </span>

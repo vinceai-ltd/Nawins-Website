@@ -1,34 +1,81 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
 import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/layout/Footer";
 import MotionWrapper from "@/components/animations/MotionWrapper";
-import Reveal from "@/components/animations/Reveal";
-import ServicesGrid from "@/components/premium/ServicesGrid";
 import Destinations from "@/components/premium/Destinations";
-import SubjectDiscovery from "@/components/premium/SubjectDiscovery";
-import StudentEssentialsStrip from "@/components/premium/StudentEssentialsStrip";
-import PartnersWall from "@/components/premium/PartnersWall";
 import JourneyTimeline from "@/components/premium/JourneyTimeline";
 import TestimonialsPremium from "@/components/premium/TestimonialsPremium";
 import ContactFormPremium from "@/components/premium/ContactFormPremium";
-import CTASection from "@/components/CTASection";
+import StudentEnquiryForm from "@/components/shared/StudentEnquiryForm";
 import AmbientSparks from "@/components/shared/AmbientSparks";
-import { ArrowRight, Award, BookOpen, CheckCircle2, Compass, GraduationCap, Plane, Search, ShieldCheck } from "lucide-react";
-import { trpc } from "@/lib/trpc";
+import { CONTACT_CONFIG, buildWhatsAppUrl } from "@shared/nawinsConfig";
+import { trackEvent } from "@/lib/analytics";
+import {
+  ArrowRight,
+  Award,
+  BookOpen,
+  Calculator,
+  Calendar,
+  CheckCircle2,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Compass,
+  FileCheck2,
+  GraduationCap,
+  HeartHandshake,
+  MessageCircle,
+  Pause,
+  Play,
+  Search,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
+
+const HERO_SLIDES = [
+  {
+    id: "find-university",
+    eyebrow: "Slide 1 · Find Your University",
+    title: "Find Your University",
+    subtitle: "Shortlists matched to your marks, degree background, and career goals across the UK, Germany, Ireland, Australia, France, and Canada.",
+    image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=900&q=85",
+    fallbackImage: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=900&q=80",
+    ctaLabel: "Check Eligibility",
+    ctaHref: "/eligibility-checker",
+  },
+  {
+    id: "study-budget",
+    eyebrow: "Slide 2 · Understand Your Study Abroad Budget",
+    title: "Understand Your Study Abroad Budget",
+    subtitle: "Estimate tuition, living costs, accommodation, visa fees, and education loan planning in INR and local currency before you apply.",
+    image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=900&q=85",
+    fallbackImage: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=900&q=80",
+    ctaLabel: "Open Budget Calculator",
+    ctaHref: "/budget-calculator",
+  },
+  {
+    id: "scholarships-2027",
+    eyebrow: "Slide 3 · Explore Scholarships and 2027 Admissions",
+    title: "Explore Scholarships and 2027 Admissions",
+    subtitle: "Compare merit awards, early-application bursaries, and 2027 intake timelines with verified official deadlines.",
+    image: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=900&q=85",
+    fallbackImage: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=900&q=80",
+    ctaLabel: "Explore Scholarships",
+    ctaHref: "/scholarships",
+  },
+] as const;
 
 const FINDER_DESTINATIONS = [
-  { label: "All 21 Destinations", href: "/destinations", query: "" },
+  { label: "All Destinations", href: "/destinations", query: "" },
   { label: "United Kingdom (UK)", href: "/study-in-uk", query: "UK" },
-  { label: "Canada", href: "/study-in-canada", query: "Canada" },
-  { label: "Australia", href: "/study-in-australia", query: "Australia" },
   { label: "Germany", href: "/study-in-germany", query: "Germany" },
   { label: "Ireland", href: "/study-in-ireland", query: "Ireland" },
-  { label: "United States", href: "/study-in-usa", query: "USA" },
-  { label: "Netherlands", href: "/study-in-netherlands", query: "Netherlands" },
-  { label: "Singapore", href: "/study-in-singapore", query: "Singapore" },
+  { label: "Australia", href: "/study-in-australia", query: "Australia" },
+  { label: "France", href: "/study-in-france", query: "France" },
+  { label: "Canada", href: "/study-in-canada", query: "Canada" },
 ];
 
 const FINDER_FIELDS = [
@@ -37,8 +84,7 @@ const FINDER_FIELDS = [
   { id: "engineering", label: "Engineering & Tech" },
   { id: "medicine", label: "Medicine & Health" },
   { id: "law", label: "Law & Humanities" },
-  { id: "sciences", label: "Natural Sciences" },
-  { id: "arts", label: "Arts & Design" },
+  { id: "sciences", label: "Data & Sciences" },
 ];
 
 const FINDER_LEVELS = [
@@ -49,24 +95,65 @@ const FINDER_LEVELS = [
   { id: "phd", label: "Research / PhD" },
 ];
 
+const HOME_FAQS = [
+  {
+    q: "How does Nawins Education shortlist universities for my marks and budget?",
+    a: "We review your academic percentage or CGPA, degree background, English test status, preferred country, and total budget (including living expenses) to recommend universities where you meet published entry criteria.",
+  },
+  {
+    q: "Do I need an IELTS score before starting my application?",
+    a: "Not always. Many universities accept conditional applications while you prepare for IELTS, PTE, or TOEFL, and some offer English waivers or pre-sessional pathways depending on your board or medium of instruction.",
+  },
+  {
+    q: "Are your counselling services free, and are there any hidden charges?",
+    a: "Initial profile assessment, university shortlisting, and application guidance for our partner institutions are free for students. Any optional third-party fees (such as university application fees, visa fees, or language tests) are shared transparently upfront.",
+  },
+  {
+    q: "Can my parents join the counselling session in Tamil or English?",
+    a: "Yes. We actively encourage parent participation and offer dedicated family counselling sessions in both Tamil and English, covering safety, accommodation, education loans, and total cost planning.",
+  },
+  {
+    q: "What is the UK Graduate Visa duration for 2027 applicants?",
+    a: "Per current GOV.UK guidance, UK Graduate visa applications made from 1 January 2027 generally receive 18 months for eligible non-doctoral graduates and 3 years for eligible doctoral (PhD) graduates.",
+  },
+];
+
 type FinderTab = "courses" | "destinations" | "scholarships" | "visa";
 
 export default function Home() {
   const [, setLocation] = useLocation();
+  const prefersReducedMotion = useReducedMotion();
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [carouselPaused, setCarouselPaused] = useState(false);
+
   const [finderTab, setFinderTab] = useState<FinderTab>("courses");
   const [searchKeyword, setSearchKeyword] = useState("");
   const [selectedDest, setSelectedDest] = useState("UK");
   const [selectedLevel, setSelectedLevel] = useState("all");
   const [selectedField, setSelectedField] = useState("all");
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const settingsQuery = trpc.siteSettings.list.useQuery();
-  const setting = (key: string, fallback: string) =>
-    settingsQuery.data?.find(s => s.settingKey === key)?.settingValue || fallback;
+  useEffect(() => {
+    if (prefersReducedMotion || carouselPaused) return;
+    const timer = setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [prefersReducedMotion, carouselPaused]);
+
+  const currentSlide = HERO_SLIDES[slideIdx];
+  const whatsappUrl = buildWhatsAppUrl({ office: "india", context: "homepage" });
 
   const handleFinderSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    trackEvent("university_search", {
+      tab: finderTab,
+      destination: selectedDest,
+      level: selectedLevel,
+      field: selectedField,
+    });
     if (finderTab === "destinations") {
-      const match = FINDER_DESTINATIONS.find(d => d.query === selectedDest);
+      const match = FINDER_DESTINATIONS.find((d) => d.query === selectedDest);
       setLocation(match ? match.href : "/destinations");
       return;
     }
@@ -88,130 +175,338 @@ export default function Home() {
   };
 
   return (
-    <MotionWrapper className="min-h-screen bg-brand-canvas">
+    <MotionWrapper className="min-h-screen bg-brand-canvas pb-16 md:pb-0 overflow-x-clip">
+      {/* 01. Responsive Navigation Header */}
       <Navigation />
 
-      {/* IDP-Style International Hero Banner */}
-      <section className="relative overflow-hidden brand-hero pb-24 pt-12 sm:pt-16 lg:py-20 lg:pb-28">
+      {/* 02. Student-Focused Hero (75-80% desktop viewport) */}
+      <section className="relative overflow-hidden brand-hero min-h-[75vh] flex items-center py-12 sm:py-16 lg:py-20">
         <AmbientSparks />
         <div className="pointer-events-none absolute -top-28 -right-28 h-[28rem] w-[28rem] rounded-full bg-[#108184]/20 blur-3xl glow-aura" />
         <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-[#7EDAD6]/12 blur-3xl glow-aura" />
 
         <div className="container relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-14 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-12 items-center">
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.55 }}
             >
-              <div className="mb-5 inline-flex items-center gap-2.5 rounded-full bg-white/10 border border-white/20 px-4 py-1.5 text-xs font-semibold text-white">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7EDAD6] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#7EDAD6]" />
-                </span>
-                2027 Intakes · London &amp; Tamil Nadu Counselors
+              <div className="mb-4 inline-flex items-center gap-2.5 rounded-full bg-white/10 border border-white/20 px-4 py-1.5 text-xs font-semibold text-white">
+                <span className="h-2 w-2 rounded-full bg-[#7EDAD6]" />
+                2027 Intakes · Tamil Nadu &amp; International Admissions Support
               </div>
 
-              <h1 className="mb-5 text-4xl sm:text-5xl lg:text-[3.45rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
-                Study abroad with confidence — from shortlist to visa approval.
+              <h1 className="mb-5 text-3xl sm:text-5xl lg:text-[3.2rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-white">
+                Which University Can You Get Into With Your Marks and Budget?
               </h1>
-              <p className="mb-8 max-w-xl text-base sm:text-lg leading-relaxed text-white/85">
-                Get free personalised guidance from Nawins Education to compare 50+ partner universities across 21 countries, apply for scholarships, and file your visa with our {setting("stat_visa_success", "98%")} approval record.
+
+              <p className="mb-7 max-w-xl text-base sm:text-lg leading-relaxed text-white/85">
+                Discover universities that match your academic profile, budget and career goals. Get personalised study abroad guidance, scholarship information and application support from our education counsellors.
               </p>
 
-              <div className="mb-8 flex flex-wrap items-center gap-3.5">
+              {/* One dominant Primary CTA + Secondary & Additional CTAs */}
+              <div className="mb-7 flex flex-wrap items-center gap-3">
                 <Button
-                  onClick={() => setLocation("/book-consultation")}
-                  className="brand-cta rounded-full px-7 py-6 text-sm font-bold text-white cursor-pointer"
+                  onClick={() => {
+                    trackEvent("homepage_cta_click", { cta_location: "hero_primary_shortlist" });
+                    document.getElementById("quick-eligibility")?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  className="brand-cta rounded-full px-7 py-6 text-sm font-bold text-white cursor-pointer shadow-xl"
                 >
-                  Avail Free Counseling <ArrowRight className="ml-2 h-4 w-4" />
+                  Get My Free University Shortlist <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
-                <Button
-                  onClick={() => setLocation("/eligibility-checker")}
-                  variant="outline"
-                  className="rounded-full border-white/30 bg-white/5 px-7 py-6 text-sm font-semibold text-white hover:bg-white/15 hover:border-white/60 transition-all cursor-pointer"
+
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("whatsapp_click", { cta_location: "hero_secondary_chat", office: "india" })
+                  }
+                  className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/20 transition-all"
                 >
-                  Check Eligibility
-                </Button>
+                  <MessageCircle className="h-4 w-4 text-[#7EDAD6]" />
+                  Chat With a Counsellor
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    trackEvent("homepage_cta_click", { cta_location: "hero_eligibility_link" });
+                    setLocation("/eligibility-checker");
+                  }}
+                  className="text-sm font-semibold text-[#7EDAD6] underline underline-offset-4 hover:text-white px-2 py-2 cursor-pointer"
+                >
+                  Check My Eligibility →
+                </button>
               </div>
 
-              <div className="pt-5 border-t border-white/15 flex flex-wrap items-center gap-x-7 gap-y-2 text-xs font-medium text-white/85">
-                <span className="inline-flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#7EDAD6]" /> 100% Free Counseling
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#7EDAD6]" /> Official University Partners
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#7EDAD6]" /> End-to-End CAS &amp; Visa Help
-                </span>
+              {/* Verified Service Benefits */}
+              <div className="pt-5 border-t border-white/15 grid grid-cols-2 sm:grid-cols-3 gap-y-2.5 gap-x-4 text-xs font-medium text-white/90">
+                {[
+                  "Free Initial Assessment",
+                  "Personalised University Shortlisting",
+                  "Scholarship Guidance",
+                  "Application Support",
+                  "Parent Counselling",
+                  "Tamil & English Support",
+                ].map((benefit) => (
+                  <span key={benefit} className="inline-flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-[#7EDAD6] shrink-0" />
+                    <span>{benefit}</span>
+                  </span>
+                ))}
               </div>
             </motion.div>
 
-            {/* Right Student Campus Showcase + Floating Trust Callouts */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.72, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="relative"
-            >
-              <div className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-[#108184]/30 via-transparent to-[#7EDAD6]/20 blur-xl glow-aura" />
-              <div className="relative mx-auto max-w-[470px]">
-                <div className="rounded-3xl overflow-hidden shadow-[0_32px_64px_-24px_rgba(4,15,35,0.68)] border-2 border-white/20 bg-[#040F23]">
-                  <div className="group relative h-[280px] sm:h-[320px] overflow-hidden">
-                    <img
-                      src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=900&q=85"
-                      alt="International students on university campus"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      onError={(e) => {
-                        e.currentTarget.src = "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=900&q=80";
-                      }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#040F23]/90 via-[#040F23]/20 to-transparent" />
-                    <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-3">
-                      <div>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#108184] px-3 py-1 text-[11px] font-bold text-white mb-2">
-                          <Plane className="h-3 w-3" /> Primary Corridor
-                        </span>
-                        <p className="text-lg sm:text-xl font-bold text-white leading-tight">
-                          India → UK &amp; 20 Global Study Hubs
+            {/* Right 3-Slide Focused Carousel with Manual & Pause Controls */}
+            <div className="relative">
+              <div className="rounded-3xl overflow-hidden shadow-[0_32px_64px_-24px_rgba(4,15,35,0.68)] border-2 border-white/20 bg-[#040F23]">
+                <div className="relative h-[290px] sm:h-[330px] overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={currentSlide.id}
+                      initial={prefersReducedMotion ? false : { opacity: 0.3 }}
+                      animate={{ opacity: 1 }}
+                      exit={prefersReducedMotion ? undefined : { opacity: 0.3 }}
+                      transition={{ duration: 0.35 }}
+                      className="absolute inset-0"
+                    >
+                      <img
+                        src={currentSlide.image}
+                        alt={currentSlide.title}
+                        className="h-full w-full object-cover"
+                        onError={(e) => {
+                          e.currentTarget.src = currentSlide.fallbackImage;
+                        }}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#040F23] via-[#040F23]/45 to-transparent" />
+                      <div className="absolute bottom-5 left-5 right-5">
+                        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#7EDAD6] mb-1">
+                          {currentSlide.eyebrow}
                         </p>
+                        <h2 className="text-xl font-bold text-white mb-1.5">
+                          {currentSlide.title}
+                        </h2>
+                        <p className="text-xs text-white/85 leading-relaxed mb-3 line-clamp-2">
+                          {currentSlide.subtitle}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => setLocation(currentSlide.ctaHref)}
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#108184] hover:bg-[#0C6B6E] px-4 py-1.5 text-xs font-bold text-white transition-colors cursor-pointer"
+                        >
+                          {currentSlide.ctaLabel} <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
                       </div>
-                    </div>
-                  </div>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
 
-                  {/* Clean Stats Strip */}
-                  <div className="grid grid-cols-3 divide-x divide-white/15 border-t border-white/15 bg-[#0C3752]/65 backdrop-blur-md">
-                    {[
-                      { label: "Visa Approval", value: setting("stat_visa_success", "98%") },
-                      { label: "Partner Univs", value: setting("stat_university_partners", "50+") },
-                      { label: "Students Guided", value: setting("stat_students_guided", "200+") },
-                    ].map(s => (
-                      <div key={s.label} className="py-4 px-3 text-center">
-                        <p className="text-xl sm:text-2xl font-extrabold text-white text-center">{s.value}</p>
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7EDAD6] mt-0.5 text-center">{s.label}</p>
-                      </div>
+                {/* Accessible Manual & Pause Controls */}
+                <div className="flex items-center justify-between px-4 py-3 bg-[#0C3752]/80 border-t border-white/15">
+                  <div className="flex items-center gap-2">
+                    {HERO_SLIDES.map((s, i) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        aria-label={`Go to slide ${i + 1}: ${s.title}`}
+                        aria-current={slideIdx === i ? "true" : undefined}
+                        onClick={() => setSlideIdx(i)}
+                        className={`h-2 rounded-full transition-all cursor-pointer ${
+                          slideIdx === i ? "w-7 bg-[#7EDAD6]" : "w-2 bg-white/35 hover:bg-white/60"
+                        }`}
+                      />
                     ))}
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      aria-label="Previous slide"
+                      onClick={() =>
+                        setSlideIdx((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)
+                      }
+                      className="p-1.5 rounded-full text-white/80 hover:bg-white/10 hover:text-white cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={carouselPaused ? "Play slideshow" : "Pause slideshow"}
+                      onClick={() => setCarouselPaused((p) => !p)}
+                      className="p-1.5 rounded-full text-white/80 hover:bg-white/10 hover:text-white cursor-pointer"
+                    >
+                      {carouselPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Next slide"
+                      onClick={() => setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length)}
+                      className="p-1.5 rounded-full text-white/80 hover:bg-white/10 hover:text-white cursor-pointer"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Overlapping Floating IDP-Style Tabbed Course & University Finder */}
-      <section className="relative z-20 -mt-12 pb-6">
+      {/* 03. Quick Eligibility Assessment */}
+      <section id="quick-eligibility" className="py-14 bg-white border-b border-brand-hairline">
         <div className="container">
-          <div className="rounded-2xl bg-white shadow-[0_24px_60px_-20px_rgba(12,55,82,0.22)] border border-brand-hairline border-t-[3px] border-t-accent overflow-hidden">
-            {/* Finder Tabs */}
+          <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-8 items-start">
+            <div className="space-y-4">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">
+                Step 1 · Quick Profile Check
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-primary">
+                Get Your Personalised University Shortlist
+              </h2>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Enter your name, WhatsApp number, and current qualification. A counsellor will review your marks and budget and share matching university options for 2027 intakes.
+              </p>
+              <div className="rounded-2xl bg-[#F7F9FB] border border-brand-hairline p-5 space-y-3">
+                <p className="text-xs font-bold uppercase tracking-wider text-primary">
+                  Prefer a self-guided check first?
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  Use our 7-step Eligibility Checker to explore destinations based on your percentage/CGPA, subject, budget, and English test status.
+                </p>
+                <Button
+                  variant="outline"
+                  onClick={() => setLocation("/eligibility-checker")}
+                  className="rounded-full border-accent text-accent hover:bg-accent hover:text-white text-xs font-bold cursor-pointer"
+                >
+                  Open 7-Step Eligibility Checker <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+                </Button>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-brand-hairline bg-[#F7F9FB] p-6 sm:p-7 shadow-sm">
+              <StudentEnquiryForm
+                leadSource="Homepage Quick Assessment"
+                whatsappContext="homepage"
+                compact
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 04. Verified Trust Indicators */}
+      <section className="py-12 bg-brand-subtle border-b border-brand-hairline">
+        <div className="container">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              {
+                icon: ShieldCheck,
+                title: "Registered Indian Entity",
+                desc: "Operated by Nawins EduTech Private Limited with our head office in Tiruchengode, Tamil Nadu.",
+              },
+              {
+                icon: FileCheck2,
+                title: "Source-Backed Visa Guidance",
+                desc: "Country visa checklists and post-study work rules reviewed against official government portals.",
+              },
+              {
+                icon: HeartHandshake,
+                title: "Transparent Service Terms",
+                desc: "Free initial profile assessment and clear upfront disclosure of any third-party university or visa fees.",
+              },
+              {
+                icon: Users,
+                title: "Tamil & English Counselling",
+                desc: "Dedicated student and parent sessions conducted in Tamil and English across Tamil Nadu.",
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="rounded-2xl border border-brand-hairline bg-white p-5 shadow-xs"
+              >
+                <item.icon className="w-6 h-6 text-accent mb-3" />
+                <h3 className="text-sm font-bold text-primary mb-1">{item.title}</h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 05. Study Destinations */}
+      <Destinations />
+
+      {/* 06. Study Abroad Budget Calculator Preview */}
+      <section className="py-14 bg-white border-y border-brand-hairline">
+        <div className="container">
+          <div className="max-w-5xl mx-auto rounded-3xl brand-hero p-8 sm:p-10 text-white grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-8 items-center">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold text-[#7EDAD6] mb-4">
+                <Calculator className="w-3.5 h-3.5" /> Interactive Financial Planning
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">
+                Plan Your Complete Study Abroad Budget in INR &amp; Local Currency
+              </h2>
+              <p className="text-sm text-white/80 leading-relaxed mb-6">
+                Estimate tuition fees, living expenses, accommodation, visa &amp; health surcharge, travel, insurance, and potential scholarship deductions before committing to an intake.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  onClick={() => setLocation("/budget-calculator")}
+                  className="brand-cta rounded-full px-6 py-5 text-sm font-bold text-white cursor-pointer"
+                >
+                  Open Budget Calculator <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => setLocation("/country-comparison")}
+                  className="rounded-full border-white/30 bg-white/5 px-6 py-5 text-sm font-semibold text-white hover:bg-white/15 cursor-pointer"
+                >
+                  Compare Countries
+                </Button>
+              </div>
+            </div>
+            <div className="rounded-2xl bg-white/10 border border-white/15 p-5 space-y-3 text-xs">
+              <p className="font-bold text-[#7EDAD6] uppercase tracking-wider">What the calculator includes</p>
+              {[
+                "Annual tuition range by destination",
+                "City-tier living & accommodation estimates",
+                "Visa fee, IHS / health insurance & flight",
+                "Scholarship adjustment & INR conversion",
+              ].map((line) => (
+                <div key={line} className="flex items-center gap-2 text-white/90">
+                  <CheckCircle2 className="w-4 h-4 text-[#7EDAD6] shrink-0" />
+                  <span>{line}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 07. University and Course Finder */}
+      <section className="py-12 bg-brand-subtle">
+        <div className="container">
+          <div className="text-center mb-6">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent mb-2">
+              University &amp; Course Finder
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-primary">
+              Search Programmes, Destinations &amp; Visa Guidance
+            </h2>
+          </div>
+
+          <div className="rounded-2xl bg-white shadow-sm border border-brand-hairline border-t-[3px] border-t-accent overflow-hidden">
             <div className="flex flex-wrap border-b border-brand-hairline bg-[#F7F9FB] px-4 pt-3 gap-1">
               {[
                 { id: "courses", label: "Courses & Universities", icon: BookOpen },
                 { id: "destinations", label: "Study Destinations", icon: Compass },
                 { id: "scholarships", label: "Scholarships", icon: Award },
-                { id: "visa", label: "Visa & CAS Help", icon: ShieldCheck },
-              ].map(tab => {
+                { id: "visa", label: "Visa & Immigration", icon: ShieldCheck },
+              ].map((tab) => {
                 const Icon = tab.icon;
                 const active = finderTab === tab.id;
                 return (
@@ -219,199 +514,319 @@ export default function Home() {
                     key={tab.id}
                     type="button"
                     onClick={() => setFinderTab(tab.id as FinderTab)}
-                    className={`relative inline-flex items-center gap-2 rounded-t-xl px-4 py-3 text-xs sm:text-sm font-bold transition-colors duration-200 cursor-pointer ${
-                      active
-                        ? "bg-white text-primary"
-                        : "text-muted-foreground hover:text-primary"
+                    className={`relative inline-flex items-center gap-2 rounded-t-xl px-4 py-3 text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+                      active ? "bg-white text-primary" : "text-muted-foreground hover:text-primary"
                     }`}
                   >
-                    <Icon className={`w-4 h-4 transition-colors duration-200 ${active ? "text-accent" : "text-muted-foreground"}`} />
+                    <Icon className={`w-4 h-4 ${active ? "text-accent" : "text-muted-foreground"}`} />
                     {tab.label}
-                    {active && (
-                      <motion.span
-                        layoutId="finder-active-tab"
-                        transition={{ type: "spring", stiffness: 400, damping: 34 }}
-                        className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-accent"
-                      />
-                    )}
                   </button>
                 );
               })}
             </div>
 
-            {/* Finder Body */}
             <form onSubmit={handleFinderSubmit} className="p-5 sm:p-6">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={finderTab}
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+                <input
+                  type="text"
+                  value={searchKeyword}
+                  onChange={(e) => setSearchKeyword(e.target.value)}
+                  placeholder="Course, university, or keyword..."
+                  className="h-11 rounded-xl border border-brand-hairline px-3.5 text-sm text-primary focus:outline-none focus:ring-2 focus:ring-accent/30"
+                />
+                <select
+                  aria-label="Select destination"
+                  value={selectedDest}
+                  onChange={(e) => setSelectedDest(e.target.value)}
+                  className="h-11 rounded-xl border border-brand-hairline px-3 text-sm text-primary bg-white"
                 >
-                  {finderTab === "courses" || finderTab === "destinations" ? (
-                <div className="grid grid-cols-1 md:grid-cols-[1.15fr_0.9fr_0.9fr_0.9fr_auto] gap-3 items-end">
-                  <div>
-                    <label htmlFor="finder-keyword" className="block text-xs font-bold text-primary mb-1.5">
-                      {finderTab === "courses" ? "Enter Course or University" : "Preferred Country"}
-                    </label>
-                    {finderTab === "courses" ? (
-                      <div className="relative">
-                        <Search className="w-4 h-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
-                        <input
-                          id="finder-keyword"
-                          type="text"
-                          value={searchKeyword}
-                          onChange={(e) => setSearchKeyword(e.target.value)}
-                          placeholder="e.g. Data Science, MBA, London..."
-                          className="w-full h-11 rounded-xl border border-brand-hairline bg-[#F7F9FB] pl-10 pr-3 text-sm text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:bg-white transition-colors"
-                        />
-                      </div>
-                    ) : (
-                      <select
-                        id="finder-keyword"
-                        value={selectedDest}
-                        onChange={(e) => setSelectedDest(e.target.value)}
-                        className="w-full h-11 rounded-xl border border-brand-hairline bg-[#F7F9FB] px-3 text-sm text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:bg-white transition-colors"
-                      >
-                        {FINDER_DESTINATIONS.map(d => (
-                          <option key={d.label} value={d.query}>{d.label}</option>
-                        ))}
-                      </select>
-                    )}
-                  </div>
-
-                  <div>
-                    <label htmlFor="finder-level" className="block text-xs font-bold text-primary mb-1.5">
-                      Study Level
-                    </label>
-                    <select
-                      id="finder-level"
-                      value={selectedLevel}
-                      onChange={(e) => setSelectedLevel(e.target.value)}
-                      className="w-full h-11 rounded-xl border border-brand-hairline bg-[#F7F9FB] px-3 text-sm text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:bg-white transition-colors"
-                    >
-                      {FINDER_LEVELS.map(l => (
-                        <option key={l.id} value={l.id}>{l.label}</option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label htmlFor="finder-dest" className="block text-xs font-bold text-primary mb-1.5">
-                      Destination
-                    </label>
-                    <select
-                      id="finder-dest"
-                      value={selectedDest}
-                      onChange={(e) => setSelectedDest(e.target.value)}
-                      className="w-full h-11 rounded-xl border border-brand-hairline bg-[#F7F9FB] px-3 text-sm text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:bg-white transition-colors"
-                    >
-                      {FINDER_DESTINATIONS.map(d => (
-                        <option key={d.label} value={d.query}>{d.label}</option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label htmlFor="finder-field" className="block text-xs font-bold text-primary mb-1.5">
-                      Subject Area
-                    </label>
-                    <select
-                      id="finder-field"
-                      value={selectedField}
-                      onChange={(e) => setSelectedField(e.target.value)}
-                      className="w-full h-11 rounded-xl border border-brand-hairline bg-[#F7F9FB] px-3 text-sm text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:bg-white transition-colors"
-                    >
-                      {FINDER_FIELDS.map(f => (
-                        <option key={f.id} value={f.id}>{f.label}</option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <Button type="submit" className="brand-cta h-11 rounded-xl px-7 font-bold text-white cursor-pointer">
-                    {finderTab === "destinations" ? "Explore" : "Search"} <ArrowRight className="ml-2 w-4 h-4" />
-                  </Button>
-                </div>
-              ) : finderTab === "scholarships" ? (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div>
-                    <p className="font-bold text-primary text-sm">Discover merit scholarships, bursaries &amp; Chevening / GREAT awards</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">We match eligible Indian &amp; international applicants with tuition fee reductions up to £5,000+.</p>
-                  </div>
-                  <Button type="submit" className="brand-cta h-11 rounded-xl px-6 font-bold text-white shrink-0 cursor-pointer">
-                    Explore Scholarships <ArrowRight className="ml-2 w-4 h-4" />
-                  </Button>
-                </div>
-              ) : (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div>
-                    <p className="font-bold text-primary text-sm">End-to-end CAS Shield, UKVI &amp; global student visa filing</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">Document verification, financial checks, and mock credibility interviews with a 98% approval record.</p>
-                  </div>
-                  <Button type="submit" className="brand-cta h-11 rounded-xl px-6 font-bold text-white shrink-0 cursor-pointer">
-                    View Visa Guidance <ArrowRight className="ml-2 w-4 h-4" />
-                  </Button>
-                </div>
-              )}
-                </motion.div>
-              </AnimatePresence>
+                  {FINDER_DESTINATIONS.map((d) => (
+                    <option key={d.label} value={d.query}>
+                      {d.label}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  aria-label="Select study level"
+                  value={selectedLevel}
+                  onChange={(e) => setSelectedLevel(e.target.value)}
+                  className="h-11 rounded-xl border border-brand-hairline px-3 text-sm text-primary bg-white"
+                >
+                  {FINDER_LEVELS.map((l) => (
+                    <option key={l.id} value={l.id}>
+                      {l.label}
+                    </option>
+                  ))}
+                </select>
+                <Button type="submit" className="h-11 rounded-xl brand-cta text-white font-bold text-sm cursor-pointer">
+                  <Search className="w-4 h-4 mr-2" /> Search
+                </Button>
+              </div>
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                <span>Subject focus:</span>
+                {FINDER_FIELDS.map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setSelectedField(f.id)}
+                    className={`rounded-full px-3 py-1 transition cursor-pointer ${
+                      selectedField === f.id
+                        ? "bg-primary text-white font-semibold"
+                        : "bg-[#F7F9FB] text-primary hover:bg-[#EFF4F8]"
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
             </form>
           </div>
         </div>
       </section>
 
-      {/* 4-Column IDP Quick-Action Strip */}
-      <section className="bg-white border-b border-brand-hairline">
+      {/* 08. Scholarship Opportunities */}
+      <section className="py-14 bg-white border-y border-brand-hairline">
         <div className="container">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-brand-hairline">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent mb-2">
+                Funding &amp; Bursaries
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-primary">
+                Scholarship Opportunities for 2027 Intakes
+              </h2>
+            </div>
+            <Button
+              variant="outline"
+              onClick={() => setLocation("/scholarships")}
+              className="rounded-full border-accent text-accent hover:bg-accent hover:text-white font-semibold text-xs cursor-pointer"
+            >
+              Open Scholarship Finder <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
-              { title: "Check Your Eligibility", desc: "Instant 4-step university match", href: "/eligibility-checker", icon: GraduationCap },
-              { title: "Top Partner Universities", desc: "Compare ranked institutions", href: "/universities", icon: BookOpen },
-              { title: "Free Counseling", desc: "Speak with a senior counselor", href: "/book-consultation", icon: Compass },
-              { title: "Visa & Essentials", desc: "CAS Shield & arrival checklist", href: "/student-essentials", icon: ShieldCheck },
-            ].map(item => {
-              const Icon = item.icon;
-              return (
+              {
+                title: "Chevening & Commonwealth Scholarships",
+                country: "United Kingdom",
+                detail: "Government-funded awards for eligible Master's applicants with strong academic and leadership profiles.",
+              },
+              {
+                title: "DAAD & Public University Tuition Waivers",
+                country: "Germany",
+                detail: "Many German public universities charge zero or nominal semester fees, plus DAAD funding for eligible programmes.",
+              },
+              {
+                title: "University Merit & Early-Bird Bursaries",
+                country: "UK, Ireland & Australia",
+                detail: "Institutional tuition fee reductions based on academic percentage, early deposit, or regional eligibility.",
+              },
+            ].map((s) => (
+              <div key={s.title} className="rounded-2xl border border-brand-hairline bg-[#F7F9FB] p-6">
+                <span className="inline-block rounded-full bg-accent/10 px-3 py-1 text-[11px] font-bold text-accent mb-3">
+                  {s.country}
+                </span>
+                <h3 className="text-base font-bold text-primary mb-2">{s.title}</h3>
+                <p className="text-xs text-muted-foreground leading-relaxed mb-4">{s.detail}</p>
                 <button
-                  key={item.href}
                   type="button"
-                  onClick={() => setLocation(item.href)}
-                  className="group py-6 px-4 sm:px-6 text-left flex items-center gap-4 hover:bg-[#F7F9FB] transition-colors cursor-pointer"
+                  onClick={() => setLocation("/scholarships")}
+                  className="text-xs font-bold text-accent hover:underline cursor-pointer"
                 >
-                  <div className="h-11 w-11 rounded-xl border border-brand-hairline bg-[#EFF4F8] flex items-center justify-center shrink-0 text-accent group-hover:border-accent group-hover:bg-accent group-hover:text-white transition-colors">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="font-bold text-sm text-primary group-hover:text-accent transition-colors">{item.title}</p>
-                    <p className="text-xs text-muted-foreground mt-0.5 leading-snug">{item.desc}</p>
-                  </div>
+                  Check eligibility &amp; deadlines →
                 </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 09. How the Admission Process Works */}
+      <JourneyTimeline />
+
+      {/* 10. Verified Student Success Stories */}
+      <TestimonialsPremium />
+
+      {/* 11. Parent Guidance Section */}
+      <section id="parent-guidance" className="py-16 bg-white border-y border-brand-hairline">
+        <div className="container">
+          <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent mb-2">
+                For Parents &amp; Families in Tamil Nadu
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-primary mb-4">
+                Transparent Guidance Parents Can Trust
+              </h2>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+                Sending your son or daughter abroad is a major family decision. Our counsellors walk parents through university credibility, total INR expenses, education loan documentation, accommodation safety, and post-study options — in Tamil or English.
+              </p>
+              <div className="space-y-3">
+                {[
+                  "Joint parent-student counselling (in-person in Tiruchengode or online)",
+                  "Clear breakdown of tuition, living costs, and education loan options",
+                  "Verified university accommodation & pre-departure orientation",
+                ].map((pt) => (
+                  <div key={pt} className="flex items-start gap-2.5 text-sm text-primary">
+                    <CheckCircle2 className="w-4 h-4 text-accent mt-0.5 shrink-0" />
+                    <span>{pt}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="rounded-2xl border border-brand-hairline bg-[#F7F9FB] p-6 sm:p-8 space-y-4">
+              <GraduationCap className="w-8 h-8 text-accent" />
+              <h3 className="text-lg font-bold text-primary">Speak With a Counsellor Together</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Book a family counselling call in Tamil or English, or message our Tiruchengode desk on WhatsApp.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  onClick={() => setLocation("/book-consultation")}
+                  className="brand-cta rounded-full px-5 py-2.5 text-xs font-bold text-white cursor-pointer"
+                >
+                  Book Family Consultation
+                </Button>
+                <a
+                  href={buildWhatsAppUrl({ office: "india", context: "general" })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#25D366]/50 bg-white px-4 py-2 text-xs font-bold text-[#147a3b] hover:bg-[#25D366]/10"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" /> WhatsApp Tamil/English Desk
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 12. Meet Our Counsellors */}
+      <section className="py-16 bg-brand-subtle">
+        <div className="container">
+          <div className="text-center mb-10">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent mb-2">
+              Leadership &amp; Counselling Desk
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-primary">Meet Our Team</h2>
+            <p className="text-sm text-muted-foreground max-w-xl mx-auto mt-2">
+              Dedicated advisors supporting students from Tiruchengode and across Tamil Nadu with admissions, scholarships, and visa preparation.
+            </p>
+          </div>
+          <div className="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {[
+              {
+                name: "Dr. K. Chandrakumar",
+                role: "Director & Principal Advisor",
+                desc: "Guides students and families on academic pathway selection, university suitability, and ethical admissions planning.",
+                image: "/assets/Chandrakumar.jpg",
+              },
+              {
+                name: "Vijaya",
+                role: "Senior Admissions & Student Support",
+                desc: "Supports students with profile reviews, application documentation, scholarship checks, and pre-departure preparation.",
+                image: "/assets/Vijaya.jpg",
+              },
+            ].map((member) => (
+              <div
+                key={member.name}
+                className="rounded-2xl border border-brand-hairline bg-white p-6 flex items-center gap-4 shadow-xs"
+              >
+                <div className="h-16 w-16 rounded-full bg-primary/10 overflow-hidden shrink-0 flex items-center justify-center text-primary font-bold text-lg">
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className="h-full w-full object-cover"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
+                  />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-primary">{member.name}</h3>
+                  <p className="text-xs font-semibold text-accent mb-1">{member.role}</p>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{member.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 13. Upcoming Webinars and Counselling Events */}
+      <section className="py-14 bg-white border-y border-brand-hairline">
+        <div className="container">
+          <div className="max-w-5xl mx-auto rounded-2xl border border-brand-hairline bg-[#F7F9FB] p-7 sm:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-3 py-1 text-[11px] font-bold text-accent mb-3">
+                <Calendar className="w-3.5 h-3.5" /> 2027 Campus &amp; Online Events
+              </span>
+              <h2 className="text-xl sm:text-2xl font-bold text-primary mb-2">
+                Nawins Global Education &amp; Career Roadshow 2027
+              </h2>
+              <p className="text-sm text-muted-foreground max-w-xl">
+                Register for upcoming study abroad awareness seminars, scholarship &amp; budget workshops, and 1-on-1 profile assessments across Tamil Nadu colleges and online.
+              </p>
+            </div>
+            <Button
+              onClick={() => setLocation("/college-connect")}
+              className="brand-cta rounded-full px-6 py-5 text-sm font-bold text-white shrink-0 cursor-pointer"
+            >
+              View Events &amp; Register <ArrowRight className="w-4 h-4 ml-2" />
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* 14. Frequently Asked Questions */}
+      <section className="py-16 bg-brand-subtle">
+        <div className="container max-w-3xl mx-auto">
+          <div className="text-center mb-8">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent mb-2">
+              Common Questions
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-primary">
+              Frequently Asked Questions
+            </h2>
+          </div>
+          <div className="space-y-3">
+            {HOME_FAQS.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={item.q}
+                  className="rounded-2xl border border-brand-hairline bg-white overflow-hidden"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-primary hover:bg-[#F7F9FB] transition-colors cursor-pointer"
+                  >
+                    <span>{item.q}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-accent shrink-0 transition-transform ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-4 text-xs sm:text-sm text-muted-foreground leading-relaxed border-t border-brand-hairline/60 pt-3">
+                      {item.a}
+                    </div>
+                  )}
+                </div>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* IDP-Style Homepage Flow — 100% Original Nawins Content */}
-      <Reveal><Destinations /></Reveal>
-      <Reveal><SubjectDiscovery /></Reveal>
-      <Reveal><ServicesGrid /></Reveal>
-      <Reveal><StudentEssentialsStrip /></Reveal>
-      <Reveal><PartnersWall /></Reveal>
-      <Reveal><JourneyTimeline /></Reveal>
-      <Reveal><TestimonialsPremium /></Reveal>
-      <Reveal><ContactFormPremium /></Reveal>
+      {/* 15. Final Student Enquiry CTA */}
+      <ContactFormPremium />
 
-      {/* CTA Section */}
-      <section className="py-20 bg-white">
-        <div className="container">
-          <CTASection
-            title="Ready to Start Your Study Abroad Journey?"
-            subtitle="Get expert guidance from our counselors and turn your dreams into reality"
-          />
-        </div>
-      </section>
+      {/* 16. Comprehensive Footer */}
       <Footer />
     </MotionWrapper>
   );

@@ -8,12 +8,17 @@ import {
   LayoutDashboard, LogOut, Eye, Settings2, MessageSquareQuote, HelpCircle,
   Building2, Globe2, Newspaper, PlusCircle, Trash2, Save, RefreshCw,
   UserCheck, UserPlus, Users, Copy, CheckCircle2, Send, ExternalLink, GraduationCap, Clock, Check,
+  BarChart3, ClipboardList,
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
+import AdmissionsCrmTab from "@/components/admin/AdmissionsCrmTab";
+import CeoRevenueTab from "@/components/admin/CeoRevenueTab";
 
 // Admin password is verified server-side against BLOG_ADMIN_PASSWORD.
 
 const TABS = [
+  { id: "crm", label: "Admissions CRM", icon: ClipboardList },
+  { id: "revenue", label: "CEO Revenue", icon: BarChart3 },
   { id: "clients", label: "⚡ Client ID Hub", icon: UserCheck },
   { id: "settings", label: "Stats & Contact", icon: Settings2 },
   { id: "testimonials", label: "Testimonials", icon: MessageSquareQuote },
@@ -29,7 +34,7 @@ export default function AdminDashboard() {
   const [, setLocation] = useLocation();
   const [authed, setAuthed] = useState(false);
   const [pw, setPw] = useState("");
-  const [activeTab, setActiveTab] = useState<TabId>("clients");
+  const [activeTab, setActiveTab] = useState<TabId>("crm");
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -101,6 +106,8 @@ export default function AdminDashboard() {
           ))}
         </div>
 
+        {activeTab === "crm" && <AdmissionsCrmTab password={pw} />}
+        {activeTab === "revenue" && <CeoRevenueTab password={pw} />}
         {activeTab === "clients" && <ClientHubTab password={pw} />}
         {activeTab === "settings" && <SettingsTab password={pw} />}
         {activeTab === "testimonials" && <TestimonialsTab password={pw} />}

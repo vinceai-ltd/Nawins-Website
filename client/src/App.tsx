@@ -4,6 +4,7 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import React, { Suspense } from "react";
 import NawinsAssistant from "@/components/shared/NawinsAssistant";
+import MobileStickyBar from "@/components/shared/MobileStickyBar";
 import CookieConsent from "@/components/shared/CookieConsent";
 import PageLoader from "@/components/shared/PageLoader";
 import ScrollProgress from "@/components/shared/ScrollProgress";
@@ -60,6 +61,13 @@ const StudyInUSA = React.lazy(() => import("./pages/destinations/StudyInUSAPage"
 const StudyInUAE = React.lazy(() => import("./pages/destinations/StudyInUAEPage"));
 const TrackStatusPage = React.lazy(() => import("./pages/TrackStatusPage"));
 const PartnerLeadPage = React.lazy(() => import("./pages/PartnerLeadPage"));
+const BudgetCalculatorPage = React.lazy(() => import("./pages/BudgetCalculatorPage"));
+const CountryComparisonPage = React.lazy(() => import("./pages/CountryComparisonPage"));
+const IntakePlannerPage = React.lazy(() => import("./pages/IntakePlannerPage"));
+const CollegeConnectPage = React.lazy(() => import("./pages/CollegeConnectPage"));
+const PartnersPage = React.lazy(() => import("./pages/PartnersPage"));
+const TamilNaduCityPage = React.lazy(() => import("./pages/local/TamilNaduCityPage"));
+const TamilHomePage = React.lazy(() => import("./pages/TamilHomePage"));
 
 function Router() {
   return (
@@ -133,6 +141,14 @@ function Router() {
         <Route path="/study-in-switzerland" component={StudyInSwitzerland} />
         <Route path="/study-in-usa" component={StudyInUSA} />
         <Route path="/study-in-uae" component={StudyInUAE} />
+        <Route path="/budget-calculator" component={BudgetCalculatorPage} />
+        <Route path="/country-comparison" component={CountryComparisonPage} />
+        <Route path="/intake-planner" component={IntakePlannerPage} />
+        <Route path="/college-connect" component={CollegeConnectPage} />
+        <Route path="/partners" component={PartnersPage} />
+        <Route path="/partner-with-us" component={PartnersPage} />
+        <Route path="/study-abroad-consultants/:city" component={TamilNaduCityPage} />
+        <Route path="/ta" component={TamilHomePage} />
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />
       </Switch>
@@ -159,6 +175,7 @@ function App() {
               <Router />
             </main>
             <NawinsAssistant />
+            <MobileStickyBar />
             <CookieConsent />
             <PageLoader />
           </TooltipProvider>

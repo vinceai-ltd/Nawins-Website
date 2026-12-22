@@ -321,3 +321,131 @@ export const studentDocuments = mysqlTable("student_documents", {
 
 export type StudentDocument = typeof studentDocuments.$inferSelect;
 export type InsertStudentDocument = typeof studentDocuments.$inferInsert;
+
+// ─── Admissions CRM: Student Leads & Activity Timeline ───────────────────
+export const studentLeads = mysqlTable("student_leads", {
+  id: int("id").autoincrement().primaryKey(),
+  referenceNumber: varchar("referenceNumber", { length: 40 }).notNull().unique(),
+  category: mysqlEnum("category", [
+    "Student Admissions",
+    "College Collaboration",
+    "University Partnership",
+    "Business Proposal",
+    "Careers",
+    "General Support",
+    "Spam",
+  ]).default("Student Admissions").notNull(),
+  studentName: varchar("studentName", { length: 255 }).notNull(),
+  phone: varchar("phone", { length: 30 }).notNull(),
+  email: varchar("email", { length: 255 }),
+  qualification: varchar("qualification", { length: 120 }),
+  preferredCourse: varchar("preferredCourse", { length: 255 }),
+  preferredDestination: varchar("preferredDestination", { length: 120 }),
+  preferredIntake: varchar("preferredIntake", { length: 60 }),
+  budgetRange: varchar("budgetRange", { length: 100 }),
+  leadSource: varchar("leadSource", { length: 120 }).default("Website"),
+  campaign: varchar("campaign", { length: 120 }),
+  landingPage: varchar("landingPage", { length: 255 }),
+  utmSource: varchar("utmSource", { length: 120 }),
+  utmMedium: varchar("utmMedium", { length: 120 }),
+  utmCampaign: varchar("utmCampaign", { length: 120 }),
+  utmContent: varchar("utmContent", { length: 120 }),
+  assignedCounsellor: varchar("assignedCounsellor", { length: 120 }),
+  status: mysqlEnum("status", [
+    "New Lead",
+    "Assigned",
+    "Contact Attempted",
+    "Contacted",
+    "Qualified",
+    "Counselling Booked",
+    "Counselling Completed",
+    "Documents Pending",
+    "Application Started",
+    "Application Submitted",
+    "Offer Received",
+    "Deposit Paid",
+    "Visa Applied",
+    "Visa Approved",
+    "Enrolled",
+    "Commission Pending",
+    "Revenue Received",
+    "Deferred",
+    "Lost",
+    "Invalid or Spam",
+  ]).default("New Lead").notNull(),
+  nextFollowUp: timestamp("nextFollowUp"),
+  lastContactDate: timestamp("lastContactDate"),
+  internalNotes: text("internalNotes"),
+  lostReason: varchar("lostReason", { length: 255 }),
+  consentGiven: int("consentGiven").default(1).notNull(),
+  consentTimestamp: timestamp("consentTimestamp").defaultNow().notNull(),
+  notificationStatus: mysqlEnum("notificationStatus", ["sent", "pending_retry", "skipped"]).default("pending_retry").notNull(),
+  notificationAttempts: int("notificationAttempts").default(0).notNull(),
+  isSynthetic: int("isSynthetic").default(0).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type StudentLead = typeof studentLeads.$inferSelect;
+export type InsertStudentLead = typeof studentLeads.$inferInsert;
+
+export const leadActivities = mysqlTable("lead_activities", {
+  id: int("id").autoincrement().primaryKey(),
+  leadId: int("leadId").notNull(),
+  referenceNumber: varchar("referenceNumber", { length: 40 }).notNull(),
+  actor: varchar("actor", { length: 120 }).default("System").notNull(),
+  action: varchar("action", { length: 120 }).notNull(),
+  details: text("details"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type LeadActivity = typeof leadActivities.$inferSelect;
+export type InsertLeadActivity = typeof leadActivities.$inferInsert;
+
+// ─── CEO Revenue Tracking ────────────────────────────────────────────────
+export const revenueRecords = mysqlTable("revenue_records", {
+  id: int("id").autoincrement().primaryKey(),
+  universityName: varchar("universityName", { length: 255 }).notNull(),
+  studentReference: varchar("studentReference", { length: 40 }).notNull(),
+  intake: varchar("intake", { length: 60 }).notNull(),
+  expectedCommission: varchar("expectedCommission", { length: 40 }).default("0").notNull(),
+  currency: varchar("currency", { length: 10 }).default("INR").notNull(),
+  expectedPaymentDate: timestamp("expectedPaymentDate"),
+  receivedAmount: varchar("receivedAmount", { length: 40 }).default("0").notNull(),
+  receivedDate: timestamp("receivedDate"),
+  refundsOrClawbacks: varchar("refundsOrClawbacks", { length: 40 }).default("0").notNull(),
+  notes: text("notes"),
+  isSynthetic: int("isSynthetic").default(0).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type RevenueRecord = typeof revenueRecords.$inferSelect;
+export type InsertRevenueRecord = typeof revenueRecords.$inferInsert;
+
+// ─── College Connect & Roadshow 2027 ─────────────────────────────────────
+export const roadshowRegistrations = mysqlTable("roadshow_registrations", {
+  id: int("id").autoincrement().primaryKey(),
+  referenceNumber: varchar("referenceNumber", { length: 40 }).notNull().unique(),
+  registrationType: mysqlEnum("registrationType", [
+    "college_workshop",
+    "student_counselling",
+    "student_event",
+  ]).notNull(),
+  fullName: varchar("fullName", { length: 255 }).notNull(),
+  phone: varchar("phone", { length: 30 }).notNull(),
+  email: varchar("email", { length: 255 }),
+  collegeName: varchar("collegeName", { length: 255 }),
+  campaignId: varchar("campaignId", { length: 120 }),
+  eventId: varchar("eventId", { length: 120 }),
+  registrationSource: varchar("registrationSource", { length: 120 }),
+  counsellingInterest: varchar("counsellingInterest", { length: 255 }),
+  destination: varchar("destination", { length: 120 }),
+  qualification: varchar("qualification", { length: 120 }),
+  isSynthetic: int("isSynthetic").default(0).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type RoadshowRegistration = typeof roadshowRegistrations.$inferSelect;
+export type InsertRoadshowRegistration = typeof roadshowRegistrations.$inferInsert;
+

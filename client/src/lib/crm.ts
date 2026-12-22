@@ -41,20 +41,24 @@ export function embedHubSpotForm(formId: string, containerId: string) {
 }
 
 export function trackLeadCapture(leadData: {
-  name: string;
-  email: string;
+  name?: string;
+  email?: string;
   phone?: string;
   preferredCourse?: string;
   university?: string;
+  destination?: string;
+  referenceNumber?: string;
 }) {
-  trackEvent("lead_capture", leadData);
-
-  // If HubSpot is available, send lead data to HubSpot
-  if ((window as any).hbspt) {
-    (window as any).hbspt.identify({
-      ...leadData,
-    });
-  }
+  // Never transmit PII (name, email, phone) to third-party analytics platforms
+  trackEvent(
+    "student_lead_saved",
+    {
+      preferredCourse: leadData.preferredCourse,
+      university: leadData.university,
+      destination_interest: leadData.destination,
+    },
+    leadData.referenceNumber ? { dedupeKey: leadData.referenceNumber } : undefined
+  );
 }
 
 export function trackPageview(pageName: string, properties?: Record<string, any>) {

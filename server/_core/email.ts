@@ -13,6 +13,7 @@ export type SendCareersNotificationEmailInput = {
 };
 
 export type SendLeadEmailInput = {
+  referenceNumber?: string | null;
   name: string;
   email: string;
   phone?: string | null;
@@ -150,6 +151,7 @@ export async function sendLeadNotificationEmail(input: SendLeadEmailInput): Prom
 
     const text = [
       "New Lead Received — Nawins Education",
+      input.referenceNumber ? `Reference: ${input.referenceNumber}` : "",
       "",
       `Name: ${input.name}`,
       `Email: ${input.email}`,
@@ -163,14 +165,14 @@ export async function sendLeadNotificationEmail(input: SendLeadEmailInput): Prom
       "",
       `Submitted At: ${new Date().toISOString()}`,
     ]
-      .filter((line) => line !== undefined)
+      .filter((line) => line !== undefined && line !== "")
       .join("\n");
 
     await setup.transporter.sendMail({
       from: `"Nawins Education Desk" <${setup.cfg.from}>`,
       to: setup.cfg.adminTo,
-      replyTo: input.email,
-      subject: `[Nawins Lead] ${input.subject || "New Enquiry"} — ${input.name}`,
+      replyTo: input.email !== "Not provided" ? input.email : undefined,
+      subject: `[Nawins Lead${input.referenceNumber ? ` ${input.referenceNumber}` : ""}] ${input.subject || "New Enquiry"} — ${input.name}`,
       text,
     });
     return true;
@@ -187,6 +189,7 @@ export async function sendStudentConfirmationEmail(input: {
   name: string;
   email: string;
   subject?: string | null;
+  referenceNumber?: string | null;
 }): Promise<boolean> {
   if (!input.email || input.email.includes("@referral.")) return false;
 
@@ -199,15 +202,18 @@ export async function sendStudentConfirmationEmail(input: {
       `Dear ${firstName},`,
       "",
       "Thank you for contacting Nawins Education — Global Education Consultants.",
+      input.referenceNumber ? `Your Enquiry Reference Number is: ${input.referenceNumber}` : "",
       `We have received your request regarding "${input.subject || "Study Abroad Counselling"}".`,
-      "A senior admissions counselor from our Tiruchengode or London desk will review your profile and reach out within 24 hours.",
+      "A senior admissions counselor from our team will review your profile and reach out within 24 hours.",
       "",
       "Direct Helpline: +91 99437 38177 (India) | +44 77780 99414 (UK)",
-      "Website: https://www.nawinsedutech.com",
+      "Website: https://www.nawinseducation.com",
       "",
       "Warm regards,",
       "Nawins Education Admissions Desk",
-    ].join("\n");
+    ]
+      .filter(Boolean)
+      .join("\n");
 
     await setup.transporter.sendMail({
       from: `"Nawins Education" <${setup.cfg.from}>`,

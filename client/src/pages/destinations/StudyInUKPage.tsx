@@ -117,12 +117,12 @@ export default function StudyInUK() {
                     <p className="text-[#FAF8F5]/80">In Top 10 Global</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white">98%</p>
-                    <p className="text-[#FAF8F5]/80">Graduate Employment</p>
+                    <p className="text-2xl sm:text-3xl font-normal tracking-[-0.025em] text-white">1 Year</p>
+                    <p className="text-[#FAF8F5]/80 text-xs mt-1">Taught Master's Duration</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white">2 Years</p>
-                    <p className="text-[#FAF8F5]/80">Post-Study Work Visa</p>
+                    <p className="text-2xl sm:text-3xl font-normal tracking-[-0.025em] text-white">18 Months</p>
+                    <p className="text-[#FAF8F5]/80 text-xs mt-1">Graduate Visa (from Jan 2027)*</p>
                   </div>
                 </div>
               </Card>

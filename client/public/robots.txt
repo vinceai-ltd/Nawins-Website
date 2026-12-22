@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
-Sitemap: https://nawinseducation.com/sitemap.xml
+Sitemap: https://www.nawinseducation.com/sitemap.xml
+
 

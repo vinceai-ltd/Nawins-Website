@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { X, Cookie, ShieldCheck, BarChart3 } from "lucide-react";
 import { useLocation } from "wouter";
+import { applyConsentToPlatforms } from "@/lib/analytics";
 
 const STORAGE_KEY = "nawins_cookie_consent";
 
@@ -31,7 +32,9 @@ export default function CookieConsent() {
 
   useEffect(() => {
     const existing = loadConsent();
-    if (!existing || !existing.decided) {
+    if (existing?.decided) {
+      applyConsentToPlatforms(existing);
+    } else {
       // Show banner after a short delay so it doesn't flash immediately
       const t = setTimeout(() => setVisible(true), 1200);
       return () => clearTimeout(t);
@@ -39,17 +42,23 @@ export default function CookieConsent() {
   }, []);
 
   const accept = () => {
-    saveConsent({ analytics: true, marketing: true, decided: true });
+    const state = { analytics: true, marketing: true, decided: true };
+    saveConsent(state);
+    applyConsentToPlatforms(state);
     setVisible(false);
   };
 
   const reject = () => {
-    saveConsent({ analytics: false, marketing: false, decided: true });
+    const state = { analytics: false, marketing: false, decided: true };
+    saveConsent(state);
+    applyConsentToPlatforms(state);
     setVisible(false);
   };
 
   const saveCustom = () => {
-    saveConsent({ analytics, marketing, decided: true });
+    const state = { analytics, marketing, decided: true };
+    saveConsent(state);
+    applyConsentToPlatforms(state);
     setVisible(false);
   };
 
@@ -57,7 +66,7 @@ export default function CookieConsent() {
 
   return (
     <div
-      className="fixed bottom-4 left-4 right-4 md:left-6 md:right-auto md:max-w-md z-[9999] animate-in slide-in-from-bottom-4 duration-500"
+      className="fixed bottom-20 md:bottom-4 left-4 right-4 md:left-6 md:right-auto md:max-w-md z-[9999] animate-in slide-in-from-bottom-4 duration-500"
       role="dialog"
       aria-modal="true"
       aria-label="Cookie consent"
@@ -71,7 +80,7 @@ export default function CookieConsent() {
             </div>
             <div>
               <p className="font-bold text-sm text-brand-ink">Cookie Preferences</p>
-              <p className="text-[11px] text-muted-foreground">Nawins Education · nawinsedutech.com</p>
+              <p className="text-[11px] text-muted-foreground">Nawins Education · www.nawinseducation.com</p>
             </div>
           </div>
           <button

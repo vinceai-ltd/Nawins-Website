@@ -20,6 +20,23 @@ import { upsertContactAndCreateDeal, upsertContactOnly } from "../_core/hubspot"
 import { sendAutomationWebhook } from "../_core/crm";
 import { sendLeadNotificationEmail, sendStudentConfirmationEmail, getSmtpConfig } from "../_core/email";
 import { clientManagerRouter } from "./clientManager.router";
+import { checkRateLimit, detectSpamSubmission } from "../_core/rateLimit";
+import { normalizeInternationalPhone } from "../../shared/nawinsConfig";
+import {
+  LEAD_CATEGORIES,
+  LEAD_STAGES,
+  createOrDeduplicateLead,
+  createRevenueRecord,
+  createRoadshowRegistration,
+  getBusinessTargets,
+  listLeadActivities,
+  listLeads,
+  listRevenueRecords,
+  listRoadshowRegistrations,
+  updateBusinessTargets,
+  updateLeadDetails,
+  updateLeadNotificationStatus,
+} from "../services/crmStore";
 
 function resolveHubspotRouteKey(source?: string): "contact" | "premium-home-form" | "book-consultation" | "careers" {
   const normalized = (source || "").toLowerCase();
@@ -33,12 +50,12 @@ function resolveHubspotRouteKey(source?: string): "contact" | "premium-home-form
 // NOTE: this mirrors the client-side gate in BlogAdminPage.tsx. Set
 // BLOG_ADMIN_PASSWORD in the environment before client handover so the
 // password isn't shipped as a hardcoded string.
-const BLOG_ADMIN_PASSWORD = process.env.BLOG_ADMIN_PASSWORD;
 function assertBlogAdmin(password: string) {
-  if (!BLOG_ADMIN_PASSWORD) {
+  const expected = process.env.BLOG_ADMIN_PASSWORD;
+  if (!expected) {
     throw new Error("BLOG_ADMIN_PASSWORD is not configured on the server");
   }
-  if (password !== BLOG_ADMIN_PASSWORD) {
+  if (password !== expected) {
     throw new Error("Invalid admin password");
   }
 }
@@ -57,15 +74,13 @@ function inspectSettledDelivery(
     const target = targets[idx] ?? `target_${idx}`;
     if (res.status === "rejected") {
       console.error(`[${context}] ${target} failed:`, res.reason);
-    } else if (res.value === false) {
-      console.warn(`[${context}] ${target} returned false (unconfigured or skipped)`);
+    } else if (res.value === false || res.value === null || res.value === undefined) {
+      console.warn(`[${context}] ${target} did not deliver (${String(res.value)})`);
     } else {
       succeeded++;
     }
   });
-  if (succeeded === 0) {
-    throw new Error(`[${context}] All downstream delivery targets failed or are unconfigured.`);
-  }
+  return succeeded;
 }
 
 export const appRouter = router({
@@ -92,101 +107,194 @@ export const appRouter = router({
   inquiries: router({
     create: publicProcedure
       .input(z.object({
-        name: z.string().min(1),
-        email: z.string().email().optional().nullable(),
-        phone: z.string().optional(),
-        subject: z.string().optional(),
-        preferredCourse: z.string().optional(),
-        lead_source: z.string().optional(),
-        job_role: z.string().optional(),
-        landing_page: z.string().optional(),
+        name: z.string().trim().min(2, "Please enter your full name"),
+        email: z.string().trim().email("Please enter a valid email address").optional().nullable().or(z.literal("")),
+        phone: z.string().trim().optional(),
+        qualification: z.string().trim().optional(),
+        preferredDestination: z.string().trim().optional(),
+        preferredIntake: z.string().trim().optional(),
+        budgetRange: z.string().trim().optional(),
+        subject: z.string().trim().optional(),
+        preferredCourse: z.string().trim().optional(),
+        lead_source: z.string().trim().optional(),
+        job_role: z.string().trim().optional(),
+        landing_page: z.string().trim().optional(),
         message: z.string().max(2000).optional(),
         intakeYear: z.number().optional(),
-        utm_source: z.string().optional(),
-        utm_medium: z.string().optional(),
-        utm_campaign: z.string().optional(),
-        utm_term: z.string().optional(),
-        utm_content: z.string().optional(),
+        utm_source: z.string().trim().optional(),
+        utm_medium: z.string().trim().optional(),
+        utm_campaign: z.string().trim().optional(),
+        utm_term: z.string().trim().optional(),
+        utm_content: z.string().trim().optional(),
+        category: z.enum(LEAD_CATEGORIES).optional(),
+        consentGiven: z.boolean().optional(),
+        honeypot: z.string().optional(),
+        isSynthetic: z.boolean().optional(),
         commissionPartner: z.enum(["ConnectedHE", "GeeBee", "Edvoy", "AHZ", "Direct", "Other"]).optional(),
       }))
-      .mutation(async ({ input }) => {
-        const subject = input.subject || input.preferredCourse || "General Inquiry";
+      .mutation(async ({ input, ctx }) => {
+        // 1. Spam & rate-limit checks
+        const spam = detectSpamSubmission({
+          honeypot: input.honeypot,
+          name: input.name,
+          message: input.message,
+        });
+        if (spam.isSpam) {
+          throw new Error("Submission could not be accepted. Please contact us via WhatsApp if this is an error.");
+        }
+
+        const clientIp =
+          (ctx.req?.headers?.["x-forwarded-for"] as string | undefined)?.split(",")[0]?.trim() ||
+          ctx.req?.ip ||
+          "unknown";
+        const rateKey = `inquiries:${clientIp}:${input.phone || input.email || input.name}`;
+        if (!input.isSynthetic) {
+          const rl = checkRateLimit(rateKey, { maxRequests: 10, windowMs: 10 * 60 * 1000 });
+          if (!rl.allowed) {
+            throw new Error(`Too many requests. Please wait ${rl.retryAfterSeconds} seconds before trying again.`);
+          }
+        }
+
+        // 2. Phone normalization & validation
+        let normalizedPhone = input.phone?.trim() || "";
+        if (normalizedPhone) {
+          const parsed = normalizeInternationalPhone(normalizedPhone);
+          if (!parsed) {
+            throw new Error("Please enter a valid mobile or WhatsApp number with country code (e.g. +91 99437 38177).");
+          }
+          normalizedPhone = parsed;
+        }
+        const emailOrEmpty = (input.email || "").trim();
+        if (!normalizedPhone && !emailOrEmpty) {
+          throw new Error("Please provide a valid WhatsApp/mobile number or email address.");
+        }
+
+        const subject = input.subject || input.preferredCourse || "Free Study Abroad Assessment";
         const routeKey = resolveHubspotRouteKey(input.lead_source || subject);
-        const emailOrEmpty = input.email || "";
 
-        const results = await Promise.allSettled([
-          createInquiry({
-            name: input.name,
-            email: emailOrEmpty,
-            phone: input.phone,
-            preferredCourse: subject,
-            message: input.message,
-            intakeYear: input.intakeYear,
-          }),
-          emailOrEmpty
-            ? upsertContactAndCreateDeal({
-                routeKey,
-                lead: {
-                  fullName: input.name,
+        // 3. Durable persistence FIRST — succeeds independently of email/webhook delivery
+        const { lead, isDuplicate, storage } = await createOrDeduplicateLead({
+          category: input.category ?? "Student Admissions",
+          studentName: input.name,
+          phone: normalizedPhone || "Not provided",
+          email: emailOrEmpty || null,
+          qualification: input.qualification || null,
+          preferredCourse: input.preferredCourse || input.subject || null,
+          preferredDestination: input.preferredDestination || null,
+          preferredIntake: input.preferredIntake || (input.intakeYear ? `Intake ${input.intakeYear}` : null),
+          budgetRange: input.budgetRange || null,
+          leadSource: input.lead_source || "Website",
+          campaign: input.utm_campaign || null,
+          landingPage: input.landing_page || null,
+          utmSource: input.utm_source || null,
+          utmMedium: input.utm_medium || null,
+          utmCampaign: input.utm_campaign || null,
+          utmContent: input.utm_content || null,
+          internalNotes: input.message || null,
+          consentGiven: input.consentGiven !== false,
+          isSynthetic: Boolean(input.isSynthetic),
+        });
+
+        // Also mirror to legacy `inquiries` MySQL table if DB is available (non-fatal)
+        await createInquiry({
+          name: input.name,
+          email: emailOrEmpty,
+          phone: normalizedPhone || undefined,
+          preferredCourse: subject,
+          message: `[${lead.referenceNumber}] ${input.message || ""}`.trim(),
+          intakeYear: input.intakeYear,
+        });
+
+        // 4. Fan-out notifications (skip real external sends for synthetic test records)
+        let notificationStatus: "sent" | "pending_retry" | "skipped" = "skipped";
+        if (!input.isSynthetic) {
+          const notifyResults = await Promise.allSettled([
+            emailOrEmpty
+              ? upsertContactAndCreateDeal({
+                  routeKey,
+                  lead: {
+                    fullName: input.name,
+                    email: emailOrEmpty,
+                    phone: normalizedPhone || undefined,
+                    subject,
+                    message: `[${lead.referenceNumber}] ${input.message || ""}`.trim(),
+                    intakeYear: input.intakeYear,
+                    lead_source: input.lead_source || "Website",
+                    job_role: input.job_role,
+                    landing_page: input.landing_page,
+                    utm_source: input.utm_source,
+                    utm_medium: input.utm_medium,
+                    utm_campaign: input.utm_campaign,
+                    commissionPartner: input.commissionPartner,
+                  },
+                })
+              : Promise.resolve(false),
+            sendLeadNotificationEmail({
+              referenceNumber: lead.referenceNumber,
+              name: input.name,
+              email: emailOrEmpty || "Not provided",
+              phone: normalizedPhone || undefined,
+              subject,
+              source: input.lead_source || "Website",
+              message: [
+                input.qualification ? `Qualification: ${input.qualification}` : "",
+                input.preferredDestination ? `Destination: ${input.preferredDestination}` : "",
+                input.message || "",
+              ]
+                .filter(Boolean)
+                .join("\n"),
+              utmSource: input.utm_source,
+              utmMedium: input.utm_medium,
+              utmCampaign: input.utm_campaign,
+            }),
+            emailOrEmpty
+              ? sendStudentConfirmationEmail({
+                  name: input.name,
                   email: emailOrEmpty,
-                  phone: input.phone,
                   subject,
-                  message: input.message,
-                  intakeYear: input.intakeYear,
-                  lead_source: input.lead_source || "Website",
-                  job_role: input.job_role,
-                  landing_page: input.landing_page,
-                  utm_source: input.utm_source,
-                  utm_medium: input.utm_medium,
-                  utm_campaign: input.utm_campaign,
-                  commissionPartner: input.commissionPartner,
-                },
-              })
-            : Promise.resolve(false),
-          sendLeadNotificationEmail({
-            name: input.name,
-            email: emailOrEmpty || "Not provided",
-            phone: input.phone,
-            subject,
-            source: input.lead_source || "Website",
-            message: input.message,
-            utmSource: input.utm_source,
-            utmMedium: input.utm_medium,
-            utmCampaign: input.utm_campaign,
-          }),
-          emailOrEmpty
-            ? sendStudentConfirmationEmail({
-                name: input.name,
-                email: emailOrEmpty,
-                subject,
-              })
-            : Promise.resolve(false),
-          sendAutomationWebhook("INQUIRY_CREATED", {
-            name: input.name,
-            email: emailOrEmpty || "Not provided",
-            phone: input.phone || "Not provided",
-            subject,
-            preferredCourse: input.preferredCourse,
-            intakeYear: input.intakeYear,
-            commissionPartner: input.commissionPartner,
-            message: (input.message || "").slice(0, 300),
-            lead_source: input.lead_source || "Website",
-            landing_page: input.landing_page,
-            utm_source: input.utm_source,
-            utm_medium: input.utm_medium,
-            utm_campaign: input.utm_campaign,
-            utm_term: input.utm_term,
-            utm_content: input.utm_content,
-            time: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
-          }),
-        ]);
-        inspectSettledDelivery(
-          "inquiries.create",
-          ["db", "hubspot", "adminEmail", "studentEmail", "webhook"],
-          results
-        );
+                  referenceNumber: lead.referenceNumber,
+                })
+              : Promise.resolve(false),
+            sendAutomationWebhook("INQUIRY_CREATED", {
+              referenceNumber: lead.referenceNumber,
+              name: input.name,
+              email: emailOrEmpty || "Not provided",
+              phone: normalizedPhone || "Not provided",
+              qualification: input.qualification,
+              preferredDestination: input.preferredDestination,
+              subject,
+              preferredCourse: input.preferredCourse,
+              intakeYear: input.intakeYear,
+              commissionPartner: input.commissionPartner,
+              message: (input.message || "").slice(0, 300),
+              lead_source: input.lead_source || "Website",
+              landing_page: input.landing_page,
+              utm_source: input.utm_source,
+              utm_medium: input.utm_medium,
+              utm_campaign: input.utm_campaign,
+              utm_term: input.utm_term,
+              utm_content: input.utm_content,
+              time: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+            }),
+          ]);
+          const deliveredCount = inspectSettledDelivery(
+            "inquiries.create",
+            ["hubspot", "adminEmail", "studentEmail", "webhook"],
+            notifyResults
+          );
+          notificationStatus = deliveredCount > 0 ? "sent" : "pending_retry";
+          await updateLeadNotificationStatus(lead.referenceNumber, notificationStatus, 1);
+        } else {
+          await updateLeadNotificationStatus(lead.referenceNumber, "skipped", 0);
+        }
 
-        return { success: true } as const;
+        return {
+          success: true,
+          referenceNumber: lead.referenceNumber,
+          isDuplicate,
+          notificationStatus,
+          storage,
+        } as const;
       }),
   }),
  
@@ -543,6 +651,265 @@ export const appRouter = router({
 
   // Instant B2C Student & B2B Partner Hub
   clientManager: clientManagerRouter,
+
+  // Admissions CRM (Stage 7)
+  crm: router({
+    leads: router({
+      list: publicProcedure
+        .input(z.object({
+          password: z.string(),
+          category: z.enum(LEAD_CATEGORIES).optional(),
+          status: z.enum(LEAD_STAGES).optional(),
+          assignedCounsellor: z.string().optional(),
+          search: z.string().optional(),
+          includeSynthetic: z.boolean().optional(),
+        }))
+        .query(async ({ input }) => {
+          assertAdmin(input.password);
+          return await listLeads({
+            category: input.category,
+            status: input.status,
+            assignedCounsellor: input.assignedCounsellor,
+            search: input.search,
+            includeSynthetic: input.includeSynthetic,
+          });
+        }),
+
+      update: publicProcedure
+        .input(z.object({
+          password: z.string(),
+          id: z.number(),
+          status: z.enum(LEAD_STAGES).optional(),
+          category: z.enum(LEAD_CATEGORIES).optional(),
+          assignedCounsellor: z.string().nullable().optional(),
+          nextFollowUp: z.string().nullable().optional(),
+          lastContactDate: z.string().nullable().optional(),
+          internalNotes: z.string().nullable().optional(),
+          lostReason: z.string().nullable().optional(),
+          actor: z.string().optional(),
+        }))
+        .mutation(async ({ input }) => {
+          assertAdmin(input.password);
+          const { password: _pw, id, ...updates } = input;
+          const updated = await updateLeadDetails(id, updates);
+          if (!updated) throw new Error("Lead record not found");
+          return { success: true, lead: updated } as const;
+        }),
+
+      activities: publicProcedure
+        .input(z.object({ password: z.string(), referenceNumber: z.string().optional() }))
+        .query(async ({ input }) => {
+          assertAdmin(input.password);
+          return await listLeadActivities(input.referenceNumber);
+        }),
+
+      exportCsv: publicProcedure
+        .input(z.object({ password: z.string(), includeSynthetic: z.boolean().optional() }))
+        .query(async ({ input }) => {
+          assertAdmin(input.password);
+          const leads = await listLeads({ includeSynthetic: input.includeSynthetic });
+          const headers = [
+            "Reference", "Category", "Student Name", "Phone", "Email", "Qualification",
+            "Preferred Course", "Destination", "Intake", "Budget", "Source", "Campaign",
+            "Landing Page", "Assigned Counsellor", "Status", "Next Follow-up", "Created At",
+          ];
+          const escape = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+          const lines = [
+            headers.join(","),
+            ...leads.map((l) =>
+              [
+                l.referenceNumber, l.category, l.studentName, l.phone, l.email,
+                l.qualification, l.preferredCourse, l.preferredDestination, l.preferredIntake,
+                l.budgetRange, l.leadSource, l.campaign, l.landingPage, l.assignedCounsellor,
+                l.status, l.nextFollowUp, l.createdAt,
+              ]
+                .map(escape)
+                .join(",")
+            ),
+          ];
+          return { csv: lines.join("\n"), count: leads.length };
+        }),
+
+      retryNotifications: publicProcedure
+        .input(z.object({ password: z.string() }))
+        .mutation(async ({ input }) => {
+          assertAdmin(input.password);
+          const pending = (await listLeads({ includeSynthetic: false })).filter(
+            (l) => l.notificationStatus === "pending_retry"
+          );
+          let retried = 0;
+          let sent = 0;
+          for (const lead of pending) {
+            retried++;
+            const ok = await sendLeadNotificationEmail({
+              referenceNumber: lead.referenceNumber,
+              name: lead.studentName,
+              email: lead.email || "Not provided",
+              phone: lead.phone,
+              subject: lead.preferredCourse || "Student Enquiry",
+              source: lead.leadSource || "Website",
+              message: lead.internalNotes,
+              utmSource: lead.utmSource,
+              utmMedium: lead.utmMedium,
+              utmCampaign: lead.utmCampaign,
+            });
+            if (ok) {
+              sent++;
+              await updateLeadNotificationStatus(lead.referenceNumber, "sent", 1);
+            } else {
+              await updateLeadNotificationStatus(lead.referenceNumber, "pending_retry", 1);
+            }
+          }
+          return { success: true, retried, sent };
+        }),
+    }),
+  }),
+
+  // CEO Revenue Dashboard & Business Targets (Stage 8)
+  revenue: router({
+    list: publicProcedure
+      .input(z.object({ password: z.string(), includeSynthetic: z.boolean().optional() }))
+      .query(async ({ input }) => {
+        assertAdmin(input.password);
+        return await listRevenueRecords(Boolean(input.includeSynthetic));
+      }),
+
+    create: publicProcedure
+      .input(z.object({
+        password: z.string(),
+        universityName: z.string().min(1),
+        studentReference: z.string().min(1),
+        intake: z.string().min(1),
+        expectedCommission: z.number().min(0),
+        currency: z.string().default("INR"),
+        expectedPaymentDate: z.string().optional().nullable(),
+        receivedAmount: z.number().min(0).default(0),
+        receivedDate: z.string().optional().nullable(),
+        refundsOrClawbacks: z.number().min(0).default(0),
+        notes: z.string().optional().nullable(),
+        isSynthetic: z.boolean().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        assertAdmin(input.password);
+        const { password: _pw, ...rest } = input;
+        const created = await createRevenueRecord(rest);
+        return { success: true, record: created } as const;
+      }),
+
+    targets: router({
+      get: publicProcedure
+        .input(z.object({ password: z.string() }))
+        .query(({ input }) => {
+          assertAdmin(input.password);
+          return getBusinessTargets();
+        }),
+      update: publicProcedure
+        .input(z.object({
+          password: z.string(),
+          day30EnquiriesMin: z.number().optional(),
+          day30EnquiriesMax: z.number().optional(),
+          day60EnquiriesMin: z.number().optional(),
+          day60EnquiriesMax: z.number().optional(),
+          day60ApplicationsMin: z.number().optional(),
+          day60ApplicationsMax: z.number().optional(),
+          day90Enquiries: z.number().optional(),
+          day90QualifiedLeads: z.number().optional(),
+          day90CounsellingCompleted: z.number().optional(),
+          day90Applications: z.number().optional(),
+          day90Enrolments: z.number().optional(),
+          firstResponseMinutes: z.number().optional(),
+        }))
+        .mutation(({ input }) => {
+          assertAdmin(input.password);
+          const { password: _pw, ...partial } = input;
+          return { success: true, targets: updateBusinessTargets(partial) } as const;
+        }),
+    }),
+  }),
+
+  // College Connect & Roadshow 2027 (Stage 9)
+  roadshow: router({
+    register: publicProcedure
+      .input(z.object({
+        registrationType: z.enum(["college_workshop", "student_counselling", "student_event"]),
+        fullName: z.string().trim().min(2),
+        phone: z.string().trim().min(8),
+        email: z.string().trim().email().optional().nullable().or(z.literal("")),
+        collegeName: z.string().trim().optional(),
+        campaignId: z.string().trim().optional(),
+        eventId: z.string().trim().optional(),
+        registrationSource: z.string().trim().optional(),
+        counsellingInterest: z.string().trim().optional(),
+        destination: z.string().trim().optional(),
+        qualification: z.string().trim().optional(),
+        honeypot: z.string().optional(),
+        isSynthetic: z.boolean().optional(),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        const spam = detectSpamSubmission({ honeypot: input.honeypot, name: input.fullName });
+        if (spam.isSpam) throw new Error("Invalid submission");
+
+        const normalizedPhone = normalizeInternationalPhone(input.phone);
+        if (!normalizedPhone) {
+          throw new Error("Please enter a valid mobile or WhatsApp number.");
+        }
+
+        const clientIp =
+          (ctx.req?.headers?.["x-forwarded-for"] as string | undefined)?.split(",")[0]?.trim() ||
+          ctx.req?.ip ||
+          "unknown";
+        if (!input.isSynthetic) {
+          const rl = checkRateLimit(`roadshow:${clientIp}`, { maxRequests: 10, windowMs: 10 * 60 * 1000 });
+          if (!rl.allowed) throw new Error(`Please wait ${rl.retryAfterSeconds}s before submitting again.`);
+        }
+
+        const reg = await createRoadshowRegistration({
+          registrationType: input.registrationType,
+          fullName: input.fullName,
+          phone: normalizedPhone,
+          email: input.email || null,
+          collegeName: input.collegeName || null,
+          campaignId: input.campaignId || null,
+          eventId: input.eventId || null,
+          registrationSource: input.registrationSource || "college-connect",
+          counsellingInterest: input.counsellingInterest || null,
+          destination: input.destination || null,
+          qualification: input.qualification || null,
+          isSynthetic: Boolean(input.isSynthetic),
+        });
+
+        // Also route to CRM under separate categories
+        await createOrDeduplicateLead({
+          category: input.registrationType === "college_workshop" ? "College Collaboration" : "Student Admissions",
+          studentName: input.fullName,
+          phone: normalizedPhone,
+          email: input.email || null,
+          qualification: input.qualification || null,
+          preferredDestination: input.destination || null,
+          preferredCourse: input.counsellingInterest || null,
+          leadSource: input.registrationSource || "College Connect Roadshow 2027",
+          campaign: input.campaignId || "roadshow-2027",
+          landingPage: "/college-connect",
+          internalNotes: [
+            input.collegeName ? `College: ${input.collegeName}` : "",
+            input.eventId ? `Event: ${input.eventId}` : "",
+            `Roadshow Ref: ${reg.referenceNumber}`,
+          ]
+            .filter(Boolean)
+            .join(" | "),
+          isSynthetic: Boolean(input.isSynthetic),
+        });
+
+        return { success: true, referenceNumber: reg.referenceNumber } as const;
+      }),
+
+    list: publicProcedure
+      .input(z.object({ password: z.string(), includeSynthetic: z.boolean().optional() }))
+      .query(async ({ input }) => {
+        assertAdmin(input.password);
+        return await listRoadshowRegistrations(Boolean(input.includeSynthetic));
+      }),
+  }),
 });
  
 export type AppRouter = typeof appRouter;
