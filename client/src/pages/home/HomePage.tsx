@@ -521,16 +521,18 @@ export default function Home() {
           <div className="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6">
             {[
               {
-                name: "Dr. K. Chandrakumar",
-                role: "Director & Principal Advisor",
-                desc: "Guides students and families on academic pathway selection, university suitability, and ethical admissions planning.",
-                image: "/assets/Chandrakumar.jpg",
+                name: "Vijaya Kanagaraj",
+                role: "Founder & Managing Director",
+                desc: "Leads student profile reviews, application documentation, scholarship checks, and pre-departure preparation.",
+                image: "/assets/Vijaya.jpg",
+                linkedin: "https://www.linkedin.com/in/vijayakanagaraj/",
               },
               {
-                name: "Vijaya",
-                role: "Senior Admissions & Student Support",
-                desc: "Supports students with profile reviews, application documentation, scholarship checks, and pre-departure preparation.",
-                image: "/assets/Vijaya.jpg",
+                name: "Naveen C V",
+                role: "Co-Director",
+                desc: "Supports university shortlisting, admissions operations, and student guidance across India and the United Kingdom.",
+                image: "/assets/Naveen.jpg",
+                linkedin: "https://www.linkedin.com/in/naveen-c-v-824a66291/",
               },
             ].map((member) => (
               <div
@@ -541,7 +543,7 @@ export default function Home() {
                   <img
                     src={member.image}
                     alt={member.name}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-top"
                     onError={(e) => {
                       e.currentTarget.style.display = "none";
                     }}
@@ -551,6 +553,14 @@ export default function Home() {
                   <h3 className="text-base font-bold text-primary">{member.name}</h3>
                   <p className="text-xs font-semibold text-accent mb-1">{member.role}</p>
                   <p className="text-xs text-muted-foreground leading-relaxed">{member.desc}</p>
+                  <a
+                    href={member.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block mt-1.5 text-[11px] font-semibold text-accent hover:underline"
+                  >
+                    LinkedIn Profile →
+                  </a>
                 </div>
               </div>
             ))}

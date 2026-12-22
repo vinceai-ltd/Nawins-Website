@@ -108,7 +108,7 @@ export default function CinematicVideoHero() {
       <img
         src={POSTER_SRC}
         alt="International university campus and students"
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover brightness-105 contrast-105"
         loading="eager"
         decoding="async"
       />
@@ -128,18 +128,14 @@ export default function CinematicVideoHero() {
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover brightness-105 contrast-105"
         />
       )}
 
-      {/* Premium Dark Navy Gradient Overlay */}
+      {/* Subtle directional gradient scrim — keeps left text readable while showing full clear video */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#040F23]/92 via-[#040F23]/78 to-[#0C3752]/55"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#040F23]/85 via-transparent to-[#040F23]/40"
+        className="absolute inset-0 bg-gradient-to-b from-[#040F23]/50 via-[#040F23]/25 to-[#040F23]/55 lg:bg-gradient-to-r lg:from-[#040F23]/65 lg:via-[#040F23]/25 lg:to-transparent"
       />
 
       {/* Decorative Large "2027" Background Watermark (~7% opacity) */}

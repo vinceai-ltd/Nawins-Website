@@ -163,7 +163,7 @@ describe("Stage 7, 8 & 9: CRM, CEO Revenue, Roadshow & Auth", () => {
       password: pw,
       id: target.id,
       status: "Qualified",
-      assignedCounsellor: "Dr. K. Chandrakumar",
+      assignedCounsellor: "Naveen C V",
     });
     expect(updated.success).toBe(true);
     expect(updated.lead.status).toBe("Qualified");

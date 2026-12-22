@@ -6,7 +6,7 @@ import { Award, Users, Globe, Zap, Target, BookOpen, Shield, MapPin, User, Calen
 import { useLocation } from "wouter";
 import { useEffect, useState } from "react";
 import vijayaImg from "@/assets/Vijaya.jpg";
-import chandrakumarImg from "@/assets/Chandrakumar.jpg";
+import naveenImg from "@/assets/Naveen.jpg";
 
 export default function About() {
   const [, setLocation] = useLocation();
@@ -64,13 +64,13 @@ export default function About() {
       linkedin: "https://www.linkedin.com/in/vijayakanagaraj/",
     },
     {
-      name: "Dr. Chandrakumar",
-      role: "Chief Educational Advisor",
-      badge: "Advisor",
-      photo: chandrakumarImg,
+      name: "Naveen C V",
+      role: "Co-Director",
+      badge: "Co-Director",
+      photo: naveenImg,
       description:
-        "Dr. K. Chandrakumar is a multidisciplinary academic leader, global education consultant, and former corporate finance professional with nearly two decades of experience in higher education, research, and international student recruitment. He holds a Ph.D. in Management from Periyar University and first-class master's degrees in Commerce and Business Administration. Over 16 years, he served as Associate Professor and Head of the MBA Department at CMS College of Engineering, leading academic operations, curriculum, compliance, and student recruitment. Currently based in the UK, he is a British Council Certified Education Counsellor, Chief Educational Advisor at Nawins Education, and Director of Business Development at the Global Institute of Research & Skills Development, London, supporting students pursuing higher education across the UK, Canada, Australia, and Europe.",
-      linkedin: "https://www.linkedin.com/in/drkchandrakumar/",
+        "Naveen C V serves as Co-Director at Nawins Education, supporting student admissions strategy, university coordination, and international education operations across the United Kingdom and India.",
+      linkedin: "https://www.linkedin.com/in/naveen-c-v-824a66291/",
     },
   ];
 
