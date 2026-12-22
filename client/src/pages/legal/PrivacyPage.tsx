@@ -70,7 +70,7 @@ export default function Privacy() {
               <section id="introduction" className="rounded-2xl bg-white border border-brand-hairline p-8 shadow-sm scroll-mt-24">
                 <SectionHeading num={1} icon={FileCheck} title="Introduction" />
                 <p className="text-muted-foreground mb-4 leading-relaxed">
-                  Nawins Edutech Private Limited ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit nawinsedutech.com or use our overseas education consulting services.
+                  Nawins Edutech Private Limited ("we," "our," or "us", operating as Nawins Education) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit www.nawinseducation.com or use our overseas education consulting services.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
                   By accessing our website or providing your information to us, you agree to the collection and use of information in accordance with this policy. If you do not agree, please discontinue use of our website and services.
@@ -159,7 +159,7 @@ export default function Privacy() {
                   </div>
                   <div>
                     <h2 className="text-lg font-bold text-white mb-2">Questions About This Policy?</h2>
-                    <p className="text-[#FAF8F5]/85 text-sm mb-1">Email: <a href="mailto:privacy@nawinsedutech.com" className="text-white underline hover:text-[#FAF8F5]">privacy@nawinsedutech.com</a></p>
+                    <p className="text-[#FAF8F5]/85 text-sm mb-1">Email: <a href="mailto:privacy@nawinseducation.com" className="text-white underline hover:text-[#FAF8F5]">privacy@nawinseducation.com</a></p>
                     <p className="text-[#FAF8F5]/85 text-sm">No 59/3 - 13/4, 3rd Floor, HDFC Bank Upstairs, Marappa Gounder Plaza, West Car Street, Tiruchengode, Namakkal – 637211</p>
                   </div>
                 </div>

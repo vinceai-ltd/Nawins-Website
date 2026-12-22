@@ -5,6 +5,7 @@ import { trpc } from "@/lib/trpc";
 import { getPersistedAttribution } from "@/lib/crm";
 import { trackEvent } from "@/lib/analytics";
 import {
+  APPROVED_DESTINATIONS,
   buildWhatsAppUrl,
   normalizeInternationalPhone,
   type WhatsAppContext,
@@ -22,15 +23,7 @@ const QUALIFICATIONS = [
 
 const DESTINATIONS = [
   "Not decided yet",
-  "United Kingdom",
-  "Germany",
-  "Ireland",
-  "Australia",
-  "France",
-  "Canada",
-  "United States",
-  "New Zealand",
-  "UAE",
+  ...APPROVED_DESTINATIONS.map((d) => d.name),
 ];
 
 const COUNTRY_CODES = [

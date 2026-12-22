@@ -129,7 +129,7 @@ export default function Terms() {
                   </div>
                   <div>
                     <h2 className="text-lg font-bold text-white mb-2">Questions About These Terms?</h2>
-                    <p className="text-[#FAF8F5]/85 text-sm mb-1">Email: <a href="mailto:info@nawinsedutech.com" className="text-white underline hover:text-[#FAF8F5]">info@nawinsedutech.com</a></p>
+                    <p className="text-[#FAF8F5]/85 text-sm mb-1">Email: <a href="mailto:info@nawinseducation.com" className="text-white underline hover:text-[#FAF8F5]">info@nawinseducation.com</a></p>
                     <p className="text-[#FAF8F5]/85 text-sm">No 59/3 - 13/4, 3rd Floor, HDFC Bank Upstairs, Marappa Gounder Plaza, West Car Street, Tiruchengode, Namakkal – 637211</p>
                   </div>
                 </div>

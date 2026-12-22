@@ -351,7 +351,7 @@ export default function Services() {
         <div className="container">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {[
-              { val: "200+", label: "Students Guided" },
+              { val: "180+", label: "Students Guided" },
               { val: "50+", label: "Partner Universities" },
               { val: "98%", label: "Visa Success Rate" },
               { val: "2023", label: "Established" },

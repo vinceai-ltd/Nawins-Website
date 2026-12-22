@@ -11,7 +11,7 @@ export const ENV = {
   smtpPort:       parseInt(process.env.SMTP_PORT      ?? "587", 10),
   smtpUser:       process.env.SMTP_USER               ?? "",
   smtpPassword:   process.env.SMTP_PASSWORD           ?? "",
-  adminEmail:     process.env.ADMIN_EMAIL             ?? "info@nawinsedutech.com",
+  adminEmail:     process.env.ADMIN_EMAIL             ?? "info@nawinseducation.com",
 
   // HubSpot CRM
   hubspotAccessToken:     process.env.HUBSPOT_ACCESS_TOKEN ?? process.env.HUBSPOT_API_KEY ?? "",

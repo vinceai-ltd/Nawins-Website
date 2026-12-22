@@ -10,8 +10,13 @@ import JourneyTimeline from "@/components/premium/JourneyTimeline";
 import TestimonialsPremium from "@/components/premium/TestimonialsPremium";
 import ContactFormPremium from "@/components/premium/ContactFormPremium";
 import StudentEnquiryForm from "@/components/shared/StudentEnquiryForm";
+import AnimatedCounter from "@/components/shared/AnimatedCounter";
 import AmbientSparks from "@/components/shared/AmbientSparks";
-import { CONTACT_CONFIG, buildWhatsAppUrl } from "@shared/nawinsConfig";
+import {
+  APPROVED_DESTINATIONS,
+  STATISTICS_CONFIG,
+  buildWhatsAppUrl,
+} from "@shared/nawinsConfig";
 import { trackEvent } from "@/lib/analytics";
 import {
   ArrowRight,
@@ -69,13 +74,12 @@ const HERO_SLIDES = [
 ] as const;
 
 const FINDER_DESTINATIONS = [
-  { label: "All Destinations", href: "/destinations", query: "" },
-  { label: "United Kingdom (UK)", href: "/study-in-uk", query: "UK" },
-  { label: "Germany", href: "/study-in-germany", query: "Germany" },
-  { label: "Ireland", href: "/study-in-ireland", query: "Ireland" },
-  { label: "Australia", href: "/study-in-australia", query: "Australia" },
-  { label: "France", href: "/study-in-france", query: "France" },
-  { label: "Canada", href: "/study-in-canada", query: "Canada" },
+  { label: "All 11 Study Destinations", href: "/destinations", query: "" },
+  ...APPROVED_DESTINATIONS.map((d) => ({
+    label: d.name,
+    href: d.href,
+    query: d.shortName,
+  })),
 ];
 
 const FINDER_FIELDS = [
@@ -192,29 +196,33 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55 }}
             >
-              <div className="mb-4 inline-flex items-center gap-2.5 rounded-full bg-white/10 border border-white/20 px-4 py-1.5 text-xs font-semibold text-white">
+              <div className="mb-4 inline-flex items-center gap-2.5 rounded-full bg-white/10 border border-white/20 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#7EDAD6]">
                 <span className="h-2 w-2 rounded-full bg-[#7EDAD6]" />
-                2027 Intakes · Tamil Nadu &amp; International Admissions Support
+                2027 INTERNATIONAL ADMISSIONS
               </div>
 
-              <h1 className="mb-5 text-3xl sm:text-5xl lg:text-[3.2rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-white">
-                Which University Can You Get Into With Your Marks and Budget?
+              <h1 className="mb-3 text-3xl sm:text-5xl lg:text-[3.3rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
+                Your Study Abroad Journey Starts Here.
               </h1>
 
-              <p className="mb-7 max-w-xl text-base sm:text-lg leading-relaxed text-white/85">
-                Discover universities that match your academic profile, budget and career goals. Get personalised study abroad guidance, scholarship information and application support from our education counsellors.
+              <p className="mb-4 text-lg sm:text-xl font-semibold text-[#7EDAD6]">
+                Find the Right University for Your Marks, Budget and Career Goals.
               </p>
 
-              {/* One dominant Primary CTA + Secondary & Additional CTAs */}
+              <p className="mb-7 max-w-xl text-base leading-relaxed text-white/85">
+                Explore 50+ university partners across 11 study destinations with personalised guidance from Nawins Education. From university shortlisting and scholarship guidance to applications and visa preparation, our counsellors support you throughout your journey.
+              </p>
+
+              {/* Primary, Secondary & Additional CTAs */}
               <div className="mb-7 flex flex-wrap items-center gap-3">
                 <Button
                   onClick={() => {
-                    trackEvent("homepage_cta_click", { cta_location: "hero_primary_shortlist" });
+                    trackEvent("homepage_cta_click", { cta_location: "hero_primary_assessment" });
                     document.getElementById("quick-eligibility")?.scrollIntoView({ behavior: "smooth" });
                   }}
                   className="brand-cta rounded-full px-7 py-6 text-sm font-bold text-white cursor-pointer shadow-xl"
                 >
-                  Get My Free University Shortlist <ArrowRight className="ml-2 h-4 w-4" />
+                  Get My Free Assessment <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
 
                 <a
@@ -222,23 +230,23 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() =>
-                    trackEvent("whatsapp_click", { cta_location: "hero_secondary_chat", office: "india" })
+                    trackEvent("whatsapp_click", { cta_location: "hero_secondary_whatsapp", office: "india" })
                   }
                   className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/20 transition-all"
                 >
                   <MessageCircle className="h-4 w-4 text-[#7EDAD6]" />
-                  Chat With a Counsellor
+                  Chat on WhatsApp
                 </a>
 
                 <button
                   type="button"
                   onClick={() => {
-                    trackEvent("homepage_cta_click", { cta_location: "hero_eligibility_link" });
-                    setLocation("/eligibility-checker");
+                    trackEvent("homepage_cta_click", { cta_location: "hero_explore_universities" });
+                    setLocation("/universities");
                   }}
                   className="text-sm font-semibold text-[#7EDAD6] underline underline-offset-4 hover:text-white px-2 py-2 cursor-pointer"
                 >
-                  Check My Eligibility →
+                  Explore Universities →
                 </button>
               </div>
 
@@ -397,15 +405,31 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 04. Verified Trust Indicators */}
+      {/* 04. Approved Trust Indicators & Statistics */}
       <section className="py-12 bg-brand-subtle border-b border-brand-hairline">
-        <div className="container">
+        <div className="container space-y-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            {STATISTICS_CONFIG.map((stat) => (
+              <div
+                key={stat.id}
+                className="rounded-2xl border border-brand-hairline bg-white p-5 text-center shadow-xs"
+              >
+                <p className="text-2xl sm:text-3xl font-extrabold text-primary">
+                  <AnimatedCounter target={stat.numericTarget} suffix={stat.suffix} />
+                </p>
+                <p className="text-xs font-bold text-accent mt-1">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-[11px] text-center text-muted-foreground">
+            98% Visa Approval Rate reflects historical internal filing outcomes; visa decisions remain solely with national immigration authorities.
+          </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               {
                 icon: ShieldCheck,
-                title: "Registered Indian Entity",
-                desc: "Operated by Nawins EduTech Private Limited with our head office in Tiruchengode, Tamil Nadu.",
+                title: "Nawins Education",
+                desc: "Operated by Nawins EduTech Private Limited with offices in Tiruchengode (India) and London (UK).",
               },
               {
                 icon: FileCheck2,
@@ -420,7 +444,7 @@ export default function Home() {
               {
                 icon: Users,
                 title: "Tamil & English Counselling",
-                desc: "Dedicated student and parent sessions conducted in Tamil and English across Tamil Nadu.",
+                desc: "Dedicated student and parent sessions conducted in Tamil and English.",
               },
             ].map((item) => (
               <div

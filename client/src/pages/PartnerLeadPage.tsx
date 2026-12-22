@@ -113,7 +113,7 @@ export default function PartnerLeadPage() {
                 className="w-full h-11 rounded-xl border-brand-hairline font-semibold"
                 onClick={() => {
                   navigator.clipboard.writeText(
-                    `Hello ${submittedLead.studentName}, your Nawins Student ID is ${submittedLead.studentCode}. You can track your UK university application here: https://nawinsedutech.com/track?id=${submittedLead.studentCode}`
+                    `Hello ${submittedLead.studentName}, your Nawins Student ID is ${submittedLead.studentCode}. You can track your UK university application here: https://www.nawinseducation.com/track?id=${submittedLead.studentCode}`
                   );
                   toast.success("WhatsApp message copied to clipboard!");
                 }}

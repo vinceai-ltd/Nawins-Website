@@ -31,7 +31,7 @@ export function getSmtpConfig() {
   const portRaw = process.env.SMTP_PORT?.trim() || "587";
   const user = process.env.SMTP_USER?.trim() || "";
   const pass = process.env.SMTP_PASSWORD?.trim() || "";
-  const adminTo = process.env.ADMIN_EMAIL?.trim() || user || "info@nawinsedutech.com";
+  const adminTo = process.env.ADMIN_EMAIL?.trim() || user || "info@nawinseducation.com";
   const from = user || adminTo;
   const parsedPort = Number(portRaw);
   const port = Number.isFinite(parsedPort) && parsedPort > 0 ? parsedPort : 587;

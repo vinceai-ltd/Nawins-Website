@@ -1,7 +1,7 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { Redirect, Route, Switch } from "wouter";
 import React, { Suspense } from "react";
 import NawinsAssistant from "@/components/shared/NawinsAssistant";
 import MobileStickyBar from "@/components/shared/MobileStickyBar";
@@ -59,6 +59,7 @@ const StudyInSouthKorea = React.lazy(() => import("./pages/destinations/StudyInS
 const StudyInSwitzerland = React.lazy(() => import("./pages/destinations/StudyInSwitzerlandPage"));
 const StudyInUSA = React.lazy(() => import("./pages/destinations/StudyInUSAPage"));
 const StudyInUAE = React.lazy(() => import("./pages/destinations/StudyInUAEPage"));
+const StudyInCzechRepublic = React.lazy(() => import("./pages/destinations/StudyInCzechRepublicPage"));
 const TrackStatusPage = React.lazy(() => import("./pages/TrackStatusPage"));
 const PartnerLeadPage = React.lazy(() => import("./pages/PartnerLeadPage"));
 const BudgetCalculatorPage = React.lazy(() => import("./pages/BudgetCalculatorPage"));
@@ -104,15 +105,43 @@ function Router() {
         <Route path="/cookies" component={Cookies} />
         <Route path="/cookie-policy" component={Cookies} />
         <Route path="/faq" component={Faq} />
+        {/* 11 Approved Study Destinations — New & Legacy Equivalent URLs */}
+        <Route path="/destinations/united-kingdom" component={StudyInUK} />
         <Route path="/study-in-uk" component={StudyInUK} />
         <Route path="/uk" component={StudyInUK} />
+        <Route path="/destinations/canada" component={StudyInCanada} />
         <Route path="/study-in-canada" component={StudyInCanada} />
+        <Route path="/destinations/australia" component={StudyInAustralia} />
         <Route path="/study-in-australia" component={StudyInAustralia} />
-        <Route path="/study-in-ireland" component={StudyInIreland} />
-        <Route path="/study-in-germany" component={StudyInGermany} />
-        <Route path="/study-in-france" component={StudyInFrance} />
-        <Route path="/study-in-netherlands" component={StudyInNetherlands} />
+        <Route path="/destinations/new-zealand" component={StudyInNewZealand} />
         <Route path="/study-in-new-zealand" component={StudyInNewZealand} />
+        <Route path="/destinations/usa" component={StudyInUSA} />
+        <Route path="/study-in-usa" component={StudyInUSA} />
+        <Route path="/destinations/france" component={StudyInFrance} />
+        <Route path="/study-in-france" component={StudyInFrance} />
+        <Route path="/destinations/malta" component={StudyInMalta} />
+        <Route path="/study-in-malta" component={StudyInMalta} />
+        <Route path="/destinations/czech-republic" component={StudyInCzechRepublic} />
+        <Route path="/study-in-czech-republic" component={StudyInCzechRepublic} />
+        <Route path="/destinations/uae" component={StudyInUAE} />
+        <Route path="/study-in-uae" component={StudyInUAE} />
+        <Route path="/destinations/ireland" component={StudyInIreland} />
+        <Route path="/study-in-ireland" component={StudyInIreland} />
+        <Route path="/destinations/germany" component={StudyInGermany} />
+        <Route path="/study-in-germany" component={StudyInGermany} />
+
+        {/* Retired Destination Redirects */}
+        <Route path="/study-in-cyprus">{() => <Redirect to="/destinations" />}</Route>
+        <Route path="/study-in-finland">{() => <Redirect to="/destinations" />}</Route>
+        <Route path="/study-in-georgia">{() => <Redirect to="/destinations" />}</Route>
+        <Route path="/study-in-italy">{() => <Redirect to="/destinations" />}</Route>
+        <Route path="/study-in-japan">{() => <Redirect to="/destinations" />}</Route>
+        <Route path="/study-in-netherlands">{() => <Redirect to="/destinations" />}</Route>
+        <Route path="/study-in-singapore">{() => <Redirect to="/destinations" />}</Route>
+        <Route path="/study-in-south-korea">{() => <Redirect to="/destinations" />}</Route>
+        <Route path="/study-in-spain">{() => <Redirect to="/destinations" />}</Route>
+        <Route path="/study-in-sweden">{() => <Redirect to="/destinations" />}</Route>
+        <Route path="/study-in-switzerland">{() => <Redirect to="/destinations" />}</Route>
         <Route path="/careers" component={Careers} />
         <Route path="/book-consultation" component={BookConsultation} />
         <Route path="/consultation" component={BookConsultation} />
@@ -128,19 +157,6 @@ function Router() {
         <Route path="/refer-a-friend" component={ReferAFriend} />
         <Route path="/scholarships" component={ScholarshipPage} />
         <Route path="/visa-guidance" component={VisaGuidancePage} />
-        <Route path="/study-in-cyprus" component={StudyInCyprus} />
-        <Route path="/study-in-finland" component={StudyInFinland} />
-        <Route path="/study-in-georgia" component={StudyInGeorgia} />
-        <Route path="/study-in-italy" component={StudyInItaly} />
-        <Route path="/study-in-japan" component={StudyInJapan} />
-        <Route path="/study-in-malta" component={StudyInMalta} />
-        <Route path="/study-in-sweden" component={StudyInSweden} />
-        <Route path="/study-in-singapore" component={StudyInSingapore} />
-        <Route path="/study-in-spain" component={StudyInSpain} />
-        <Route path="/study-in-south-korea" component={StudyInSouthKorea} />
-        <Route path="/study-in-switzerland" component={StudyInSwitzerland} />
-        <Route path="/study-in-usa" component={StudyInUSA} />
-        <Route path="/study-in-uae" component={StudyInUAE} />
         <Route path="/budget-calculator" component={BudgetCalculatorPage} />
         <Route path="/country-comparison" component={CountryComparisonPage} />
         <Route path="/intake-planner" component={IntakePlannerPage} />

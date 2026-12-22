@@ -22,7 +22,7 @@ const CITY_PROFILES: Record<string, CityProfile> = {
     city: "Tiruchengode",
     district: "Namakkal District, Tamil Nadu",
     hasPhysicalOffice: true,
-    officeNote: `Head Office: ${CONTACT_CONFIG.offices.tiruchengode.address}`,
+    officeNote: `Head Office: ${CONTACT_CONFIG.offices.india.address}`,
     regionalHighlights:
       "Students from Tiruchengode's engineering, arts, and science colleges can walk into our Marappa Gounder Plaza head office for in-person profile evaluations, parent counselling in Tamil and English, and document reviews.",
     popularPathways: [
@@ -33,7 +33,7 @@ const CITY_PROFILES: Record<string, CityProfile> = {
     faqs: [
       {
         q: "Where is the Nawins Education office in Tiruchengode?",
-        a: `Our head office is at ${CONTACT_CONFIG.offices.tiruchengode.shortAddress}, open Monday to Saturday.`,
+        a: `Our head office is at ${CONTACT_CONFIG.offices.india.shortAddress}, open Monday to Saturday.`,
       },
       {
         q: "Can parents attend counselling in Tamil?",

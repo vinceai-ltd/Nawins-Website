@@ -5,6 +5,9 @@ import fs from "node:fs";
 import { appRouter } from "./routes/app.router";
 import type { TrpcContext } from "./_core/context";
 import {
+  APPROVED_DESTINATIONS,
+  EMAIL_CONFIG,
+  STATISTICS_CONFIG,
   buildWhatsAppUrl,
   normalizeInternationalPhone,
 } from "../shared/nawinsConfig";
@@ -36,18 +39,26 @@ describe("Stage 2 & 3: Phone validation, WhatsApp URLs, and UK Visa facts", () =
     expect(normalizeInternationalPhone("9876543210")).toBe("+919876543210");
     expect(normalizeInternationalPhone("+91 99437 38177")).toBe("+919943738177");
     expect(normalizeInternationalPhone("+44 77780 99414")).toBe("+447778099414");
-    expect(normalizeInternationalPhone("+971 58 992 2059")).toBe("+971589922059");
+    expect(normalizeInternationalPhone("+1 202 555 0199")).toBe("+12025550199");
     expect(normalizeInternationalPhone("abc-invalid")).toBeNull();
     expect(normalizeInternationalPhone("123")).toBeNull();
+  });
+
+  it("enforces exactly 11 approved destinations, approved statistics, and @nawinseducation.com email", () => {
+    expect(APPROVED_DESTINATIONS).toHaveLength(11);
+    expect(APPROVED_DESTINATIONS[0].name).toBe("United Kingdom");
+    expect(APPROVED_DESTINATIONS.some((d) => d.slug === "czech-republic")).toBe(true);
+    expect(EMAIL_CONFIG.general).toBe("info@nawinseducation.com");
+    expect(STATISTICS_CONFIG.map((s) => s.value)).toEqual(["98%", "180+", "50+", "40+", "11"]);
   });
 
   it("builds contextual WhatsApp URLs defaulting to India admissions", () => {
     const homeUrl = buildWhatsAppUrl({ context: "homepage" });
     expect(homeUrl).toContain("https://wa.me/919943738177?text=");
-    expect(decodeURIComponent(homeUrl)).toContain("2027 intake");
+    expect(decodeURIComponent(homeUrl)).toContain("free eligibility assessment and university shortlist");
 
     const ukUrl = buildWhatsAppUrl({ context: "uk", referenceNumber: "NAW-ENQ-2027-001" });
-    expect(decodeURIComponent(ukUrl)).toContain("studying in the UK");
+    expect(decodeURIComponent(ukUrl)).toContain("studying in the United Kingdom");
     expect(decodeURIComponent(ukUrl)).toContain("NAW-ENQ-2027-001");
   });
 

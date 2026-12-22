@@ -2,6 +2,7 @@ import { useState } from "react";
 import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/layout/Footer";
 import StudentEnquiryForm from "@/components/shared/StudentEnquiryForm";
+import { APPROVED_DESTINATIONS } from "@shared/nawinsConfig";
 import { Calendar, CheckCircle2 } from "lucide-react";
 
 const INTAKE_TIMELINES: Record<
@@ -96,8 +97,8 @@ export default function IntakePlannerPage() {
                   onChange={(e) => setCountry(e.target.value)}
                   className="h-10 w-full rounded-xl border border-brand-hairline bg-white px-3 text-sm text-primary"
                 >
-                  {["United Kingdom", "Germany", "Ireland", "Australia", "France", "Canada"].map((c) => (
-                    <option key={c} value={c}>{c}</option>
+                  {APPROVED_DESTINATIONS.map((c) => (
+                    <option key={c.id} value={c.name}>{c.name}</option>
                   ))}
                 </select>
               </div>

@@ -4,6 +4,7 @@ import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { trpc } from "@/lib/trpc";
+import { APPROVED_DESTINATIONS } from "@shared/nawinsConfig";
 import { trackEvent } from "@/lib/analytics";
 import { toast } from "sonner";
 import {
@@ -259,7 +260,7 @@ export default function CollegeConnectPage() {
                         onChange={(e) => setForm((p) => ({ ...p, destination: e.target.value }))}
                         className="h-10 w-full rounded-xl border border-brand-hairline bg-white px-3 text-xs text-primary"
                       >
-                        {["United Kingdom", "Germany", "Ireland", "Australia", "France", "Canada", "Not decided yet"].map((d) => (
+                        {[...APPROVED_DESTINATIONS.map((d) => d.name), "Not decided yet"].map((d) => (
                           <option key={d} value={d}>{d}</option>
                         ))}
                       </select>

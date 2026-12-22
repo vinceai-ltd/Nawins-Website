@@ -218,7 +218,7 @@ export default function Gallery() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {[
               { number: "5,000+", label: "Happy Students" },
-              { number: "750+", label: "Partner Universities" },
+              { number: "50+", label: "University Partners" },
               { number: "50+", label: "Success Stories" },
               { number: "15+", label: "Years Experience" },
             ].map((stat, idx) => (

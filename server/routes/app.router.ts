@@ -373,7 +373,7 @@ export const appRouter = router({
       .mutation(async ({ input }) => {
         const smtpCfg = getSmtpConfig();
         const careerRecipients = Array.from(
-          new Set([smtpCfg.adminTo, process.env.CAREERS_EMAIL || "careers@nawinsedutech.com"].filter(Boolean))
+          new Set([smtpCfg.adminTo, process.env.CAREERS_EMAIL || "careers@nawinseducation.com"].filter(Boolean))
         );
         const { sendCareersNotificationEmail } = await import("../_core/email");
         const results = await Promise.allSettled([

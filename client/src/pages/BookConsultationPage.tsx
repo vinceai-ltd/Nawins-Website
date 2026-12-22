@@ -8,6 +8,7 @@ import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { Calendar, Clock, User, Mail, Phone, BookOpen, GraduationCap, MapPin } from "lucide-react";
+import { APPROVED_DESTINATIONS } from "@shared/nawinsConfig";
 
 export default function BookConsultation() {
   const [, setLocation] = useLocation();
@@ -58,7 +59,7 @@ export default function BookConsultation() {
   };
 
   const timeSlots = ["9:00 AM", "10:00 AM", "11:00 AM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"];
-  const countries = ["United Kingdom", "Canada", "Australia", "Ireland", "Germany", "France", "Netherlands", "New Zealand"];
+  const countries = [...APPROVED_DESTINATIONS.map((d) => d.name), "Not Decided Yet"];
 
   return (
     <div className="min-h-screen bg-brand-subtle">

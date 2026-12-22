@@ -90,7 +90,7 @@ export default function Cookies() {
               <section id="what-are-cookies" className="rounded-2xl bg-white border border-brand-hairline p-8 shadow-sm scroll-mt-24">
                 <SectionHeading num={1} icon={Cookie} title="What Are Cookies" />
                 <p className="text-muted-foreground leading-relaxed">
-                  Cookies are small text files placed on your device when you visit nawinsedutech.com. They help us provide a better experience by remembering your preferences and understanding how visitors use our site. When you first visit, you'll see a cookie banner where you can accept, reject, or customise which categories you allow.
+                  Cookies are small text files placed on your device when you visit www.nawinseducation.com. They help us provide a better experience by remembering your preferences and understanding how visitors use our site. When you first visit, you'll see a cookie banner where you can accept, reject, or customise which categories you allow.
                 </p>
               </section>
 
@@ -146,7 +146,7 @@ export default function Cookies() {
                   </div>
                   <div>
                     <h2 className="text-lg font-bold text-white mb-2">Questions About Cookies?</h2>
-                    <p className="text-[#FAF8F5]/85 text-sm">Email: <a href="mailto:info@nawinsedutech.com" className="text-white underline hover:text-[#FAF8F5]">info@nawinsedutech.com</a></p>
+                    <p className="text-[#FAF8F5]/85 text-sm">Email: <a href="mailto:info@nawinseducation.com" className="text-white underline hover:text-[#FAF8F5]">info@nawinseducation.com</a></p>
                   </div>
                 </div>
               </section>

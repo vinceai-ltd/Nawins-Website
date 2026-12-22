@@ -137,14 +137,14 @@ function EmptyState({ label }: { label: string }) {
 // ────────────────────────────────────────────────────────────────────────
 
 const SETTING_FIELDS = [
-  { key: "stat_visa_success", label: "Visa Success Rate", placeholder: "98%", category: "stats" },
-  { key: "stat_students_guided", label: "Students Guided", placeholder: "200+", category: "stats" },
+  { key: "stat_visa_success", label: "Visa Approval Rate", placeholder: "98%", category: "stats" },
+  { key: "stat_students_guided", label: "Students Guided", placeholder: "180+", category: "stats" },
   { key: "stat_university_partners", label: "University Partners", placeholder: "50+", category: "stats" },
-  { key: "stat_destinations", label: "Total Destinations", placeholder: "21", category: "stats" },
-  { key: "contact_email", label: "Email", placeholder: "info@nawinsedutech.com", category: "contact" },
+  { key: "stat_uk_universities", label: "UK Universities", placeholder: "40+", category: "stats" },
+  { key: "stat_destinations", label: "Study Destinations", placeholder: "11", category: "stats" },
+  { key: "contact_email", label: "Email", placeholder: "info@nawinseducation.com", category: "contact" },
   { key: "contact_phone_india", label: "Phone (India)", placeholder: "+91 99437 38177", category: "contact" },
   { key: "contact_phone_uk", label: "Phone (UK)", placeholder: "+44 77780 99414", category: "contact" },
-  { key: "contact_phone_uae", label: "Phone (UAE)", placeholder: "+971 58 992 2059", category: "contact" },
   { key: "contact_address", label: "Head Office Address", placeholder: "No 59/3 - 13/4, ...", category: "contact" },
 ] as const;
 
@@ -526,7 +526,7 @@ function ClientHubTab({ password }: { password: string }) {
         code: data.studentCode,
         name: fullName,
         phone,
-        url: `https://nawinsedutech.com${data.trackingUrl}`,
+        url: `https://www.nawinseducation.com${data.trackingUrl}`,
       });
       toast.success(`Student ID Created: ${data.studentCode}`);
       studentsQuery.refetch();
@@ -541,7 +541,7 @@ function ClientHubTab({ password }: { password: string }) {
         code: data.agencyCode,
         name: fullName,
         phone,
-        url: `https://nawinsedutech.com${data.partnerSubmitUrl}`,
+        url: `https://www.nawinseducation.com${data.partnerSubmitUrl}`,
       });
       toast.success(`Partner Agency Registered: ${data.agencyCode}`);
       agenciesQuery.refetch();
@@ -946,7 +946,7 @@ function ClientHubTab({ password }: { password: string }) {
                   </tr>
                 )}
                 {agenciesQuery.data?.map((ag: any) => {
-                  const leadUrl = `https://nawinsedutech.com/partner/submit?agentId=${ag.agencyCode}`;
+                  const leadUrl = `https://www.nawinseducation.com/partner/submit?agentId=${ag.agencyCode}`;
                   return (
                     <tr key={ag.id} className="hover:bg-brand-subtle/50 transition-colors">
                       <td className="p-3 font-mono font-bold text-accent">{ag.agencyCode}</td>

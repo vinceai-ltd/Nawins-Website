@@ -29,7 +29,7 @@ const FLOWS: Record<string, Flow> = {
   },
 
   study_uk: {
-    message: "Great choice! 🇬🇧 The UK is our primary destination. We work with 10+ UK universities including Greenwich, UEL, Roehampton, Ulster, and more. What would you like to know?",
+    message: "Great choice! 🇬🇧 The United Kingdom is our flagship destination with 40+ UK universities. What would you like to know?",
     options: [
       { label: "🏫 Which universities?",     next: "uk_unis" },
       { label: "📋 Visa requirements",       next: "uk_visa" },
@@ -92,13 +92,12 @@ const FLOWS: Record<string, Flow> = {
   },
 
   destinations: {
-    message: "🌍 We help students study in 21 countries! Choose a region:",
+    message: "🌍 We guide students across 11 approved study destinations! Choose a region:",
     options: [
-      { label: "🇬🇧 United Kingdom",         next: "study_uk" },
-      { label: "🇨🇦 Canada",                 next: "dest_canada" },
-      { label: "🇦🇺 Australia",              next: "dest_australia" },
-      { label: "🇮🇪 Ireland / Europe",       next: "dest_europe" },
-      { label: "🇬🇪 Georgia / MBBS",         next: "dest_georgia" },
+      { label: "🇬🇧 United Kingdom (Flagship)", next: "study_uk" },
+      { label: "🇨🇦 Canada & 🇺🇸 USA",        next: "dest_canada" },
+      { label: "🇦🇺 Australia & 🇳🇿 New Zealand", next: "dest_australia" },
+      { label: "🇫🇷 France / 🇩🇪 Germany / 🇮🇪 Ireland", next: "dest_europe" },
       { label: "⬅️ Main menu",              next: "start" },
     ],
   },
@@ -209,7 +208,7 @@ const FLOWS: Record<string, Flow> = {
   },
 
   contact: {
-    message: "📞 Get in touch with our counsellors:\n\n🇮🇳 India: +91 99437 38177\n🇬🇧 UK: +44 77780 99414\n📧 info@nawinsedutech.com\n🌐 www.nawinseducation.com\n\nAvailable Mon–Sat, 9am–6pm IST.",
+    message: "📞 Get in touch with our counsellors:\n\n🇮🇳 India (Primary): +91 99437 38177\n🇬🇧 UK: +44 77780 99414\n📧 info@nawinseducation.com\n🌐 www.nawinseducation.com\n\nAvailable Mon–Sat, 9am–6pm IST.",
     action: "show_contact",
     options: [
       { label: "🆓 Fill free assessment",   next: "goto_assessment" },

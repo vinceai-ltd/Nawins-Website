@@ -200,7 +200,7 @@ function setStructuredData(path: string) {
     alternateName: "Nawins Education",
     url: BASE_URL,
     logo: `${BASE_URL}${LOGO_URL}`,
-    email: "info@nawinsedutech.com",
+    email: "info@nawinseducation.com",
     telephone: "+91 99437 38177",
     sameAs: [
       "https://www.facebook.com/profile.php?id=61590763943705",

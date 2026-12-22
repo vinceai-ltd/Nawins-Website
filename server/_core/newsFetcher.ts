@@ -13,7 +13,7 @@ const REFRESH_INTERVAL_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 const parser = new Parser({
   timeout: 15000,
-  headers: { "User-Agent": "NawinsEducationBot/1.0 (+https://nawinsedutech.com)" },
+  headers: { "User-Agent": "NawinsEducationBot/1.0 (+https://www.nawinseducation.com)" },
 });
 
 function truncateExcerpt(text: string | undefined, maxLen = 220): string {

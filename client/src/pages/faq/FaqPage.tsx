@@ -24,7 +24,7 @@ const faqCategories = [
       },
       {
         question: "How long has Nawins Education been operating?",
-        answer: "Nawins Edutech Private Limited was incorporated in September 2023 and has been actively helping students since. We have guided 200+ students to leading UK universities and maintained a 98% visa success rate through our dedicated counseling team."
+        answer: "Nawins Education (operated by Nawins EduTech Private Limited, incorporated in September 2023) has guided 180+ students across 11 study destinations and maintained a 98% historical visa approval rate through our dedicated counselling team. Visa decisions remain solely with national immigration authorities."
       }
     ]
   },

@@ -4,7 +4,7 @@ import Footer from "@/components/layout/Footer";
 import StudentEnquiryForm from "@/components/shared/StudentEnquiryForm";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
-import { buildWhatsAppUrl } from "@shared/nawinsConfig";
+import { APPROVED_DESTINATIONS, buildWhatsAppUrl } from "@shared/nawinsConfig";
 import { ArrowRight, CheckCircle2, Info, MessageCircle, RotateCcw } from "lucide-react";
 import { useLocation } from "wouter";
 
@@ -46,13 +46,8 @@ const STEPS = [
     key: "country",
     question: "4. Which destination do you prefer?",
     options: [
-      "United Kingdom",
-      "Germany",
-      "Ireland",
-      "Australia",
-      "France",
-      "Canada",
-      "Open to recommendations",
+      ...APPROVED_DESTINATIONS.map((d) => d.name),
+      "Not Decided Yet",
     ],
   },
   {

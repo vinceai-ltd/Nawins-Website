@@ -14,12 +14,11 @@ export default function Contact() {
   const settingsQuery = trpc.siteSettings.list.useQuery();
   const setting = (key: string, fallback: string) =>
     settingsQuery.data?.find(s => s.settingKey === key)?.settingValue || fallback;
-  const contactEmail = setting("contact_email", "info@nawinsedutech.com");
-  const headOfficeAddress = setting("contact_address", "Marappa Gounder Plaza, West Car Street, Tiruchengode, Tamil Nadu – 637211");
+  const contactEmail = setting("contact_email", "info@nawinseducation.com");
+  const headOfficeAddress = setting("contact_address", "Marappa Gounder Plaza, West Car Street, Tiruchengode, Tamil Nadu – 637211, India");
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
   const [indiaTime, setIndiaTime] = useState("");
   const [ukTime, setUkTime] = useState("");
-  const [uaeTime, setUaeTime] = useState("");
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -37,7 +36,6 @@ export default function Contact() {
       const now = new Date();
       setIndiaTime(now.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: true }));
       setUkTime(now.toLocaleTimeString("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hour12: true }));
-      setUaeTime(now.toLocaleTimeString("en-AE", { timeZone: "Asia/Dubai", hour: "2-digit", minute: "2-digit", hour12: true }));
     };
     tick();
     const id = setInterval(tick, 60000);
@@ -84,7 +82,7 @@ export default function Contact() {
           </p>
           <h1 className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white mb-4">Contact Nawins Education</h1>
           <p className="text-[#FAF8F5]/80 text-base sm:text-lg max-w-xl mx-auto mb-8 text-center">
-            Connect directly with our Chennai, Tiruchengode, or London consultants by phone, WhatsApp, or private inquiry.
+            Connect directly with our Tiruchengode (India) or London (UK) counsellors by phone, WhatsApp, or private inquiry.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <a href="https://wa.me/919943738177?text=Hi%20Nawins%20Education%2C%20I%20would%20like%20to%20know%20more%20about%20studying%20abroad."
@@ -108,7 +106,7 @@ export default function Contact() {
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-2 text-center">
               Global Footprint
             </p>
-            <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-brand-ink">Three Offices, One Consultancy Team</h2>
+            <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-brand-ink">Two Offices, One Consultancy Team</h2>
             <p className="text-muted-foreground text-sm mt-2 max-w-lg mx-auto text-center">
               Email us anytime, or reach the office closest to you directly by phone or WhatsApp.
             </p>
@@ -129,20 +127,20 @@ export default function Contact() {
           </a>
 
           {/* Office cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {/* India */}
             <div className="group rounded-2xl border border-brand-hairline bg-white p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-accent transition-all duration-300 flex flex-col">
               <div className="flex items-center gap-3 mb-4">
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-subtle text-xl flex-shrink-0">🇮🇳</span>
                 <div>
-                  <p className="text-sm font-bold text-brand-ink">India Office</p>
+                  <p className="text-sm font-bold text-brand-ink">India Office (Primary)</p>
                   <p className="text-xs text-muted-foreground flex items-center gap-1"><Clock className="w-3 h-3" /> {indiaTime} local time</p>
                 </div>
               </div>
               <a href="tel:+919943738177" className="text-base font-semibold text-accent hover:underline block mb-3">
                 +91 99437 38177
               </a>
-              <a href="https://wa.me/919943738177" target="_blank" rel="noopener noreferrer"
+              <a href="https://wa.me/919943738177?text=Hi%20Nawins%20Education%2C%20I%20am%20interested%20in%20studying%20abroad.%20I%20would%20like%20a%20free%20eligibility%20assessment%20and%20university%20shortlist.%20Please%20guide%20me%20through%20the%20next%20steps." target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366]/10 px-3 py-1.5 text-xs text-[#1ea952] font-semibold hover:bg-[#25D366]/20 transition-colors w-fit mb-4">
                 <MessageCircle className="w-3 h-3" /> Chat on WhatsApp
               </a>
@@ -160,7 +158,7 @@ export default function Contact() {
               <div className="flex items-center gap-3 mb-4">
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-subtle text-xl flex-shrink-0">🇬🇧</span>
                 <div>
-                  <p className="text-sm font-bold text-brand-ink">UK Office</p>
+                  <p className="text-sm font-bold text-brand-ink">United Kingdom Office</p>
                   <p className="text-xs text-muted-foreground flex items-center gap-1"><Clock className="w-3 h-3" /> {ukTime} local time</p>
                 </div>
               </div>
@@ -169,38 +167,13 @@ export default function Contact() {
               </a>
               <a href="https://wa.me/447778099414" target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366]/10 px-3 py-1.5 text-xs text-[#1ea952] font-semibold hover:bg-[#25D366]/20 transition-colors w-fit mb-4">
-                <MessageCircle className="w-3 h-3" /> Chat on WhatsApp
+                <MessageCircle className="w-3 h-3" /> Contact UK Office on WhatsApp
               </a>
               <div className="mt-auto pt-4 border-t border-brand-hairline flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-xs font-semibold text-brand-ink">UK Office</p>
                   <p className="text-xs text-muted-foreground leading-snug">London, United Kingdom</p>
-                </div>
-              </div>
-            </div>
-
-            {/* UAE */}
-            <div className="group rounded-2xl border border-brand-hairline bg-white p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-accent transition-all duration-300 flex flex-col">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-subtle text-xl flex-shrink-0">🇦🇪</span>
-                <div>
-                  <p className="text-sm font-bold text-brand-ink">UAE Office</p>
-                  <p className="text-xs text-muted-foreground flex items-center gap-1"><Clock className="w-3 h-3" /> {uaeTime} local time</p>
-                </div>
-              </div>
-              <a href="tel:+971589922059" className="text-base font-semibold text-accent hover:underline block mb-3">
-                +971 58 992 2059
-              </a>
-              <a href="https://wa.me/971589922059" target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366]/10 px-3 py-1.5 text-xs text-[#1ea952] font-semibold hover:bg-[#25D366]/20 transition-colors w-fit mb-4">
-                <MessageCircle className="w-3 h-3" /> Chat on WhatsApp
-              </a>
-              <div className="mt-auto pt-4 border-t border-brand-hairline flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-xs font-semibold text-brand-ink">UAE Office</p>
-                  <p className="text-xs text-muted-foreground leading-snug">Dubai, United Arab Emirates</p>
                 </div>
               </div>
             </div>
@@ -302,9 +275,9 @@ export default function Contact() {
                      className="flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3 text-sm font-semibold hover:bg-white/20 transition">
                     <MessageCircle className="w-4 h-4 text-[#25D366]" />WhatsApp UK · +44 77780 99414
                   </a>
-                  <a href="mailto:info@nawinsedutech.com"
+                  <a href="mailto:info@nawinseducation.com"
                      className="flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3 text-sm font-semibold hover:bg-white/20 transition">
-                    <Mail className="w-4 h-4 text-[#FAF8F5]" />info@nawinsedutech.com
+                    <Mail className="w-4 h-4 text-[#FAF8F5]" />info@nawinseducation.com
                   </a>
                 </div>
               </div>

@@ -102,7 +102,7 @@ export default function SuccessStories() {
   const statistics = [
     {
       icon: GraduationCap,
-      number: "200+",
+      number: "180+",
       label: "Students Placed",
       description: "Successfully admitted to leading universities",
     },

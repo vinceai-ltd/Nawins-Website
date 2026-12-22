@@ -197,7 +197,7 @@ export default function Careers() {
       });
       setSubmitted(true);
       toast.success("Application submitted!", {
-        description: "Your application has been sent to careers@nawinsedutech.com.",
+        description: "Your application has been sent to careers@nawinseducation.com.",
       });
       setForm({
         fullName: "",
@@ -211,7 +211,7 @@ export default function Careers() {
       });
     } catch {
       toast.error("Failed to submit application", {
-        description: "Please try again or email your CV directly to careers@nawinsedutech.com.",
+        description: "Please try again or email your CV directly to careers@nawinseducation.com.",
       });
     }
   };
@@ -234,10 +234,10 @@ export default function Careers() {
             Join a fast-growing international education consultancy and help students secure admissions across the UK and 20 global study destinations.
           </p>
           <a
-            href="mailto:careers@nawinsedutech.com"
+            href="mailto:careers@nawinseducation.com"
             className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-xs font-semibold text-white hover:bg-white/20 transition-colors"
           >
-            <Mail className="w-4 h-4 text-[#7EDAD6]" /> Direct HR Desk: careers@nawinsedutech.com
+            <Mail className="w-4 h-4 text-[#7EDAD6]" /> Direct HR Desk: careers@nawinseducation.com
           </a>
         </div>
       </section>
@@ -362,7 +362,7 @@ export default function Careers() {
               Submit Your Application
             </h2>
             <p className="text-sm text-muted-foreground text-center">
-              All applications are routed directly to <strong className="text-primary">careers@nawinsedutech.com</strong> and our HR desk.
+              All applications are routed directly to <strong className="text-primary">careers@nawinseducation.com</strong> and our HR desk.
             </p>
           </div>
 
@@ -372,7 +372,7 @@ export default function Careers() {
               <h3 className="text-2xl font-bold text-brand-ink mb-2">Application Received!</h3>
               <p className="text-sm text-muted-foreground max-w-md mx-auto mb-6 text-center">
                 Thank you for applying to Nawins Education. Our HR team at{" "}
-                <strong>careers@nawinsedutech.com</strong> will review your profile and get back to you shortly.
+                <strong>careers@nawinseducation.com</strong> will review your profile and get back to you shortly.
               </p>
               <Button
                 type="button"
