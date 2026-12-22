@@ -146,7 +146,7 @@ export default function StudyInUK() {
               { icon: GraduationCap, title: "World-Class Education", desc: "Globally recognized degrees from top-ranked universities" },
               { icon: Clock, title: "Shorter Duration", desc: "Complete your Master's in just 1 year" },
               { icon: Briefcase, title: "Work Opportunities", desc: "Work 20 hours/week during studies, 2 years post-study" },
-              { icon: Globe, title: "Multicultural Environment", desc: "Join students from 200+ countries" },
+              { icon: Globe, title: "Multicultural Environment", desc: "Join international students from around the world" },
             ].map((item, idx) => (
               <Card key={idx} className="p-6 border border-brand-hairline shadow-md hover:shadow-lg transition-shadow">
                 <item.icon className="w-12 h-12 text-accent mb-4" />

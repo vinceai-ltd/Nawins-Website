@@ -67,8 +67,8 @@ export default function StudyInFrance() {
                     <p className="text-[#FAF8F5]/80 text-sm mt-1">Annual Tuition (Public)</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white">2 Years</p>
-                    <p className="text-[#FAF8F5]/80 text-sm mt-1">Post-Study Work</p>
+                    <p className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white">RECE</p>
+                    <p className="text-[#FAF8F5]/80 text-sm mt-1">Post-Study Job Search Permit</p>
                   </div>
                   <div className="text-center">
                     <p className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white">964 hrs/year</p>

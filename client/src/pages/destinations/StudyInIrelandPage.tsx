@@ -63,8 +63,8 @@ export default function StudyInIreland() {
                     <p className="text-[#FAF8F5]/80 text-sm mt-1">Universities</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white">2 Years</p>
-                    <p className="text-[#FAF8F5]/80 text-sm mt-1">Post-Study Work</p>
+                    <p className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white">Stamp 1G</p>
+                    <p className="text-[#FAF8F5]/80 text-sm mt-1">12–24 Months Stay-Back*</p>
                   </div>
                   <div className="text-center">
                     <p className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-white">EU Access</p>

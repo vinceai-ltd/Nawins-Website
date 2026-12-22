@@ -56,11 +56,6 @@ const META_BY_PATH: Record<string, { title: string; description: string }> = {
     description:
       "Talk to our counselors for UK admissions, course planning, and visa guidance.",
   },
-  "/tasks": {
-    title: "Application Tasks & Reminders | Nawins Education",
-    description:
-      "Manage counseling and admission tasks with completion tracking and optional browser notifications.",
-  },
   "/study-in-uk": {
     title: "Study in UK | Nawins Education",
     description:

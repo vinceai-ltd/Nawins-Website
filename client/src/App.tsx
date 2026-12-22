@@ -17,7 +17,6 @@ import About from "./pages/about/AboutPage";
 import Services from "./pages/services/ServicesPage";
 import Blogs from "./pages/blogs/BlogPage";
 import Contact from "./pages/contact/ContactPage";
-import Tasks from "./pages/tasks/TasksPage";
 import Privacy from "./pages/legal/PrivacyPage";
 import Terms from "./pages/legal/TermsPage";
 import Cookies from "./pages/legal/CookiesPage";
@@ -33,7 +32,6 @@ const StudyInAustralia = React.lazy(() => import("./pages/destinations/StudyInAu
 const StudyInIreland = React.lazy(() => import("./pages/destinations/StudyInIrelandPage"));
 const StudyInGermany = React.lazy(() => import("./pages/destinations/StudyInGermanyPage"));
 const StudyInFrance = React.lazy(() => import("./pages/destinations/StudyInFrancePage"));
-const StudyInNetherlands = React.lazy(() => import("./pages/destinations/StudyInNetherlandsPage"));
 const StudyInNewZealand = React.lazy(() => import("./pages/destinations/StudyInNewZealandPage"));
 const Careers = React.lazy(() => import("./pages/CareersPage"));
 const BookConsultation = React.lazy(() => import("./pages/BookConsultationPage"));
@@ -46,17 +44,7 @@ const StudentEssentials = React.lazy(() => import("./pages/StudentEssentialsPage
 const ReferAFriend = React.lazy(() => import("./pages/ReferAFriendPage"));
 const ScholarshipPage = React.lazy(() => import("./pages/ScholarshipPage"));
 const VisaGuidancePage = React.lazy(() => import("./pages/VisaGuidancePage"));
-const StudyInCyprus = React.lazy(() => import("./pages/destinations/StudyInCyprusPage"));
-const StudyInFinland = React.lazy(() => import("./pages/destinations/StudyInFinlandPage"));
-const StudyInGeorgia = React.lazy(() => import("./pages/destinations/StudyInGeorgiaPage"));
-const StudyInItaly = React.lazy(() => import("./pages/destinations/StudyInItalyPage"));
-const StudyInJapan = React.lazy(() => import("./pages/destinations/StudyInJapanPage"));
 const StudyInMalta = React.lazy(() => import("./pages/destinations/StudyInMaltaPage"));
-const StudyInSweden = React.lazy(() => import("./pages/destinations/StudyInSwedenPage"));
-const StudyInSingapore = React.lazy(() => import("./pages/destinations/StudyInSingaporePage"));
-const StudyInSpain = React.lazy(() => import("./pages/destinations/StudyInSpainPage"));
-const StudyInSouthKorea = React.lazy(() => import("./pages/destinations/StudyInSouthKoreaPage"));
-const StudyInSwitzerland = React.lazy(() => import("./pages/destinations/StudyInSwitzerlandPage"));
 const StudyInUSA = React.lazy(() => import("./pages/destinations/StudyInUSAPage"));
 const StudyInUAE = React.lazy(() => import("./pages/destinations/StudyInUAEPage"));
 const StudyInCzechRepublic = React.lazy(() => import("./pages/destinations/StudyInCzechRepublicPage"));
@@ -97,7 +85,6 @@ function Router() {
         <Route path="/gallery" component={Gallery} />
         <Route path="/contact" component={Contact} />
         <Route path="/contact-us" component={Contact} />
-        <Route path="/tasks" component={Tasks} />
         <Route path="/privacy" component={Privacy} />
         <Route path="/privacy-policy" component={Privacy} />
         <Route path="/terms" component={Terms} />
