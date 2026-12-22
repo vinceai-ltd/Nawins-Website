@@ -175,12 +175,23 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Copyright & Legal Entity Disclosure */}
-        <div className="flex flex-col items-center justify-between gap-2 border-t border-white/12 pt-5 sm:flex-row text-xs">
-          <p className="text-[#FAF8F5]/75 text-center sm:text-left">
+        {/* Copyright, Credit & Legal Entity Disclosure */}
+        <div className="flex flex-col items-center justify-between gap-2 border-t border-white/12 pt-5 md:flex-row text-xs">
+          <p className="text-[#FAF8F5]/75 text-center md:text-left">
             © {new Date().getFullYear()} {COMPANY_CONFIG.brandName}. All rights reserved.
           </p>
-          <p className="text-[#FAF8F5]/60 text-center sm:text-right">
+          <p className="text-[#FAF8F5]/70 text-center">
+            Designed &amp; Built by{" "}
+            <a
+              href="https://www.linkedin.com/in/shahulhameed16/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#7EDAD6] hover:text-white underline underline-offset-2 transition-colors"
+            >
+              Shahul Hameed
+            </a>
+          </p>
+          <p className="text-[#FAF8F5]/60 text-center md:text-right">
             Registered Legal Entity: {COMPANY_CONFIG.legalEntity}
           </p>
         </div>
