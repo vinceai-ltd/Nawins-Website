@@ -1,17 +1,17 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
 import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/layout/Footer";
 import MotionWrapper from "@/components/animations/MotionWrapper";
+import CinematicVideoHero from "@/components/premium/CinematicVideoHero";
+import UniversityVideoShowcase from "@/components/premium/UniversityVideoShowcase";
 import Destinations from "@/components/premium/Destinations";
 import JourneyTimeline from "@/components/premium/JourneyTimeline";
 import TestimonialsPremium from "@/components/premium/TestimonialsPremium";
 import ContactFormPremium from "@/components/premium/ContactFormPremium";
 import StudentEnquiryForm from "@/components/shared/StudentEnquiryForm";
 import AnimatedCounter from "@/components/shared/AnimatedCounter";
-import AmbientSparks from "@/components/shared/AmbientSparks";
 import {
   APPROVED_DESTINATIONS,
   STATISTICS_CONFIG,
@@ -26,52 +26,15 @@ import {
   Calendar,
   CheckCircle2,
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
   Compass,
   FileCheck2,
   GraduationCap,
   HeartHandshake,
   MessageCircle,
-  Pause,
-  Play,
   Search,
   ShieldCheck,
   Users,
 } from "lucide-react";
-
-const HERO_SLIDES = [
-  {
-    id: "find-university",
-    eyebrow: "Slide 1 · Find Your University",
-    title: "Find Your University",
-    subtitle: "Shortlists matched to your marks, degree background, and career goals across the UK, Germany, Ireland, Australia, France, and Canada.",
-    image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=900&q=85",
-    fallbackImage: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=900&q=80",
-    ctaLabel: "Check Eligibility",
-    ctaHref: "/eligibility-checker",
-  },
-  {
-    id: "study-budget",
-    eyebrow: "Slide 2 · Understand Your Study Abroad Budget",
-    title: "Understand Your Study Abroad Budget",
-    subtitle: "Estimate tuition, living costs, accommodation, visa fees, and education loan planning in INR and local currency before you apply.",
-    image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=900&q=85",
-    fallbackImage: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=900&q=80",
-    ctaLabel: "Open Budget Calculator",
-    ctaHref: "/budget-calculator",
-  },
-  {
-    id: "scholarships-2027",
-    eyebrow: "Slide 3 · Explore Scholarships and 2027 Admissions",
-    title: "Explore Scholarships and 2027 Admissions",
-    subtitle: "Compare merit awards, early-application bursaries, and 2027 intake timelines with verified official deadlines.",
-    image: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=900&q=85",
-    fallbackImage: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=900&q=80",
-    ctaLabel: "Explore Scholarships",
-    ctaHref: "/scholarships",
-  },
-] as const;
 
 const FINDER_DESTINATIONS = [
   { label: "All 11 Study Destinations", href: "/destinations", query: "" },
@@ -126,27 +89,12 @@ type FinderTab = "courses" | "destinations" | "scholarships" | "visa";
 
 export default function Home() {
   const [, setLocation] = useLocation();
-  const prefersReducedMotion = useReducedMotion();
-  const [slideIdx, setSlideIdx] = useState(0);
-  const [carouselPaused, setCarouselPaused] = useState(false);
-
   const [finderTab, setFinderTab] = useState<FinderTab>("courses");
   const [searchKeyword, setSearchKeyword] = useState("");
   const [selectedDest, setSelectedDest] = useState("UK");
   const [selectedLevel, setSelectedLevel] = useState("all");
   const [selectedField, setSelectedField] = useState("all");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  useEffect(() => {
-    if (prefersReducedMotion || carouselPaused) return;
-    const timer = setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, [prefersReducedMotion, carouselPaused]);
-
-  const currentSlide = HERO_SLIDES[slideIdx];
-  const whatsappUrl = buildWhatsAppUrl({ office: "india", context: "homepage" });
 
   const handleFinderSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -183,187 +131,35 @@ export default function Home() {
       {/* 01. Responsive Navigation Header */}
       <Navigation />
 
-      {/* 02. Student-Focused Hero (75-80% desktop viewport) */}
-      <section className="relative overflow-hidden brand-hero min-h-[75vh] flex items-center py-12 sm:py-16 lg:py-20">
-        <AmbientSparks />
-        <div className="pointer-events-none absolute -top-28 -right-28 h-[28rem] w-[28rem] rounded-full bg-[#108184]/20 blur-3xl glow-aura" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-[#7EDAD6]/12 blur-3xl glow-aura" />
+      {/* 02. Cinematic University Video Hero + Admissions Open 2027 Watermark */}
+      <CinematicVideoHero />
 
-        <div className="container relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55 }}
-            >
-              <div className="mb-4 inline-flex items-center gap-2.5 rounded-full bg-white/10 border border-white/20 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#7EDAD6]">
-                <span className="h-2 w-2 rounded-full bg-[#7EDAD6]" />
-                2027 INTERNATIONAL ADMISSIONS
+      {/* 03. Approved Trust Statistics Strip (5 Columns Desktop) */}
+      <section className="py-10 bg-brand-subtle border-b border-brand-hairline">
+        <div className="container space-y-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            {STATISTICS_CONFIG.map((stat) => (
+              <div
+                key={stat.id}
+                className="rounded-2xl border border-brand-hairline bg-white p-5 text-center shadow-xs"
+              >
+                <p className="text-2xl sm:text-3xl font-extrabold text-primary">
+                  <AnimatedCounter target={stat.numericTarget} suffix={stat.suffix} />
+                </p>
+                <p className="text-xs font-bold text-accent mt-1">{stat.label}</p>
               </div>
-
-              <h1 className="mb-3 text-3xl sm:text-5xl lg:text-[3.3rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
-                Your Study Abroad Journey Starts Here.
-              </h1>
-
-              <p className="mb-4 text-lg sm:text-xl font-semibold text-[#7EDAD6]">
-                Find the Right University for Your Marks, Budget and Career Goals.
-              </p>
-
-              <p className="mb-7 max-w-xl text-base leading-relaxed text-white/85">
-                Explore 50+ university partners across 11 study destinations with personalised guidance from Nawins Education. From university shortlisting and scholarship guidance to applications and visa preparation, our counsellors support you throughout your journey.
-              </p>
-
-              {/* Primary, Secondary & Additional CTAs */}
-              <div className="mb-7 flex flex-wrap items-center gap-3">
-                <Button
-                  onClick={() => {
-                    trackEvent("homepage_cta_click", { cta_location: "hero_primary_assessment" });
-                    document.getElementById("quick-eligibility")?.scrollIntoView({ behavior: "smooth" });
-                  }}
-                  className="brand-cta rounded-full px-7 py-6 text-sm font-bold text-white cursor-pointer shadow-xl"
-                >
-                  Get My Free Assessment <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackEvent("whatsapp_click", { cta_location: "hero_secondary_whatsapp", office: "india" })
-                  }
-                  className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/20 transition-all"
-                >
-                  <MessageCircle className="h-4 w-4 text-[#7EDAD6]" />
-                  Chat on WhatsApp
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    trackEvent("homepage_cta_click", { cta_location: "hero_explore_universities" });
-                    setLocation("/universities");
-                  }}
-                  className="text-sm font-semibold text-[#7EDAD6] underline underline-offset-4 hover:text-white px-2 py-2 cursor-pointer"
-                >
-                  Explore Universities →
-                </button>
-              </div>
-
-              {/* Verified Service Benefits */}
-              <div className="pt-5 border-t border-white/15 grid grid-cols-2 sm:grid-cols-3 gap-y-2.5 gap-x-4 text-xs font-medium text-white/90">
-                {[
-                  "Free Initial Assessment",
-                  "Personalised University Shortlisting",
-                  "Scholarship Guidance",
-                  "Application Support",
-                  "Parent Counselling",
-                  "Tamil & English Support",
-                ].map((benefit) => (
-                  <span key={benefit} className="inline-flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#7EDAD6] shrink-0" />
-                    <span>{benefit}</span>
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Right 3-Slide Focused Carousel with Manual & Pause Controls */}
-            <div className="relative">
-              <div className="rounded-3xl overflow-hidden shadow-[0_32px_64px_-24px_rgba(4,15,35,0.68)] border-2 border-white/20 bg-[#040F23]">
-                <div className="relative h-[290px] sm:h-[330px] overflow-hidden">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={currentSlide.id}
-                      initial={prefersReducedMotion ? false : { opacity: 0.3 }}
-                      animate={{ opacity: 1 }}
-                      exit={prefersReducedMotion ? undefined : { opacity: 0.3 }}
-                      transition={{ duration: 0.35 }}
-                      className="absolute inset-0"
-                    >
-                      <img
-                        src={currentSlide.image}
-                        alt={currentSlide.title}
-                        className="h-full w-full object-cover"
-                        onError={(e) => {
-                          e.currentTarget.src = currentSlide.fallbackImage;
-                        }}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#040F23] via-[#040F23]/45 to-transparent" />
-                      <div className="absolute bottom-5 left-5 right-5">
-                        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#7EDAD6] mb-1">
-                          {currentSlide.eyebrow}
-                        </p>
-                        <h2 className="text-xl font-bold text-white mb-1.5">
-                          {currentSlide.title}
-                        </h2>
-                        <p className="text-xs text-white/85 leading-relaxed mb-3 line-clamp-2">
-                          {currentSlide.subtitle}
-                        </p>
-                        <button
-                          type="button"
-                          onClick={() => setLocation(currentSlide.ctaHref)}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-[#108184] hover:bg-[#0C6B6E] px-4 py-1.5 text-xs font-bold text-white transition-colors cursor-pointer"
-                        >
-                          {currentSlide.ctaLabel} <ArrowRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-
-                {/* Accessible Manual & Pause Controls */}
-                <div className="flex items-center justify-between px-4 py-3 bg-[#0C3752]/80 border-t border-white/15">
-                  <div className="flex items-center gap-2">
-                    {HERO_SLIDES.map((s, i) => (
-                      <button
-                        key={s.id}
-                        type="button"
-                        aria-label={`Go to slide ${i + 1}: ${s.title}`}
-                        aria-current={slideIdx === i ? "true" : undefined}
-                        onClick={() => setSlideIdx(i)}
-                        className={`h-2 rounded-full transition-all cursor-pointer ${
-                          slideIdx === i ? "w-7 bg-[#7EDAD6]" : "w-2 bg-white/35 hover:bg-white/60"
-                        }`}
-                      />
-                    ))}
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      aria-label="Previous slide"
-                      onClick={() =>
-                        setSlideIdx((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)
-                      }
-                      className="p-1.5 rounded-full text-white/80 hover:bg-white/10 hover:text-white cursor-pointer"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label={carouselPaused ? "Play slideshow" : "Pause slideshow"}
-                      onClick={() => setCarouselPaused((p) => !p)}
-                      className="p-1.5 rounded-full text-white/80 hover:bg-white/10 hover:text-white cursor-pointer"
-                    >
-                      {carouselPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Next slide"
-                      onClick={() => setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length)}
-                      className="p-1.5 rounded-full text-white/80 hover:bg-white/10 hover:text-white cursor-pointer"
-                    >
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
+          <p className="text-[11px] text-center text-muted-foreground">
+            98% Visa Approval Rate reflects historical internal filing outcomes; visa decisions remain solely with national immigration authorities.
+          </p>
         </div>
       </section>
 
-      {/* 03. Quick Eligibility Assessment */}
+      {/* 04. Experience University Life Around the World — Video Showcase */}
+      <UniversityVideoShowcase />
+
+      {/* 05. Quick Eligibility Assessment */}
       <section id="quick-eligibility" className="py-14 bg-white border-b border-brand-hairline">
         <div className="container">
           <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-8 items-start">
@@ -405,25 +201,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 04. Approved Trust Indicators & Statistics */}
+      {/* Service Trust Indicators */}
       <section className="py-12 bg-brand-subtle border-b border-brand-hairline">
-        <div className="container space-y-8">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-            {STATISTICS_CONFIG.map((stat) => (
-              <div
-                key={stat.id}
-                className="rounded-2xl border border-brand-hairline bg-white p-5 text-center shadow-xs"
-              >
-                <p className="text-2xl sm:text-3xl font-extrabold text-primary">
-                  <AnimatedCounter target={stat.numericTarget} suffix={stat.suffix} />
-                </p>
-                <p className="text-xs font-bold text-accent mt-1">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-          <p className="text-[11px] text-center text-muted-foreground">
-            98% Visa Approval Rate reflects historical internal filing outcomes; visa decisions remain solely with national immigration authorities.
-          </p>
+        <div className="container">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               {
