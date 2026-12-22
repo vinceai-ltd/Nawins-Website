@@ -184,7 +184,7 @@ const examDetails = [
     duration: "Approx. 1 hour",
     sections: ["Adaptive Literacy", "Comprehension", "Conversation", "Production"],
     validity: "2 years",
-    deliveryMode: "Fully online & at-home, AI-proctored — results in ~48 hours",
+    deliveryMode: "Fully online & at-home, online proctored — results in ~48 hours",
     typicalRequirement: "100 – 120 points, accepted by 100+ UK universities",
     bestFor: "Fast turnaround, budget-friendly, remote-first applicants",
     color: "from-[#108184] to-[#0C3752]",

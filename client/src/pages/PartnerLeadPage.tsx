@@ -81,7 +81,7 @@ export default function PartnerLeadPage() {
             Submit Student Lead
           </h1>
           <p className="text-muted-foreground max-w-lg mx-auto text-sm sm:text-base">
-            Submit student applications directly under your partner agency. Fast-track university admissions and track commissions seamlessly.
+            Submit student applications directly under your partner agency. Manage university admissions and track commissions clearly.
           </p>
         </div>
 

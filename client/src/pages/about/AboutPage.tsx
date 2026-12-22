@@ -60,7 +60,7 @@ export default function About() {
       badge: "Founder",
       photo: vijayaImg,
       description:
-        "Vijaya Kanagaraj is a visionary leader, accomplished educator, and global education strategist with a profound background in higher education and international student recruitment. As the Managing Director of Nawins Education, she holds an M.Ed., an M.Phil, and an M.Sc. in Computer Science, having graduated consistently with First Class and Distinction honors. Alongside her strong pedagogical and technical background in programming and database management, she brings rich experience in recruiting for overseas universities, expertly guiding students through international academic pathways. Adept at motivating diverse student populations and building strong global institutional relationships, she delivers a robust combination of technical proficiency, academic mentorship, and international enrollment expertise.",
+        "Vijaya Kanagaraj holds an M.Ed., M.Phil., and M.Sc. in Computer Science with First Class and Distinction honours. She leads student profile evaluations, university shortlisting, academic mentorship, and visa documentation across India and the UK.",
       linkedin: "https://www.linkedin.com/in/vijayakanagaraj/",
     },
     {
@@ -69,7 +69,7 @@ export default function About() {
       badge: "Co-Director",
       photo: naveenImg,
       description:
-        "Naveen C V serves as Co-Director at Nawins Education, supporting student admissions strategy, university coordination, and international education operations across the United Kingdom and India.",
+        "Naveen C V leads admissions operations, university coordination, and student counselling support across India and the United Kingdom. He works closely with students and families on course selection, application timelines, and pre-departure planning.",
       linkedin: "https://www.linkedin.com/in/naveen-c-v-824a66291/",
     },
   ];
@@ -178,7 +178,7 @@ export default function About() {
               </div>
               <h3 className="text-lg font-bold mb-3 text-white">Our Vision</h3>
               <p className="text-[#FAF8F5]/85 text-sm leading-relaxed flex-1">
-                To become the most trusted and respected global education consulting organization — empowering students with honest guidance, world-class opportunities, and seamless access to international education.
+                To become a trusted global education consulting partner — supporting students with honest guidance, accredited university options, and clear access to international education.
               </p>
               <div className="mt-6 pt-5 border-t border-white/15">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#FAF8F5]/80">Looking Ahead</p>
@@ -235,10 +235,10 @@ export default function About() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { target: 200, icon: Users, label: "Students Guided", suffix: "+" },
+              { target: 180, icon: Users, label: "Students Guided", suffix: "+" },
               { target: 50, icon: GraduationCap, label: "University Partners", suffix: "+" },
-              { target: 10, icon: Globe, label: "Study Destinations", suffix: "+" },
-              { target: 98, icon: Shield, label: "Visa Success Rate", suffix: "%" },
+              { target: 11, icon: Globe, label: "Study Destinations", suffix: "" },
+              { target: 98, icon: Shield, label: "Visa Approval Rate", suffix: "%" },
             ].map((m) => (
               <ImpactCard key={m.label} {...m} />
             ))}
@@ -281,7 +281,7 @@ export default function About() {
                         <img
                           src={member.photo}
                           alt={member.name}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-cover object-top"
                         />
                       </div>
                       {/* LinkedIn badge */}
@@ -303,7 +303,7 @@ export default function About() {
                     <div className="w-12 h-0.5 bg-accent/70 rounded-full mb-4" />
 
                     {/* Description */}
-                    <p className="text-[#FAF8F5]/80 text-sm leading-relaxed">{member.description}</p>
+                    <p className="text-[#FAF8F5]/85 text-sm leading-relaxed min-h-[5.5rem]">{member.description}</p>
 
                     {/* Hover CTA */}
                     <div className="mt-5 flex items-center gap-2 text-[#FAF8F5] text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">

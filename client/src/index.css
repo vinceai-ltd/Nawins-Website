@@ -321,9 +321,10 @@
   }
 
   .brand-glass-dark {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(12, 55, 82, 0.78) !important;
+    color: #FFFFFF !important;
     backdrop-filter: blur(14px);
-    border: 1px solid rgba(250, 248, 245, 0.14);
+    border: 1px solid rgba(250, 248, 245, 0.16);
   }
 
   .brand-cta {
