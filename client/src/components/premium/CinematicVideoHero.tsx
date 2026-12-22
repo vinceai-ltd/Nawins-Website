@@ -185,10 +185,6 @@ export default function CinematicVideoHero() {
 
           {/* Primary Stable Hero Copy */}
           <div className="max-w-2xl">
-            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#7EDAD6]">
-              {ADMISSIONS_CONFIG.eyebrow}
-            </p>
-
             <h1 className="mb-4 text-4xl sm:text-5xl lg:text-[3.75rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
               Your Study Abroad
               <br />

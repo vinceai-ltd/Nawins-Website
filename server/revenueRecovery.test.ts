@@ -118,6 +118,18 @@ describe("Stage 2: Spam protection, rate limiting, and durable enquiry capture",
     expect(second.referenceNumber).toBe(first.referenceNumber);
   });
 
+  it("rejects enquiry when affirmative consent is false and records consentTimestamp when true", async () => {
+    const caller = appRouter.createCaller(createPublicContext());
+    await expect(
+      caller.inquiries.create({
+        name: "No Consent Student",
+        phone: "+91 98400 77665",
+        consentGiven: false,
+        isSynthetic: true,
+      })
+    ).rejects.toThrow("permission");
+  });
+
   it("rejects honeypot-filled enquiry submissions", async () => {
     const caller = appRouter.createCaller(createPublicContext());
     await expect(

@@ -64,7 +64,7 @@ export default function StudentEnquiryForm({
   const [qualification, setQualification] = useState("");
   const [destination, setDestination] = useState(defaultDestination);
   const [email, setEmail] = useState("");
-  const [consent, setConsent] = useState(true);
+  const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState("");
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -139,6 +139,7 @@ export default function StudentEnquiryForm({
         utm_term: attribution.utm_term,
         utm_content: attribution.utm_content,
         consentGiven: consent,
+        consentTimestamp: new Date().toISOString(),
         honeypot,
       });
 

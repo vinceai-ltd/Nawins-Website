@@ -352,6 +352,7 @@ export type CreateStudentLeadInput = {
   utmContent?: string | null;
   internalNotes?: string | null;
   consentGiven?: boolean;
+  consentTimestamp?: string;
   isSynthetic?: boolean;
   status?: LeadStage;
 };
@@ -434,6 +435,7 @@ export async function createOrDeduplicateLead(
         status: input.status ?? "New Lead",
         internalNotes: input.internalNotes ?? null,
         consentGiven: input.consentGiven === false ? 0 : 1,
+        consentTimestamp: input.consentTimestamp ? new Date(input.consentTimestamp) : new Date(),
         notificationStatus: "pending_retry",
         notificationAttempts: 0,
         isSynthetic: input.isSynthetic ? 1 : 0,
@@ -516,7 +518,7 @@ export async function createOrDeduplicateLead(
     internalNotes: input.internalNotes ?? null,
     lostReason: null,
     consentGiven: input.consentGiven === false ? 0 : 1,
-    consentTimestamp: nowIso,
+    consentTimestamp: input.consentTimestamp || nowIso,
     notificationStatus: "pending_retry",
     notificationAttempts: 0,
     isSynthetic: input.isSynthetic ? 1 : 0,

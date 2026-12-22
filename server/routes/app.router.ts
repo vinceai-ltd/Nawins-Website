@@ -128,6 +128,7 @@ export const appRouter = router({
         utm_content: z.string().trim().optional(),
         category: z.enum(LEAD_CATEGORIES).optional(),
         consentGiven: z.boolean().optional(),
+        consentTimestamp: z.string().optional(),
         honeypot: z.string().optional(),
         isSynthetic: z.boolean().optional(),
         commissionPartner: z.enum(["ConnectedHE", "GeeBee", "Edvoy", "AHZ", "Direct", "Other"]).optional(),
@@ -153,6 +154,10 @@ export const appRouter = router({
           if (!rl.allowed) {
             throw new Error(`Too many requests. Please wait ${rl.retryAfterSeconds} seconds before trying again.`);
           }
+        }
+
+        if (input.consentGiven === false) {
+          throw new Error("Please confirm permission for our counsellor to contact you before submitting.");
         }
 
         // 2. Phone normalization & validation
@@ -191,7 +196,8 @@ export const appRouter = router({
           utmCampaign: input.utm_campaign || null,
           utmContent: input.utm_content || null,
           internalNotes: input.message || null,
-          consentGiven: input.consentGiven !== false,
+          consentGiven: true,
+          consentTimestamp: input.consentTimestamp || new Date().toISOString(),
           isSynthetic: Boolean(input.isSynthetic),
         });
 
