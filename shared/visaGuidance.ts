@@ -127,4 +127,87 @@ export const VISA_POLICIES: Record<string, CountryVisaPolicy> = {
     lastReviewed: "2026-12-22",
     disclaimer: VISA_DISCLAIMER,
   },
+  "new-zealand": {
+    countryCode: "new-zealand",
+    countryName: "New Zealand",
+    visaName: "Fee Paying Student Visa",
+    postStudyWorkBadge: "Post Study Work Visa (Eligibility by Qualification Level)",
+    postStudyWorkSummary:
+      "Graduates of eligible New Zealand Master's or Bachelor's degrees may apply for a Post Study Work Visa subject to current Immigration New Zealand rules.",
+    keyRequirements: [
+      "Offer of place from an NZQA-approved institution",
+      "Proof of tuition fee payment and living funds",
+      "Medical, chest X-ray, and police clearance certificates where required",
+    ],
+    officialSourceLabel: "Immigration New Zealand",
+    officialSourceUrl: "https://www.immigration.govt.nz/new-zealand-visas/visas/category/study",
+    lastReviewed: "2026-12-22",
+    disclaimer: VISA_DISCLAIMER,
+  },
+  usa: {
+    countryCode: "usa",
+    countryName: "United States of America",
+    visaName: "F-1 Student Visa",
+    postStudyWorkBadge: "OPT (12 Months) + 24-Month STEM OPT Extension (Eligible Degrees)",
+    postStudyWorkSummary:
+      "Eligible F-1 graduates may apply for Optional Practical Training (OPT) for 12 months, with a 24-month extension available for qualifying STEM degree programmes.",
+    keyRequirements: [
+      "Form I-20 issued by a SEVP-certified US institution",
+      "SEVIS I-901 fee payment and DS-160 confirmation",
+      "Financial sponsorship proof and consular visa interview",
+    ],
+    officialSourceLabel: "U.S. Department of State — Student Visas",
+    officialSourceUrl: "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+    lastReviewed: "2026-12-22",
+    disclaimer: VISA_DISCLAIMER,
+  },
+  malta: {
+    countryCode: "malta",
+    countryName: "Malta",
+    visaName: "Malta National Study Visa & Residence Permit",
+    postStudyWorkBadge: "EU / Schengen Mobility & Employment Permit Pathways",
+    postStudyWorkSummary:
+      "Graduates may apply to extend stay or transition to work authorisation in Malta subject to Identità Malta and employer sponsorship rules.",
+    keyRequirements: [
+      "Acceptance letter from an MFHEA-licensed institution",
+      "Proof of accommodation, health insurance, and sufficient funds",
+    ],
+    officialSourceLabel: "Identità Malta — Expatriates & Visas",
+    officialSourceUrl: "https://identita.gov.mt/",
+    lastReviewed: "2026-12-22",
+    disclaimer: VISA_DISCLAIMER,
+  },
+  "czech-republic": {
+    countryCode: "czech-republic",
+    countryName: "Czech Republic",
+    visaName: "Long-Term Visa / Residence Permit for Study Purposes",
+    postStudyWorkBadge: "Up to 9-Month Job-Seeking Residence Permit",
+    postStudyWorkSummary:
+      "Graduates of accredited Czech higher education institutions may apply for a residence permit to seek employment or start a business.",
+    keyRequirements: [
+      "Official university admission confirmation",
+      "Proof of accommodation and sufficient financial means",
+      "Comprehensive travel/medical insurance and apostilled documents",
+    ],
+    officialSourceLabel: "Ministry of the Interior of the Czech Republic",
+    officialSourceUrl: "https://frs.gov.cz/en/",
+    lastReviewed: "2026-12-22",
+    disclaimer: VISA_DISCLAIMER,
+  },
+  uae: {
+    countryCode: "uae",
+    countryName: "United Arab Emirates",
+    visaName: "UAE Student Residence Visa",
+    postStudyWorkBadge: "Employer-Sponsored Work Visa / Golden Visa Pathways (Eligibility Applies)",
+    postStudyWorkSummary:
+      "University-sponsored student residence visas are typically issued for 1 year (renewable) with post-study transition to employer-sponsored work visas.",
+    keyRequirements: [
+      "Official admission letter from a UAE-licensed university",
+      "Passport copy, photographs, and university visa sponsorship processing",
+    ],
+    officialSourceLabel: "UAE Government — Student Visa",
+    officialSourceUrl: "https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/student-visa",
+    lastReviewed: "2026-12-22",
+    disclaimer: VISA_DISCLAIMER,
+  },
 };

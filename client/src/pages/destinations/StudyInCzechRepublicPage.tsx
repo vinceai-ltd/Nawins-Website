@@ -69,27 +69,27 @@ export default function StudyInCzechRepublicPage() {
             </div>
           </div>
 
-          <Card className="brand-glass-dark p-7 text-white space-y-4">
+          <div className="rounded-2xl border border-white/15 bg-[#0C3752]/75 backdrop-blur-md p-7 text-white space-y-4">
             <h2 className="text-lg font-bold text-[#7EDAD6]">Key Overview</h2>
             <div className="grid grid-cols-2 gap-4 text-xs">
               <div className="rounded-xl bg-white/10 p-4">
-                <p className="text-white/70">Main Intakes</p>
-                <p className="text-sm font-bold mt-1">September &amp; February</p>
+                <p className="text-white/75">Main Intakes</p>
+                <p className="text-sm font-bold mt-1 text-white">September &amp; February</p>
               </div>
               <div className="rounded-xl bg-white/10 p-4">
-                <p className="text-white/70">Indicative Tuition</p>
-                <p className="text-sm font-bold mt-1">€3,000 – €12,000 / yr</p>
+                <p className="text-white/75">Indicative Tuition</p>
+                <p className="text-sm font-bold mt-1 text-white">€3,000 – €12,000 / yr</p>
               </div>
               <div className="rounded-xl bg-white/10 p-4">
-                <p className="text-white/70">Popular Fields</p>
-                <p className="text-sm font-bold mt-1">IT, Engineering, MBBS, Business</p>
+                <p className="text-white/75">Popular Fields</p>
+                <p className="text-sm font-bold mt-1 text-white">IT, Engineering, MBBS, Business</p>
               </div>
               <div className="rounded-xl bg-white/10 p-4">
-                <p className="text-white/70">Mobility</p>
-                <p className="text-sm font-bold mt-1">Schengen Area Access</p>
+                <p className="text-white/75">Mobility</p>
+                <p className="text-sm font-bold mt-1 text-white">Schengen Area Access</p>
               </div>
             </div>
-          </Card>
+          </div>
         </div>
       </section>
 

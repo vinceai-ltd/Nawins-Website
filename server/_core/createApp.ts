@@ -5,6 +5,7 @@ import { registerOAuthRoutes } from "./oauth.js";
 import { registerStorageProxy } from "./storageProxy.js";
 import { appRouter } from "../routes/app.router.js";
 import { createContext } from "./context.js";
+import { RETIRED_DESTINATION_PATHS } from "../../shared/config/destinations.js";
 
 export async function createApp() {
   const app = express();
@@ -31,6 +32,16 @@ export async function createApp() {
       !hostname.endsWith(".vercel.app")
     ) {
       return res.redirect(301, `https://www.nawinseducation.com${req.originalUrl}`);
+    }
+    return next();
+  });
+
+  // Server-level 301 redirects for retired study destination paths (preserves query string)
+  const retiredSet = new Set<string>(RETIRED_DESTINATION_PATHS);
+  app.use((req, res, next) => {
+    if (retiredSet.has(req.path)) {
+      const qs = req.originalUrl.includes("?") ? req.originalUrl.slice(req.originalUrl.indexOf("?")) : "";
+      return res.redirect(301, `/destinations${qs}`);
     }
     return next();
   });

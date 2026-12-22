@@ -62,7 +62,7 @@ function SectionTitle({ icon, title, subtitle }: { icon: React.ReactNode; title:
         <span className="text-accent">{icon}</span>
         <span className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Scholarships</span>
       </div>
-      <h1 className="text-5xl font-bold text-brand-ink mb-4">{title}</h1>
+      <h2 className="text-3xl sm:text-4xl font-bold text-brand-ink mb-4">{title}</h2>
       <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto text-center">{subtitle}</p>
     </div>
   );

@@ -5,6 +5,7 @@ import { nanoid } from "nanoid";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 import viteConfig from "../../vite.config";
+import { injectRouteMetaIntoHtml } from "./seoMeta.js";
 
 export async function setupVite(app: Express, server: Server) {
   const serverOptions = {
@@ -58,10 +59,17 @@ export function serveStatic(app: Express) {
     );
   }
 
-  app.use(express.static(distPath));
+  app.use(express.static(distPath, { index: false }));
 
-  // fall through to index.html if the file doesn't exist
-  app.use("*", (_req, res) => {
-    res.sendFile(path.resolve(distPath, "index.html"));
+  // Serve index.html with route-specific SEO metadata for all non-API routes
+  app.use("*", async (req, res) => {
+    try {
+      const htmlPath = path.resolve(distPath, "index.html");
+      const rawHtml = await fs.promises.readFile(htmlPath, "utf-8");
+      const enriched = injectRouteMetaIntoHtml(rawHtml, req.originalUrl);
+      res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).send(enriched);
+    } catch {
+      res.sendFile(path.resolve(distPath, "index.html"));
+    }
   });
 }
