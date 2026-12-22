@@ -98,6 +98,8 @@ jspm_packages/
 .storybook-out
 
 # Temporary folders
+.data/
+*.zip
 tmp/
 temp/
 
